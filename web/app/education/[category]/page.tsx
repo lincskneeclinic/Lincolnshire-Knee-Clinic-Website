@@ -44,7 +44,7 @@ const categoryMeta: Record<string, { title: string; categoryLabel: string; descr
   "knee-replacement": {
     title: "Knee Replacement",
     categoryLabel: "Knee Replacement",
-    description: "Everything you need to know about partial, total, robotic, and revision knee replacements, including what to expect during your surgical journey."
+    description: "Everything you need to know about partial, total, and revision knee replacements, including what to expect during your surgical journey."
   },
   "sports-knee-injuries": {
     title: "Sports Knee Injuries",

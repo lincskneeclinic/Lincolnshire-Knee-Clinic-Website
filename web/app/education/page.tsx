@@ -50,7 +50,7 @@ export default function EducationHub() {
     },
     {
       title: "Knee Replacement",
-      description: "Everything you need to know about partial, total, robotic, and revision knee replacements, including what to expect.",
+      description: "Everything you need to know about partial, total, and revision knee replacements, including what to expect.",
       href: "/education/knee-replacement",
       imageUrl: "/images/blog/category-replacement.png",
     },
