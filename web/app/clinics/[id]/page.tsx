@@ -11,6 +11,7 @@ import {
   getClinicById,
 } from "@/data/clinics";
 import { SITE_URL } from "@/lib/site";
+import { CONSULTANT_TITLE } from "@/data/consultant";
 
 export function generateStaticParams() {
   return clinicLocations.map((clinic) => ({ id: clinic.id }));
@@ -28,7 +29,7 @@ export async function generateMetadata({
   if (!clinic) return {};
 
   const title = `Knee Specialist in ${clinic.town} | ${clinic.name} | Lincolnshire Knee Clinic`;
-  const description = `Consultant knee surgeon Mr Ricardo J Pacheco consults privately at ${clinic.name}, ${clinic.street}, ${clinic.town} ${clinic.postcode}. Call ${clinic.phone} to arrange an appointment.`;
+  const description = `Mr Ricardo J Pacheco, ${CONSULTANT_TITLE}, consults privately at ${clinic.name}, ${clinic.street}, ${clinic.town} ${clinic.postcode}. Call ${clinic.phone} to arrange an appointment.`;
   const url = `${SITE_URL}/clinics/${clinic.id}`;
 
   return {
@@ -69,7 +70,7 @@ export default async function ClinicLocationPage({
       <PageHeader
         category="Private Practice Location"
         title={`Knee Clinic in ${clinic.town}`}
-        subtitle={`Mr Ricardo J Pacheco, Consultant Trauma & Orthopaedic Surgeon, consults privately at ${clinic.name}, ${clinic.street}, ${clinic.town}, ${clinic.postcode}. Services here: ${clinic.services}.`}
+        subtitle={`Mr Ricardo J Pacheco, ${CONSULTANT_TITLE}, consults privately at ${clinic.name}, ${clinic.street}, ${clinic.town}, ${clinic.postcode}. Services here: ${clinic.services}.`}
       />
 
       <div className="my-8">

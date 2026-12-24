@@ -25,6 +25,7 @@ import { PipelineTab } from "@/components/portal/pipeline/PipelineTab";
 import { formatDateSafe } from "@/lib/formatDate";
 import { RunDetailTab, cleanHeadingBugs } from "@/lib/contentPipelineFormatting";
 import { createClient } from "@/lib/supabase/client";
+import { CONSULTANT_TITLE } from "@/data/consultant";
 
 export default function BusinessDashboardPage() {
   return (
@@ -1889,7 +1890,7 @@ function BusinessDashboardPageInner() {
     setSelectedReviewPageId(page.pageId);
     setReviewFormReviewed(page.review.reviewed);
     setReviewFormReviewerName(page.review.reviewerName || "Mr Ricardo J Pacheco (GMC 4145976)");
-    setReviewFormReviewerTitle(page.review.reviewerTitle || "Consultant Trauma & Orthopaedic Surgeon");
+    setReviewFormReviewerTitle(page.review.reviewerTitle || CONSULTANT_TITLE);
     
     // Pre-populate with today's date in "D MMMM YYYY" format (e.g. "30 July 2026")
     const today = new Date();

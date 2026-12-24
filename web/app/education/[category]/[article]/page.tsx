@@ -14,6 +14,7 @@ import { ArticleViewCounter } from "@/components/ArticleViewCounter";
 import { ArticleFeedbackWidget } from "@/components/education/ArticleFeedbackWidget";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { professionalTitle } from "@/data/consultant";
 
 // Guards against rendering "Invalid Date" if an older article's datePublished string
 // isn't in a format Date can parse — falls back to showing the raw string instead.
@@ -158,7 +159,7 @@ export default async function ArticlePage({ params }: PageProps) {
         "author": {
           "@type": "Person",
           "name": data.author,
-          "jobTitle": data.authorTitle
+          "jobTitle": professionalTitle(data.author, data.authorTitle)
         },
         "publisher": {
           "@type": "MedicalOrganization",
@@ -187,7 +188,7 @@ export default async function ArticlePage({ params }: PageProps) {
         "reviewedBy": {
           "@type": "Person",
           "name": data.author,
-          "jobTitle": data.authorTitle
+          "jobTitle": professionalTitle(data.author, data.authorTitle)
         },
         "lastReviewed": override?.updatedAt || data.datePublished
       },
@@ -255,7 +256,7 @@ export default async function ArticlePage({ params }: PageProps) {
             </div>
             <div>
               <span className="block text-deep-navy font-bold">{data.author}</span>
-              <span className="text-[10px] text-text-muted">{data.authorTitle}</span>
+              <span className="text-[10px] text-text-muted">{professionalTitle(data.author, data.authorTitle)}</span>
             </div>
           </div>
           <span className="text-border-clinical/80 hidden sm:inline">&bull;</span>

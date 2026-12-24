@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
+import { CONSULTANT_TITLE } from "@/data/consultant";
 
 type TabId = "register" | "upload" | "patients" | "messages" | "today" | "governance";
 
@@ -1763,7 +1764,7 @@ export default function ClinicianIntakePage() {
                     <div>
                       <h4 className="font-serif font-bold text-base text-slate-950 tracking-wide">LINCOLNSHIRE KNEE CLINIC</h4>
                       <p className="text-[11px] text-clinical-teal font-semibold">Mr Ricardo J Pacheco FRCS (Tr &amp; Orth)</p>
-                      <p className="text-[10px] text-slate-500">Consultant Orthopaedic Knee Surgeon</p>
+                      <p className="text-[10px] text-slate-500">{CONSULTANT_TITLE}</p>
                     </div>
                     <div className="text-right text-[10px] text-slate-500 space-y-0.5">
                       <p className="font-bold text-slate-700">GMC Ref: 4145976</p>
@@ -1791,7 +1792,7 @@ export default function ClinicianIntakePage() {
                     <div>
                       <div className="font-serif italic text-sm font-bold text-slate-800">Mr Ricardo J Pacheco</div>
                       <p className="font-bold text-[10px] text-slate-950">Mr Ricardo J Pacheco FRCS (Tr &amp; Orth)</p>
-                      <p className="text-[9px] text-slate-500">Lead Consultant Knee Surgeon</p>
+                      <p className="text-[9px] text-slate-500">{CONSULTANT_TITLE}</p>
                     </div>
                     <div className="text-right">
                       <span className="text-[9px] text-emerald-800 font-bold bg-emerald-50 px-2.5 py-1 rounded border border-emerald-300 inline-block">
@@ -1940,7 +1941,7 @@ export default function ClinicianIntakePage() {
                     <div>
                       <div className="font-serif italic text-sm font-bold text-slate-800">Mr Ricardo J Pacheco</div>
                       <p className="font-bold text-[10px] text-slate-950">Mr Ricardo J Pacheco FRCS (Tr &amp; Orth)</p>
-                      <p className="text-[9px] text-slate-500">Lead Consultant Knee Surgeon</p>
+                      <p className="text-[9px] text-slate-500">{CONSULTANT_TITLE}</p>
                     </div>
                     <div className="text-right">
                       <span className="text-[9px] text-cyan-800 font-bold bg-cyan-50 px-2.5 py-1 rounded border border-cyan-300 inline-block">

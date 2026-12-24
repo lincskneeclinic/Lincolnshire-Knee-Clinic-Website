@@ -1,4 +1,5 @@
 import React from "react";
+import { professionalTitle } from "@/data/consultant";
 
 interface ClinicalMetadataBlockProps {
   reviewerName?: string;
@@ -56,7 +57,7 @@ export const ClinicalMetadataBlock: React.FC<ClinicalMetadataBlockProps> = ({
           <>
             <div>
               <strong className="block text-sm text-deep-navy font-bold">{reviewerName}</strong>
-              <span className="text-text-muted font-medium block">{reviewerTitle}</span>
+              <span className="text-text-muted font-medium block">{professionalTitle(reviewerName, reviewerTitle)}</span>
             </div>
             <div className="pt-2 border-t border-border-clinical/30 space-y-1 mt-1">
               <div>

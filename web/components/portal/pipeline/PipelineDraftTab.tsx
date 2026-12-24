@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { ContentPipelineRun } from "@/lib/contentPipeline";
 import { ARTICLE_CATEGORIES } from "@/lib/articleCategories";
 import { FormattedContent } from "@/components/portal/pipeline/FormattedContent";
+import { CONSULTANT_TITLE } from "@/data/consultant";
 
 type MarkdownInsertType = "bold" | "italic" | "underline" | "h1" | "h2" | "h3" | "bullet";
 
@@ -524,7 +525,7 @@ export function PipelineDraftTab({
                       </div>
                       <div>
                         <span className="block text-deep-navy font-bold">Mr Ricardo J Pacheco</span>
-                        <span className="text-[8px] text-text-muted">Consultant Orthopedic Surgeon</span>
+                        <span className="text-[8px] text-text-muted">{CONSULTANT_TITLE}</span>
                       </div>
                     </div>
                     <span>&bull;</span>

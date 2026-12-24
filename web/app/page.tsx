@@ -8,6 +8,7 @@ import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { clinicLocations, clinicTownList } from "@/data/clinics";
 import { GoogleReviewsBlock } from "@/components/GoogleReviewsBlock";
 import { getGoogleReviews } from "@/lib/googleReviews";
+import { CONSULTANT_TITLE } from "@/data/consultant";
 
 export const metadata: Metadata = {
   title: "Lincolnshire Knee Clinic | Consultant-Led Knee Care",
@@ -115,7 +116,7 @@ export default async function Home() {
               <svg className="w-4.5 h-4.5 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              Consultant Orthopaedic Knee Surgeon
+              {CONSULTANT_TITLE}
             </span>
             <span className="flex items-center gap-1.5">
               <svg className="w-4.5 h-4.5 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -195,7 +196,7 @@ export default async function Home() {
             <div className="relative w-full max-w-sm aspect-[3/4] rounded-xl overflow-hidden border border-border-clinical shadow-[0_8px_30px_rgba(8,47,73,0.08)] bg-white group">
               <Image
                 src="/images/consultant/ricardo-pacheco.jpg"
-                alt="Mr Ricardo J Pacheco, Consultant Trauma & Orthopaedic Surgeon at Lincolnshire Knee Clinic"
+                alt={`Mr Ricardo J Pacheco, ${CONSULTANT_TITLE} at Lincolnshire Knee Clinic`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 400px"
                 className="object-cover object-top"
@@ -223,7 +224,7 @@ export default async function Home() {
               Mr Ricardo J Pacheco
             </h2>
             <p className="text-sm font-bold text-clinical-teal uppercase tracking-wider leading-none">
-              Consultant Trauma &amp; Orthopaedic Surgeon
+              {CONSULTANT_TITLE}
             </p>
             <div className="text-xs text-text-secondary space-y-1 font-semibold">
               <p>GMC Specialist Register: 4145976</p>
