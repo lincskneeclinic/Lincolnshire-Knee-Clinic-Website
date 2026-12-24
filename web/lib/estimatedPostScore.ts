@@ -56,12 +56,12 @@ export function estimatePostScore(params: { text: string; platform: Platform; po
   const hashtagCount = (text.match(/#\w+/g) || []).length;
   if (params.platform === "instagram") {
     if (hashtagCount === 0) {
-      tips.push("Add a few relevant hashtags (3-8) to improve discoverability.");
-    } else if (hashtagCount >= 3 && hashtagCount <= 8) {
+      tips.push("Add a few relevant hashtags (3-5) to improve discoverability.");
+    } else if (hashtagCount >= 3 && hashtagCount <= 5) {
       score += 10;
-    } else if (hashtagCount > 15) {
+    } else if (hashtagCount > 5) {
       score -= 10;
-      tips.push("Too many hashtags can look spammy — trim to under 10.");
+      tips.push("Instagram allows at most 5 hashtags per post — remove the extra ones.");
     }
   } else {
     if (hashtagCount > 5) {

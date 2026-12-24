@@ -261,7 +261,7 @@ export default function MeetYourConsultant() {
             <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal-bright block mb-3.5 font-sans">
               Meet Your Consultant
             </span>
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold !text-white leading-tight mb-2">
+            <h1 className="font-serif text-[min(1.875rem,7.9vw)] sm:text-4xl md:text-5xl lg:text-[2.75rem] xl:text-[3.25rem] font-bold !text-white leading-tight mb-2">
               Mr Ricardo J Pacheco
             </h1>
             <p className="font-sans text-base md:text-lg font-bold text-[#DFF3F5]/90 uppercase tracking-wider leading-none">
