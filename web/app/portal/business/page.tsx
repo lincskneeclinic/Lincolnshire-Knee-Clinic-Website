@@ -6,7 +6,7 @@ import { ContentPipelineRun, ContentPipelineReview } from "@/lib/contentPipeline
 import { MIN_BLOG_BODY_LENGTH } from "@/lib/contentPipelineConstants";
 import { ARTICLE_CATEGORIES } from "@/lib/articleCategories";
 import { SocialOnlyPost } from "@/lib/socialOnlyPosts";
-import { markdownToEmailHtml } from "@/lib/newsletterMarkdown";
+import { convertNewsletterMarkdownToHtml } from "@/lib/newsletterMarkdown";
 import { DashboardFeedbackProvider, useToast, useConfirm, usePrompt } from "@/components/portal/DashboardFeedback";
 import { PortalThemeProvider, usePortalTheme } from "@/components/portal/PortalThemeProvider";
 import { PortalSidebar } from "@/components/portal/PortalSidebar";
@@ -25,7 +25,6 @@ import { PipelineTab } from "@/components/portal/pipeline/PipelineTab";
 import { formatDateSafe } from "@/lib/formatDate";
 import { RunDetailTab, cleanHeadingBugs } from "@/lib/contentPipelineFormatting";
 import { createClient } from "@/lib/supabase/client";
-import { SITE_URL } from "@/lib/site";
 
 export default function BusinessDashboardPage() {
   return (
@@ -1377,42 +1376,6 @@ function BusinessDashboardPageInner() {
     }
   };
 
-  const clientConvertMarkdownToHtml = (subject: string, markdown: string): string => {
-    if (!markdown) return "";
-    const html = markdownToEmailHtml(markdown);
-
-    return `
-      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; padding: 24px 12px; margin: 0; color: #334155;">
-        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-          <tr>
-            <td style="background-color: #0c4a6e; padding: 24px; text-align: center;">
-              <h1 style="color: #ffffff; font-family: Georgia, serif; font-size: 20px; margin: 0; font-weight: normal; letter-spacing: 0.5px;">Lincolnshire Knee Clinic</h1>
-              <p style="color: #38bdf8; font-size: 11px; font-weight: bold; text-transform: uppercase; margin: 4px 0 0 0; letter-spacing: 1px;">Patient Education Update</p>
-            </td>
-          </tr>
-          <tr>
-            <td style="padding: 24px;">
-              <h2 style="font-family: Georgia, serif; color: #0f172a; font-size: 18px; font-weight: bold; margin-top: 0; margin-bottom: 12px;">${subject}</h2>
-              ${html}
-            </td>
-          </tr>
-          <tr>
-            <td style="background-color: #f1f5f9; padding: 20px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 11px; color: #64748b;">
-              <p style="margin: 0 0 4px 0; font-weight: bold; color: #475569;">Lincolnshire Knee Clinic</p>
-              <p style="margin: 0 0 12px 0;">Consultant-led orthopaedic care and joint preservation pathways across Lincolnshire.</p>
-              <a href="${SITE_URL}/book-appointment" target="_blank" style="background-color: #14b8a6; color: #ffffff; padding: 8px 16px; text-decoration: none; border-radius: 6px; font-size: 12px; font-weight: bold; display: inline-block;">Book a Consultation</a>
-              <p style="margin: 16px 0 0 0; color: #94a3b8;">
-                You received this email because you opted into updates from Lincolnshire Knee Clinic.
-                <br />
-                <a href="${SITE_URL}/newsletter?unsubscribe=true&email=patient@example.com" target="_blank" style="color: #14b8a6; text-decoration: underline; font-weight: bold;">Unsubscribe Instantly</a>
-              </p>
-            </td>
-          </tr>
-        </table>
-      </div>
-    `;
-  };
-
   const handleGenerateNewsletter = async () => {
     if (!newNewsletterTopic.trim()) return;
     if (!(await saveNewsletterDraft())) return;
@@ -1561,7 +1524,7 @@ function BusinessDashboardPageInner() {
     setNewsletterEditMarkdown(markdown);
     setNewsletterHasUnsavedEdits(true);
 
-    const compiledHtml = clientConvertMarkdownToHtml(subject, markdown);
+    const compiledHtml = markdown ? convertNewsletterMarkdownToHtml(subject, markdown) : "";
     setNewsletterHtmlPreview(compiledHtml);
 
     setNewsletterEditions(prev => prev.map(e => {

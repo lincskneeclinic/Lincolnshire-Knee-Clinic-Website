@@ -15,6 +15,7 @@ const H3_STYLE = "color: #0c4a6e; font-family: Georgia, serif; font-size: 18px; 
 const LI_STYLE = "margin-bottom: 8px; font-size: 15px; line-height: 1.6; color: #334155;";
 const OL_STYLE = "margin-top: 12px; margin-bottom: 12px; padding-left: 26px;";
 const OL_LI_STYLE = "margin-bottom: 14px; padding-left: 4px; font-size: 15px; line-height: 1.6; color: #334155;";
+const SIGNATURE_STYLE = "margin-top: 20px; margin-bottom: 28px; font-size: 15px; line-height: 1.6; color: #334155;";
 const UL_STYLE = "margin-top: 8px; margin-bottom: 8px; padding-left: 20px;";
 const A_STYLE = "color: #0d9488; font-weight: bold; text-decoration: underline;";
 
@@ -38,18 +39,74 @@ function formatInline(text: string): string {
     .replace(/\*\*(.*?)\*\*/g, '<strong style="color: #0f172a;">$1</strong>');
 }
 
+const LINE_BREAK = /\r\n|[\r\n\v\f\u2028\u2029]/;
+const MARKER_ONLY = /^(?:\d{1,2}[.)]|[-*•]|###)$/;
+const SHORT_LINE_LENGTH = 60;
+
+/** A line of running text, as opposed to a heading, list item, image, quote or table row. */
+function isTextLine(line: string): boolean {
+  return !/^(?:#{1,6}\s|[-*•]\s|\d+[.)]\s|!\[|>|\||(?:-{3,}|\*{3,}|_{3,})$)/.test(line);
+}
+
+/** Short lines with no closing punctuation, such as a name above a job title, belong together. */
+function isTightPair(line: string, next: string): boolean {
+  const visible = (text: string) => text.replace(/\[(.*?)\]\(.*?\)/g, "$1").replace(/\*\*/g, "");
+  return visible(line).length <= SHORT_LINE_LENGTH
+    && visible(next).length <= SHORT_LINE_LENGTH
+    && !/[.,:;!?]$/.test(visible(line));
+}
+
+/**
+ * Repairs newsletter text whose layout was lost when it was copied and pasted.
+ * Some viewers drop the blank lines and put "1." or "-" on a line of its own,
+ * which used to separate numbers from their text and close up paragraphs.
+ */
+export function normalizeNewsletterMarkdown(markdown: string): string {
+  const joined: string[] = [];
+  let marker = "";
+  for (const line of markdown.split(LINE_BREAK)) {
+    const text = line.trim();
+    if (marker) {
+      if (!text) continue;
+      if (!MARKER_ONLY.test(text)) {
+        joined.push(`${marker} ${text}`);
+        marker = "";
+        continue;
+      }
+      joined.push(marker);
+      marker = "";
+    }
+    if (MARKER_ONLY.test(text)) marker = text;
+    else joined.push(line.trimEnd());
+  }
+  if (marker) joined.push(marker);
+
+  const result: string[] = [];
+  joined.forEach((line, index) => {
+    const text = line.trim();
+    const previous = index > 0 ? joined[index - 1].trim() : "";
+    if (text && previous) {
+      const isImage = text.startsWith("![") || previous.startsWith("![");
+      const isNewParagraph = isTextLine(text) && isTextLine(previous) && !isTightPair(previous, text);
+      if (isImage || isNewParagraph) result.push("");
+    }
+    result.push(line.replace(/^(\s*)•\s+/, "$1- ").replace(/^(\s*\d+)\)\s+/, "$1. "));
+  });
+  return result.join("\n");
+}
+
 /**
  * Line-based markdown -> email-safe HTML conversion. Only supports the small
  * subset the newsletter writer prompt is instructed to produce: ### headers,
  * **bold**, "- " bullet lists, "1. " numbered lists, and blank-line-separated
- * paragraphs. A single line break stays a line break, so text pasted without
- * blank lines, or a signature, doesn't run together. A prior
+ * paragraphs. Pasted text is repaired first (see normalizeNewsletterMarkdown),
+ * and the lines of a signature stay together with space around them. A prior
  * global-regex version matched "-" and "###" anywhere in the string (no line
  * anchors), which shredded headers and paragraphs into stray <li>/<ul> tags
  * whenever a hyphen appeared mid-sentence.
  */
 export function markdownToEmailHtml(markdown: string): string {
-  const lines = markdown.split(/\r\n|[\r\n\v\f\u2028\u2029]/);
+  const lines = normalizeNewsletterMarkdown(markdown).split("\n");
 
   const blocks: string[] = [];
   let paragraphLines: string[] = [];
@@ -66,7 +123,8 @@ export function markdownToEmailHtml(markdown: string): string {
 
   const flushParagraph = () => {
     if (paragraphLines.length > 0) {
-      blocks.push(`<p style="${P_STYLE}">${paragraphLines.map(formatInline).join("<br />")}</p>`);
+      const style = paragraphLines.length > 1 ? SIGNATURE_STYLE : P_STYLE;
+      blocks.push(`<p style="${style}">${paragraphLines.map(formatInline).join("<br />")}</p>`);
       paragraphLines = [];
     }
   };
