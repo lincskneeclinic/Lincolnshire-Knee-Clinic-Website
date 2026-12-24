@@ -445,7 +445,7 @@ export const visualsInventory: VisualAsset[] = [
     title: "Knee Joint Load Mechanical Principles",
     type: "infographic",
     imagePath: "/images/treatments/weight-management-overview.png",
-    altText: "Biomechanical diagram showing how 1kg of body weight translates to 4kg of force across the patellofemoral joint during knee loading.",
+    altText: "Biomechanical diagram showing how 1kg of body weight translates to 4kg of force across the knee joint with each walking step.",
     caption: "Mechanical loading magnification across the knee joint during walking and deep bending.",
     placeholderLabel: "Mechanical load visual pending",
     status: "approved",

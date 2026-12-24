@@ -25,6 +25,7 @@ interface ComparisonDiagramBlockProps {
   singleImageSrc?: StaticImageData;
   leftBadgeLabel?: string;
   rightBadgeLabel?: string;
+  hideImages?: boolean;
 }
 
 export const ComparisonDiagramBlock: React.FC<ComparisonDiagramBlockProps> = ({
@@ -43,6 +44,7 @@ export const ComparisonDiagramBlock: React.FC<ComparisonDiagramBlockProps> = ({
   singleImageSrc,
   leftBadgeLabel = "Normal X-ray",
   rightBadgeLabel = "Arthritic X-ray",
+  hideImages = false,
 }) => {
   return (
     <div className={`space-y-6 ${className} font-sans`}>
@@ -56,7 +58,7 @@ export const ComparisonDiagramBlock: React.FC<ComparisonDiagramBlockProps> = ({
       </div>
 
       {/* Side-by-Side Image Placeholders / Single Comparison Image */}
-      {singleImageSrc ? (
+      {hideImages ? null : singleImageSrc ? (
         <div className="group relative w-full rounded-xl overflow-hidden bg-white border border-border-clinical shadow-sm flex flex-col p-3 hover:border-clinical-teal/50 transition-all duration-300">
           <div className="relative w-full aspect-[16/10] sm:aspect-[21/10] bg-[#0F172A] rounded-lg overflow-hidden">
             <Image

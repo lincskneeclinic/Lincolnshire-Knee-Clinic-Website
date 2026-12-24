@@ -20,6 +20,7 @@ import { getVisualAsset } from "@/data/visualsInventory";
 import { ContinueYourKneeJourney } from "@/components/ContinueYourKneeJourney";
 import { TopicNotifyWidget } from "@/components/TopicNotifyWidget";
 import { MedicalIllustrationBlock } from "@/components/visuals/MedicalIllustrationBlock";
+import { TREATMENT_COMPARISON_SLUGS, WITHHELD_OVERVIEW_IMAGES } from "@/lib/withheldImages";
 import { ComparisonDiagramBlock } from "@/components/visuals/ComparisonDiagramBlock";
 import { RecoveryTimelineBlock } from "@/components/visuals/RecoveryTimelineBlock";
 import { VisualPathwayBlock } from "@/components/visuals/VisualPathwayBlock";
@@ -309,12 +310,14 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
           </section>
 
           {/* Reusable Medical Illustration Block */}
+          {!WITHHELD_OVERVIEW_IMAGES.has(`treatments/${slug}`) && (
           <section className="space-y-4">
             <h3 className="font-sans text-base font-bold text-deep-navy uppercase tracking-wider border-b border-border-clinical/30 pb-2">
               Clinical Overview Illustration
             </h3>
             <MedicalIllustrationBlock pageSlug={`treatments/${slug}`} section="overview" />
           </section>
+          )}
 
           {isWeightManagement ? (
             <>
@@ -457,9 +460,6 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                     <li><strong>NHS Services:</strong> Tier 2 and Tier 3 weight management pathways where clinically indicated.</li>
                     <li><strong>Specialist Weight Management Services:</strong> Multidisciplinary clinics addressing complex metabolic needs.</li>
                   </ul>
-                  <p className="text-xs text-text-muted italic bg-warm-off-white p-3 rounded-lg">
-                    [Placeholders: Information about dietitian referrals, community weight management services, and local NHS pathways will be completed following clinic validation.]
-                  </p>
                 </div>
               </section>
             </>
@@ -684,7 +684,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                             "Annual review if recommended",
                           ],
                           weightBearing: "Full weight-bearing",
-                          drivingStatus: "Permitted from appropriate stage with consultant clearance",
+                          drivingStatus: "Permitted once emergency stop control is confirmed",
                           warningNote: "High-impact activities (running, contact sports, heavy jumping) are generally not recommended after total knee replacement. Discuss your activity goals with your surgeon.",
                         },
                       ]}
@@ -732,7 +732,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                 {/* Phased Timeline Visual */}
                 <div className="pt-4">
                   <RecoveryTimelineBlock
-                    title={`${treatment.name} Recovery Timeline`}
+                    title={treatment.category === "surgical" ? `${treatment.name} Recovery Timeline` : `${treatment.name}: Typical Stages`}
                     subtitle="Typical phase-based progression and return to functional activity guidelines."
                     phases={(() => {
                       if (slug === "total-knee-replacement" || slug === "partial-knee-replacement" || slug === "revision-knee-replacement" || slug === "acl-reconstruction") {
@@ -834,6 +834,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
             </div>
 
             {/* Comparison Diagram showing treatments comparisons */}
+            {TREATMENT_COMPARISON_SLUGS.has(slug) && (
             <div className="pt-6 border-t border-border-clinical/30">
               <ComparisonDiagramBlock
                 title="Management Strategy Comparison"
@@ -884,6 +885,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                 }
               />
             </div>
+            )}
               </section>
             </>
           )}

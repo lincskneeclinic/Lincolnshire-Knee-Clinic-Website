@@ -20,6 +20,7 @@ import { RelatedReading } from "@/components/RelatedReading";
 import { ContinueYourKneeJourney } from "@/components/ContinueYourKneeJourney";
 import { TopicNotifyWidget } from "@/components/TopicNotifyWidget";
 import { MedicalIllustrationBlock } from "@/components/visuals/MedicalIllustrationBlock";
+import { WITHHELD_COMPARISON_IMAGES, WITHHELD_OVERVIEW_IMAGES } from "@/lib/withheldImages";
 import { ComparisonDiagramBlock } from "@/components/visuals/ComparisonDiagramBlock";
 import { ImagingExampleBlock } from "@/components/visuals/ImagingExampleBlock";
 import { VisualPathwayBlock } from "@/components/visuals/VisualPathwayBlock";
@@ -41,6 +42,15 @@ import kneeInstabilityComparison from "@/public/images/conditions/knee-instabili
 import patellarInstabilityComparison from "@/public/images/conditions/patellar-instability-comparison.png";
 import kneeTendinopathyComparison from "@/public/images/conditions/knee-tendinopathy-comparison.png";
 import looseBodiesComparison from "@/public/images/conditions/loose-bodies-comparison.png";
+
+/**
+ * Splits "Name (detail)" into a heading and its detail. Text that carries on
+ * after the bracket stays whole, so nothing is cut off mid-word.
+ */
+function splitDetail(text: string): { title: string; detail?: string } {
+  const match = text.match(/^(.+?) \(([^()]+)\)$/);
+  return match ? { title: match[1], detail: match[2] } : { title: text };
+}
 
 const conditionComparisonPoints: Record<string, { feature: string; normal: string; abnormal: string }[]> = {
   "knee-arthritis": [
@@ -334,16 +344,19 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
           </section>
 
           {/* Reusable Medical Illustration Block */}
+          {!WITHHELD_OVERVIEW_IMAGES.has(`conditions/${slug}`) && (
           <section className="space-y-4">
             <h3 className="font-sans text-base font-bold text-deep-navy uppercase tracking-wider border-b border-border-clinical/30 pb-2">
               Anatomical Overview
             </h3>
             <MedicalIllustrationBlock pageSlug={`conditions/${slug}`} section="overview" />
           </section>
+          )}
 
           {/* Normal vs Abnormal Comparison Block */}
           <section className="space-y-4">
             <ComparisonDiagramBlock
+              hideImages={WITHHELD_COMPARISON_IMAGES.has(slug)}
               title={`Healthy vs Affected Joint Comparison`}
               subtitle={`Understanding structural differences caused by ${condition.name.toLowerCase()}.`}
               leftPlaceholderLabel="Illustration of healthy knee structures and joint spacing"
@@ -528,9 +541,9 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
               {condition.investigations.map((test, idx) => (
                 <div key={idx} className="bg-white border border-border-clinical rounded-xl p-5 shadow-sm flex flex-col justify-between">
                   <div>
-                    <h3 className="font-sans text-sm font-bold text-deep-navy mb-2">{test.split(" (")[0]}</h3>
+                    <h3 className="font-sans text-sm font-bold text-deep-navy mb-2">{splitDetail(test).title}</h3>
                     <p className="text-xs text-text-secondary leading-relaxed mb-4 font-medium">
-                      {test.includes(" (") ? test.substring(test.indexOf("(") + 1, test.length - 1) : "Indicated where clinically appropriate following assessment."}
+                      {splitDetail(test).detail ?? "Indicated where clinically appropriate following assessment."}
                     </p>
                   </div>
                   <Link href="/diagnostics" className="text-xs font-bold text-clinical-teal hover:underline block mt-2">
@@ -562,9 +575,9 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
                     {String.fromCharCode(65 + idx)}
                   </div>
                   <div className="space-y-1">
-                    <h3 className="font-sans text-base font-bold text-deep-navy">{treatment.split(" (")[0]}</h3>
+                    <h3 className="font-sans text-base font-bold text-deep-navy">{splitDetail(treatment).title}</h3>
                     <p className="text-xs md:text-sm text-text-secondary leading-relaxed font-medium">
-                      {treatment.includes(" (") ? treatment.substring(treatment.indexOf("(") + 1, treatment.length - 1) : "Indicated where clinically appropriate."}
+                      {splitDetail(treatment).detail ?? "Indicated where clinically appropriate."}
                     </p>
                     <Link href={getTreatmentLink(treatment)} className="text-xs font-bold text-clinical-teal hover:underline block pt-2">
                       Explore Treatment &gt;
@@ -591,9 +604,9 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                   {condition.surgeryDetails.map((surg, idx) => (
                     <div key={idx} className="bg-white border border-border-clinical p-4 rounded-xl shadow-sm">
-                      <h4 className="font-sans text-xs md:text-sm font-bold text-deep-navy mb-1">{surg.split(" (")[0]}</h4>
+                      <h4 className="font-sans text-xs md:text-sm font-bold text-deep-navy mb-1">{splitDetail(surg).title}</h4>
                       <p className="text-[11px] text-text-secondary leading-normal font-medium">
-                        {surg.includes(" (") ? surg.substring(surg.indexOf("(") + 1, surg.length - 1) : "Consultant orthopaedic procedure."}
+                        {splitDetail(surg).detail ?? "Consultant orthopaedic procedure."}
                       </p>
                     </div>
                   ))}

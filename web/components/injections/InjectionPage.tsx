@@ -190,7 +190,7 @@ export const InjectionPage = async ({ slug }: InjectionPageProps) => {
           {/* Section 2: What is this injection? */}
           <section id="overview" className="scroll-mt-8 space-y-4">
             <h2 className="font-serif text-2xl md:text-3xl font-bold text-deep-navy">
-              What is a {injection.title}?
+              What is {/^[aeiou]/i.test(injection.title) ? "an" : "a"} {injection.title}?
             </h2>
             <div className="space-y-4 text-sm md:text-base text-text-secondary leading-relaxed font-medium">
               <p>{injection.description}</p>

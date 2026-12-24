@@ -103,7 +103,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "non-surgical",
     shortDescription: "Adapting daily tasks, work, and sports loading patterns to reduce knee stress and promote healing.",
     introduction: "Activity modification is a key component of conservative management, helping you stay active while protecting your knee. This page covers load management and modifications.",
-    whatIs: "Activity modification means identifying movements that put excessive, painful mechanical stress on the knee joint and adapting them. This involves switching from high-impact to low-impact sports, adjusting training volumes, using ergonomic aids, or restructuring daily tasks. Wording is cautious: it is about managing load rather than complete inactivity.",
+    whatIs: "Activity modification means identifying movements that put excessive, painful mechanical stress on the knee joint and adapting them. This involves switching from high-impact to low-impact sports, adjusting training volumes, using ergonomic aids, or restructuring daily tasks. It is about managing load rather than complete inactivity.",
     whatItInvolves: [
       "Reviewing your training logs, occupational loads, and daily habits",
       "Switching from high-impact activities (running, jumping) to low-impact (swimming, cycling)",
@@ -162,7 +162,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "non-surgical",
     shortDescription: "A clinical framework to manage pain using medication, lifestyle changes, and non-invasive methods.",
     introduction: "Effective pain management supports active rehabilitation by reducing joint discomfort. This page explains clinical guidelines and management options.",
-    whatIs: "Pain management involves using over-the-counter or prescribed analgesia, anti-inflammatories, local heat or cold applications, and load management strategies to keep discomfort at a level where daily tasks and physical therapy remain possible. Wording is cautious: medication details are general and depend entirely on a clinical review.",
+    whatIs: "Pain management involves using over-the-counter or prescribed analgesia, anti-inflammatories, local heat or cold applications, and load management strategies to keep discomfort at a level where daily tasks and physical therapy remain possible. Medication details are general and depend entirely on a clinical review.",
     whatItInvolves: [
       "Assessment of pain severity, triggers, and impact on sleep and daily function",
       "Guidelines on anti-inflammatory and analgesic medications",
@@ -186,7 +186,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     risks: [
       "Gastrointestinal, renal, or cardiovascular side effects from long-term NSAID use",
-      "Developing tolerance or dependency in rare cases of strong pain medications",
+      "Developing tolerance to, or dependency on, strong (opioid) pain medicines",
       "Masking pain, which can lead to inadvertent joint overloading"
     ],
     recovery: [
@@ -223,7 +223,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "non-surgical",
     shortDescription: "Using custom or standard braces to stabilise, offload, or protect the knee joint.",
     introduction: "Knee bracing provides external support to improve joint alignment and stability. This page explains offloader, functional, and sleeve bracing options.",
-    whatIs: "Knee bracing involves using external orthotic devices to manage joint loading or translation. Braces include unloading braces (which shift weight away from a worn compartment in arthritis), functional stabilising braces (for ligament-deficient knees), or neoprene sleeves (for compression and proprioception). Wording is cautious: braces are supplementary tools and do not replace muscle strengthening.",
+    whatIs: "Knee bracing involves using external orthotic devices to manage joint loading or translation. Braces include unloading braces (which shift weight away from a worn compartment in arthritis), functional stabilising braces (for ligament-deficient knees), or neoprene sleeves (for compression and proprioception). Braces are supplementary tools and do not replace muscle strengthening.",
     whatItInvolves: [
       "Clinical assessment of knee stability, alignment, and compartment wear",
       "Fitting a custom-molded or high-quality off-the-shelf knee brace",
@@ -286,7 +286,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "surgical",
     shortDescription: "Minimally invasive keyhole surgery to inspect, diagnose, and treat conditions inside the knee joint.",
     introduction: "Knee arthroscopy is a common minimally invasive keyhole procedure. This page explains what the surgery involves, suitability, and typical recovery stages.",
-    whatIs: "Knee arthroscopy is a keyhole surgical procedure where a tiny camera (arthroscope) and specialised instruments are inserted through small incisions (portals) around the knee. This allows direct visualisation and treatment of internal structures. Wording is cautious: arthroscopy is not a treatment for general arthritis, and is reserved for specific mechanical issues.",
+    whatIs: "Knee arthroscopy is a keyhole surgical procedure where a tiny camera (arthroscope) and specialised instruments are inserted through small incisions (portals) around the knee. This allows direct visualisation and treatment of internal structures. Arthroscopy is not a treatment for general arthritis, and is reserved for specific mechanical issues.",
     whatItInvolves: [
       "Preoperative assessment, general or spinal anaesthetic, and surgical preparation",
       "Making two or three small incisions (portals) around the kneecap",
@@ -352,7 +352,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "surgical",
     shortDescription: "Arthroscopic procedures to repair or remove torn sections of the knee's shock-absorbing meniscus cartilage.",
     introduction: "Meniscal surgery is performed to address symptomatic meniscus tears that fail to settle. This page explains meniscal repair and partial meniscectomy procedures.",
-    whatIs: "Meniscal surgery is a keyhole procedure designed to treat tears in the medial or lateral meniscus. Depending on the tear's location, size, and tissue quality, the surgeon will either repair the tear (stitching it back together) or perform a partial meniscectomy (trimming away only the unstable, torn cartilage). Wording is cautious: preserving meniscal tissue is the priority to protect the joint from arthritis.",
+    whatIs: "Meniscal surgery is a keyhole procedure designed to treat tears in the medial or lateral meniscus. Depending on the tear's location, size, and tissue quality, the surgeon will either repair the tear (stitching it back together) or perform a partial meniscectomy (trimming away only the unstable, torn cartilage). Preserving meniscal tissue is the priority to protect the joint from arthritis.",
     whatItInvolves: [
       "Preoperative assessment, anaesthetic, and setup for knee arthroscopy",
       "Inspecting the meniscus tear using the arthroscope camera",
@@ -416,7 +416,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "surgical",
     shortDescription: "Surgical replacement of a torn Anterior Cruciate Ligament using a tendon graft to restore knee stability.",
     introduction: "ACL reconstruction is performed to address persistent knee instability following a ligament tear. This page explains graft options, the surgical process, and recovery stages.",
-    whatIs: "ACL reconstruction is a surgical procedure where a ruptured Anterior Cruciate Ligament is replaced with a graft, typically harvested from the patient's own hamstring, patellar, or quadriceps tendon. The graft is secured in bone tunnels drilled into the femur and tibia. Wording is cautious: surgery is not always required, and success depends heavily on structured postoperative rehabilitation.",
+    whatIs: "ACL reconstruction is a surgical procedure where a ruptured Anterior Cruciate Ligament is replaced with a graft, typically harvested from the patient's own hamstring, patellar, or quadriceps tendon. The graft is secured in bone tunnels drilled into the femur and tibia. Surgery is not always required, and success depends heavily on structured postoperative rehabilitation.",
     whatItInvolves: [
       "Preoperative checks, general anaesthetic, and surgical preparation",
       "Harvesting the chosen tendon graft through a small incision",
@@ -482,7 +482,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "surgical",
     shortDescription: "Surgical options to repair, stimulate, or restore focal areas of damaged joint cartilage.",
     introduction: "Cartilage restoration procedures target symptomatic focal cartilage defects. This page explains microfracture, cartilage transplant, and other preservation options.",
-    whatIs: "Cartilage procedures are joint preservation surgeries designed to address localised cartilage defects (potholes) in the knee. Techniques include microfracture (drilling small holes in the bone to stimulate healing), Autologous Chondrocyte Implantation (ACI - growing cartilage cells in a lab and implanting them), or osteochondral grafting (transferring cartilage/bone plugs). Wording is cautious: these procedures are not suitable for generalised arthritis.",
+    whatIs: "Cartilage procedures are joint preservation surgeries designed to address localised cartilage defects (potholes) in the knee. Techniques include microfracture (drilling small holes in the bone to stimulate healing), Autologous Chondrocyte Implantation (ACI - growing cartilage cells in a lab and implanting them), or osteochondral grafting (transferring cartilage/bone plugs). These procedures are not suitable for generalised arthritis.",
     whatItInvolves: [
       "Preoperative assessment, anaesthetic, and knee arthroscopy",
       "For Microfracture: using a small awl to make tiny holes in the exposed bone surface, releasing bone marrow stem cells",
@@ -546,7 +546,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "surgical",
     shortDescription: "Surgical reconstruction or realignment to prevent recurrent dislocation of the kneecap.",
     introduction: "Patellar stabilisation is performed to address recurrent kneecap dislocations or severe instability. This page covers MPFL reconstruction and bone alignment procedures.",
-    whatIs: "Patellar stabilisation surgery aims to prevent the kneecap (patella) from slipping out of its groove (dislocating). The most common procedure is Medial Patellofemoral Ligament (MPFL) Reconstruction, which replaces the torn inner stabilising ligament using a tendon graft. Bony realignment (tibial tubercle osteotomy) may also be performed if anatomical tracking issues are present. Wording is cautious: suitability depends on individual anatomy.",
+    whatIs: "Patellar stabilisation surgery aims to prevent the kneecap (patella) from slipping out of its groove (dislocating). The most common procedure is Medial Patellofemoral Ligament (MPFL) Reconstruction, which replaces the torn inner stabilising ligament using a tendon graft. Bony realignment (tibial tubercle osteotomy) may also be performed if anatomical tracking issues are present. Suitability depends on individual anatomy.",
     whatItInvolves: [
       "Preoperative assessment, anaesthetic, and surgical preparation",
       "Harvesting a tendon graft (typically hamstring) through a small incision",
@@ -586,7 +586,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     rehabilitation: [
       "Early focus: reducing swelling, active quad firing, and achieving straight-leg raises",
       "Gradually increasing knee flexion within safe limits defined by the surgeon",
-      " neuromuscular rehab to restore patellar tracking control"
+      "Neuromuscular rehab to restore patellar tracking control"
     ],
     faqs: [
       {
@@ -614,7 +614,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "surgical",
     shortDescription: "Surgical replacement of a single worn compartment of the knee joint, preserving healthy ligaments and bone.",
     introduction: "Partial knee replacement (unicompartmental replacement) is considered for localised arthritis. This page covers patient selection, advantages, and recovery.",
-    whatIs: "Partial knee replacement is a surgical procedure where only the damaged compartment of the knee (medial, lateral, or patellofemoral) is replaced with metal and plastic implants, leaving the healthy compartments and ligaments (including the ACL and PCL) intact. Wording is cautious: suitability depends on localised arthritis and ligament integrity.",
+    whatIs: "Partial knee replacement is a surgical procedure where only the damaged compartment of the knee (medial, lateral, or patellofemoral) is replaced with metal and plastic implants, leaving the healthy compartments and ligaments (including the ACL and PCL) intact. Suitability depends on localised arthritis and ligament integrity.",
     whatItInvolves: [
       "Preoperative assessment, anaesthetic, and surgical preparation",
       "Making an incision over the front of the knee to expose the worn compartment",
@@ -684,7 +684,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "surgical",
     shortDescription: "Bone-cutting procedures to correct knee alignment and shift load away from a damaged compartment, delaying or avoiding joint replacement.",
     introduction: "Osteotomy (from the Greek for 'bone cutting') is a precision surgical procedure that corrects the mechanical axis of the leg. By carefully realigning the bones around the knee, the procedure offloads a damaged or arthritic compartment and transfers stress onto healthier cartilage. This page covers high tibial osteotomy (HTO), distal femoral osteotomy (DFO), and slope-changing osteotomy.",
-    whatIs: "An osteotomy involves making a precise angular cut through bone — either the upper tibia (shinbone) or lower femur (thighbone) — to correct the mechanical alignment of the leg. Rather than replacing the joint surface, the procedure redistributes the load across the knee so that a healthy compartment bears more of the body's weight, relieving pressure from the damaged side. The corrected position is held by a steel plate and screws. There are three main variants used at this clinic:\n\n**High Tibial Osteotomy (HTO):** The most common type. A wedge is opened or closed in the upper tibia to correct a bow-legged (varus) deformity, shifting load away from the worn medial (inner) compartment onto the healthy lateral (outer) side. Particularly suited to active, younger patients with medial knee arthritis or post-ligament-surgery malalignment.\n\n**Distal Femoral Osteotomy (DFO):** A cut through the lower femur to correct a knock-kneed (valgus) deformity, offloading the worn lateral compartment. This is indicated when the valgus deformity originates in the femur rather than the tibia.\n\n**Slope-Changing Osteotomy:** A modification of HTO or DFO that also changes the posterior slope of the tibial plateau (the angle of the top of the tibia). Reducing tibial slope is used to protect ACL grafts or treat specific ACL graft failure patterns by reducing anterior tibial translation forces.",
+    whatIs: "An osteotomy involves making a precise angular cut through bone — either the upper tibia (shinbone) or lower femur (thighbone) — to correct the mechanical alignment of the leg. Rather than replacing the joint surface, the procedure redistributes the load across the knee so that a healthy compartment bears more of the body's weight, relieving pressure from the damaged side. The corrected position is held by a titanium plate and screws. There are three main variants used at this clinic:\n\n**High Tibial Osteotomy (HTO):** The most common type. A wedge is opened or closed in the upper tibia to correct a bow-legged (varus) deformity, shifting load away from the worn medial (inner) compartment onto the healthy lateral (outer) side. Particularly suited to active, younger patients with medial knee arthritis or post-ligament-surgery malalignment.\n\n**Distal Femoral Osteotomy (DFO):** A cut through the lower femur to correct a knock-kneed (valgus) deformity, offloading the worn lateral compartment. This is indicated when the valgus deformity originates in the femur rather than the tibia.\n\n**Slope-Changing Osteotomy:** A modification of HTO that also changes the posterior slope of the tibial plateau (the angle of the top of the tibia). Reducing tibial slope is used to protect ACL grafts or treat specific ACL graft failure patterns by reducing anterior tibial translation forces.",
     whatItInvolves: [
       "Comprehensive pre-operative planning using full-leg weight-bearing X-rays to measure mechanical axis deviation and calculate the precise correction angle",
       "Spinal or general anaesthetic and surgical preparation; tourniquet applied to the thigh",
@@ -782,7 +782,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "surgical",
     shortDescription: "Resurfacing the entire damaged knee joint with metal and plastic implants to relieve severe pain and restore function.",
     introduction: "Total knee replacement is a highly successful procedure for advanced, widespread joint wear. This page covers the surgery, suitability, risks, and recovery timeline.",
-    whatIs: "Total knee replacement (total knee arthroplasty) is a major surgical procedure where all three compartments of the damaged joint are resurfaced. The worn cartilage and bone ends are replaced with metal alloy components, and a durable plastic spacer is inserted between them to recreate a smooth joint. Wording is cautious: it is major surgery, and recovery requires active commitment.",
+    whatIs: "Total knee replacement (total knee arthroplasty) is a major surgical procedure where all three compartments of the damaged joint are resurfaced. The worn cartilage and bone ends are replaced with metal alloy components, and a durable plastic spacer is inserted between them to recreate a smooth joint. It is major surgery, and recovery requires active commitment.",
     whatItInvolves: [
       "Preoperative preparation, spinal or general anaesthetic, and nerve blocks",
       "Making a vertical incision down the front of the knee",
@@ -849,7 +849,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "surgical",
     shortDescription: "Surgical replacement of a worn, loose, or infected previous knee replacement implant.",
     introduction: "Revision knee replacement is a specialised procedure to replace a previous implant. This page covers indications, complexity, and recovery.",
-    whatIs: "Revision knee replacement is a complex surgical procedure where some or all of the parts of a previous artificial knee joint are removed and replaced with new, specialised revision implants. This is performed due to implant wear, loosening, instability, fracture, or chronic infection. Wording is cautious: revision surgery is more complex than primary replacement.",
+    whatIs: "Revision knee replacement is a complex surgical procedure where some or all of the parts of a previous artificial knee joint are removed and replaced with new, specialised revision implants. This is performed due to implant wear, loosening, instability, fracture, or chronic infection. Revision surgery is more complex than primary replacement.",
     whatItInvolves: [
       "Comprehensive pre-op planning, infection screening, and imaging",
       "Making an incision (often through the previous scar) and exposing the joint",
@@ -894,7 +894,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       },
       {
         question: "How complex is revision knee surgery?",
-        answer: "It is a highly specialised procedure that requires careful planning, custom implants, and a skilled surgeon, as there is often less bone stock to work with than in a primary surgery."
+        answer: "It is a highly specialised procedure that requires careful planning, specialised implants, and an experienced surgeon, as there is often less bone stock to work with than in a primary surgery."
       }
     ],
     relatedConditions: ["knee-arthritis"],
@@ -913,7 +913,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "recovery",
     shortDescription: "Practical advice and exercises to prepare your body and home for an upcoming knee operation.",
     introduction: "Preoperative preparation is key to a smooth surgical experience and faster recovery. This page covers health optimisation, 'prehab' exercises, and home safety.",
-    whatIs: "Preparing for surgery involves taking active steps in the weeks leading up to your operation to optimise your physical health and organise your home environment. This includes performing prehab exercises to build muscle strength, addressing medical factors, and arranging supportive equipment. Wording is cautious: preparation supports recovery but individual timelines vary.",
+    whatIs: "Preparing for surgery involves taking active steps in the weeks leading up to your operation to optimise your physical health and organise your home environment. This includes performing prehab exercises to build muscle strength, addressing medical factors, and arranging supportive equipment. Preparation supports recovery but individual timelines vary.",
     whatItInvolves: [
       "Attending preoperative assessment clinics to check blood pressure, heart, and blood tests",
       "Performing 'prehab' exercises (straight leg raises, quadriceps sets) to build muscle bulk",
@@ -928,7 +928,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Emergency surgeries where time does not permit preoperative planning"
     ],
     alternatives: [
-      "Not applicable for surgical preparation guidelines"
+      "Discussing non-surgical treatment with your surgeon if you are unsure about having an operation"
     ],
     risks: [
       "Temporary fatigue or muscle soreness from starting prehab exercises",
@@ -967,7 +967,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "recovery",
     shortDescription: "A clinical pathway designed to speed up recovery, reduce pain, and get you mobile quickly after surgery.",
     introduction: "Enhanced Recovery After Surgery (ERAS) focuses on active mobilisation and optimal pain control. This page explains key pathway components.",
-    whatIs: "Enhanced Recovery is an evidence-based approach designed to help patients recover more quickly after major surgery. It involves a coordinated pathway between the surgeon, anaesthetist, and physiotherapist, focusing on early mobilisation (walking within hours), optimal local pain relief (minimising grogginess), and early nutrition. Wording is cautious: progression is tailored to safety.",
+    whatIs: "Enhanced Recovery is an evidence-based approach designed to help patients recover more quickly after major surgery. It involves a coordinated pathway between the surgeon, anaesthetist, and physiotherapist, focusing on early mobilisation (walking within hours), optimal local pain relief (minimising grogginess), and early nutrition. Progression is tailored to safety.",
     whatItInvolves: [
       "Targeted preoperative education so you know what to expect",
       "Using specialised regional nerve blocks and local anaesthetics to manage pain during and after surgery",
@@ -990,7 +990,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Minor falls if mobilising without assistance from staff in the early hours"
     ],
     recovery: [
-      "ERAS aims to safely reduce hospital stays to 1 to 2 days for most patients",
+      "ERAS aims to safely shorten hospital stays, typically to 1 to 3 days after a total knee replacement and 1 to 2 days after a partial replacement",
       "Early movement helps prevent deep vein thrombosis (DVT) and lung infections"
     ],
     rehabilitation: [
@@ -1022,7 +1022,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "recovery",
     shortDescription: "Structured postoperative physical therapy to restore range of motion, muscle strength, and balance.",
     introduction: "Postoperative physiotherapy is critical to achieving the best long-term outcome from surgery. This page covers phase-based exercises and timelines.",
-    whatIs: "Physiotherapy after surgery involves a structured, progressive exercise programme designed to help your knee recover. It focuses on reducing swelling, restoring full knee bending and straightening (extension), rebuilding the quadriceps and hamstring muscles, and retuning balance. Wording is cautious: active participation is essential, and recovery speed varies.",
+    whatIs: "Physiotherapy after surgery involves a structured, progressive exercise programme designed to help your knee recover. It focuses on reducing swelling, restoring full knee bending and straightening (extension), rebuilding the quadriceps and hamstring muscles, and retuning balance. Active participation is essential, and recovery speed varies.",
     whatItInvolves: [
       "Attending regular outpatient physiotherapy appointments",
       "Performing daily home exercises (bending, straight-leg raises, quad sets)",
@@ -1044,7 +1044,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Joint stiffness (arthrofibrosis) if exercises are not performed consistently"
     ],
     recovery: [
-      "Rehabilitation is a gradual process typically spanning 6 weeks to 9 months",
+      "Rehabilitation is a gradual process, typically from 6 weeks after minor surgery to 12 months after ligament reconstruction",
       "Discomfort during exercises is normal, but sharp pain should be avoided"
     ],
     rehabilitation: [
@@ -1078,7 +1078,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "recovery",
     shortDescription: "Clear guidelines on when it is safe, legal, and comfortable to return to driving after knee surgery.",
     introduction: "Safety and legal compliance are the primary considerations when returning to driving. This page explains key timelines, safety tests, and insurance guidelines.",
-    whatIs: "Returning to driving involves ensuring you have recovered sufficient muscle power, joint mobility, and reaction time to safely control a vehicle. Wording is cautious: you must be able to perform an emergency stop safely, and you must check with your insurance provider. Timelines vary depending on which leg was operated on and the type of vehicle (automatic vs. manual).",
+    whatIs: "Returning to driving involves ensuring you have recovered sufficient muscle power, joint mobility, and reaction time to safely control a vehicle. You must be able to perform an emergency stop safely, and you must check with your insurance provider. Timelines vary depending on which leg was operated on and the type of vehicle (automatic vs. manual).",
     whatItInvolves: [
       "Waiting until you are no longer taking strong, sedating painkillers",
       "Achieving sufficient knee bend and extension to sit comfortably",
@@ -1112,11 +1112,11 @@ export const treatmentsData: Record<string, TreatmentData> = {
     faqs: [
       {
         question: "When can I drive after a knee replacement?",
-        answer: "Most patients can return to driving between 4 and 6 weeks, once they can perform a safe emergency stop and are off strong pain medications."
+        answer: "Most patients can return to driving at about 4 to 6 weeks after a total knee replacement, or about 3 to 4 weeks after a partial replacement, once they can perform a safe emergency stop and are off strong pain medications."
       },
       {
         question: "Does my car insurance cover me after surgery?",
-        answer: "You must contact your insurer to verify cover. Most require that your surgeon or doctor has declared you fit to drive."
+        answer: "You must contact your insurer to verify cover. Most require that your surgeon or doctor has declared you fit to drive. You must also tell DVLA if you are still unable to drive 3 months after your operation."
       }
     ],
     relatedConditions: ["knee-arthritis", "acl-injury", "meniscal-tear"],
@@ -1135,7 +1135,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "recovery",
     shortDescription: "A structured guide on returning to employment after knee surgery, depending on your job's physical demands.",
     introduction: "Returning to work requires balancing your job's physical demands with joint healing. This page covers desk jobs, physical roles, and phased returns.",
-    whatIs: "Returning to work involves planning a safe return to your employment duties. Wording is cautious: timelines depend heavily on whether your job is sedentary (desk-based) or physically demanding (involving lifting, kneeling, or prolonged standing). A phased return to work is often recommended.",
+    whatIs: "Returning to work involves planning a safe return to your employment duties. Timelines depend heavily on whether your job is sedentary (desk-based) or physically demanding (involving lifting, kneeling, or prolonged standing). A phased return to work is often recommended.",
     whatItInvolves: [
       "Assessing your job description and specific physical requirements",
       "Discussing a phased return plan with your employer (shorter hours, light duties)",
@@ -1157,7 +1157,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Risk of reinjury if returning to heavy manual tasks too early"
     ],
     recovery: [
-      "Typical timeline for desk work: 1-2 weeks (arthroscopy), 4-6 weeks (replacements)",
+      "Typical timeline for desk work: 1-2 weeks (arthroscopy), 2-4 weeks (partial replacement), 4-6 weeks (total replacement)",
       "Typical timeline for heavy manual work: 6-12 weeks (arthroscopy), 3-6 months (replacements)"
     ],
     rehabilitation: [
@@ -1189,7 +1189,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "recovery",
     shortDescription: "A safe, milestone-based pathway to return to low-impact and high-impact sporting activities.",
     introduction: "Returning to sport requires achieving specific strength and agility milestones. This page covers low-impact vs. high-impact sports and return criteria.",
-    whatIs: "Returning to sport involves transitioning from clinical rehabilitation back to active sports participation. Wording is cautious: you should prioritise low-impact sports (swimming, cycling, golf) before attempting high-impact or pivoting sports (football, tennis, running). Return should be based on objective strength and balance tests rather than time alone.",
+    whatIs: "Returning to sport involves transitioning from clinical rehabilitation back to active sports participation. You should prioritise low-impact sports (swimming, cycling, golf) before attempting high-impact or pivoting sports (football, tennis, running). Return should be based on objective strength and balance tests rather than time alone.",
     whatItInvolves: [
       "Performing objective limb symmetry tests (comparing operated leg strength to unoperated leg)",
       "Progressing from straight-line running to agility and cutting drills",
@@ -1213,7 +1213,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     recovery: [
       "Typical timeline for golf: 6-12 weeks depending on the surgery",
-      "Typical timeline for running: 3-6 months ( ligament/cartilage healing)",
+      "Typical timeline for running: 3-6 months (ligament/cartilage healing)",
       "Typical timeline for pivoting sports (ACL): 9 to 12 months"
     ],
     rehabilitation: [
@@ -1245,7 +1245,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "recovery",
     shortDescription: "Answers to frequently asked questions about post-operative care, wound management, and general recovery.",
     introduction: "Find answers to common questions about postoperative care, wound healing, pain management, and activity restrictions.",
-    whatIs: "Recovery FAQs compile clinical answers to common patient questions regarding the immediate and longer-term recovery phases after knee surgery. Wording is cautious: these are general guidelines and do not replace specific postoperative instructions from your surgeon.",
+    whatIs: "Recovery FAQs compile clinical answers to common patient questions regarding the immediate and longer-term recovery phases after knee surgery. These are general guidelines and do not replace specific postoperative instructions from your surgeon.",
     whatItInvolves: [
       "Guidelines on wound care, dressings, and managing swelling",
       "Advice on using crutches, walking aids, and stairs",
@@ -1301,7 +1301,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "non-surgical",
     shortDescription: "Understanding the role of healthy weight management as one part of a supportive, non-surgical approach to knee care.",
     introduction: "Healthy weight management can help reduce force transmission across the knee joint and forms one component of an overall, multidisciplinary treatment plan where clinically appropriate.",
-    whatIs: "Weight management is a supportive, non-judgmental process focused on gradual, sustainable lifestyle changes. Wording is cautious: body weight is only one of many factors contributing to knee health, alongside age, muscle strength, alignment, prior injury, and inflammation. We do not prescribe restrictive diets, recommend commercial weight-loss programmes, or suggest supplements.",
+    whatIs: "Weight management is a supportive, non-judgmental process focused on gradual, sustainable lifestyle changes. Body weight is only one of many factors contributing to knee health, alongside age, muscle strength, alignment, prior injury, and inflammation. We do not prescribe restrictive diets, recommend commercial weight-loss programmes, or suggest supplements.",
     whatItInvolves: [
       "Objective clinical evaluation of your joint symptoms and metabolic health",
       "Goal setting focused on improving daily function, walking distance, and quality of life",

@@ -88,9 +88,6 @@ export const InjectionExplanationBlock: React.FC<InjectionExplanationBlockProps>
                 <span className="absolute top-2 left-2 text-[9px] font-bold uppercase tracking-wider text-white bg-deep-navy/80 px-2 py-0.5 rounded-full">
                   Anatomy
                 </span>
-                <span className="absolute top-2 right-2 text-[9px] font-bold uppercase tracking-wider text-white bg-clinical-teal px-2 py-0.5 rounded-full">
-                  Clinical Approved
-                </span>
               </div>
               <div className="pt-3 pb-1 px-1">
                 <h4 className="font-sans text-xs md:text-sm font-bold text-deep-navy">
@@ -139,9 +136,6 @@ export const InjectionExplanationBlock: React.FC<InjectionExplanationBlockProps>
                 />
                 <span className="absolute top-2 left-2 text-[9px] font-bold uppercase tracking-wider text-white bg-deep-navy/80 px-2 py-0.5 rounded-full">
                   Needle Path
-                </span>
-                <span className="absolute top-2 right-2 text-[9px] font-bold uppercase tracking-wider text-white bg-clinical-teal px-2 py-0.5 rounded-full">
-                  Clinical Approved
                 </span>
               </div>
               <div className="pt-3 pb-1 px-1">

@@ -126,7 +126,7 @@ export const conditionsData: Record<string, ConditionData> = {
     alternateName: "Torn Meniscus",
     shortDescription: "A tear in the shock-absorbing C-shaped cartilage discs of the knee, often caused by twisting forces or age-related changes.",
     introduction: "A meniscal tear involves damage to the C-shaped shock-absorbing cartilage discs situated inside the knee joint. This page explains the role of the meniscus, common symptoms, assessment, and treatment pathways.",
-    whatIs: "The medial and lateral menisci are vital C-shaped cartilage discs that act as shock absorbers, protecting the joint surfaces and distributing weight. Meniscal tears can occur from acute twisting injuries (common in sports) or as part of gradual degenerative changes in older joints. Wording is cautious: not all tears cause symptoms, and not all require surgery. Suitability for repair or conservative care depends on tear configuration, location, and clinical findings.",
+    whatIs: "The medial and lateral menisci are vital C-shaped cartilage discs that act as shock absorbers, protecting the joint surfaces and distributing weight. Meniscal tears can occur from acute twisting injuries (common in sports) or as part of gradual degenerative changes in older joints. Not all tears cause symptoms, and not all require surgery. Suitability for repair or conservative care depends on tear configuration, location, and clinical findings.",
     symptoms: [
       "Sharp pain localised along the knee joint line",
       "Delayed swelling and joint stiffness developing over 24-48 hours",
@@ -279,7 +279,7 @@ export const conditionsData: Record<string, ConditionData> = {
     alternateName: "Runner's Knee / Kneecap Pain",
     shortDescription: "Pain located at the front of the knee around or behind the kneecap, often aggravated by climbing stairs or prolonged sitting.",
     introduction: "Patellofemoral pain is a common clinical cause of anterior knee pain. This page covers contributing factors, symptoms, and non-surgical load management strategies.",
-    whatIs: "Patellofemoral Pain Syndrome (PFPS) describes pain arising from the articulation between the kneecap (patella) and the groove on the thigh bone (femur). Wording is cautious: it is a complex, multi-factorial biomechanical issue, and oversimplified statements about alignment are avoided. Contributing factors include muscle weakness, training overload, and biomechanics. Suitable load management is the cornerstone of treatment.",
+    whatIs: "Patellofemoral Pain Syndrome (PFPS) describes pain arising from the articulation between the kneecap (patella) and the groove on the thigh bone (femur). It is a complex issue with several causes, and is rarely explained by alignment alone. Contributing factors include muscle weakness, training overload, and biomechanics. Suitable load management is the cornerstone of treatment.",
     symptoms: [
       "Dull, aching pain behind or around the kneecap",
       "Pain aggravated by activities that load the joint (climbing stairs, squatting, kneeling)",
