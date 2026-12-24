@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getStoreValue, setStoreValue } from "@/lib/dataStore";
 import { NEWSLETTER_POLL_TOPICS } from "@/lib/newsletterMarkdown";
+import { SITE_URL } from "@/lib/site";
 
 const POLL_KEY = "newsletter-poll";
 const DEFAULT_POLL = {
@@ -16,7 +17,8 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const option = url.searchParams.get("option") || "";
 
-  const redirectTo = new URL("/newsletter", url.origin);
+  // Behind the host's proxy, the request's own origin is an internal address.
+  const redirectTo = new URL("/newsletter", SITE_URL);
   redirectTo.hash = "poll";
 
   if (!NEWSLETTER_POLL_TOPICS.includes(option)) {
