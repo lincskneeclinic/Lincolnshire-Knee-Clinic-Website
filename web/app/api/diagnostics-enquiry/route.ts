@@ -41,7 +41,6 @@ export async function POST(request: Request) {
     const scan = clean(body.scan, 120);
     const location = clean(body.location, 160);
     const scheme = clean(body.scheme, 80) || "Self-Pay Direct";
-    const details = clean(body.details, 1500);
 
     if (!name) return NextResponse.json({ success: false, error: "Name is required." }, { status: 400 });
     if (!EMAIL_PATTERN.test(email)) return NextResponse.json({ success: false, error: "A valid email address is required." }, { status: 400 });
@@ -51,7 +50,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: "Please tick the consent box so we can respond to your enquiry." }, { status: 400 });
     }
 
-    const result = await sendDiagnosticsEnquiryEmail({ name, email, phone, scan, location, scheme, details });
+    const result = await sendDiagnosticsEnquiryEmail({ name, email, phone, scan, location, scheme });
     if (!result.success) {
       console.error("Diagnostics enquiry email failed:", result.error);
       return NextResponse.json(
