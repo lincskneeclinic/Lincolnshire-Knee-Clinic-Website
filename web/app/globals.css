@@ -8,6 +8,8 @@
   --color-clinical-teal: #007080; /* Teal brand accent: text, links and buttons (WCAG AA with white, and on the pale blue tints) */
   --color-clinical-teal-hover: #005B69; /* Teal hover */
   --color-clinical-teal-bright: #00AFC8; /* Original bright teal. Only for accents on navy or black, where the darker teal is too dim */
+  --color-whatsapp: #0F7A3F; /* WhatsApp buttons and links. Darker than the brand's #25D366, on which white text is only 2:1 */
+  --color-whatsapp-hover: #0B6032;
   --color-soft-blue: #EAF6FA; /* Soft blue card background */
   --color-pale-clinical-blue: #F3FAFC; /* Pale clinical blue background */
   --color-warm-off-white: #FAF8F5; /* Warm Off-White background */
