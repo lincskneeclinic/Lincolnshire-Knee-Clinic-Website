@@ -250,7 +250,7 @@ export const InjectionExplanationBlock: React.FC<InjectionExplanationBlockProps>
             <span className="text-[10px] font-bold uppercase tracking-wider text-clinical-teal block">Clinical Accuracy</span>
             <span className="text-xs font-bold text-deep-navy block">Ultrasound-Guided Injections</span>
             <p className="text-xs text-text-secondary font-medium leading-relaxed">
-              We highly recommend executing injections under real-time ultrasound guidance to ensure precise placement within the joint space, maximizing therapeutic safety and efficacy.
+              We highly recommend executing injections under real-time ultrasound guidance to ensure precise placement within the joint space, maximising therapeutic safety and efficacy.
             </p>
           </div>
           <Link

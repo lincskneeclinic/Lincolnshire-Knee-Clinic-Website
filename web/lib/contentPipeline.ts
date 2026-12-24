@@ -451,7 +451,7 @@ export async function createPendingPipelineRun(customTopic?: string, triggeredBy
   }
 
   if (!selectedTopic) {
-    selectedTopic = "Robotic Total Knee Replacement: Pre-Op Preparation & Recovery Milestones";
+    selectedTopic = "Total Knee Replacement: Pre-Op Preparation & Recovery Milestones";
   }
 
   const now = new Date().toISOString();

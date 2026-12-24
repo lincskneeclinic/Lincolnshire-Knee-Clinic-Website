@@ -128,7 +128,7 @@ export const conditionsData: Record<string, ConditionData> = {
     introduction: "A meniscal tear involves damage to the C-shaped shock-absorbing cartilage discs situated inside the knee joint. This page explains the role of the meniscus, common symptoms, assessment, and treatment pathways.",
     whatIs: "The medial and lateral menisci are vital C-shaped cartilage discs that act as shock absorbers, protecting the joint surfaces and distributing weight. Meniscal tears can occur from acute twisting injuries (common in sports) or as part of gradual degenerative changes in older joints. Wording is cautious: not all tears cause symptoms, and not all require surgery. Suitability for repair or conservative care depends on tear configuration, location, and clinical findings.",
     symptoms: [
-      "Sharp pain localized along the knee joint line",
+      "Sharp pain localised along the knee joint line",
       "Delayed swelling and joint stiffness developing over 24-48 hours",
       "Mechanical symptoms, including clicking, catching, or the joint locking in a bent position",
       "Difficulty with deep knee bending, kneeling, or twisting under load"
@@ -151,12 +151,12 @@ export const conditionsData: Record<string, ConditionData> = {
     treatments: [
       "RICE protocol (Rest, Ice, Compression, Elevation) and load modification",
       "Physiotherapy focusing on leg alignment and muscle control",
-      "Knee injections to manage localized pain and swelling in degenerative cases",
+      "Knee injections to manage localised pain and swelling in degenerative cases",
       "Knee arthroscopy (keyhole surgery) for repair or debridement in selected cases"
     ],
     surgeryTitle: "Meniscal Surgical Options",
     surgeryDetails: [
-      "Arthroscopic Meniscal Repair (stitching the tear back together for vascularized tears)",
+      "Arthroscopic Meniscal Repair (stitching the tear back together for vascularised tears)",
       "Arthroscopic Partial Meniscectomy (trimming away unstable torn cartilage edges)"
     ],
     faqs: [
@@ -182,7 +182,7 @@ export const conditionsData: Record<string, ConditionData> = {
       },
       {
         question: "Do I need a GP referral for a private consultation?",
-        answer: "A GP referral is usually required by private medical insurance companies to authorize coverage. Self-paying patients can self-refer and schedule a consultation directly."
+        answer: "A GP referral is usually required by private medical insurance companies to authorise coverage. Self-paying patients can self-refer and schedule a consultation directly."
       }
     ],
     relatedSymptoms: ["Knee Pain", "Swollen Knee", "Locking Knee", "Clicking or Grinding"],
@@ -288,7 +288,7 @@ export const conditionsData: Record<string, ConditionData> = {
     ],
     causes: [
       "Repetitive overloading of the patellofemoral joint (running, jumping)",
-      "Muscle imbalances, particularly quadriceps or hip stabilizer weakness",
+      "Muscle imbalances, particularly quadriceps or hip stabiliser weakness",
       "Abnormal kneecap tracking or altered lower limb biomechanics (e.g., foot overpronation)",
       "Sudden increases in training volume or intensity"
     ],
@@ -336,7 +336,7 @@ export const conditionsData: Record<string, ConditionData> = {
       },
       {
         question: "Do I need a GP referral?",
-        answer: "Usually only required for private insurance authorization; self-paying patients can book directly."
+        answer: "Usually only required for private insurance authorisation; self-paying patients can book directly."
       }
     ],
     relatedSymptoms: ["Knee Pain", "Stiff Knee", "Clicking or Grinding"],

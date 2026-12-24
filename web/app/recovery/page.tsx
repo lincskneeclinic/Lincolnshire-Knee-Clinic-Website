@@ -15,7 +15,7 @@ export default function RecoveryHub() {
   const recoveryResources = [
     {
       title: "Preparing for Surgery",
-      description: "Practical guidelines, home safety preparations, and pre-operative strengthening (prehab) to optimize your recovery.",
+      description: "Practical guidelines, home safety preparations, and pre-operative strengthening (prehab) to optimise your recovery.",
       href: "/treatments/preparing-for-surgery",
     },
     {

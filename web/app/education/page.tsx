@@ -9,7 +9,7 @@ import { SITE_URL } from "@/lib/site";
 
 const PAGE_TITLE = "Education Hub | Lincolnshire Knee Clinic";
 const PAGE_DESCRIPTION =
-  "Access clear, consultant-reviewed patient resources, orthopedic blog articles, and clinical guides designed to help you understand your knee health.";
+  "Access clear, consultant-reviewed patient resources, orthopaedic blog articles, and clinical guides designed to help you understand your knee health.";
 const PAGE_URL = `${SITE_URL}/education`;
 
 export const metadata: Metadata = {
@@ -121,7 +121,7 @@ export default function EducationHub() {
       <PageHeader
         category="Education"
         title="Education Hub"
-        subtitle="Access clear, consultant-reviewed patient resources, orthopedic blog articles, and clinical guides designed to help you understand your knee health."
+        subtitle="Access clear, consultant-reviewed patient resources, orthopaedic blog articles, and clinical guides designed to help you understand your knee health."
       />
 
       {/* Explains the two content types so patients can pick the right depth before

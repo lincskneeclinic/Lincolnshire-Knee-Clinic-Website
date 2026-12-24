@@ -27,7 +27,7 @@ export default function CookiePolicy() {
       <div className="space-y-6 text-sm md:text-base text-text-secondary leading-relaxed">
         <p>
           This Cookie Policy explains how <strong>Lincolnshire Knee Clinic</strong> uses cookies and similar technologies 
-          to recognize you when you visit our website. It explains what these technologies are and why we use them, 
+          to recognise you when you visit our website. It explains what these technologies are and why we use them, 
           as well as your rights to control our use of them.
         </p>
 

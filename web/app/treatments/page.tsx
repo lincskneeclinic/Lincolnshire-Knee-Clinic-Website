@@ -52,7 +52,7 @@ export default function TreatmentsHub() {
     {
       slug: "injections",
       name: "Knee Injections",
-      shortDescription: "Clinical joint injections (steroid, hyaluronic acid, hydrogel) to manage pain and localized inflammation.",
+      shortDescription: "Clinical joint injections (steroid, hyaluronic acid, hydrogel) to manage pain and localised inflammation.",
       customHref: "/injections"
     }
   ];

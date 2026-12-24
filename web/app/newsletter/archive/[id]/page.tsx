@@ -6,6 +6,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { getNewsletterEditions } from "@/lib/newsletterDistribution";
+import { blogArticles } from "@/data/articles";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -14,6 +15,18 @@ interface PageProps {
 // Sent newsletter content can change (new editions get sent over time) without a redeploy,
 // so this re-checks on each request rather than being purely static forever.
 export const revalidate = 0;
+
+// The 5 August 2026 edition was sent with article links on the clinic's old
+// domain, which now redirects to the homepage. The stored text is left as sent;
+// these links are pointed at the current article pages when it is displayed.
+const OLD_ARTICLE_LINK = /^https?:\/\/(?:www\.)?lincolnshirekneeclinic\.co\.uk\/clinical-knowledge-hub\/([\w-]+)\/?$/;
+
+function resolveNewsletterLink(href?: string): string {
+  if (!href) return "#";
+  const slug = href.match(OLD_ARTICLE_LINK)?.[1];
+  const article = slug ? blogArticles[slug] : undefined;
+  return article ? `/education/${article.category}/${article.slug}` : href;
+}
 
 function formatDateSafe(value?: string): string {
   if (!value) return "";
@@ -76,7 +89,7 @@ export default async function NewsletterArchiveDetailPage({ params }: PageProps)
               </blockquote>
             ),
             a: ({ href, children }) => (
-              <Link href={href || "#"} className="text-clinical-teal hover:underline font-bold">
+              <Link href={resolveNewsletterLink(href)} className="text-clinical-teal hover:underline font-bold">
                 {children}
               </Link>
             ),

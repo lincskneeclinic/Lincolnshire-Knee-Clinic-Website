@@ -328,7 +328,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                       { name: "Joint Alignment", desc: "Individual anatomical tracking and load distribution." },
                       { name: "Muscle Strength", desc: "The support provided by the surrounding musculature." },
                       { name: "Activity Patterns", desc: "Unaccustomed activity or sudden changes in loading." },
-                      { name: "Inflammation", desc: "Localized biochemical responses within the joint capsule." }
+                      { name: "Inflammation", desc: "Localised biochemical responses within the joint capsule." }
                     ].map((item, idx) => (
                       <div key={idx} className="bg-white border border-border-clinical/60 p-4 rounded-xl shadow-sm">
                         <h4 className="font-sans text-xs font-bold text-deep-navy mb-1">{item.name}</h4>
@@ -383,10 +383,10 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                     <li><strong>Balanced Nutrition:</strong> Adopting a varied, whole-food dietary pattern that supports energy levels and joint tissues.</li>
                     <li><strong>Physical Activity:</strong> Preserving muscle mass and fitness through comfortable movement.</li>
                     <li><strong>Behaviour Change:</strong> Addressing habit cues, stress, and sleep hygiene.</li>
-                    <li><strong>Realistic Goal-Setting:</strong> Prioritizing improvements in joint function, walking comfort, and general vitality over numbers on a scale.</li>
+                    <li><strong>Realistic Goal-Setting:</strong> Prioritising improvements in joint function, walking comfort, and general vitality over numbers on a scale.</li>
                   </ul>
                   <div className="bg-pale-clinical-blue/40 border border-border-clinical/30 px-4 py-3 rounded-lg text-xs italic text-text-muted mt-2">
-                    We do not prescribe calorie-restricted diets, recommend commercial weight-loss programs, or suggest nutritional supplements.
+                    We do not prescribe calorie-restricted diets, recommend commercial weight-loss programmes, or suggest nutritional supplements.
                   </div>
                 </div>
               </section>
@@ -407,7 +407,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                     {[
                       { name: "Walking & Low-impact", desc: "Excellent weight-bearing exercise. Can be paced on flat ground." },
                       { name: "Cycling & Swimming", desc: "Non-weight-bearing exercises that maintain cardiovascular health and joint range of motion." },
-                      { name: "Physiotherapy & Strengthening", desc: "Targeted quadriceps and gluteal exercises to improve joint stabilization under physical therapy guidance." }
+                      { name: "Physiotherapy & Strengthening", desc: "Targeted quadriceps and gluteal exercises to improve joint stabilisation under physical therapy guidance." }
                     ].map((item, idx) => (
                       <div key={idx} className="bg-white border border-border-clinical rounded-xl p-5 shadow-sm">
                         <h4 className="font-sans text-xs md:text-sm font-bold text-deep-navy mb-2">{item.name}</h4>
@@ -731,7 +731,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                           {
                             timeframe: "Phase 1 (Weeks 1-2)",
                             title: "Initial Mobility & Healing",
-                            focus: "Control swelling, achieve full extension, activate key stabilizing muscles.",
+                            focus: "Control swelling, achieve full extension, activate key stabilising muscles.",
                             guidelines: [
                               "Use crutches or support frame for safety",
                               "Perform gentle range of motion exercises (0-90° flexion)",
@@ -745,13 +745,15 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                             title: "Gait Normalisation & Range",
                             focus: "Restore normal walking gait, progress knee bending beyond 90°, and increase standing load.",
                             guidelines: [
-                              "Gradually wean off walking aids as gait stabilizes",
+                              "Gradually wean off walking aids as gait stabilises",
                               "Introduce closed-chain exercises (squats, calf raises)",
                               "Increase active movement and daily walking distances"
                         ],
                         weightBearing: "Full weight-bearing",
                         drivingText: slug === "total-knee-replacement"
                               ? "Permitted once emergency stop is safe (about 4 to 6 weeks)"
+                              : slug === "partial-knee-replacement"
+                              ? "Permitted once emergency stop is safe (about 3 to 4 weeks)"
                               : "Permitted once emergency stop is safe (approx. 6 weeks)"
                       },
                       {

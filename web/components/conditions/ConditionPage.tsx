@@ -44,10 +44,10 @@ import looseBodiesComparison from "@/public/images/conditions/loose-bodies-compa
 const conditionComparisonPoints: Record<string, { feature: string; normal: string; abnormal: string }[]> = {
   "knee-arthritis": [
     { feature: "Joint Space", normal: "Wide, even clearance between bone surfaces", abnormal: "Narrowed joint space due to tissue degradation" },
-    { feature: "Structural Integrity", normal: "Smooth articular cartilage and strong stabilizing bands", abnormal: "Eroded surfaces, osteophytes (bone spurs), or exposed subchondral bone" }
+    { feature: "Structural Integrity", normal: "Smooth articular cartilage and strong stabilising bands", abnormal: "Eroded surfaces, osteophytes (bone spurs), or exposed subchondral bone" }
   ],
   "acl-injury": [
-    { feature: "Ligament Integrity", normal: "Taut, continuous Anterior Cruciate Ligament stabilizing the center of the joint", abnormal: "Disrupted, torn, or wavy ligament fibers lacking structural continuity" },
+    { feature: "Ligament Integrity", normal: "Taut, continuous Anterior Cruciate Ligament stabilising the centre of the joint", abnormal: "Disrupted, torn, or wavy ligament fibres lacking structural continuity" },
     { feature: "Joint Stability", normal: "Tibia remains aligned under load (no abnormal forward sliding)", abnormal: "Excessive forward translation of the tibia (joint laxity/giving way)" },
     { feature: "Secondary Structures", normal: "Intact surrounding bones and meniscus cartilage", abnormal: "Risk of bone bruising (contusion) or secondary meniscal tears from instability" }
   ],
@@ -57,12 +57,12 @@ const conditionComparisonPoints: Record<string, { feature: string; normal: strin
     { feature: "Mechanical Clearance", normal: "Glides smoothly during knee flexion and extension", abnormal: "Catching, clicking, or locking of the joint if a torn segment displaces" }
   ],
   "patellofemoral-pain": [
-    { feature: "Kneecap Tracking", normal: "Patella slides smoothly in the center of the trochlear groove", abnormal: "Patella tracks laterally (off-center) causing increased pressure" },
-    { feature: "Cartilage Loading", normal: "Even pressure distribution under the patellar facets", abnormal: "Localized overloading and irritation of subpatellar cartilage" }
+    { feature: "Kneecap Tracking", normal: "Patella slides smoothly in the centre of the trochlear groove", abnormal: "Patella tracks laterally (off-centre) causing increased pressure" },
+    { feature: "Cartilage Loading", normal: "Even pressure distribution under the patellar facets", abnormal: "Localised overloading and irritation of subpatellar cartilage" }
   ],
   "cartilage-injury": [
     { feature: "Articular Surface", normal: "Smooth, continuous cartilage layer coating bone ends", abnormal: "Focal defect (chondral pothole) exposing subchondral bone" },
-    { feature: "Joint Friction", normal: "Low friction, pain-free gliding during bending", abnormal: "Localized friction, grinding, or catching at the defect site" }
+    { feature: "Joint Friction", normal: "Low friction, pain-free gliding during bending", abnormal: "Localised friction, grinding, or catching at the defect site" }
   ],
   "bakers-cyst": [
     { feature: "Popliteal Space", normal: "Flat, soft hollow behind the knee (popliteal fossa)", abnormal: "Fluid-filled swelling (Baker's cyst) protruding posteriorly" },
@@ -74,11 +74,11 @@ const conditionComparisonPoints: Record<string, { feature: string; normal: strin
   ],
   "patellar-instability": [
     { feature: "Kneecap Position", normal: "Kneecap sits securely inside the trochlear groove", abnormal: "Kneecap displaces to the outside (lateral subluxation/dislocation)" },
-    { feature: "Stabilizing Ligaments", normal: "Intact medial patellofemoral ligament (MPFL) preventing lateral slip", abnormal: "Stretched or torn MPFL allowing the patella to escape" }
+    { feature: "Stabilising Ligaments", normal: "Intact medial patellofemoral ligament (MPFL) preventing lateral slip", abnormal: "Stretched or torn MPFL allowing the patella to escape" }
   ],
   "knee-tendinopathy": [
-    { feature: "Tendon Tissue", normal: "Strong, organized collagen fibers without inflammation", abnormal: "Disorganized, thickened fibers, micro-tears, or local tenderness" },
-    { feature: "Loading Response", normal: "Pain-free force transfer during jumping, running, or stairs", abnormal: "Localized pain at the tendon insertion site under load" }
+    { feature: "Tendon Tissue", normal: "Strong, organised collagen fibres without inflammation", abnormal: "Disorganised, thickened fibres, micro-tears, or local tenderness" },
+    { feature: "Loading Response", normal: "Pain-free force transfer during jumping, running, or stairs", abnormal: "Localised pain at the tendon insertion site under load" }
   ]
 };
 

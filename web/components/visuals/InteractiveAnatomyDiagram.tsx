@@ -91,7 +91,7 @@ const anatomyRegions: AnatomyRegion[] = [
     id: "acl",
     label: "Anterior Cruciate Ligament (ACL)",
     shortLabel: "ACL",
-    description: "A key stabilizing ligament running diagonally deep inside the joint. It prevents the tibia from sliding forward on the femur and controls knee pivoting rotation.",
+    description: "A key stabilising ligament running diagonally deep inside the joint. It prevents the tibia from sliding forward on the femur and controls knee pivoting rotation.",
     structures: ["Anteromedial bundle", "Posterolateral bundle"],
     pathologyRegion: true,
   },
@@ -107,14 +107,14 @@ const anatomyRegions: AnatomyRegion[] = [
     label: "Patellar Tendon",
     shortLabel: "Patellar Tendon",
     description: "A strong fibrous band connecting the patella bottom to the tibial tuberosity on the shin bone, transmitting quadriceps extension force.",
-    structures: ["Patellar tendon fibers", "Tibial tuberosity insertion"],
+    structures: ["Patellar tendon fibres", "Tibial tuberosity insertion"],
   },
   {
     id: "quadriceps-tendon",
     label: "Quadriceps Tendon",
     shortLabel: "Quad Tendon",
     description: "The thick tendon connecting the quadriceps muscles to the top of the patella. Essential for extending the knee joint.",
-    structures: ["Quadriceps tendon fibers", "Patellar attachment"],
+    structures: ["Quadriceps tendon fibres", "Patellar attachment"],
   },
 ];
 

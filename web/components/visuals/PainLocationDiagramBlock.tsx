@@ -52,7 +52,7 @@ export const PainLocationDiagramBlock: React.FC<PainLocationDiagramBlockProps> =
       label: "Inner Side of Knee (Medial)",
       description: "Pain along the inner joint line. The medial compartment carries the majority of weight-bearing forces during normal gait.",
       structures: ["Medial Meniscus", "Medial Collateral Ligament (MCL)", "Medial Femoral Condyle Articular Cartilage"],
-      symptoms: ["Localized joint line tenderness", "Pain twisting on a planted foot", "Clicking or catching on the inner side", "Mild local swelling"],
+      symptoms: ["Localised joint line tenderness", "Pain twisting on a planted foot", "Clicking or catching on the inner side", "Mild local swelling"],
       conditions: [
         { name: "Medial Meniscal Tear", slug: "meniscal-tear" },
         { name: "Medial Compartment Arthritis", slug: "knee-arthritis" },
@@ -211,7 +211,7 @@ export const PainLocationDiagramBlock: React.FC<PainLocationDiagramBlockProps> =
         <div className="space-y-0.5">
           <span className="font-bold text-deep-navy block uppercase tracking-wider text-[10px]">Educational Disclaimer</span>
           <span>
-            This symptom location map is purely educational and non-diagnostic. Similar symptoms can arise from a wide range of mechanical, degenerative, or inflammatory causes. A full clinical examination and dynamic orthopedic assessment are required to determine a clinical diagnosis.
+            This symptom location map is purely educational and non-diagnostic. Similar symptoms can arise from a wide range of mechanical, degenerative, or inflammatory causes. A full clinical examination and dynamic orthopaedic assessment are required to determine a clinical diagnosis.
           </span>
         </div>
       </div>
