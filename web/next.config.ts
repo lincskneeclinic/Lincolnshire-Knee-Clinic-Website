@@ -52,6 +52,14 @@ const nextConfig: NextConfig = {
   ],
   async redirects() {
     return [
+      // One address for search engines: lincsknee.com goes to www.lincsknee.com.
+      // API routes are left alone so callers that don't follow redirects keep working.
+      {
+        source: "/:path((?!api/).*)",
+        has: [{ type: "host", value: "lincsknee.com" }],
+        destination: "https://www.lincsknee.com/:path",
+        permanent: true,
+      },
       {
         source: "/clinician",
         destination: "/portal/clinician-intake",

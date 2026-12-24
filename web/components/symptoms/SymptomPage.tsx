@@ -15,6 +15,7 @@ import { getVisualAsset } from "@/data/visualsInventory";
 import { getClinicalReviewStatus } from "@/lib/clinicalReview";
 import { getSymptomWithOverrides } from "@/lib/contentFieldOverrides";
 import { SITE_URL } from "@/lib/site";
+import { RelatedReading } from "@/components/RelatedReading";
 import { ContinueYourKneeJourney } from "@/components/ContinueYourKneeJourney";
 import { MedicalIllustrationBlock } from "@/components/visuals/MedicalIllustrationBlock";
 import { PainLocationMap } from "@/components/visuals/PainLocationMap";
@@ -512,6 +513,8 @@ export const SymptomPage = async ({ slug }: SymptomPageProps) => {
                 ))}
               </div>
             </div>
+
+            <RelatedReading section="symptoms" slug={slug} />
           </section>
 
           {/* 17. Clinical Review card */}

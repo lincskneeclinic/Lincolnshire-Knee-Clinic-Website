@@ -26,6 +26,13 @@ export interface ClinicLocation {
   receptionContact?: string;
   consultationNotes?: string;
   image?: string;
+
+  /** When Mr Pacheco sees patients here, e.g. "Saturday mornings, from January 2027". */
+  clinicDays?: string;
+  /** Opening paragraph for this clinic's own page. */
+  pageIntro?: string;
+  /** Set where patients book by ringing the hospital rather than through the website. */
+  bookByPhone?: boolean;
 }
 
 export const clinicLocations: ClinicLocation[] = [
@@ -114,13 +121,17 @@ export const clinicLocations: ClinicLocation[] = [
     parking: "On-site patient parking available.",
     accessibility: "Step-free access and disabled facilities.",
     facilities: "Private consulting rooms and diagnostic imaging referrals.",
-    availability: "Please contact clinic for scheduling.",
+    availability: "Saturday mornings, from January 2027. Please call the hospital to book.",
     mapLink: "https://www.google.com/maps/search/?api=1&query=Lincoln+Private+Hospital+Nettleham+Road+Lincoln",
     bookingLink: "/book-appointment",
     mapEmbedCode: `<iframe width="100%" height="100%" style="border:0;" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Lincoln%20Private%20Hospital%20Nettleham%20Road%20Lincoln%20LN2%201QU&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Lincoln Private Hospital Google Map Embed"></iframe>`,
     disabledAccess: "Accessible parking bays and step-free routes.",
     accessibleEntrance: "Low-slope ramped access to main doors.",
-    receptionContact: "01522 578000"
+    receptionContact: "01522 578000",
+    clinicDays: "Saturday mornings, from January 2027",
+    pageIntro:
+      "From January 2027, Mr Ricardo J Pacheco sees private patients with knee problems at Lincoln Private Hospital on Nettleham Road. Clinics are on Saturday mornings, which can suit people who find it hard to take time off during the week.",
+    bookByPhone: true
   }
 ];
 

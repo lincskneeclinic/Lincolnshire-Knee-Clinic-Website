@@ -11,17 +11,20 @@ import Link from "next/link";
 import { InjectionStepViewer } from "@/components/visuals/InjectionStepViewer";
 import { getClinicalReviewStatus } from "@/lib/clinicalReview";
 import { SITE_URL } from "@/lib/site";
+import { localServiceTitle } from "@/lib/searchTitles";
 
 const PAGE_URL = `${SITE_URL}/injections/ultrasound-guided-knee-injections`;
 
+const TITLE = localServiceTitle("Ultrasound-Guided Knee Injections");
+
 export const metadata: Metadata = {
-  title: "Ultrasound-Guided Knee Injections | Lincolnshire Knee Clinic",
+  title: TITLE,
   description: "Learn when ultrasound guidance may be used for knee injections, how the procedure works, and its potential advantages and limitations.",
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
-    title: "Ultrasound-Guided Knee Injections | Lincolnshire Knee Clinic",
+    title: TITLE,
     description: "Learn when ultrasound guidance may be used for knee injections, how the procedure works, and its potential advantages and limitations.",
     url: PAGE_URL,
     type: "website",

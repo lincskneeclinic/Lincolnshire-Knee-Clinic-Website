@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHeader } from "@/components/PageHeader";
 import { ClinicInfoMapBlock } from "@/components/visuals/ClinicInfoMapBlock";
+import { ClinicPageDetails } from "@/components/clinics/ClinicPageDetails";
 import Link from "next/link";
 import {
   clinicLocations,
@@ -28,8 +29,8 @@ export async function generateMetadata({
   const clinic = getClinicById(id);
   if (!clinic) return {};
 
-  const title = `Knee Specialist in ${clinic.town} | ${clinic.name} | Lincolnshire Knee Clinic`;
-  const description = `Mr Ricardo J Pacheco, ${CONSULTANT_TITLE}, consults privately at ${clinic.name}, ${clinic.street}, ${clinic.town} ${clinic.postcode}. Call ${clinic.phone} to arrange an appointment.`;
+  const title = `Private Knee Surgeon in ${clinic.town} | Mr Ricardo J Pacheco`;
+  const description = `Mr Ricardo J Pacheco, ${CONSULTANT_TITLE}, ${clinic.clinicDays ? "sees private patients" : "consults privately"} at ${clinic.name}, ${clinic.town}${clinic.clinicDays ? ` (${clinic.clinicDays})` : ""}. Call ${clinic.phone} to book.`;
   const url = `${SITE_URL}/clinics/${clinic.id}`;
 
   return {
@@ -70,12 +71,17 @@ export default async function ClinicLocationPage({
       <PageHeader
         category="Private Practice Location"
         title={`Knee Clinic in ${clinic.town}`}
-        subtitle={`Mr Ricardo J Pacheco, ${CONSULTANT_TITLE}, consults privately at ${clinic.name}, ${clinic.street}, ${clinic.town}, ${clinic.postcode}. Services here: ${clinic.services}.`}
+        subtitle={
+          clinic.pageIntro ??
+          `Mr Ricardo J Pacheco, ${CONSULTANT_TITLE}, consults privately at ${clinic.name}, ${clinic.street}, ${clinic.town}, ${clinic.postcode}. Services here: ${clinic.services}.`
+        }
       />
 
       <div className="my-8">
         <ClinicInfoMapBlock clinic={clinic} />
       </div>
+
+      <ClinicPageDetails clinic={clinic} />
 
       <section className="bg-pale-clinical-blue border border-border-clinical rounded-xl p-6 md:p-8">
         <h2 className="font-serif text-lg font-bold text-deep-navy mb-3">
