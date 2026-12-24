@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { writeMonthlyDigestEdition } from "@/lib/newsletterDigestAgent";
-import { getNewsletterEditions, saveNewsletterEditions, NewsletterEdition } from "@/lib/newsletterDistribution";
+import { addNewsletterDraft, NewsletterEdition } from "@/lib/newsletterDistribution";
 import crypto from "crypto";
 
 export const maxDuration = 60;
@@ -24,9 +24,7 @@ export async function POST() {
       created_at: now,
     };
 
-    const editions = await getNewsletterEditions();
-    editions.unshift(newEdition);
-    await saveNewsletterEditions(editions);
+    await addNewsletterDraft(newEdition);
 
     return NextResponse.json({
       success: true,

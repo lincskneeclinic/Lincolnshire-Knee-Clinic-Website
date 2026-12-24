@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { performResearchProcess } from "@/lib/researchAgent";
 import { writeNewsletterEdition } from "@/lib/newsletterWriterAgent";
-import { getNewsletterEditions, saveNewsletterEditions, NewsletterEdition } from "@/lib/newsletterDistribution";
+import { addNewsletterDraft, NewsletterEdition } from "@/lib/newsletterDistribution";
 import crypto from "crypto";
 
 export const maxDuration = 60; // Allow 60s for PubMed and Gemini AI synthesis
@@ -46,9 +46,7 @@ export async function POST(request: Request) {
       created_at: now,
     };
 
-    const editions = await getNewsletterEditions();
-    editions.unshift(newEdition);
-    await saveNewsletterEditions(editions);
+    await addNewsletterDraft(newEdition);
 
     return NextResponse.json({
       success: true,

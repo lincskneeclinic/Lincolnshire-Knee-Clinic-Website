@@ -242,3 +242,58 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* The Newsletter Creator's text box, styled like the email it produces. */
+.newsletter-text {
+  color: #334155;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.newsletter-text > * + * {
+  margin-top: 12px;
+}
+.newsletter-text h3 {
+  margin-top: 24px;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0c4a6e !important;
+}
+.newsletter-text strong {
+  color: #0f172a;
+}
+.newsletter-text a {
+  color: #0f766e;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.newsletter-text ul,
+.newsletter-text ol {
+  padding-left: 26px;
+}
+.newsletter-text ul {
+  list-style: disc;
+}
+.newsletter-text ol {
+  list-style: decimal;
+}
+.newsletter-text li + li {
+  margin-top: 8px;
+}
+.newsletter-text img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.newsletter-text img.ProseMirror-selectednode {
+  outline: 3px solid #00afc8;
+}
+
+/* Keeps the calendar and clock icons visible in both portal themes. */
+.portal-date-field {
+  color-scheme: dark;
+}
+[data-portal-theme="light"] .portal-date-field {
+  color-scheme: light;
+}

@@ -4,7 +4,7 @@ import { sendNewsletterCampaign } from "@/lib/newsletterDistribution";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { editionId, targetTopic, targetEmail } = body;
+    const { editionId, targetTopic, targetEmail, expectedCount } = body;
 
     if (!editionId || typeof editionId !== "string" || !editionId.trim()) {
       return NextResponse.json(
@@ -13,10 +13,17 @@ export async function POST(request: Request) {
       );
     }
 
-    const campaignId = editionId.trim();
-    console.log(`[Newsletter API] Distributing newsletter campaign: ${campaignId} to topic: ${targetTopic || "all"}, patient: ${targetEmail || "all"}`);
+    if (!Number.isInteger(expectedCount) || expectedCount < 1) {
+      return NextResponse.json(
+        { success: false, error: "Nothing was sent. Refresh the page, check the number of recipients and confirm again." },
+        { status: 400 }
+      );
+    }
 
-    const result = await sendNewsletterCampaign(campaignId, targetTopic, targetEmail);
+    const campaignId = editionId.trim();
+    console.log(`[Newsletter API] Distributing newsletter campaign: ${campaignId} to topic: ${targetTopic || "all"}${targetEmail ? ", one patient" : ""}`);
+
+    const result = await sendNewsletterCampaign(campaignId, targetTopic, targetEmail, { expectedCount });
 
     if (!result.success) {
       return NextResponse.json(
@@ -30,6 +37,7 @@ export async function POST(request: Request) {
       message: `Newsletter distributed successfully.`,
       sentCount: result.sentCount,
       mode: result.mode,
+      warning: result.error,
     });
   } catch (error: any) {
     console.error("Error in POST /api/portal/newsletter/send:", error);

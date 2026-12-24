@@ -4,6 +4,7 @@ import { updateNewsletterDraft } from "@/lib/newsletterDistribution";
 const FAILURES = {
   not_found: { status: 404, error: "Newsletter draft not found." },
   already_sent: { status: 409, error: "This newsletter has already been sent, so it can't be edited." },
+  scheduled: { status: 409, error: "This newsletter is scheduled. Cancel the schedule to edit it." },
   save_failed: { status: 500, error: "Your changes were not saved. Please try again." },
 } as const;
 

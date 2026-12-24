@@ -3,7 +3,7 @@ import path from "path";
 import { isSupabaseConfigured, fetchContactsFromSupabase } from "./supabase";
 import { sendGraphMail } from "./graphMail";
 import { sendBrevoMail } from "./brevo";
-import { getStoreValue, setStoreValue } from "./dataStore";
+import { getStoreValue, readStoreValueStrict, setStoreValue } from "./dataStore";
 import { convertNewsletterMarkdownToHtml } from "./newsletterMarkdown";
 
 export interface NewsletterEdition {
@@ -18,6 +18,14 @@ export interface NewsletterEdition {
   dateSent?: string;
   recipientsCount?: number;
   created_at: string;
+  /** Set on a draft that is waiting to go out. The text is locked until this is cleared. */
+  scheduledFor?: string;
+  /** Login address of whoever scheduled it, who is told what happened. */
+  scheduledBy?: string;
+  /** Why the last scheduled send did not go out. */
+  scheduleError?: string;
+  /** "claude" marks a draft placed through the draft key. */
+  source?: "claude";
 }
 
 const DATA_DIR = path.join(process.cwd(), "data");
@@ -52,6 +60,31 @@ export async function saveNewsletterEditions(editions: NewsletterEdition[]): Pro
   await setStoreValue(NEWSLETTER_EDITIONS_STORE_KEY, editions);
 }
 
+async function readEditionsForWriting(): Promise<NewsletterEdition[]> {
+  const stored = await readStoreValueStrict<NewsletterEdition[]>(NEWSLETTER_EDITIONS_STORE_KEY);
+  return stored && stored.length > 0 ? stored : getNewsletterEditions();
+}
+
+/** Adds a new draft at the top of the list. Throws if it could not be stored. */
+export async function addNewsletterDraft(edition: NewsletterEdition): Promise<void> {
+  const editions = await readEditionsForWriting();
+  const saved = await setStoreValue(NEWSLETTER_EDITIONS_STORE_KEY, [edition, ...editions]);
+  if (!saved) throw new Error("The draft could not be saved. Please try again.");
+}
+
+/** Changes one stored edition, starting from the latest stored list. */
+export async function patchNewsletterEdition(
+  id: string,
+  change: (edition: NewsletterEdition) => NewsletterEdition
+): Promise<NewsletterEdition | null> {
+  const editions = await readEditionsForWriting();
+  const index = editions.findIndex((e) => e.id === id);
+  if (index === -1) return null;
+  editions[index] = change(editions[index]);
+  const saved = await setStoreValue(NEWSLETTER_EDITIONS_STORE_KEY, editions);
+  return saved ? editions[index] : null;
+}
+
 export async function deleteNewsletterEdition(id: string): Promise<boolean> {
   const editions = await getNewsletterEditions();
   const filtered = editions.filter(e => e.id !== id);
@@ -62,7 +95,7 @@ export async function deleteNewsletterEdition(id: string): Promise<boolean> {
 
 export type UpdateNewsletterDraftResult =
   | { success: true; edition: NewsletterEdition }
-  | { success: false; reason: "not_found" | "already_sent" | "save_failed" };
+  | { success: false; reason: "not_found" | "already_sent" | "scheduled" | "save_failed" };
 
 /**
  * Saves the text a reviewer edited in the portal. The email HTML is rebuilt
@@ -78,6 +111,7 @@ export async function updateNewsletterDraft(
   const index = editions.findIndex(e => e.id === id);
   if (index === -1) return { success: false, reason: "not_found" };
   if (editions[index].status === "sent") return { success: false, reason: "already_sent" };
+  if (editions[index].scheduledFor) return { success: false, reason: "scheduled" };
 
   const edition: NewsletterEdition = {
     ...editions[index],
@@ -156,7 +190,8 @@ export async function getNewsletterSubscribers(): Promise<Subscriber[]> {
 export async function sendNewsletterCampaign(
   id: string,
   targetTopic?: string,
-  targetEmail?: string
+  targetEmail?: string,
+  options: { expectedCount?: number; isScheduledSend?: boolean } = {}
 ): Promise<{ success: boolean; sentCount: number; mode: string; error?: string }> {
   const editions = await getNewsletterEditions();
   const index = editions.findIndex(e => e.id === id);
@@ -165,6 +200,9 @@ export async function sendNewsletterCampaign(
   }
 
   const edition = editions[index];
+  if (edition.scheduledFor && !options.isScheduledSend) {
+    return { success: false, sentCount: 0, mode: "error", error: "This newsletter is scheduled. Cancel the schedule before sending it now." };
+  }
   let subscribers = await getNewsletterSubscribers();
 
   if (targetEmail) {
@@ -181,6 +219,17 @@ export async function sendNewsletterCampaign(
 
   if (subscribers.length === 0) {
     return { success: false, sentCount: 0, mode: "error", error: "No active subscribed contacts found to distribute to." };
+  }
+
+  // The person confirmed a number on screen. If the list has changed since,
+  // stop and let them look again.
+  if (options.expectedCount !== undefined && options.expectedCount !== subscribers.length) {
+    return {
+      success: false,
+      sentCount: 0,
+      mode: "error",
+      error: `Nothing was sent. The list now has ${subscribers.length}, not ${options.expectedCount}. Please check it and confirm again.`,
+    };
   }
 
   const hasMSGraph = Boolean(
@@ -241,13 +290,26 @@ export async function sendNewsletterCampaign(
     };
   }
 
-  editions[index] = {
-    ...edition,
+  // Sending can take a while, so this starts from the latest stored list.
+  const markSent = (current: NewsletterEdition): NewsletterEdition => ({
+    ...current,
     status: "sent",
     dateSent: new Date().toISOString(),
-    recipientsCount: (edition.recipientsCount || 0) + sentCount
-  };
-  await saveNewsletterEditions(editions);
+    recipientsCount: (current.recipientsCount || 0) + sentCount,
+    scheduledFor: undefined,
+    scheduleError: undefined,
+  });
+  try {
+    if (!(await patchNewsletterEdition(id, markSent))) throw new Error("not saved");
+  } catch (error) {
+    console.error(`[Newsletter] ${id} was sent to ${sentCount} but could not be marked as sent:`, error);
+    return {
+      success: true,
+      sentCount,
+      mode,
+      error: "The emails went out, but the newsletter could not be marked as sent. Do not send it again.",
+    };
+  }
 
   return {
     success: true,

@@ -154,7 +154,14 @@ CLOSING:
   }
 
   sections.push(`### ${tipHeading}\n\n${tipBody}`);
+  sections.push("If your knee is holding you back, we can help you find out why.\n\n[Book a consultation](/book-appointment)");
   sections.push(closing);
+
+  // The heading is the first line of each section that has one.
+  const headings = sections.flatMap((section) => section.match(/^### (.+)/)?.[1] ?? []);
+  if (headings.length > 1) {
+    sections.splice(1, 0, `### In this issue\n\n${headings.map((heading) => `- ${heading}`).join("\n")}`);
+  }
 
   const body_markdown = sections.filter(Boolean).join("\n\n");
   const body_html = convertNewsletterMarkdownToHtml(subject, body_markdown);
