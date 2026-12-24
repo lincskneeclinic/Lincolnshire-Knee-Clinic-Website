@@ -26,6 +26,10 @@ const DEFAULT_PROMPT_DELAY_MS = 30000;
 // again on every page they click through to.
 const SESSION_DISMISS_KEY = "lkc_page_prompt_dismissed";
 
+// Sent with detail `true` when this prompt opens and `false` when it closes.
+// PageInterestCapture listens, because on a phone the two cards would overlap.
+export const PAGE_PROMPT_EVENT = "lkc_page_prompt_change";
+
 export const ProactivePagePrompt: React.FC = () => {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
@@ -53,6 +57,15 @@ export const ProactivePagePrompt: React.FC = () => {
     return () => clearTimeout(timer);
   }, [pathname, config]);
 
+  const open = Boolean(message && visible && enabled);
+  useEffect(() => {
+    if (!open) return;
+    window.dispatchEvent(new CustomEvent(PAGE_PROMPT_EVENT, { detail: true }));
+    return () => {
+      window.dispatchEvent(new CustomEvent(PAGE_PROMPT_EVENT, { detail: false }));
+    };
+  }, [open]);
+
   const dismiss = () => {
     setVisible(false);
     sessionStorage.setItem(SESSION_DISMISS_KEY, "1");
@@ -67,7 +80,7 @@ export const ProactivePagePrompt: React.FC = () => {
     dismiss();
   };
 
-  if (!message || !visible || !enabled) return null;
+  if (!open) return null;
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     "Hello, I have a question about booking a consultation."

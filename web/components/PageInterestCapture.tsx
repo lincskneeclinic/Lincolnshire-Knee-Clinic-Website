@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { PAGE_PROMPT_EVENT } from "@/components/ProactivePagePrompt";
 
 // Pages where a quiet email-capture card appears after a delay, tagged with
 // the topic that page is about. No message is sent at signup time — see
@@ -14,6 +15,9 @@ const PAGE_CAPTURE_CONFIG: Record<string, { primaryInterest: string; topicLabel:
 };
 
 const CAPTURE_DELAY_MS = 30000;
+// On phones, how long to wait after the WhatsApp prompt closes before this
+// card may appear, so that one does not replace the other straight away.
+const AFTER_PROMPT_DELAY_MS = 30000;
 // One dismissal (of any capture card) quiets this for the rest of the
 // browser tab's session. Separate from ProactivePagePrompt's own dismiss key
 // so closing one doesn't suppress the other.
@@ -45,6 +49,26 @@ export const PageInterestCapture: React.FC = () => {
     return () => clearTimeout(timer);
   }, [pathname, config]);
 
+  // On phones this card and the WhatsApp prompt would cover each other, so the
+  // card waits its turn. Wider screens have room for both (see "sm:block").
+  const [waiting, setWaiting] = useState(false);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onPromptChange = (e: Event) => {
+      clearTimeout(timer);
+      if ((e as CustomEvent<boolean>).detail) {
+        setWaiting(true);
+      } else {
+        timer = setTimeout(() => setWaiting(false), AFTER_PROMPT_DELAY_MS);
+      }
+    };
+    window.addEventListener(PAGE_PROMPT_EVENT, onPromptChange);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener(PAGE_PROMPT_EVENT, onPromptChange);
+    };
+  }, []);
+
   const dismiss = () => {
     setVisible(false);
     sessionStorage.setItem(SESSION_DISMISS_KEY, "1");
@@ -55,7 +79,7 @@ export const PageInterestCapture: React.FC = () => {
   return (
     <div
       aria-live="polite"
-      className="fixed bottom-5 left-5 z-50 w-[calc(100vw-2.5rem)] max-w-[320px] bg-white rounded-2xl shadow-xl border border-border-clinical p-4 animate-fadeIn"
+      className={`${waiting ? "hidden sm:block" : ""} fixed bottom-5 left-5 z-50 w-[calc(100vw-2.5rem)] max-w-[320px] bg-white rounded-2xl shadow-xl border border-border-clinical p-4 animate-fadeIn`}
     >
       <button
         onClick={dismiss}
