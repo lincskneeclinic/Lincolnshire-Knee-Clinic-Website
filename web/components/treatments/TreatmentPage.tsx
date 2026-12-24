@@ -648,7 +648,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                           ],
                           weightBearing: "Full weight-bearing (progress with physio guidance)",
                           mobilityAid: "Single crutch or stick as needed",
-                          drivingStatus: "Discuss with your consultant — typically not before 6 weeks",
+                          drivingStatus: "Usually at about 4 to 6 weeks, once emergency stop control is confirmed",
                         },
                         {
                           phaseNumber: 3,
@@ -662,7 +662,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                           ],
                           weightBearing: "Full weight-bearing",
                           mobilityAid: "None for most patients",
-                          drivingStatus: "With consultant approval only",
+                          drivingStatus: "Permitted once emergency stop control is confirmed",
                         },
                         {
                           phaseNumber: 4,
@@ -750,7 +750,9 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                               "Increase active movement and daily walking distances"
                         ],
                         weightBearing: "Full weight-bearing",
-                        drivingText: "Permitted once emergency stop is safe (approx. 6 weeks)"
+                        drivingText: slug === "total-knee-replacement"
+                              ? "Permitted once emergency stop is safe (about 4 to 6 weeks)"
+                              : "Permitted once emergency stop is safe (approx. 6 weeks)"
                       },
                       {
                         timeframe: "Phase 3 (Weeks 6-12+)",

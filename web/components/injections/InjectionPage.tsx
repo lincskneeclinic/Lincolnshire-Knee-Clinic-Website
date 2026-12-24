@@ -225,7 +225,7 @@ export const InjectionPage = async ({ slug }: InjectionPageProps) => {
                       case "arthrosamid":
                         return {
                           onset: "4-8 weeks",
-                          duration: "12-24 months+",
+                          duration: "3-5 years",
                           primaryEffect: "Synovial cushion hydrogel integration",
                           suitability: "Moderate-to-severe knee osteoarthritis"
                         };
