@@ -27,8 +27,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/book-appointment",
     "/patient-reviews",
     // "/hospital-affiliations" and "/professional-registrations" are intentionally
-    // excluded: both still show a "Draft Content Notice" banner and are noindex'd
-    // (see their page.tsx metadata) pending clinical/legal review.
+    // excluded: both are noindex'd (see their page.tsx metadata) until the clinic
+    // decides to list them.
     "/urgent-advice",
     "/clinical-knowledge-hub",
     "/recovery",

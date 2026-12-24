@@ -73,8 +73,8 @@ export const Footer: React.FC = () => {
     { name: "Patient Newsletter", href: "/newsletter" },
     { name: "Terms of Use", href: "/terms-of-use" },
     // Professional Registrations and Hospital Affiliations are intentionally
-    // not linked here — both still show a draft content notice pending
-    // clinical/legal review (see their page.tsx noindex metadata).
+    // not linked here until the clinic decides to list them (see their
+    // page.tsx noindex metadata).
   ];
 
   return (

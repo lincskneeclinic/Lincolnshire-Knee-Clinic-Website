@@ -13,11 +13,6 @@ export default function MedicalDisclaimer() {
     <div className="max-w-4xl mx-auto px-4 md:px-8 py-10 md:py-16 font-sans">
       <Breadcrumbs items={[{ label: "Medical Disclaimer" }]} />
 
-      {/* Draft Warning Banner */}
-      <div className="bg-status-warning-bg border border-status-warning/20 text-status-warning p-4 rounded-xl my-6 text-sm">
-        <span className="font-bold">Draft Content Notice:</span> This is a draft template document. It requires thorough clinical, administrative, and legal review before public publication.
-      </div>
-
       <PageHeader
         category="Governance"
         title="Medical Disclaimer"
