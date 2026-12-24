@@ -121,7 +121,7 @@ export default function Contact() {
                   href="https://wa.me/447770473437?text=Hello%20I%20would%20like%20to%20enquire%20about%20a%20consultation."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 mt-1 text-[#25D366] font-semibold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#25D366]"
+                  className="inline-flex items-center gap-2 mt-1 text-whatsapp font-semibold hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-whatsapp"
                   aria-label="Message us on WhatsApp — administrative enquiries only"
                 >
                   {/* WhatsApp icon */}

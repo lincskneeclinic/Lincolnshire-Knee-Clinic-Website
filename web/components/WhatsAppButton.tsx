@@ -46,16 +46,18 @@ export const WhatsAppButton: React.FC = () => {
         // Shape and size
         "w-14 h-14 rounded-full",
         // WhatsApp green colour with accessible contrast
-        "bg-[#25D366]",
+        "bg-whatsapp",
         // Flex layout to centre icon
         "flex items-center justify-center",
+        // White ring keeps the button distinct over the navy banners and footer
+        "ring-2 ring-white",
         // Elevation
-        "shadow-[0_4px_18px_rgba(37,211,102,0.35)]",
+        "shadow-[0_4px_18px_rgba(8,47,73,0.35)]",
         // Hover animation — scale only, no colour change needed
         "transition-transform duration-200 ease-out",
         "hover:scale-110",
         // Visible focus ring — WCAG 2.1 AA
-        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]",
+        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-whatsapp",
         // Ensure it does not overlap bottom sticky bars at very small viewports
         "md:bottom-6",
       ].join(" ")}
