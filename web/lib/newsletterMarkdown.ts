@@ -42,7 +42,7 @@ function formatInline(text: string): string {
 const LINE_BREAK = /\r\n|[\r\n\v\f\u2028\u2029]/;
 const MARKER_ONLY = /^(?:\d{1,2}[.)]|[-*•]|###)$/;
 const SHORT_LINE_LENGTH = 60;
-/** A link to the booking page on a line of its own is shown as a button. */
+/** A link to the booking page on a line of its own is shown as a centred button. */
 const BOOKING_LINE = /^\[([^\]]+)\]\(((?:https?:\/\/[^\s)]+)?\/book-appointment)\)$/;
 
 /** A line of running text, as opposed to a heading, list item, image, quote or table row. */
@@ -128,7 +128,7 @@ export function markdownToEmailHtml(markdown: string, { bookingButtons = true } 
   const flushParagraph = () => {
     const booking = bookingButtons && paragraphLines.length === 1 ? paragraphLines[0].match(BOOKING_LINE) : null;
     if (booking) {
-      blocks.push(`<table border="0" cellpadding="0" cellspacing="0" style="margin: 18px 0 22px 0;"><tr><td style="background-color: #0f766e; border-radius: 8px;"><a href="${absolutizeUrl(booking[2])}" style="display: inline-block; padding: 12px 22px; color: #ffffff; font-size: 15px; font-weight: bold; text-decoration: none;">${booking[1]}</a></td></tr></table>`);
+      blocks.push(`<table align="center" border="0" cellpadding="0" cellspacing="0" style="margin: 18px auto 22px auto;"><tr><td style="background-color: #0f766e; border-radius: 8px;"><a href="${absolutizeUrl(booking[2])}" style="display: inline-block; padding: 12px 22px; color: #ffffff; font-size: 15px; font-weight: bold; text-decoration: none;">${booking[1]}</a></td></tr></table>`);
       paragraphLines = [];
     }
     if (paragraphLines.length > 0) {
