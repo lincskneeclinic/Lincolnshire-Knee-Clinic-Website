@@ -694,7 +694,7 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
                     <div>
                       <h4 className="font-sans text-xs md:text-sm font-bold text-deep-navy mb-1">{treatment}</h4>
                       <p className="text-[11px] text-text-secondary leading-normal mb-3 font-medium">
-                        Standard clinical care option for {condition.name.toLowerCase()}.
+                        A possible treatment option for {condition.name.toLowerCase()}.
                       </p>
                     </div>
                     <Link href={getTreatmentLink(treatment)} className="text-xs font-bold text-clinical-teal hover:underline">

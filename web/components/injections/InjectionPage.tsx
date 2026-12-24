@@ -406,7 +406,9 @@ export const InjectionPage = async ({ slug }: InjectionPageProps) => {
               After the injection
             </h2>
             <p className="text-sm md:text-base text-text-secondary leading-relaxed mb-4 font-medium">
-              Aftercare is focused on protecting the joint and monitoring for rare complications. Guidelines are outlined in the interactive tabs above. Remember to rest the joint for the first 48 hours and avoid unaccustomed heavy loads.
+              Aftercare is focused on protecting the joint and monitoring for rare complications. Guidelines are outlined in the interactive tabs above. {slug === "arthrosamid"
+                ? "Avoid strenuous activity, such as tennis, jogging or long walks, for the first few weeks."
+                : "Remember to rest the joint for the first 48 hours and avoid unaccustomed heavy loads."}
             </p>
           </section>
 

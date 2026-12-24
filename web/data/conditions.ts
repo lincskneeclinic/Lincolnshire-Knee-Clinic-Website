@@ -174,7 +174,7 @@ export const conditionsData: Record<string, ConditionData> = {
       },
       {
         question: "How long is recovery after meniscus surgery?",
-        answer: "For a partial meniscectomy (trimming), recovery is relatively fast, often 2-4 weeks. For a meniscal repair (stitching), recovery is longer—typically 6-12 weeks—and may require temporary crutches and a protective brace."
+        answer: "For a partial meniscectomy (trimming), recovery is relatively fast, often 2-4 weeks. For a meniscal repair (stitching), recovery is longer, typically 3 to 6 months before returning to sport, and you may need crutches and a protective brace at first."
       },
       {
         question: "Can I exercise with a torn meniscus?",

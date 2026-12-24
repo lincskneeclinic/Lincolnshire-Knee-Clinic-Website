@@ -746,7 +746,9 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                               "Perform gentle range of motion exercises (0-90° flexion)",
                               "Regular elevation and icing to manage inflammatory response"
                             ],
-                            weightBearing: "Weight-bearing as tolerated with aids",
+                            weightBearing: slug === "revision-knee-replacement"
+                              ? "Full weight-bearing with aids, unless your surgeon advises otherwise"
+                              : "Weight-bearing as tolerated with aids",
                             drivingText: "Not permitted"
                           },
                           {
@@ -758,10 +760,10 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                               "Introduce closed-chain exercises (squats, calf raises)",
                               "Increase active movement and daily walking distances"
                         ],
-                        weightBearing: "Full weight-bearing",
+                        weightBearing: slug === "revision-knee-replacement" ? "Full weight-bearing, unless your surgeon advises otherwise" : "Full weight-bearing",
                         drivingText: slug === "total-knee-replacement"
                               ? "Permitted once emergency stop is safe (about 4 to 6 weeks)"
-                              : slug === "partial-knee-replacement"
+                              : slug === "partial-knee-replacement" || slug === "acl-reconstruction"
                               ? "Permitted once emergency stop is safe (about 3 to 4 weeks)"
                               : "Permitted once emergency stop is safe (approx. 6 weeks)"
                       },

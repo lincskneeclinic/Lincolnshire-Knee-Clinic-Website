@@ -352,10 +352,14 @@ export const injectionsData: InjectionData[] = [
       "Selected cases where temporary viscosupplementation has provided short-lived relief."
     ],
     whoNotSuitable: [
-      "Active joint infection, skin infection, or inflammation at the injection site.",
+      "Active skin disease or infection at or near the injection site, or a joint that is infected or severely inflamed.",
       "Patients who have undergone a knee arthroplasty (joint replacement) or have metalwork in the knee.",
-      "Recent knee surgery or arthroscopy within the past few months.",
-      "Severe knee joint deformity or gross instability requiring surgical correction."
+      "Knee arthroscopy within the last 6 months, or other recent knee surgery.",
+      "Uncontrolled haemophilia, or anticoagulant (blood-thinning) treatment that is not well controlled.",
+      "A previous injection or implant of a different non-absorbable material in the same knee.",
+      "A recent absorbable injection, such as hyaluronic acid, that has not yet been absorbed.",
+      "Severe knee joint deformity or gross instability requiring surgical correction.",
+      "Safety has not been established during pregnancy or breastfeeding, under the age of 18, or with a BMI of 35 or more. This is discussed at your consultation."
     ],
     benefits: [
       "Designed to integrate with the joint lining for long-term cushioning.",
@@ -373,13 +377,14 @@ export const injectionsData: InjectionData[] = [
     procedureSteps: [
       "Comprehensive clinical assessment and review of diagnostic imaging to confirm suitability.",
       "Informed consent discussion detailing the nature of the hydrogel, risks, and alternatives.",
+      "Preventive antibiotics by mouth, 1 to 2 hours before the injection. Tell us about any allergies, especially to penicillin.",
       "Rigorous sterile preparation of the knee joint area to minimise infection risk.",
       "Intra-articular injection of the hydrogel by the specialist under aseptic conditions.",
       "Application of a sterile dressing to the injection site.",
       "Review of post-injection monitoring and activity guidelines before discharge."
     ],
     aftercareSteps: [
-      "Rest the joint and avoid strenuous exercise or high-impact activities for the first 48 hours.",
+      "Avoid strenuous activity, such as tennis, jogging or long walks, for the first few weeks.",
       "Gradually return to normal daily movements as guided by comfort.",
       "Monitor the knee closely for any signs of infection (such as worsening pain, swelling, fever, or redness).",
       "Seek immediate medical attention if you suspect any post-injection complications."
@@ -399,11 +404,11 @@ export const injectionsData: InjectionData[] = [
       },
       {
         question: "Can I exercise after receiving Arthrosamid®?",
-        answer: "You should rest the knee and avoid strenuous exercise, running, gym training, or high-impact activities for at least 48 hours. Light daily walking is permitted if comfortable, with a gradual return to active physical therapy."
+        answer: "Avoid strenuous activity, such as tennis, jogging or long walks, for the first few weeks after the injection. Short, comfortable walks are fine, and rehabilitation exercises can begin when you are able."
       },
       {
         question: "How many injections of Arthrosamid® will I need?",
-        answer: "Arthrosamid® is administered as a single intra-articular injection. Because the hydrogel is non-biodegradable, a single treatment is intended to provide sustained cushioning, and routine repeat injections are not indicated."
+        answer: "Arthrosamid® is administered as a single intra-articular injection. Because the hydrogel is non-biodegradable, a single treatment is intended to provide sustained cushioning, and routine repeat injections are not indicated. Repeat injections have not been evaluated in clinical studies."
       },
       {
         question: "Is the injection painful?",
@@ -432,6 +437,7 @@ export const injectionsData: InjectionData[] = [
       { name: "Total Knee Replacement", href: "/treatments/total-knee-replacement" }
     ],
     references: [
+      "Arthrosamid® instructions for use, Contura, October 2025.",
       "Clinical registry and trial data on polyacrylamide hydrogel (Arthrosamid) in knee osteoarthritis.",
       "European consensus statements and safety monitoring publications.",
       "Long-term follow-up clinical literature on viscosupplementation vs. permanent hydrogel integration."

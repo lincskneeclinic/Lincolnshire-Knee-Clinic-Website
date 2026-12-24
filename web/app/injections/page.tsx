@@ -64,7 +64,7 @@ export default async function InjectionsHub() {
     },
     {
       question: "Can I exercise after having a joint injection?",
-      answer: "You should rest the joint and avoid strenuous exercise or high-impact training (like running or heavy weight lifting) for at least 48 hours to prevent local irritation and allow the injectate to settle."
+      answer: "You should rest the joint and avoid strenuous exercise or high-impact training (like running or heavy weight lifting) for at least 48 hours to prevent local irritation and allow the injectate to settle. After Arthrosamid®, avoid strenuous activity for the first few weeks."
     },
     {
       question: "Are knee injections painful?",

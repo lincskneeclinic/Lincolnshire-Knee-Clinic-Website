@@ -200,7 +200,11 @@ export const treatmentsData: Record<string, TreatmentData> = {
     faqs: [
       {
         question: "What painkillers are best for knee arthritis?",
-        answer: "This depends on your medical history. Paracetamol and topical or oral anti-inflammatories (NSAIDs) are commonly used, but must be clinically approved."
+        answer: "This depends on your medical history. For knee arthritis, NICE recommends trying an anti-inflammatory gel or cream (topical NSAID) first. If that does not help or is not suitable, an anti-inflammatory tablet may be considered at the lowest effective dose for the shortest time, with medicine to protect the stomach. NICE does not recommend paracetamol or weak opioids routinely, and advises against strong opioids. Ask your GP or pharmacist what is safe for you."
+      },
+      {
+        question: "Do you use hyaluronic acid injections for knee arthritis?",
+        answer: "Only occasionally. NICE advises against hyaluronic acid injections for osteoarthritis, so they are not a routine option here. If one is being considered, the evidence and the alternatives are discussed with you first."
       },
       {
         question: "Is ice or heat better for knee pain?",
@@ -211,6 +215,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     relatedSymptoms: ["knee-pain", "stiff-knee", "swollen-knee"],
     relatedTreatments: ["physiotherapy", "activity-modification"],
     references: [
+      { text: "NICE guideline NG226 — Osteoarthritis in over 16s: diagnosis and management", url: "https://www.nice.org.uk/guidance/ng226" },
       { text: "NICE guideline NG193 — Chronic pain (primary and secondary) in over 16s", url: "https://www.nice.org.uk/guidance/ng193" }
     ],
     metadataTitle: "Pain Management for Knee Conditions | Lincolnshire Knee Clinic",
@@ -223,16 +228,16 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "non-surgical",
     shortDescription: "Using custom or standard braces to stabilise, offload, or protect the knee joint.",
     introduction: "Knee bracing provides external support to improve joint alignment and stability. This page explains offloader, functional, and sleeve bracing options.",
-    whatIs: "Knee bracing involves using external orthotic devices to manage joint loading or translation. Braces include unloading braces (which shift weight away from a worn compartment in arthritis), functional stabilising braces (for ligament-deficient knees), or neoprene sleeves (for compression and proprioception). Braces are supplementary tools and do not replace muscle strengthening.",
+    whatIs: "Knee bracing involves using external orthotic devices to manage joint loading or translation. Braces include unloading braces (which shift weight away from a worn compartment in arthritis), functional stabilising braces (for ligament-deficient knees), or neoprene sleeves (for compression and proprioception). Braces are supplementary tools and do not replace muscle strengthening. NICE does not recommend braces routinely for osteoarthritis, so for arthritis a brace is considered only for selected patients after assessment.",
     whatItInvolves: [
       "Clinical assessment of knee stability, alignment, and compartment wear",
-      "Fitting a custom-molded or high-quality off-the-shelf knee brace",
+      "Fitting a custom-moulded or high-quality off-the-shelf knee brace",
       "Education on correct brace positioning, strap tension, and skin care",
       "Wearing the brace during specific high-load activities (walking, sports)",
       "Monitoring joint comfort and skin condition regularly"
     ],
     suitability: [
-      "Patients with single-compartment knee osteoarthritis (medial or lateral)",
+      "Selected patients with single-compartment knee osteoarthritis (medial or lateral), after assessment",
       "Individuals with chronic ligament laxity (e.g., ACL-deficient knee)",
       "Postoperative protection following ligament reconstruction or meniscus repair",
       "Patients experiencing patellar subluxation or tracking apprehension"
@@ -306,7 +311,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     alternatives: [
       "Structured physical therapy and quadriceps strengthening",
-      "Therapeutic joint injections (steroid or lubrication)",
+      "Therapeutic joint injections, such as steroid",
       "Joint replacement procedures if widespread arthritis is the cause of pain"
     ],
     risks: [
@@ -448,7 +453,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     recovery: [
       "Crutches are typically used for 1 to 2 weeks; weight-bearing is allowed as pain tolerates",
-      "Return to desk work in 2-3 weeks; light driving in 3-4 weeks once muscle control is restored",
+      "Return to desk work in 2-3 weeks; driving at about 3 to 4 weeks once you can safely perform an emergency stop",
       "Full return to pivoting sports requires 9 to 12 months of progressive rehabilitation"
     ],
     rehabilitation: [
@@ -481,12 +486,11 @@ export const treatmentsData: Record<string, TreatmentData> = {
     name: "Cartilage Procedures",
     category: "surgical",
     shortDescription: "Surgical options to repair, stimulate, or restore focal areas of damaged joint cartilage.",
-    introduction: "Cartilage restoration procedures target symptomatic focal cartilage defects. This page explains microfracture, cartilage transplant, and other preservation options.",
-    whatIs: "Cartilage procedures are joint preservation surgeries designed to address localised cartilage defects (potholes) in the knee. Techniques include microfracture (drilling small holes in the bone to stimulate healing), Autologous Chondrocyte Implantation (ACI - growing cartilage cells in a lab and implanting them), or osteochondral grafting (transferring cartilage/bone plugs). These procedures are not suitable for generalised arthritis.",
+    introduction: "Cartilage restoration procedures target symptomatic focal cartilage defects. This page explains microfracture, osteochondral grafting, and other preservation options.",
+    whatIs: "Cartilage procedures are joint preservation surgeries designed to address localised cartilage defects (potholes) in the knee. Techniques include microfracture (making small holes in the bone to stimulate healing) and osteochondral grafting (transferring cartilage/bone plugs). Cartilage cell transplant (autologous chondrocyte implantation, or ACI) is not offered at this clinic. NICE recommends it for certain patients, at specialist centres. These procedures are not suitable for generalised arthritis.",
     whatItInvolves: [
       "Preoperative assessment, anaesthetic, and knee arthroscopy",
       "For Microfracture: using a small awl to make tiny holes in the exposed bone surface, releasing bone marrow stem cells",
-      "For Cartilage Transplant (ACI): harvesting cells in a first procedure, growing them, and implanting them under a patch in a second surgery",
       "For Osteochondral Grafting: harvesting a plug of healthy cartilage/bone and inserting it into the defect site",
       "Closing wounds and applying a protective dressing"
     ],
@@ -502,7 +506,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     alternatives: [
       "Physiotherapy and joint loading modifications",
-      "Viscosupplementation or biological joint injections",
+      "Joint injections, where suitable",
       "Unloading knee braces to shift pressure away from the defect"
     ],
     risks: [
@@ -537,7 +541,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       { text: "NICE guidance TA477 — Autologous chondrocyte implantation for treating symptomatic articular cartilage defects of the knee", url: "https://www.nice.org.uk/guidance/ta477" }
     ],
     metadataTitle: "Cartilage Procedures & Restoration | Lincolnshire Knee Clinic",
-    metadataDescription: "Learn about knee cartilage procedures, including microfracture, cartilage cell implantation (ACI), suitability, and recovery restrictions.",
+    metadataDescription: "Learn about knee cartilage procedures, including microfracture, osteochondral grafting, suitability, and recovery restrictions.",
     reviewStatus: "Draft - Awaiting clinical review"
   },
   "patellar-stabilisation": {
@@ -637,7 +641,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     alternatives: [
       "Physiotherapy, weight management, and activity modification",
       "Knee bracing (compartment offloader braces)",
-      "Clinical joint injections (steroid, hyaluronic acid, hydrogel)",
+      "Clinical joint injections (such as steroid or hydrogel)",
       "Total knee replacement (if wear is more widespread than expected)"
     ],
     risks: [
@@ -713,7 +717,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     alternatives: [
       "Conservative management: physiotherapy, weight management, and unloading knee braces",
-      "Clinical joint injections (steroid, hyaluronic acid, or biological agents) for pain management",
+      "Clinical joint injections (such as steroid) for pain management",
       "Partial knee replacement (unicompartmental), if the patient is older or less active",
       "Total knee replacement (for more advanced, multi-compartment disease)"
     ],
@@ -729,7 +733,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     recovery: [
       "Weight-bearing is typically restricted for 6 weeks after opening-wedge osteotomy while the bone gap heals — crutches are required",
-      "Radiographic bone healing is confirmed by X-ray at 6–8 weeks before weight-bearing is progressed",
+      "Full weight-bearing usually starts at about 6 weeks, once an X-ray shows the bone is healing",
       "Driving is typically possible at 6–8 weeks once crutch-free and safe muscle control is confirmed",
       "Return to desk work is often possible at 6–8 weeks if crutch-independent",
       "Return to manual work or sport takes 4–6 months; full recovery and confidence in the knee continues to improve for 12 months",
@@ -738,7 +742,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     rehabilitation: [
       "Immediately post-operatively: quad activation, ankle pumps, and protected range of motion exercises in the brace",
       "Weeks 1–6: restricted weight-bearing on crutches; daily physiotherapy for swelling control, range of motion, and isometric strengthening",
-      "Weeks 6–12: progressive weight-bearing once healing confirmed; focus on gait retraining and quadriceps strengthening",
+      "Weeks 6–12: full weight-bearing once healing is confirmed on X-ray; focus on gait retraining and quadriceps strengthening",
       "Months 3–6: functional strengthening, proprioception training, and progressive return to low-impact activity",
       "Months 6–12: gradual return to sport-specific loading and higher-impact activities as directed by the surgeon"
     ],
@@ -749,7 +753,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       },
       {
         question: "Can an osteotomy delay or avoid knee replacement?",
-        answer: "Yes. In appropriately selected younger, active patients, a well-performed osteotomy can delay the need for knee replacement by 10 to 15 years or more. It preserves the native knee joint and all its ligaments, which is particularly important for patients who wish to stay physically active."
+        answer: "Yes. In appropriately selected younger, active patients, an osteotomy can delay the need for knee replacement, often by 10 to 15 years. Published studies suggest that about 65 to 75% of patients have not needed a knee replacement 10 years after surgery. Results vary with age and the amount of arthritis. The operation preserves the native knee joint and all its ligaments, which is particularly important for patients who wish to stay physically active."
       },
       {
         question: "What is a slope-changing osteotomy and when is it used?",
@@ -761,15 +765,15 @@ export const treatmentsData: Record<string, TreatmentData> = {
       },
       {
         question: "How long does the osteotomy take to heal?",
-        answer: "The bone cut typically shows X-ray evidence of bridging callus (early healing) by 6–8 weeks. Complete bone consolidation takes approximately 3–4 months, after which full weight-bearing and progressive activity are allowed."
+        answer: "Most patients can put full weight through the leg at about 6 weeks, once an X-ray shows early healing. The bone continues to strengthen for approximately 3–4 months, and activity is built up gradually over that time."
       }
     ],
     relatedConditions: ["knee-arthritis", "knee-instability", "cartilage-injury", "acl-injury"],
     relatedSymptoms: ["knee-pain", "stiff-knee", "swollen-knee", "knee-giving-way"],
     relatedTreatments: ["physiotherapy", "knee-bracing", "acl-reconstruction", "partial-knee-replacement", "total-knee-replacement", "preparing-for-surgery", "enhanced-recovery", "physiotherapy-after-surgery", "returning-to-driving", "returning-to-work", "returning-to-sport", "recovery-faqs"],
     references: [
-      { text: "British Orthopaedic Association — High Tibial Osteotomy", url: "https://www.boa.ac.uk/" },
-      { text: "NICE — Osteotomy for knee osteoarthritis", url: "https://www.nice.org.uk/" },
+      { text: "High survivorship rate and good clinical outcomes after high tibial osteotomy in patients with radiological advanced medial knee osteoarthritis: a systematic review. Arch Orthop Trauma Surg. 2024", url: "https://link.springer.com/article/10.1007/s00402-024-05254-0" },
+      { text: "Older age and female gender are independent predictors of early conversion to total knee arthroplasty after high tibial osteotomy (PubMed)", url: "https://pubmed.ncbi.nlm.nih.gov/30473375/" },
       { text: "Lobenhoffer P, Agneskirchner JD. Improvements in surgical technique of valgus high tibial osteotomy. Knee Surg Sports Traumatol Arthrosc. 2003;11(3):132–8.", url: "https://pubmed.ncbi.nlm.nih.gov/12774149/" }
     ],
     metadataTitle: "Realignment Procedures (Osteotomy) | Lincolnshire Knee Clinic",
@@ -879,7 +883,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Persistent stiffness, pain, or leg length discrepancies"
     ],
     recovery: [
-      "Mobilisation begins quickly, but weight-bearing restrictions may apply depending on bone quality",
+      "Most patients can put full weight through the leg immediately, unless there are problems with bone stock or other complications",
       "Hospital stay is typically 3 to 5 days",
       "Rehabilitation is longer and more gradual than primary replacement, typically 6-12 months"
     ],
@@ -1103,7 +1107,8 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     recovery: [
       "Typical timeline for arthroscopy: 1 to 2 weeks",
-      "Typical timeline for major surgery (replacement/ACL): 4 to 6 weeks",
+      "Typical timeline after ACL reconstruction or partial knee replacement: about 3 to 4 weeks",
+      "Typical timeline after total knee replacement: about 4 to 6 weeks",
       "If driving an automatic and the left leg was operated on, return may be sooner"
     ],
     rehabilitation: [
