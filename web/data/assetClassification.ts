@@ -683,7 +683,7 @@ export const assetClassificationRegister: AssetClassificationRecord[] = [
     id: "clinic-parkhill-map",
     page: "clinics",
     section: "parkhill-hospital",
-    assetName: "Parkhill Hospital Google Map Embed",
+    assetName: "Park Hill Hospital Google Map Embed",
     category: "G",
     proposedSource: "Google Maps embed — standard terms",
     licence: "Google Maps Platform Terms of Service",

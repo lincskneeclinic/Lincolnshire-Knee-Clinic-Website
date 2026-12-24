@@ -55,7 +55,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "10 min read",
     datePublished: "2026-08-01",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/knee-exercises-main-photo.png",
     takeaways: [
       'Movement acts as natural joint lubrication by circulating synovial fluid.',
@@ -67,7 +67,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     sections: [
       {
         heading: 'Why Exercise Helps Knee Arthritis: The Clinical Evidence',
-        content: 'When living with knee osteoarthritis (OA), the instinctive response to pain is joint rest. However, extensive clinical research—including meta-analyses published in the Cochrane Database of Systematic Reviews—demonstrates that structured, low-impact exercise is one of the most effective non-surgical treatments for relieving OA discomfort and preserving function. \n\nJoint movement triggers a process known as joint lubrication. Your knee is lined by the synovial membrane, which secretes synovial fluid—a thick, slippery fluid that nourishes articular cartilage and minimizes friction. Because cartilage lacks a direct blood supply, it relies on this fluid circulation to deliver essential nutrients and remove metabolic waste. When you stay inactive, this circulation decreases, leading to joint stiffness and cartilage degeneration. Regular movement acts like a pump, lubricating cartilage surfaces and allowing bones to glide smoothly without grinding.',
+        content: 'When living with knee osteoarthritis (OA), the instinctive response to pain is joint rest. However, extensive clinical research—including meta-analyses published in the Cochrane Database of Systematic Reviews—demonstrates that structured, low-impact exercise is one of the most effective non-surgical treatments for relieving OA discomfort and preserving function. \n\nJoint movement triggers a process known as joint lubrication. Your knee is lined by the synovial membrane, which secretes synovial fluid—a thick, slippery fluid that nourishes articular cartilage and minimises friction. Because cartilage lacks a direct blood supply, it relies on this fluid circulation to deliver essential nutrients and remove metabolic waste. When you stay inactive, this circulation decreases, leading to joint stiffness and cartilage degeneration. Regular movement acts like a pump, lubricating cartilage surfaces and allowing bones to glide smoothly without grinding.',
       },
       {
         content: 'Exercise is a core, first-line treatment for knee arthritis (NICE NG226), with benefits for pain and function.',
@@ -79,7 +79,7 @@ export const blogArticles: Record<string, ArticleContent> = {
       },
       {
         heading: 'Guidelines for Safe Rehabilitation',
-        content: 'Before starting any rehabilitation program, keep these rules in mind to ensure safety:\n\n1. Warm Up First: Spend 5 minutes marching in place or doing gentle leg swings to increase blood flow to the muscles and warm up the synovial fluid.\n2. The "Two-Hour Pain Rule": It is normal to feel some muscular ache or mild joint discomfort during exercise. However, if joint pain is sharp, worsens significantly, or lasts for more than two hours after completing your routine, you have over-exerted the joint. Reduce the intensity or range of motion next time.\n3. Breathe through Exercises: Avoid holding your breath during muscle contraction. Breathe out during the exertion phase and breathe in as you return to the starting position.\n4. Maintain Control: Perform all repetitions slowly. Do not use momentum to lift your legs; focus on steady, controlled muscle activation.',
+        content: 'Before starting any rehabilitation programme, keep these rules in mind to ensure safety:\n\n1. Warm Up First: Spend 5 minutes marching in place or doing gentle leg swings to increase blood flow to the muscles and warm up the synovial fluid.\n2. The "Two-Hour Pain Rule": It is normal to feel some muscular ache or mild joint discomfort during exercise. However, if joint pain is sharp, worsens significantly, or lasts for more than two hours after completing your routine, you have over-exerted the joint. Reduce the intensity or range of motion next time.\n3. Breathe through Exercises: Avoid holding your breath during muscle contraction. Breathe out during the exertion phase and breathe in as you return to the starting position.\n4. Maintain Control: Perform all repetitions slowly. Do not use momentum to lift your legs; focus on steady, controlled muscle activation.',
       },
       {
         heading: '1. Isometric Quadriceps Sets (Quad Clenches)',
@@ -88,7 +88,7 @@ export const blogArticles: Record<string, ArticleContent> = {
               },
       {
         heading: '2. Straight Leg Raises (SLR)',
-        content: 'Straight leg raises build active quadriceps and hip flexor strength without putting compression forces on the patellofemoral joint.\n\n- Target Muscles: Rectus femoris (quadriceps) and iliopsoas (hip flexor).\n- Starting Position: Lie flat on your back on a comfortable exercise mat. Bend the non-exercise knee to a 90-degree angle, placing the foot flat on the floor to stabilize your pelvis and lower back. Keep the exercise leg straight.\n- Execution Steps:\n  1. Engage your core and tighten the quadriceps of your straight leg.\n  2. Flex your foot toward your shin.\n  3. Slowly lift the straight leg about 8 to 10 inches off the floor, keeping it in line with the bent knee.\n  4. Hold the elevated leg steady for 3 to 5 seconds.\n  5. Lower the leg back to the floor slowly and with complete control.\n- Prescription: Perform 2 to 3 sets of 10 to 12 repetitions per leg, twice daily.\n- Common Mistakes: Raising the leg too high (which strains the hip and back); arching the lower back; bending the active knee.',
+        content: 'Straight leg raises build active quadriceps and hip flexor strength without putting compression forces on the patellofemoral joint.\n\n- Target Muscles: Rectus femoris (quadriceps) and iliopsoas (hip flexor).\n- Starting Position: Lie flat on your back on a comfortable exercise mat. Bend the non-exercise knee to a 90-degree angle, placing the foot flat on the floor to stabilise your pelvis and lower back. Keep the exercise leg straight.\n- Execution Steps:\n  1. Engage your core and tighten the quadriceps of your straight leg.\n  2. Flex your foot toward your shin.\n  3. Slowly lift the straight leg about 8 to 10 inches off the floor, keeping it in line with the bent knee.\n  4. Hold the elevated leg steady for 3 to 5 seconds.\n  5. Lower the leg back to the floor slowly and with complete control.\n- Prescription: Perform 2 to 3 sets of 10 to 12 repetitions per leg, twice daily.\n- Common Mistakes: Raising the leg too high (which strains the hip and back); arching the lower back; bending the active knee.',
         inlineImage: "/images/blog/knee-straight-leg-raise.png",
               },
       {
@@ -162,10 +162,10 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "8 min read",
     datePublished: "2026-08-01",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/knee-preservation-brace.png",
     takeaways: [
-      'Non-surgical treatments are the vital first line of defense for preserving native knee joint structures.',
+      'Non-surgical treatments are the vital first line of defence for preserving native knee joint structures.',
       'Weight loss reduces joint forces exponentially: every single pound lost relieves four pounds of joint load.',
       'Targeted physiotherapy and strength building form a dynamic protective sleeve around the knee.',
       'Supportive bracing (unloader braces) physically redirects ground impact away from worn compartments.',
@@ -174,7 +174,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     sections: [
       {
         heading: 'Understanding Your Knee Health: Simple Non-Surgical Treatments for Knee Pain',
-        content: "For many patients experiencing knee pain or early osteoarthritis, the prospect of joint surgery can feel daunting. However, modern orthopedic guidelines strongly emphasize a conservative-first approach. Knee joint preservation is a clinical philosophy focused on protecting your native anatomy, delaying arthritis progression, and restoring mobility without resorting to joint replacement surgery. By implementing a structured combination of non-surgical therapies, patients can often achieve lasting pain relief, maintain an active lifestyle, and protect their joint surfaces from further wear.",
+        content: "For many patients experiencing knee pain or early osteoarthritis, the prospect of joint surgery can feel daunting. However, modern orthopaedic guidelines strongly emphasise a conservative-first approach. Knee joint preservation is a clinical philosophy focused on protecting your native anatomy, delaying arthritis progression, and restoring mobility without resorting to joint replacement surgery. By implementing a structured combination of non-surgical therapies, patients can often achieve lasting pain relief, maintain an active lifestyle, and protect their joint surfaces from further wear.",
       },
       {
         content: 'Keeping your leg muscles strong and maintaining gentle daily movement is the most effective natural way to protect your knee.',
@@ -186,7 +186,7 @@ export const blogArticles: Record<string, ArticleContent> = {
       },
       {
         heading: 'Targeted Strengthening and Physical Therapy',
-        content: "A key aspect of knee preservation is building the muscles that support the joint. The quadriceps (thigh front), hamstrings (thigh back), and gluteal muscles (hips) serve as your body's active shock absorbers. When these muscles are strong and coordinate properly, they absorb ground impact forces before they reach the sensitive bone-on-bone interfaces of your joint.\n\nPhysical therapy programs for knee pain focus on low-impact strengthening and joint alignment. Exercises like straight leg raises, hamstring curls, and gluteal activation help stabilize the kneecap (patella) and tibial compartments. In addition to local strengthening, stretching the calves, hamstrings, and hip flexors helps maintain full joint range of motion, preventing the stiffness and compensatory gait changes that can overload the opposite leg.",
+        content: "A key aspect of knee preservation is building the muscles that support the joint. The quadriceps (thigh front), hamstrings (thigh back), and gluteal muscles (hips) serve as your body's active shock absorbers. When these muscles are strong and coordinate properly, they absorb ground impact forces before they reach the sensitive bone-on-bone interfaces of your joint.\n\nPhysical therapy programmes for knee pain focus on low-impact strengthening and joint alignment. Exercises like straight leg raises, hamstring curls, and gluteal activation help stabilise the kneecap (patella) and tibial compartments. In addition to local strengthening, stretching the calves, hamstrings, and hip flexors helps maintain full joint range of motion, preventing the stiffness and compensatory gait changes that can overload the opposite leg.",
       },
       {
         heading: 'Supportive Knee Bracing: Unloading the Pain',
@@ -195,7 +195,7 @@ export const blogArticles: Record<string, ArticleContent> = {
               },
       {
         heading: 'Soothing Intra-Articular Injections',
-        content: "When oral pain relief and physical therapy are not enough to manage knee flares, intra-articular injections offer a highly targeted treatment option. These injections are performed directly into the joint space, often under ultrasound guidance to ensure exact placement:\n\n- Corticosteroid Injections: These are powerful anti-inflammatory agents that provide rapid, significant pain relief during severe flare-ups. While highly effective for short-term relief, their use is typically limited to 3-4 times a year to prevent cartilage thinning.\n- Hyaluronic Acid (Viscosupplementation): Hyaluronic acid is a natural component of synovial fluid. Injections of this gel-like lubricant help restore the joint's shock-absorbing properties, coat worn surfaces, and ease grinding aches over a 6-month period.\n- Platelet-Rich Plasma (PRP) Therapy: PRP utilizes concentrated growth factors harvested from the patient's own blood. These growth factors help reduce chronic inflammation, modulate joint chemistry, and promote a healing environment.\n- Hydrogel Injections (Arthrosamid): A modern, non-biodegradable hydrogel injection that integrates with the synovial membrane, providing a cushioning effect within the joint.",
+        content: "When oral pain relief and physical therapy are not enough to manage knee flares, intra-articular injections offer a highly targeted treatment option. These injections are performed directly into the joint space, often under ultrasound guidance to ensure exact placement:\n\n- Corticosteroid Injections: These are powerful anti-inflammatory agents that provide rapid, significant pain relief during severe flare-ups. While highly effective for short-term relief, their use is typically limited to 3-4 times a year to prevent cartilage thinning.\n- Hyaluronic Acid (Viscosupplementation): Hyaluronic acid is a natural component of synovial fluid. Injections of this gel-like lubricant help restore the joint's shock-absorbing properties, coat worn surfaces, and ease grinding aches over a 6-month period.\n- Platelet-Rich Plasma (PRP) Therapy: PRP utilises concentrated growth factors harvested from the patient's own blood. These growth factors help reduce chronic inflammation, modulate joint chemistry, and promote a healing environment.\n- Hydrogel Injections (Arthrosamid): A modern, non-biodegradable hydrogel injection that integrates with the synovial membrane, providing a cushioning effect within the joint.",
       },
       {
         content: 'If your knee suddenly locks in a bent position, buckles while walking, or causes severe night pain, contact our clinic for a helpful specialist review.',
@@ -233,10 +233,10 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "10 min read",
     datePublished: "2026-08-01",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/knee-consultation-cartilage.png",
     takeaways: [
-      'Articular cartilage is a highly specialized, friction-free tissue that cushions joint bones.',
+      'Articular cartilage is a highly specialised, friction-free tissue that cushions joint bones.',
       'Early cartilage wear occurs silently because the tissue lacks blood vessels and nerves.',
       'Osteoarthritis is a dynamic process involving cartilage loss, bone spur development, and inflammation.',
       'Weight-bearing X-rays and detailed MRIs are used to accurately diagnose and grade joint wear.',
@@ -245,7 +245,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     sections: [
       {
         heading: 'Understanding Your Knee Health: The Biology of Articular Cartilage',
-        content: "Within your knee joint, the ends of the femur (thighbone) and tibia (shinbone) are capped by a highly specialized structure called articular (hyaline) cartilage. Only a few millimeters thick, this tissue is incredibly resilient, elastic, and smooth—possessing a coefficient of friction that is slipperier than ice sliding on ice. Articular cartilage is composed of specialized cells called chondrocytes embedded within a dense matrix of collagen fibers (predominantly Type II) and water-binding proteins (proteoglycans, such as aggrecan). Its primary function is to distribute weight-bearing loads evenly across the joint and prevent bone-on-bone contact during movement.\n\nHyaline cartilage is structured in four distinct zones: the superficial zone, middle (transitional) zone, deep zone, and the calcified zone (separated by the tide mark). The superficial zone contains tightly packed collagen fibers oriented parallel to the joint surface, providing resistance to shear stress. The middle zone transition contains random collagen fibers and provides resistance to compression forces, while the deep zone features vertical columns of chondrocytes and thick collagen fibers anchored to the underlying bone. Because of this specialized structure, cartilage can absorb repetitive impacts for decades, but its lack of blood vessels, nerves, and lymphatic drainage means it has a very limited capacity to heal once damaged.",
+        content: "Within your knee joint, the ends of the femur (thighbone) and tibia (shinbone) are capped by a highly specialised structure called articular (hyaline) cartilage. Only a few millimetres thick, this tissue is incredibly resilient, elastic, and smooth—possessing a coefficient of friction that is slipperier than ice sliding on ice. Articular cartilage is composed of specialised cells called chondrocytes embedded within a dense matrix of collagen fibres (predominantly Type II) and water-binding proteins (proteoglycans, such as aggrecan). Its primary function is to distribute weight-bearing loads evenly across the joint and prevent bone-on-bone contact during movement.\n\nHyaline cartilage is structured in four distinct zones: the superficial zone, middle (transitional) zone, deep zone, and the calcified zone (separated by the tide mark). The superficial zone contains tightly packed collagen fibres oriented parallel to the joint surface, providing resistance to shear stress. The middle zone transition contains random collagen fibres and provides resistance to compression forces, while the deep zone features vertical columns of chondrocytes and thick collagen fibres anchored to the underlying bone. Because of this specialised structure, cartilage can absorb repetitive impacts for decades, but its lack of blood vessels, nerves, and lymphatic drainage means it has a very limited capacity to heal once damaged.",
       },
       {
         content: 'Cartilage contains no blood vessels or nerves, meaning early wear and tear does not cause pain. Pain only arises when wear reaches the bone beneath, exposing sensitive nerve endings.',
@@ -262,9 +262,9 @@ export const blogArticles: Record<string, ArticleContent> = {
               },
       {
         heading: 'Diagnosing and Grading Joint Wear: The Clinical Standard',
-        content: "To determine the extent of joint wear, knee specialists utilize specific diagnostic imaging tools. Standing, weight-bearing X-rays are the primary tool used to assess joint health. Because cartilage is transparent on X-rays, doctors look at the gap between the bones (the joint space). A narrowed joint space indicates cartilage thinning, while bone spurs and subchondral bone changes confirm arthritis.\n\nIn clinical practice, osteoarthritis is commonly graded using the Kellgren-Lawrence (KL) scale:\n- Grade 1 (Doubtful): Minimal joint space narrowing, possible tiny bone spurs.\n- Grade 2 (Mild): Definite bone spurs, minimal joint space narrowing.\n- Grade 3 (Moderate): Moderate joint space narrowing, multiple spurs, possible bone deformity.\n- Grade 4 (Severe): Severe joint space narrowing (bone-on-bone contact), large spurs, marked bone deformity.\n\nFor localized cartilage injuries (such as sports injuries), a high-resolution MRI is used to visualize focal defects, check the health of the underlying bone, and evaluate for surrounding pathology like meniscus tears or joint capsule thickening.",
+        content: "To determine the extent of joint wear, knee specialists utilise specific diagnostic imaging tools. Standing, weight-bearing X-rays are the primary tool used to assess joint health. Because cartilage is transparent on X-rays, doctors look at the gap between the bones (the joint space). A narrowed joint space indicates cartilage thinning, while bone spurs and subchondral bone changes confirm arthritis.\n\nIn clinical practice, osteoarthritis is commonly graded using the Kellgren-Lawrence (KL) scale:\n- Grade 1 (Doubtful): Minimal joint space narrowing, possible tiny bone spurs.\n- Grade 2 (Mild): Definite bone spurs, minimal joint space narrowing.\n- Grade 3 (Moderate): Moderate joint space narrowing, multiple spurs, possible bone deformity.\n- Grade 4 (Severe): Severe joint space narrowing (bone-on-bone contact), large spurs, marked bone deformity.\n\nFor localised cartilage injuries (such as sports injuries), a high-resolution MRI is used to visualise focal defects, check the health of the underlying bone, and evaluate for surrounding pathology like meniscus tears or joint capsule thickening.",
         inlineImage: "/images/blog/knee-mri-consultation.png",
-        inlineImageCaption: 'Real photo of an orthopedic surgeon reviewing a high-resolution knee MRI scan on a computer screen.',
+        inlineImageCaption: 'Real photo of an orthopaedic surgeon reviewing a high-resolution knee MRI scan on a computer screen.',
       },
       {
         heading: 'Protecting Your Remaining Cartilage: Preservation Strategies',
@@ -420,13 +420,13 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "8 min read",
     datePublished: "2026-05-20",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/total-vs-partial-knee-replacement.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
       'Strengthening the thigh and hip muscles acts like a natural shock absorber for your knee.',
       'Non-surgical treatments—like bracing, therapy, and soothing injections—can relieve pain effectively.',
-      'Every care plan is personalized to match your daily routine, walking goals, and lifestyle.',
+      'Every care plan is personalised to match your daily routine, walking goals, and lifestyle.',
       'Regular reviews with your knee specialist ensure your knee stays strong and active for life.',
     ],
     sections: [
@@ -456,7 +456,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     faqs: [
       {
         question: 'How will total vs. partial knee replacement explained simply affect my daily walking and routine?',
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',
@@ -485,13 +485,13 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "10 min read",
     datePublished: "2026-07-05",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/revision-knee-replacement-guide.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
       'Strengthening the thigh and hip muscles acts like a natural shock absorber for your knee.',
       'Non-surgical treatments—like bracing, therapy, and soothing injections—can relieve pain effectively.',
-      'Every care plan is personalized to match your daily routine, walking goals, and lifestyle.',
+      'Every care plan is personalised to match your daily routine, walking goals, and lifestyle.',
       'Regular reviews with your knee specialist ensure your knee stays strong and active for life.',
     ],
     sections: [
@@ -521,7 +521,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     faqs: [
       {
         question: "How will revision knee replacement: a patient's guide affect my daily walking and routine?",
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',
@@ -550,13 +550,13 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "10 min read",
     datePublished: "2026-04-18",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/acl-tears-surgery-vs-conservative.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
       'Strengthening the thigh and hip muscles acts like a natural shock absorber for your knee.',
       'Non-surgical treatments—like bracing, therapy, and soothing injections—can relieve pain effectively.',
-      'Every care plan is personalized to match your daily routine, walking goals, and lifestyle.',
+      'Every care plan is personalised to match your daily routine, walking goals, and lifestyle.',
       'Regular reviews with your knee specialist ensure your knee stays strong and active for life.',
     ],
     sections: [
@@ -585,7 +585,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     faqs: [
       {
         question: 'How will acl tears: surgery vs. physiotherapy & bracing affect my daily walking and routine?',
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',
@@ -614,13 +614,13 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "7 min read",
     datePublished: "2026-05-11",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/meniscus-tears-repair-vs-meniscectomy.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
       'Strengthening the thigh and hip muscles acts like a natural shock absorber for your knee.',
       'Non-surgical treatments—like bracing, therapy, and soothing injections—can relieve pain effectively.',
-      'Every care plan is personalized to match your daily routine, walking goals, and lifestyle.',
+      'Every care plan is personalised to match your daily routine, walking goals, and lifestyle.',
       'Regular reviews with your knee specialist ensure your knee stays strong and active for life.',
     ],
     sections: [
@@ -649,7 +649,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     faqs: [
       {
         question: 'How will meniscus knee tears: repairing vs. trimming affect my daily walking and routine?',
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',
@@ -678,11 +678,11 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "12 min read",
     datePublished: "2026-06-03",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/returning-to-sport-safely.png",
     takeaways: [
       'Return-to-sport decisions must be based on objective clinical criteria and strength milestones, not just time elapsed.',
-      'Limb Symmetry Index (LSI) of 90% or higher in quadriceps strength and hop testing is a key benchmark to minimize re-injury.',
+      'Limb Symmetry Index (LSI) of 90% or higher in quadriceps strength and hop testing is a key benchmark to minimise re-injury.',
       'ACL reconstruction requires a minimum of 9 months rehabilitation before returning to pivoting or contact sports.',
       'Meniscal repairs require a cautious pathway (4-6 months) to protect tissue, while meniscectomies allow quicker returns (4-8 weeks).',
       'Psychological readiness and confidence are just as important as physical strength for a safe return to sports.',
@@ -707,21 +707,21 @@ export const blogArticles: Record<string, ArticleContent> = {
       },
       {
         heading: 'Knee Ligament Injuries: MCL, LCL, and PCL',
-        content: "Sprains of the collateral ligaments (MCL and LCL) and the posterior cruciate ligament (PCL) are graded by severity. The rehabilitation pathway depends on the grade and whether surgery was required:\n\n- Medial Collateral Ligament (MCL) Injuries: The vast majority of MCL injuries heal without surgery. Grade I and II sprains are managed in a hinged brace that protects against side-to-side stress while allowing bending. Return to play ranges from 4 to 8 weeks. Severe Grade III tears may require 8 to 12 weeks of structured rehabilitation.\n- Lateral Collateral Ligament (LCL) and Posterior Cruciate Ligament (PCL) Injuries: Because these injuries often occur alongside other ligament damage, they require careful management. Isolated LCL or PCL sprains can sometimes be managed non-surgically in specialized braces. If surgical reconstruction is required, return to sports is typically restricted for 6 to 9 months.",
+        content: "Sprains of the collateral ligaments (MCL and LCL) and the posterior cruciate ligament (PCL) are graded by severity. The rehabilitation pathway depends on the grade and whether surgery was required:\n\n- Medial Collateral Ligament (MCL) Injuries: The vast majority of MCL injuries heal without surgery. Grade I and II sprains are managed in a hinged brace that protects against side-to-side stress while allowing bending. Return to play ranges from 4 to 8 weeks. Severe Grade III tears may require 8 to 12 weeks of structured rehabilitation.\n- Lateral Collateral Ligament (LCL) and Posterior Cruciate Ligament (PCL) Injuries: Because these injuries often occur alongside other ligament damage, they require careful management. Isolated LCL or PCL sprains can sometimes be managed non-surgically in specialised braces. If surgical reconstruction is required, return to sports is typically restricted for 6 to 9 months.",
       },
       {
         heading: 'The Return-to-Play Rehabilitation Pathway',
         content: "To bridge the gap between basic rehabilitation and sports competition, athletes should follow a structured return-to-play pathway:\n\n1. Straight-Line Running: Initiated only once the athlete can perform a single-leg squat with good alignment and has symmetric leg strength.\n2. Agility and Change-of-Direction: Introducing lateral shuffles, figure-eight runs, and cutting drills at slow speeds, gradually increasing intensity.\n3. Non-Contact Sport Practice: Participating in non-contact team training drills to build confidence and sports-specific skills.\n4. Full Contact Practice: Returning to contact situations once cleared by the surgeon and physical therapist.\n5. Competitive Play: Gradual reintroduction to competitive match play, starting with restricted minutes.",
       },
       {
-        content: 'For a detailed, personalized plan, consult our team to map out a safe rehabilitation program and schedule key strength tests.',
+        content: 'For a detailed, personalised plan, consult our team to map out a safe rehabilitation programme and schedule key strength tests.',
         isWarning: true,
       },
     ],
     faqs: [
       {
         question: 'How will returning to sport safely after a knee injury affect my daily walking and routine?',
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',
@@ -750,7 +750,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "13 min read",
     datePublished: "2026-07-24",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/running-knees-banner.png",
     takeaways: [
       'Evidence shows that recreational running does not increase the risk of knee osteoarthritis.',
@@ -775,7 +775,7 @@ export const blogArticles: Record<string, ArticleContent> = {
               },
       {
         heading: "Cartilage Deformation and Volume Recovery Dynamics",
-        content: "In vivo magnetic resonance imaging (MRI) studies have allowed researchers to observe what happens to joint cartilage in real-time after a run. These studies reveal that knee cartilage undergoes transient deformation (a temporary compression of approximately 3% to 5% of its thickness) immediately following a 30-minute run.\n\nCrucially, this deformation is entirely physiological and temporary. In healthy individuals, the cartilage fully recovers its original volume and height within 45 to 60 minutes of rest. Rather than indicating damage, this cyclic deformation and recovery cycle is exactly what stimulates the chondrocytes (cartilage cells) to synthesize new extracellular matrix proteins, effectively conditioning the cartilage to handle future loading. For semiprofessional runners, this recovery window emphasizes the importance of pacing and rest between high-intensity running blocks.",
+        content: "In vivo magnetic resonance imaging (MRI) studies have allowed researchers to observe what happens to joint cartilage in real-time after a run. These studies reveal that knee cartilage undergoes transient deformation (a temporary compression of approximately 3% to 5% of its thickness) immediately following a 30-minute run.\n\nCrucially, this deformation is entirely physiological and temporary. In healthy individuals, the cartilage fully recovers its original volume and height within 45 to 60 minutes of rest. Rather than indicating damage, this cyclic deformation and recovery cycle is exactly what stimulates the chondrocytes (cartilage cells) to synthesise new extracellular matrix proteins, effectively conditioning the cartilage to handle future loading. For semiprofessional runners, this recovery window emphasises the importance of pacing and rest between high-intensity running blocks.",
       },
       {
         heading: "Biomechanical Calculations: The Cumulative Load Theory",
@@ -787,11 +787,11 @@ export const blogArticles: Record<string, ArticleContent> = {
       },
       {
         heading: "Why Do Runners Get Knee Pain?",
-        content: "If running is not bad for your knees, why is knee pain (such as runner's knee or patellofemoral pain syndrome) so common among runners?\n\nThe pain is rarely caused by the running itself, but rather by mechanical or training errors:\n\n- Sudden Training Spikes: Increasing your weekly mileage or intensity too quickly does not give the tendons and cartilage enough time to adapt.\n- Weak Stabilizing Muscles: Weakness in the hip abductors and glutes can cause the thighbone to rotate inwards, leading to abnormal kneecap tracking.\n- Improper Running Gait: Over-striding (landing with your foot too far in front of your body) acts as a brake, sending high impact forces straight up to your knee.",
+        content: "If running is not bad for your knees, why is knee pain (such as runner's knee or patellofemoral pain syndrome) so common among runners?\n\nThe pain is rarely caused by the running itself, but rather by mechanical or training errors:\n\n- Sudden Training Spikes: Increasing your weekly mileage or intensity too quickly does not give the tendons and cartilage enough time to adapt.\n- Weak Stabilising Muscles: Weakness in the hip abductors and glutes can cause the thighbone to rotate inwards, leading to abnormal kneecap tracking.\n- Improper Running Gait: Over-striding (landing with your foot too far in front of your body) acts as a brake, sending high impact forces straight up to your knee.",
       },
       {
         heading: "Practical Training Strategies for Joint Preservation",
-        content: "Semiprofessional runners can mitigate joint stress and optimize performance by implementing specific, evidence-based biomechanical adjustments:\n\n- Increase Running Cadence: Increasing your step rate by 5% to 10% (targeting 170 to 180 steps per minute) decreases stride length without slowing you down. This significantly reduces the peak impact forces at the knee joint and hip.\n- Quadriceps and Gluteal Conditioning: Incorporating heavy, slow-resistance strength training (such as squats, lunges, and single-leg presses) twice a week builds the muscle support needed to absorb joint impact.\n- Gradual Progression Rules: Adhere strictly to progressive loading principles, ensuring that weekly running volume increases by no more than 10% to allow cartilage and tendon remodeling to keep pace with mechanical stress.",
+        content: "Semiprofessional runners can mitigate joint stress and optimise performance by implementing specific, evidence-based biomechanical adjustments:\n\n- Increase Running Cadence: Increasing your step rate by 5% to 10% (targeting 170 to 180 steps per minute) decreases stride length without slowing you down. This significantly reduces the peak impact forces at the knee joint and hip.\n- Quadriceps and Gluteal Conditioning: Incorporating heavy, slow-resistance strength training (such as squats, lunges, and single-leg presses) twice a week builds the muscle support needed to absorb joint impact.\n- Gradual Progression Rules: Adhere strictly to progressive loading principles, ensuring that weekly running volume increases by no more than 10% to allow cartilage and tendon remodelling to keep pace with mechanical stress.",
       },
       {
         content: "If you experience sharp joint pain during runs, persistent swelling, or stiffness that doesn't improve with rest, seek a specialist assessment rather than continuing to run through pain.",
@@ -831,13 +831,13 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "7 min read",
     datePublished: "2026-05-15",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/steroid-vs-hyaluronic-acid.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
       'Strengthening the thigh and hip muscles acts like a natural shock absorber for your knee.',
       'Non-surgical treatments—like bracing, therapy, and soothing injections—can relieve pain effectively.',
-      'Every care plan is personalized to match your daily routine, walking goals, and lifestyle.',
+      'Every care plan is personalised to match your daily routine, walking goals, and lifestyle.',
       'Regular reviews with your knee specialist ensure your knee stays strong and active for life.',
     ],
     sections: [
@@ -866,7 +866,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     faqs: [
       {
         question: 'How will steroid vs. lubrication injections for knee pain affect my daily walking and routine?',
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',
@@ -895,13 +895,13 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "6 min read",
     datePublished: "2026-06-20",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/prp-therapy-guidelines.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
       'Strengthening the thigh and hip muscles acts like a natural shock absorber for your knee.',
       'Non-surgical treatments—like bracing, therapy, and soothing injections—can relieve pain effectively.',
-      'Every care plan is personalized to match your daily routine, walking goals, and lifestyle.',
+      'Every care plan is personalised to match your daily routine, walking goals, and lifestyle.',
       'Regular reviews with your knee specialist ensure your knee stays strong and active for life.',
     ],
     sections: [
@@ -930,7 +930,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     faqs: [
       {
         question: 'How will prp (platelet-rich plasma) therapy explained affect my daily walking and routine?',
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',
@@ -959,13 +959,13 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "10 min read",
     datePublished: "2026-07-01",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/arthrosamid-hydrogel-guide.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
       'Strengthening the thigh and hip muscles acts like a natural shock absorber for your knee.',
       'Non-surgical treatments—like bracing, therapy, and soothing injections—can relieve pain effectively.',
-      'Every care plan is personalized to match your daily routine, walking goals, and lifestyle.',
+      'Every care plan is personalised to match your daily routine, walking goals, and lifestyle.',
       'Regular reviews with your knee specialist ensure your knee stays strong and active for life.',
     ],
     sections: [
@@ -994,7 +994,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     faqs: [
       {
         question: 'How will arthrosamid® hydrogel: a long-acting knee cushion injection affect my daily walking and routine?',
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',
@@ -1023,13 +1023,13 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "5 min read",
     datePublished: "2026-04-10",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/returning-to-driving-safely.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
       'Strengthening the thigh and hip muscles acts like a natural shock absorber for your knee.',
       'Non-surgical treatments—like bracing, therapy, and soothing injections—can relieve pain effectively.',
-      'Every care plan is personalized to match your daily routine, walking goals, and lifestyle.',
+      'Every care plan is personalised to match your daily routine, walking goals, and lifestyle.',
       'Regular reviews with your knee specialist ensure your knee stays strong and active for life.',
     ],
     sections: [
@@ -1058,7 +1058,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     faqs: [
       {
         question: 'How will returning to driving safely after knee surgery affect my daily walking and routine?',
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',
@@ -1087,13 +1087,13 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "6 min read",
     datePublished: "2026-05-02",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/returning-to-work-checklist.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
       'Strengthening the thigh and hip muscles acts like a natural shock absorber for your knee.',
       'Non-surgical treatments—like bracing, therapy, and soothing injections—can relieve pain effectively.',
-      'Every care plan is personalized to match your daily routine, walking goals, and lifestyle.',
+      'Every care plan is personalised to match your daily routine, walking goals, and lifestyle.',
       'Regular reviews with your knee specialist ensure your knee stays strong and active for life.',
     ],
     sections: [
@@ -1122,7 +1122,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     faqs: [
       {
         question: 'How will returning to work after knee surgery: step-by-step guide affect my daily walking and routine?',
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',
@@ -1151,13 +1151,13 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "9 min read",
     datePublished: "2026-06-18",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/milestone-targets-replacement.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
       'Strengthening the thigh and hip muscles acts like a natural shock absorber for your knee.',
       'Non-surgical treatments—like bracing, therapy, and soothing injections—can relieve pain effectively.',
-      'Every care plan is personalized to match your daily routine, walking goals, and lifestyle.',
+      'Every care plan is personalised to match your daily routine, walking goals, and lifestyle.',
       'Regular reviews with your knee specialist ensure your knee stays strong and active for life.',
     ],
     sections: [
@@ -1186,7 +1186,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     faqs: [
       {
         question: 'How will knee replacement recovery milestones: week-by-week affect my daily walking and routine?',
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',
@@ -1215,7 +1215,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "5 min read",
     datePublished: "2026-05-10",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/prepare-for-consultation.png",
     takeaways: [
       'Write down your symptoms before the appointment — when they started, where the pain is, and what makes it better or worse.',
@@ -1303,13 +1303,13 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "6 min read",
     datePublished: "2026-06-01",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/preparing-home-for-surgery.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
       'Strengthening the thigh and hip muscles acts like a natural shock absorber for your knee.',
       'Non-surgical treatments—like bracing, therapy, and soothing injections—can relieve pain effectively.',
-      'Every care plan is personalized to match your daily routine, walking goals, and lifestyle.',
+      'Every care plan is personalised to match your daily routine, walking goals, and lifestyle.',
       'Regular reviews with your knee specialist ensure your knee stays strong and active for life.',
     ],
     sections: [
@@ -1338,7 +1338,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     faqs: [
       {
         question: 'How will preparing your home for recovery: a easy checklist affect my daily walking and routine?',
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',
@@ -1362,17 +1362,17 @@ export const blogArticles: Record<string, ArticleContent> = {
     category: "patient-guides",
     categoryLabel: "Patient Guides",
     title: 'What to Expect on Your Surgery Day: A Friendly Guide',
-    description: 'A reassuring walkthrough of hospital check-in, anesthesia, your operation, and taking your first steps toward recovery.',
+    description: 'A reassuring walkthrough of hospital check-in, anaesthesia, your operation, and taking your first steps toward recovery.',
     readTime: "7 min read",
     datePublished: "2026-07-10",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/what-to-expect-surgery-day.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
       'Strengthening the thigh and hip muscles acts like a natural shock absorber for your knee.',
       'Non-surgical treatments—like bracing, therapy, and soothing injections—can relieve pain effectively.',
-      'Every care plan is personalized to match your daily routine, walking goals, and lifestyle.',
+      'Every care plan is personalised to match your daily routine, walking goals, and lifestyle.',
       'Regular reviews with your knee specialist ensure your knee stays strong and active for life.',
     ],
     sections: [
@@ -1401,7 +1401,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     faqs: [
       {
         question: 'How will what to expect on your surgery day: a friendly guide affect my daily walking and routine?',
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',
@@ -1429,19 +1429,19 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "10 min read",
     datePublished: "2026-07-20",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/recovery-and-rehabilitation.png",
     takeaways: [
       'Rehabilitation is a progressive process that requires consistent, daily dedication.',
       'Managing swelling through elevation and cold therapy is critical in the early phases.',
-      'Gradually increasing range of motion and muscle strength stabilizes the joint.',
+      'Gradually increasing range of motion and muscle strength stabilises the joint.',
       'Pacing your activities helps prevent inflammation flares during recovery.',
       'Regular guidance from a physical therapist keeps your rehabilitation pathway safe.',
     ],
     sections: [
       {
         heading: 'The Fundamentals of Knee Rehabilitation',
-        content: 'Rehabilitation is the cornerstone of recovery after any knee injury or surgical procedure. Whether you are recovering from an ACL reconstruction, meniscus surgery, or a knee replacement, the recovery process follows a structured, progressive pathway.\n\nThe primary goal of rehabilitation is to restore joint mobility, rebuild muscle support, and regain full functional confidence. In the early stages, the focus is entirely on protecting the healing tissues, managing swelling, and gently restoring movement. As you progress, the program shifts toward building strength, balance, and endurance.',
+        content: 'Rehabilitation is the cornerstone of recovery after any knee injury or surgical procedure. Whether you are recovering from an ACL reconstruction, meniscus surgery, or a knee replacement, the recovery process follows a structured, progressive pathway.\n\nThe primary goal of rehabilitation is to restore joint mobility, rebuild muscle support, and regain full functional confidence. In the early stages, the focus is entirely on protecting the healing tissues, managing swelling, and gently restoring movement. As you progress, the programme shifts toward building strength, balance, and endurance.',
       },
       {
         content: 'Successful knee rehabilitation is a recovery process that requires consistency, patience, and listening to your body to achieve long-term joint health.',
@@ -1449,7 +1449,7 @@ export const blogArticles: Record<string, ArticleContent> = {
       },
       {
         heading: 'Phase 1: Swelling Control and Early Range of Motion',
-        content: 'Directly following surgery or injury, inflammation is your body\'s natural response. However, excessive swelling acts like a mechanical splint, limiting your range of motion and inhibiting quadriceps muscle function.\n\nTo control swelling, prioritize elevation and cold therapy. Elevate your leg above the level of your heart whenever resting, and apply a cold compress for 15 to 20 minutes several times a day. During this phase, focus on gentle range of motion exercises like passive extension (keeping the leg straight) and seated knee bends, staying within a comfortable, pain-free range.',
+        content: 'Directly following surgery or injury, inflammation is your body\'s natural response. However, excessive swelling acts like a mechanical splint, limiting your range of motion and inhibiting quadriceps muscle function.\n\nTo control swelling, prioritise elevation and cold therapy. Elevate your leg above the level of your heart whenever resting, and apply a cold compress for 15 to 20 minutes several times a day. During this phase, focus on gentle range of motion exercises like passive extension (keeping the leg straight) and seated knee bends, staying within a comfortable, pain-free range.',
         inlineImage: "/images/blog/milestone-targets-replacement.png",
               },
       {
@@ -1459,7 +1459,7 @@ export const blogArticles: Record<string, ArticleContent> = {
               },
       {
         heading: 'Phase 2: Progressive Muscle Activation and Strengthening',
-        content: 'Once swelling starts to settle, the focus shifts to muscle activation. The quadriceps muscle on the front of your thigh is the main stabilizer of your kneecap and joint, and it often weakens quickly after injury.\n\nAs your strength improves, functional movements such as wall squats and step-ups are introduced to rebuild your movement patterns. Perform these exercises slowly and with control, emphasizing correct alignment of the hip, knee, and ankle.',
+        content: 'Once swelling starts to settle, the focus shifts to muscle activation. The quadriceps muscle on the front of your thigh is the main stabiliser of your kneecap and joint, and it often weakens quickly after injury.\n\nAs your strength improves, functional movements such as wall squats and step-ups are introduced to rebuild your movement patterns. Perform these exercises slowly and with control, emphasising correct alignment of the hip, knee, and ankle.',
       },
       {
         heading: 'Phase 3: Balance, Proprioception, and Functional Recovery',
@@ -1500,14 +1500,14 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "8 min read",
     datePublished: "2026-05-01",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/why-knee-clicks-pops.png",
     takeaways: [
       'Knee clicking and popping (crepitus) is very common and usually harmless if not accompanied by pain or swelling.',
       'Harmless clicks are often caused by gas bubbles bursting in the joint fluid (cavitation) or tendons snapping over bony parts.',
       'Clicking accompanied by pain, swelling, or catching can be a sign of a meniscus tear, cartilage damage, or knee arthritis.',
       'If your knee physically locks or gets stuck, you should seek a professional orthopaedic assessment promptly.',
-      'Strengthening the muscles around your knee helps stabilize the joint, improve tracking, and often reduces joint noises.',
+      'Strengthening the muscles around your knee helps stabilise the joint, improve tracking, and often reduces joint noises.',
     ],
     sections: [
       {
@@ -1533,7 +1533,7 @@ export const blogArticles: Record<string, ArticleContent> = {
       },
       {
         heading: 'Non-Surgical Preservation and Management',
-        content: "If you experience mild symptomatic clicking or wish to minimize joint noise, several evidence-based conservation strategies can help preserve your knee health:\n\n- Targeted Strengthening: Strengthening the muscles that support and align the knee—particularly the quadriceps (including the vastus medialis oblique or VMO) and gluteal muscles—improves kneecap tracking. When the patella tracks smoothly in its groove, friction and clicking are significantly reduced.\n- Low-Impact Exercise: Activities like cycling, swimming, and using an elliptical trainer stimulate the synovial membrane to produce lubricating joint fluid. This fluid cushions the cartilage and reduces grinding without subjecting the joint to heavy impact.\n- Weight Management: The knee joint bears several times your body weight with every step. Losing even a small amount of weight drastically reduces the mechanical stress and friction within the joint, relieving pain and slowing cartilage wear.\n- Professional Guidance: Working with a physiotherapist or consulting a specialist can help identify the exact mechanical cause of your symptoms and establish a safe, structured rehabilitation pathway.",
+        content: "If you experience mild symptomatic clicking or wish to minimise joint noise, several evidence-based conservation strategies can help preserve your knee health:\n\n- Targeted Strengthening: Strengthening the muscles that support and align the knee—particularly the quadriceps (including the vastus medialis oblique or VMO) and gluteal muscles—improves kneecap tracking. When the patella tracks smoothly in its groove, friction and clicking are significantly reduced.\n- Low-Impact Exercise: Activities like cycling, swimming, and using an elliptical trainer stimulate the synovial membrane to produce lubricating joint fluid. This fluid cushions the cartilage and reduces grinding without subjecting the joint to heavy impact.\n- Weight Management: The knee joint bears several times your body weight with every step. Losing even a small amount of weight drastically reduces the mechanical stress and friction within the joint, relieving pain and slowing cartilage wear.\n- Professional Guidance: Working with a physiotherapist or consulting a specialist can help identify the exact mechanical cause of your symptoms and establish a safe, structured rehabilitation pathway.",
       },
       {
         content: 'Early assessment and non-surgical management—such as targeted physiotherapy, joint preservation techniques, and lifestyle changes—can successfully manage symptomatic clicking and protect your joint function long-term.',
@@ -1571,13 +1571,13 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "6 min read",
     datePublished: "2026-06-10",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/how-knee-pain-diagnosed.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
       'Strengthening the thigh and hip muscles acts like a natural shock absorber for your knee.',
       'Non-surgical treatments—like bracing, therapy, and soothing injections—can relieve pain effectively.',
-      'Every care plan is personalized to match your daily routine, walking goals, and lifestyle.',
+      'Every care plan is personalised to match your daily routine, walking goals, and lifestyle.',
       'Regular reviews with your knee specialist ensure your knee stays strong and active for life.',
     ],
     sections: [
@@ -1606,7 +1606,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     faqs: [
       {
         question: 'How will how is knee pain diagnosed? exams, x-rays & mri scans affect my daily walking and routine?',
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',
@@ -1634,13 +1634,13 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "5 min read",
     datePublished: "2026-07-15",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: "/images/blog/when-to-see-specialist.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
       'Strengthening the thigh and hip muscles acts like a natural shock absorber for your knee.',
       'Non-surgical treatments—like bracing, therapy, and soothing injections—can relieve pain effectively.',
-      'Every care plan is personalized to match your daily routine, walking goals, and lifestyle.',
+      'Every care plan is personalised to match your daily routine, walking goals, and lifestyle.',
       'Regular reviews with your knee specialist ensure your knee stays strong and active for life.',
     ],
     sections: [
@@ -1669,7 +1669,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     faqs: [
       {
         question: 'How will when should i see a knee specialist? important signals affect my daily walking and routine?',
-        answer: 'With gentle physical therapy, sensible activity pacing, and personalized care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
+        answer: 'With gentle physical therapy, sensible activity pacing, and personalised care, most people maintain good walking mobility and enjoy their daily hobbies comfortably.',
       },
       {
         question: 'How quickly can I expect my knee pain to feel better?',

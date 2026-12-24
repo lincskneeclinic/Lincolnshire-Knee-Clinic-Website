@@ -106,7 +106,7 @@ export const VisualPathwayBlock: React.FC<VisualPathwayBlockProps> = ({
           },
           {
             label: "Early Recovery",
-            description: "Managing swelling, initial mobilization, and walking aids support.",
+            description: "Managing swelling, initial mobilisation, and walking aids support.",
             route: "/treatments/enhanced-recovery",
             statusText: "Weeks 1-6"
           },

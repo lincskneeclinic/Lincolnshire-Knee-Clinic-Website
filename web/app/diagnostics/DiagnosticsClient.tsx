@@ -126,7 +126,7 @@ export function DiagnosticsClient() {
       address: "London Fitzrovia, Birmingham, Leeds, Manchester, Bristol, Cardiff, Edinburgh",
       postcode: "UK-WIDE",
       modalities: ["3T MRI", "Open/Upright MRI", "CT", "Ultrasound", "X-Ray", "DEXA"],
-      access: "Fast-Track Access Across All 50+ UK Centers",
+      access: "Fast-Track Access Across All 50+ UK Centres",
       primary: false,
     },
   ];
@@ -345,7 +345,7 @@ export function DiagnosticsClient() {
         <div className="border-b border-border-clinical/30 pb-4">
           <h2 className="font-serif text-2xl font-bold text-deep-navy">Vista Health Diagnostic Network Locations</h2>
           <p className="text-sm text-text-secondary mt-1">
-            Access local diagnostic units across Lincolnshire or choose from over 50+ Vista Health centers nationwide.
+            Access local diagnostic units across Lincolnshire or choose from over 50+ Vista Health centres nationwide.
           </p>
         </div>
 

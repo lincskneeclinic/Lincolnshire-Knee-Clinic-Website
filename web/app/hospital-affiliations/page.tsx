@@ -35,7 +35,7 @@ export default function HospitalAffiliations() {
         <p>
           To coordinate diagnostic imaging (MRI, CT, ultrasound) and execute surgical procedures 
           (such as knee arthroscopy or replacement), <strong>Lincolnshire Knee Clinic</strong> maintains formal admitting rights 
-          and clinical privileges with respected private hospitals and imaging centers.
+          and clinical privileges with respected private hospitals and imaging centres.
         </p>
 
         <div className="bg-soft-blue border border-transparent rounded-xl p-6 md:p-8 shadow-[0_4px_20px_rgba(8,47,73,0.02)] my-6">
@@ -45,7 +45,7 @@ export default function HospitalAffiliations() {
           <div className="space-y-3">
             <div>
               <span className="block font-semibold text-text-primary text-xs uppercase tracking-wider">Verified Locations</span>
-              <span className="text-text-primary text-base">St Hugh&apos;s (Grimsby), Inspire Health, Parkhill (Doncaster), Lincoln Private &amp; Humber Health Partnership</span>
+              <span className="text-text-primary text-base">St Hugh&apos;s (Grimsby), Inspire Health, Park Hill (Doncaster), Lincoln Private &amp; Humber Health Partnership</span>
               <p className="text-xs text-text-muted mt-1">
                 Consultant surgeons at Lincolnshire Knee Clinic operate in accordance with the medical advisory 
                 and clinical governance regulations of our hospital partners.

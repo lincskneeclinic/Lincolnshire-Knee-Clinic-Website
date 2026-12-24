@@ -155,7 +155,7 @@ export const imagingAssets: ImagingAsset[] = [
     publicationApprovalConfirmed: true,
     clinicalReviewStatus: "clinically-approved",
     source: "Provided by consultant — Mr R J Pacheco",
-    caption: "Intra-operative arthroscopic view demonstrating a localized Grade III cartilage defect (pothole) on the femoral condyle, showing exposed bone. Educational example only.",
+    caption: "Intra-operative arthroscopic view demonstrating a localised Grade III cartilage defect (pothole) on the femoral condyle, showing exposed bone. Educational example only.",
     altText: "Arthroscopic camera image of the knee joint showing a focal area of cartilage wear on the femoral condyle exposing the subchondral bone.",
     filePath: "/images/imaging/cartilage-injury-arthroscopy.png",
     status: "Published",

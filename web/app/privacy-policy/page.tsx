@@ -245,7 +245,7 @@ export default function PrivacyPolicy() {
             When our consultant refers you to a third-party diagnostic imaging provider (for MRI, X-ray, or ultrasound scans), we will share relevant clinical and personal details with them.
           </p>
           <ul className="list-disc pl-5 mt-2 space-y-2">
-            <li><strong>Disclosure authorization:</strong> Information is shared only where appropriate, clinically necessary, and authorized by the patient.</li>
+            <li><strong>Disclosure authorisation:</strong> Information is shared only where appropriate, clinically necessary, and authorised by the patient.</li>
             <li><strong>Scope of data:</strong> The shared data is strictly limited to the minimum necessary information required to coordinate and perform the diagnostic scan (e.g., name, date of birth, contact details, and clinical history).</li>
             <li><strong>Commercial arrangements:</strong> Lincolnshire Knee Clinic may have commercial or commission arrangements with selected diagnostic providers. Any relevant financial interest or referral arrangement will be disclosed clearly to patients, and referrals will always respect patient choice and clinical appropriateness.</li>
           </ul>

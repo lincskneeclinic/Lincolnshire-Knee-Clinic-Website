@@ -48,7 +48,7 @@ export default async function UltrasoundGuidedPage() {
     },
     {
       question: "Is ultrasound guidance more accurate?",
-      answer: "Ultrasound provides real-time visualization of the joint recess or soft tissues, which can support needle placement accuracy in complex cases, though it does not guarantee a better clinical outcome."
+      answer: "Ultrasound provides real-time visualisation of the joint recess or soft tissues, which can support needle placement accuracy in complex cases, though it does not guarantee a better clinical outcome."
     },
     {
       question: "Does ultrasound guidance make the injection less painful?",
@@ -176,7 +176,7 @@ export default async function UltrasoundGuidedPage() {
             </h2>
             <div className="space-y-4 text-sm md:text-base text-text-secondary leading-relaxed font-medium">
               <p>
-                Ultrasound imaging uses high-frequency sound waves to create real-time dynamic images of soft tissues, tendons, ligaments, and joint spaces. During an ultrasound-guided injection, the clinician uses these real-time images to visualize the targeted joint anatomy and monitor the needle path.
+                Ultrasound imaging uses high-frequency sound waves to create real-time dynamic images of soft tissues, tendons, ligaments, and joint spaces. During an ultrasound-guided injection, the clinician uses these real-time images to visualise the targeted joint anatomy and monitor the needle path.
               </p>
               <p>
                 It is important to understand that ultrasound guidance is a method of delivery rather than an injection product. The injected substance itself may be a corticosteroid, hyaluronic acid, PRP, or Arthrosamid® depending on your clinical indication.
@@ -195,7 +195,7 @@ export default async function UltrasoundGuidedPage() {
               How ultrasound guidance works
             </h2>
             <p className="text-sm md:text-base text-text-secondary leading-relaxed font-medium">
-              The procedure is performed in a clean outpatient setting. A water-based transmission gel is applied to the skin over the knee. The clinician moves a hand-held probe (transducer) over the area to send sound waves into the knee, projecting a real-time structural image onto a screen. Under direct visualization, the needle is introduced and guided toward the target tissue recess before the therapeutic fluid is injected. Sterile prep is maintained throughout the process.
+              The procedure is performed in a clean outpatient setting. A water-based transmission gel is applied to the skin over the knee. The clinician moves a hand-held probe (transducer) over the area to send sound waves into the knee, projecting a real-time structural image onto a screen. Under direct visualisation, the needle is introduced and guided toward the target tissue recess before the therapeutic fluid is injected. Sterile prep is maintained throughout the process.
             </p>
           </section>
 
@@ -220,7 +220,7 @@ export default async function UltrasoundGuidedPage() {
               When it may not be necessary
             </h2>
             <p className="text-sm md:text-base text-text-secondary leading-relaxed font-medium">
-              Many knee joint injections can be performed safely and accurately using anatomical landmarks (palpating physical structures of the knee). Landmark-guided injections are standard clinical practice and do not require additional imaging equipment. The choice depends on clinician judgment, anatomical clarity, and individual patient variables.
+              Many knee joint injections can be performed safely and accurately using anatomical landmarks (palpating physical structures of the knee). Landmark-guided injections are standard clinical practice and do not require additional imaging equipment. The choice depends on clinician judgement, anatomical clarity, and individual patient variables.
             </p>
           </section>
 
@@ -234,7 +234,7 @@ export default async function UltrasoundGuidedPage() {
                   Potential advantages
                 </h3>
                 <ul className="space-y-2 text-xs md:text-sm text-text-secondary font-medium list-disc pl-5">
-                  <li>Real-time visualization of needle path and structures</li>
+                  <li>Real-time visualisation of needle path and structures</li>
                   <li>Direct targeting of small recesses or fluid pockets</li>
                   <li>Avoidance of adjacent blood vessels or nerves</li>
                   <li>Useful support for complex joint anatomy</li>

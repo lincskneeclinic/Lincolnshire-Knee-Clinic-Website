@@ -56,7 +56,7 @@ export default function ProfessionalRegistrations() {
             </div>
             <div className="border-t border-border-clinical/30 pt-3">
               <span className="block font-semibold text-text-primary text-xs uppercase tracking-wider">Practising Privileges &amp; Professional Affiliations</span>
-              <span className="text-text-primary text-base">St Hugh&apos;s (Grimsby), Inspire Health, Parkhill (Doncaster), Lincoln Private &amp; Humber Health Partnership</span>
+              <span className="text-text-primary text-base">St Hugh&apos;s (Grimsby), Inspire Health, Park Hill (Doncaster), Lincoln Private &amp; Humber Health Partnership</span>
             </div>
           </div>
         </div>

@@ -219,7 +219,7 @@ export const InjectionPage = async ({ slug }: InjectionPageProps) => {
                         return {
                           onset: "4-6 weeks",
                           duration: "6-12 months",
-                          primaryEffect: "Growth factor cell signaling",
+                          primaryEffect: "Growth factor cell signalling",
                           suitability: "Mild osteoarthritis or chronic tendinopathy"
                         };
                       case "arthrosamid":
@@ -478,7 +478,7 @@ export const InjectionPage = async ({ slug }: InjectionPageProps) => {
           <section className="bg-pale-clinical-blue/30 border border-border-clinical/40 rounded-xl p-6 md:p-8 space-y-4">
             <h3 className="font-serif text-xl font-bold text-deep-navy">Which injection may be appropriate?</h3>
             <p className="text-sm text-text-secondary leading-relaxed">
-              Choosing an injection therapy requires an individualized clinical assessment. The choice depends upon several factors, including:
+              Choosing an injection therapy requires an individualised clinical assessment. The choice depends upon several factors, including:
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-semibold text-text-secondary list-disc pl-5">
               <li>Verified clinical diagnosis</li>

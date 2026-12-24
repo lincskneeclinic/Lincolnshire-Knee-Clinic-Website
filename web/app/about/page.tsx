@@ -17,7 +17,7 @@ export default function MeetYourConsultant() {
   const faqItems = [
     {
       question: "Do I need a referral?",
-      answer: "Generally, most private health insurance providers require a GP referral letter prior to authorizing consultation cover. However, self-paying patients can often schedule appointments without one. We recommend verifying specific policy terms with your insurer.",
+      answer: "Generally, most private health insurance providers require a GP referral letter prior to authorising consultation cover. However, self-paying patients can often schedule appointments without one. We recommend verifying specific policy terms with your insurer.",
     },
     {
       question: "Can I self-refer?",
@@ -91,7 +91,7 @@ export default function MeetYourConsultant() {
     },
     {
       title: "Partial Knee Replacement",
-      description: "Uni-compartmental replacements targeting localized arthritis, preserving healthy bone and ligaments.",
+      description: "Uni-compartmental replacements targeting localised arthritis, preserving healthy bone and ligaments.",
       icon: (
         <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
@@ -175,7 +175,7 @@ export default function MeetYourConsultant() {
     },
     {
       title: "Shared Decision Making",
-      desc: "We prioritize patient education, laying out non-surgical and surgical options transparently to reach a joint decision.",
+      desc: "We prioritise patient education, laying out non-surgical and surgical options transparently to reach a joint decision.",
     },
     {
       title: "Individual Treatment Plans",
@@ -319,7 +319,7 @@ export default function MeetYourConsultant() {
               Mr Pacheco completed his Higher Orthopaedic Training on the Yorkshire Deanery rotation between 2004 and 2009, obtaining his Fellowship of the Royal College of Surgeons (FRCS Tr & Orth) in 2008. He further subspecialised by completing prestigious Senior Knee Fellowships in soft tissue knee surgery and arthroplasty in Bradford and Leicester, training under eminent knee and sports injury specialists.
             </p>
             <p>
-              Since August 2011, Mr Pacheco has practiced as a Consultant Trauma and Orthopaedic Surgeon at the Northern Lincolnshire and Goole Hospitals NHS Foundation Trust (NLAG). He has established a specialist practice focusing on knee reconstruction, sports knee injuries, joint preservation, and arthritic knee care.
+              Since August 2011, Mr Pacheco has practised as a Consultant Trauma and Orthopaedic Surgeon at the Northern Lincolnshire and Goole Hospitals NHS Foundation Trust (NLAG). He has established a specialist practice focusing on knee reconstruction, sports knee injuries, joint preservation, and arthritic knee care.
             </p>
             <p>
               An active leader in the NHS and private sectors, he has served as Clinical Lead for Orthopaedics at St Hugh&apos;s Hospital (2014-2021) and Chairman of the Medical Advisory Committee (MAC) at St Hugh&apos;s (2021-2025). In August 2024, he was appointed Clinical Lead for Elective Orthopaedics for the Humber Health Partnership, leading a team of over 45 consultant surgeons across 5 hospitals.
@@ -341,10 +341,10 @@ export default function MeetYourConsultant() {
           
           <div className="space-y-6 text-base md:text-lg text-text-secondary leading-relaxed font-sans text-left bg-white border border-border-clinical/50 p-6 md:p-10 rounded-2xl">
             <p>
-              Every clinical decision should be a shared journey between patient and surgeon. Our philosophy is rooted in listening to each individual&apos;s unique history and symptoms, providing clear and straightforward explanations of clinical diagnoses, and designing personalized management plans that align with your lifestyle goals.
+              Every clinical decision should be a shared journey between patient and surgeon. Our philosophy is rooted in listening to each individual&apos;s unique history and symptoms, providing clear and straightforward explanations of clinical diagnoses, and designing personalised management plans that align with your lifestyle goals.
             </p>
             <p>
-              By adhering strictly to evidence-based practice and utilizing clinical treatments supported by robust clinical data, we prioritise joint preservation and non-surgical therapies, ensuring that surgical intervention is recommended only when conservative paths are fully explored.
+              By adhering strictly to evidence-based practice and utilising clinical treatments supported by robust clinical data, we prioritise joint preservation and non-surgical therapies, ensuring that surgical intervention is recommended only when conservative paths are fully explored.
             </p>
           </div>
         </div>
@@ -569,7 +569,7 @@ export default function MeetYourConsultant() {
               NHS & Private Practice
             </h2>
             <p className="font-sans text-base text-text-secondary">
-              Active practicing privileges and clinical locations across the sectors.
+              Active practising privileges and clinical locations across the sectors.
             </p>
           </div>
 
@@ -629,7 +629,7 @@ export default function MeetYourConsultant() {
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="mt-1.5 w-2 h-2 rounded-full bg-clinical-teal shrink-0" aria-hidden="true" />
-                      <span><strong className="text-deep-navy font-semibold">Parkhill Hospital</strong> — Doncaster</span>
+                      <span><strong className="text-deep-navy font-semibold">Park Hill Hospital</strong> — Doncaster</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="mt-1.5 w-2 h-2 rounded-full bg-clinical-teal shrink-0" aria-hidden="true" />

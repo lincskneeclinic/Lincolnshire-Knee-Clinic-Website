@@ -142,7 +142,7 @@ export const Footer: React.FC = () => {
               <div className="mt-1">Practising Privileges:</div>
               <ul className="list-disc list-inside text-white font-semibold space-y-1 pl-1">
                 <li>St. Hugh&apos;s Hospital</li>
-                <li>Parkhill Hospital</li>
+                <li>Park Hill Hospital</li>
                 <li>Lincoln Private Hospital</li>
                 <li>Inspire Health Clinic</li>
               </ul>

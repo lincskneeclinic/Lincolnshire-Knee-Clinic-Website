@@ -68,7 +68,7 @@ export default async function InjectionsHub() {
     },
     {
       question: "Are knee injections painful?",
-      answer: "Most patients experience a brief sting from the skin preparation and local anaesthetic, followed by a pressure sensation as the fluid is injected. Clinicians take steps to minimize discomfort throughout the procedure."
+      answer: "Most patients experience a brief sting from the skin preparation and local anaesthetic, followed by a pressure sensation as the fluid is injected. Clinicians take steps to minimise discomfort throughout the procedure."
     },
     {
       question: "Do I need to have scans or imaging done first?",
@@ -174,7 +174,7 @@ export default async function InjectionsHub() {
           <div>• Non-injection alternatives (like physiotherapy or surgery)</div>
         </div>
         <p className="text-sm text-text-secondary font-semibold leading-relaxed border-t border-border-clinical/20 pt-4 mt-4">
-          Only a face-to-face clinical assessment and consultation with our specialist orthopaedic surgeon can determine if an injection is appropriate for your knee condition. We do not recommend or prioritize any single injection treatment over another.
+          Only a face-to-face clinical assessment and consultation with our specialist orthopaedic surgeon can determine if an injection is appropriate for your knee condition. We do not recommend or prioritise any single injection treatment over another.
         </p>
       </section>
 

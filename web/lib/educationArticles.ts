@@ -257,7 +257,7 @@ export async function publishBlogDraftToWebsite(run: any): Promise<string> {
     readTime: "15 min read", // Technical deep dive is 12-15 min read
     datePublished: new Date().toISOString().split("T")[0],
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: technicalImageUrl,
     imageAlt: technicalImageAlt,
     takeaways: [],
@@ -291,7 +291,7 @@ export async function publishBlogDraftToWebsite(run: any): Promise<string> {
     readTime: "8 min read", // Layman blog is 8-10 min read
     datePublished: new Date().toISOString().split("T")[0],
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopedic Surgeon",
+    authorTitle: "Consultant Orthopaedic Surgeon",
     image: imageUrl,
     imageAlt: featuredImage?.label || draft.title || run.topic,
     takeaways: [],

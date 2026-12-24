@@ -373,7 +373,7 @@ export const injectionsData: InjectionData[] = [
     procedureSteps: [
       "Comprehensive clinical assessment and review of diagnostic imaging to confirm suitability.",
       "Informed consent discussion detailing the nature of the hydrogel, risks, and alternatives.",
-      "Rigorous sterile preparation of the knee joint area to minimize infection risk.",
+      "Rigorous sterile preparation of the knee joint area to minimise infection risk.",
       "Intra-articular injection of the hydrogel by the specialist under aseptic conditions.",
       "Application of a sterile dressing to the injection site.",
       "Review of post-injection monitoring and activity guidelines before discharge."
@@ -407,7 +407,7 @@ export const injectionsData: InjectionData[] = [
       },
       {
         question: "Is the injection painful?",
-        answer: "Patients typically experience a standard needle prick and a feeling of fullness or pressure within the joint as the hydrogel is introduced. A local anaesthetic is used to minimize skin discomfort."
+        answer: "Patients typically experience a standard needle prick and a feeling of fullness or pressure within the joint as the hydrogel is introduced. A local anaesthetic is used to minimise skin discomfort."
       },
       {
         question: "Do I need imaging before getting Arthrosamid®?",

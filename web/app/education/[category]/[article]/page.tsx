@@ -495,7 +495,7 @@ export default async function ArticlePage({ params }: PageProps) {
             Concerned about your knee symptoms?
           </h4>
           <p className="text-xs md:text-sm text-text-secondary leading-relaxed mb-6 font-medium max-w-xl mx-auto">
-            Book a consultation with Mr Ricardo J Pacheco to get a personalized diagnosis, clinical advice, and structured treatment pathway.
+            Book a consultation with Mr Ricardo J Pacheco to get a personalised diagnosis, clinical advice, and structured treatment pathway.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Button href="/book-appointment" variant="primary">

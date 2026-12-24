@@ -1617,7 +1617,7 @@ export default function ClinicianIntakePage() {
                   <label className="font-bold block mb-1">Admin Location</label>
                   <select value={injLocation} onChange={(e) => setInjLocation(e.target.value)} className={`w-full px-3 py-2 border rounded-xl ${isTheatreMode ? "bg-slate-950 border-slate-800 text-white" : "bg-slate-50 border-slate-200"}`}>
                     <option value="St. Hugh's Hospital">St. Hugh's Hospital</option>
-                    <option value="Parkhill Hospital">Parkhill Hospital</option>
+                    <option value="Parkhill Hospital">Park Hill Hospital</option>
                     <option value="Lincoln Private Hospital">Lincoln Private Hospital</option>
                   </select>
                 </div>
@@ -1861,7 +1861,7 @@ export default function ClinicianIntakePage() {
                   <label className="font-bold text-slate-700 block mb-1">Target Diagnostic Provider Facility</label>
                   <select value={diagFacility} onChange={(e) => setDiagFacility(e.target.value)} className="w-full px-3 py-2 border border-slate-200 rounded-xl bg-slate-50">
                     <option value="St. Hugh's Hospital Radiology">St. Hugh's Hospital Radiology (Peaks Lane, Grimsby)</option>
-                    <option value="Parkhill Hospital Imaging Center">Parkhill Hospital Imaging Center (Grantham &amp; South Lincs)</option>
+                    <option value="Parkhill Hospital Imaging Center">Park Hill Hospital Imaging Center (Grantham &amp; South Lincs)</option>
                     <option value="Lincolnshire Open MRI &amp; Diagnostics">Lincolnshire Open MRI &amp; Diagnostics (Lincoln Central)</option>
                   </select>
                 </div>

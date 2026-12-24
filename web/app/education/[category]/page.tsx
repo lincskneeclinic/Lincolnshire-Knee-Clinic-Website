@@ -230,7 +230,7 @@ export default async function CategoryPage({ params }: PageProps) {
           Need a Clinical Assessment?
         </h4>
         <p className="text-xs md:text-sm text-text-secondary leading-relaxed mb-6 font-medium">
-          While educational resources provide valuable general information, they cannot replace a personalized diagnosis. If you are experiencing persistent pain or instability, book a consultation with our specialist.
+          While educational resources provide valuable general information, they cannot replace a personalised diagnosis. If you are experiencing persistent pain or instability, book a consultation with our specialist.
         </p>
         <div className="flex flex-col sm:flex-row justify-center gap-4">
           <Button href="/book-appointment" variant="primary">

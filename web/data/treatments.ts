@@ -117,7 +117,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Patients managing acute swelling or recovery from ligament strains"
     ],
     notSuitable: [
-      "Acute, unstable injuries requiring immediate mechanical stabilization or surgery"
+      "Acute, unstable injuries requiring immediate mechanical stabilisation or surgery"
     ],
     alternatives: [
       "Physiotherapy and muscle strengthening",
@@ -168,7 +168,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Guidelines on anti-inflammatory and analgesic medications",
       "Application of local thermal therapies (ice for swelling, heat for stiffness)",
       "Neuromuscular education to manage chronic pain responses",
-      "Coordinating joint injections for targeted localized pain control"
+      "Coordinating joint injections for targeted localised pain control"
     ],
     suitability: [
       "Patients with knee arthritis experiencing regular aches that limit mobility",
@@ -221,9 +221,9 @@ export const treatmentsData: Record<string, TreatmentData> = {
     slug: "knee-bracing",
     name: "Knee Bracing",
     category: "non-surgical",
-    shortDescription: "Using custom or standard braces to stabilize, offload, or protect the knee joint.",
+    shortDescription: "Using custom or standard braces to stabilise, offload, or protect the knee joint.",
     introduction: "Knee bracing provides external support to improve joint alignment and stability. This page explains offloader, functional, and sleeve bracing options.",
-    whatIs: "Knee bracing involves using external orthotic devices to manage joint loading or translation. Braces include unloading braces (which shift weight away from a worn compartment in arthritis), functional stabilizing braces (for ligament-deficient knees), or neoprene sleeves (for compression and proprioception). Wording is cautious: braces are supplementary tools and do not replace muscle strengthening.",
+    whatIs: "Knee bracing involves using external orthotic devices to manage joint loading or translation. Braces include unloading braces (which shift weight away from a worn compartment in arthritis), functional stabilising braces (for ligament-deficient knees), or neoprene sleeves (for compression and proprioception). Wording is cautious: braces are supplementary tools and do not replace muscle strengthening.",
     whatItInvolves: [
       "Clinical assessment of knee stability, alignment, and compartment wear",
       "Fitting a custom-molded or high-quality off-the-shelf knee brace",
@@ -286,7 +286,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "surgical",
     shortDescription: "Minimally invasive keyhole surgery to inspect, diagnose, and treat conditions inside the knee joint.",
     introduction: "Knee arthroscopy is a common minimally invasive keyhole procedure. This page explains what the surgery involves, suitability, and typical recovery stages.",
-    whatIs: "Knee arthroscopy is a keyhole surgical procedure where a tiny camera (arthroscope) and specialized instruments are inserted through small incisions (portals) around the knee. This allows direct visualization and treatment of internal structures. Wording is cautious: arthroscopy is not a treatment for general arthritis, and is reserved for specific mechanical issues.",
+    whatIs: "Knee arthroscopy is a keyhole surgical procedure where a tiny camera (arthroscope) and specialised instruments are inserted through small incisions (portals) around the knee. This allows direct visualisation and treatment of internal structures. Wording is cautious: arthroscopy is not a treatment for general arthritis, and is reserved for specific mechanical issues.",
     whatItInvolves: [
       "Preoperative assessment, general or spinal anaesthetic, and surgical preparation",
       "Making two or three small incisions (portals) around the kneecap",
@@ -297,12 +297,12 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     suitability: [
       "Patients with mechanical joint locking due to meniscal tears or loose bodies",
-      "Symptomatic cartilage flaps or localized cartilage defects failing rehab",
+      "Symptomatic cartilage flaps or localised cartilage defects failing rehab",
       "Persistent joint swelling or mechanical catching with clear pathology on MRI"
     ],
     notSuitable: [
       "Widespread, advanced knee osteoarthritis with general pain and no mechanical blocks",
-      "Severe systemic infection or active localized skin infection at portal sites"
+      "Severe systemic infection or active localised skin infection at portal sites"
     ],
     alternatives: [
       "Structured physical therapy and quadriceps strengthening",
@@ -356,23 +356,23 @@ export const treatmentsData: Record<string, TreatmentData> = {
     whatItInvolves: [
       "Preoperative assessment, anaesthetic, and setup for knee arthroscopy",
       "Inspecting the meniscus tear using the arthroscope camera",
-      "For Meniscal Repair: inserting specialized sutures or anchors to hold the torn edges together",
+      "For Meniscal Repair: inserting specialised sutures or anchors to hold the torn edges together",
       "For Partial Meniscectomy: using micro-instruments to trim away the unstable, torn flaps",
       "Washing out the joint, closing portal wounds, and applying bandages"
     ],
     suitability: [
-      "Patients with meniscal tears located in the vascularized 'red zone' (suitable for repair)",
+      "Patients with meniscal tears located in the vascularised 'red zone' (suitable for repair)",
       "Individuals experiencing persistent catching, locking, or joint line pain failing rehab",
       "Active patients with acute traumatic meniscus tears"
     ],
     notSuitable: [
       "Asymptomatic meniscus tears found incidentally on MRI scans",
       "Degenerative meniscus tears associated with advanced, widespread osteoarthritis",
-      "Tears in the non-vascularized 'white zone' where repair is not biologically possible (debridement preferred)"
+      "Tears in the non-vascularised 'white zone' where repair is not biologically possible (debridement preferred)"
     ],
     alternatives: [
       "Structured physical therapy and load modification",
-      "Clinical joint injections to settle localized inflammation",
+      "Clinical joint injections to settle localised inflammation",
       "Activity modification to avoid twisting movements"
     ],
     risks: [
@@ -422,7 +422,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Harvesting the chosen tendon graft through a small incision",
       "Using keyhole arthroscopy to clear the damaged ACL remnants",
       "Drilling precise bone tunnels in the tibia and femur at the anatomical ACL attachment sites",
-      "Pulling the tendon graft through the tunnels and securing it with specialized screws or buttons",
+      "Pulling the tendon graft through the tunnels and securing it with specialised screws or buttons",
       "Closing wounds, applying dressings, and placing a cooling wrap or brace"
     ],
     suitability: [
@@ -433,7 +433,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     notSuitable: [
       "Patients with stable, asymptomatic ACL tears who do not participate in pivoting sports",
       "Advanced knee osteoarthritis where ligament reconstruction will not resolve the primary pain",
-      "Individuals unable to commit to a rigorous 9-to-12-month rehabilitation program"
+      "Individuals unable to commit to a rigorous 9-to-12-month rehabilitation programme"
     ],
     alternatives: [
       "Intensive physical therapy focusing on hamstring and core strength",
@@ -482,7 +482,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "surgical",
     shortDescription: "Surgical options to repair, stimulate, or restore focal areas of damaged joint cartilage.",
     introduction: "Cartilage restoration procedures target symptomatic focal cartilage defects. This page explains microfracture, cartilage transplant, and other preservation options.",
-    whatIs: "Cartilage procedures are joint preservation surgeries designed to address localized cartilage defects (potholes) in the knee. Techniques include microfracture (drilling small holes in the bone to stimulate healing), Autologous Chondrocyte Implantation (ACI - growing cartilage cells in a lab and implanting them), or osteochondral grafting (transferring cartilage/bone plugs). Wording is cautious: these procedures are not suitable for generalized arthritis.",
+    whatIs: "Cartilage procedures are joint preservation surgeries designed to address localised cartilage defects (potholes) in the knee. Techniques include microfracture (drilling small holes in the bone to stimulate healing), Autologous Chondrocyte Implantation (ACI - growing cartilage cells in a lab and implanting them), or osteochondral grafting (transferring cartilage/bone plugs). Wording is cautious: these procedures are not suitable for generalised arthritis.",
     whatItInvolves: [
       "Preoperative assessment, anaesthetic, and knee arthroscopy",
       "For Microfracture: using a small awl to make tiny holes in the exposed bone surface, releasing bone marrow stem cells",
@@ -496,7 +496,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Patients failing to find relief from physiotherapy and injections"
     ],
     notSuitable: [
-      "Generalized osteoarthritis with widespread, bone-on-bone cartilage wear",
+      "Generalised osteoarthritis with widespread, bone-on-bone cartilage wear",
       "Severe joint malalignment that has not been surgically corrected",
       "Patients unable to comply with non-weight-bearing restrictions post-surgery"
     ],
@@ -523,7 +523,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     faqs: [
       {
         question: "Can these procedures cure knee arthritis?",
-        answer: "No. Cartilage restoration is designed for focal, localized defects in an otherwise healthy knee. It is not effective for widespread, generalized wear (osteoarthritis)."
+        answer: "No. Cartilage restoration is designed for focal, localised defects in an otherwise healthy knee. It is not effective for widespread, generalised wear (osteoarthritis)."
       },
       {
         question: "What is the recovery time after cartilage surgery?",
@@ -546,13 +546,13 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "surgical",
     shortDescription: "Surgical reconstruction or realignment to prevent recurrent dislocation of the kneecap.",
     introduction: "Patellar stabilisation is performed to address recurrent kneecap dislocations or severe instability. This page covers MPFL reconstruction and bone alignment procedures.",
-    whatIs: "Patellar stabilisation surgery aims to prevent the kneecap (patella) from slipping out of its groove (dislocating). The most common procedure is Medial Patellofemoral Ligament (MPFL) Reconstruction, which replaces the torn inner stabilizing ligament using a tendon graft. Bony realignment (tibial tubercle osteotomy) may also be performed if anatomical tracking issues are present. Wording is cautious: suitability depends on individual anatomy.",
+    whatIs: "Patellar stabilisation surgery aims to prevent the kneecap (patella) from slipping out of its groove (dislocating). The most common procedure is Medial Patellofemoral Ligament (MPFL) Reconstruction, which replaces the torn inner stabilising ligament using a tendon graft. Bony realignment (tibial tubercle osteotomy) may also be performed if anatomical tracking issues are present. Wording is cautious: suitability depends on individual anatomy.",
     whatItInvolves: [
       "Preoperative assessment, anaesthetic, and surgical preparation",
       "Harvesting a tendon graft (typically hamstring) through a small incision",
       "Using keyhole arthroscopy to inspect the joint and check tracking",
       "Making small incisions on the inner kneecap and femur to attach the new MPFL graft",
-      "Fixing the graft with specialized screws, ensuring correct tension to prevent dislocation",
+      "Fixing the graft with specialised screws, ensuring correct tension to prevent dislocation",
       "Performing bony alignment (osteotomy) if needed, securing it with screws",
       "Closing wounds and applying dressings and a knee brace"
     ],
@@ -568,7 +568,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     alternatives: [
       "Neuromuscular physical therapy focusing on quadriceps and hip strength",
-      "Patellar stabilizing braces and taping",
+      "Patellar stabilising braces and taping",
       "Activity modification to avoid rapid twisting or deep squats"
     ],
     risks: [
@@ -613,8 +613,8 @@ export const treatmentsData: Record<string, TreatmentData> = {
     name: "Partial Knee Replacement",
     category: "surgical",
     shortDescription: "Surgical replacement of a single worn compartment of the knee joint, preserving healthy ligaments and bone.",
-    introduction: "Partial knee replacement (unicompartmental replacement) is considered for localized arthritis. This page covers patient selection, advantages, and recovery.",
-    whatIs: "Partial knee replacement is a surgical procedure where only the damaged compartment of the knee (medial, lateral, or patellofemoral) is replaced with metal and plastic implants, leaving the healthy compartments and ligaments (including the ACL and PCL) intact. Wording is cautious: suitability depends on localized arthritis and ligament integrity.",
+    introduction: "Partial knee replacement (unicompartmental replacement) is considered for localised arthritis. This page covers patient selection, advantages, and recovery.",
+    whatIs: "Partial knee replacement is a surgical procedure where only the damaged compartment of the knee (medial, lateral, or patellofemoral) is replaced with metal and plastic implants, leaving the healthy compartments and ligaments (including the ACL and PCL) intact. Wording is cautious: suitability depends on localised arthritis and ligament integrity.",
     whatItInvolves: [
       "Preoperative assessment, anaesthetic, and surgical preparation",
       "Making an incision over the front of the knee to expose the worn compartment",
@@ -624,7 +624,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Closing the incision in layers and applying dressings and compression"
     ],
     suitability: [
-      "Patients with advanced osteoarthritis strictly localized to one compartment of the knee",
+      "Patients with advanced osteoarthritis strictly localised to one compartment of the knee",
       "Patients with intact, functional cruciate ligaments (ACL and PCL)",
       "Individuals experiencing severe pain that restricts daily mobility and sleep"
     ],
@@ -650,7 +650,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     recovery: [
       "Mobilisation begins on day 0 or 1, often with crutches for support",
       "Hospital stay is typically 1 to 2 days",
-      "Return to desk work in 2-4 weeks; driving in 3-4 weeks once muscle control allows an emergency stop",
+      "Return to desk work in 2-4 weeks; driving in about 3 to 4 weeks once muscle control allows an emergency stop",
       "Significant improvement is observed by 3 months, with full recovery taking 6-12 months"
     ],
     rehabilitation: [
@@ -804,7 +804,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     alternatives: [
       "Non-surgical management (physiotherapy, bracing, injections)",
-      "Partial knee replacement (if wear is strictly localized to one compartment)"
+      "Partial knee replacement (if wear is strictly localised to one compartment)"
     ],
     risks: [
       "Deep vein thrombosis (DVT) or pulmonary embolism",
@@ -814,7 +814,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Numbness on the outer side of the knee incision (very common)"
     ],
     recovery: [
-      "Early mobilization (walking within hours of surgery) is strongly encouraged",
+      "Early mobilisation (walking within hours of surgery) is strongly encouraged",
       "Hospital stay is typically 1 to 3 days",
       "Return to desk work in 4-6 weeks; driving in 4-6 weeks once emergency stop control is confirmed",
       "Full recovery, swelling resolution, and maximum function continue to improve up to 12 months"
@@ -848,14 +848,14 @@ export const treatmentsData: Record<string, TreatmentData> = {
     name: "Revision Knee Replacement",
     category: "surgical",
     shortDescription: "Surgical replacement of a worn, loose, or infected previous knee replacement implant.",
-    introduction: "Revision knee replacement is a specialized procedure to replace a previous implant. This page covers indications, complexity, and recovery.",
-    whatIs: "Revision knee replacement is a complex surgical procedure where some or all of the parts of a previous artificial knee joint are removed and replaced with new, specialized revision implants. This is performed due to implant wear, loosening, instability, fracture, or chronic infection. Wording is cautious: revision surgery is more complex than primary replacement.",
+    introduction: "Revision knee replacement is a specialised procedure to replace a previous implant. This page covers indications, complexity, and recovery.",
+    whatIs: "Revision knee replacement is a complex surgical procedure where some or all of the parts of a previous artificial knee joint are removed and replaced with new, specialised revision implants. This is performed due to implant wear, loosening, instability, fracture, or chronic infection. Wording is cautious: revision surgery is more complex than primary replacement.",
     whatItInvolves: [
       "Comprehensive pre-op planning, infection screening, and imaging",
       "Making an incision (often through the previous scar) and exposing the joint",
       "Carefully removing the old metal and plastic components from the bone",
       "Preparing the remaining bone surfaces, which may require bone grafts or metal augments",
-      "Inserting and cementing specialized, longer-stemmed revision implants",
+      "Inserting and cementing specialised, longer-stemmed revision implants",
       "Checking stability, alignment, and range of movement",
       "Closing the incision and applying compression dressings"
     ],
@@ -894,7 +894,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       },
       {
         question: "How complex is revision knee surgery?",
-        answer: "It is a highly specialized procedure that requires careful planning, custom implants, and a skilled surgeon, as there is often less bone stock to work with than in a primary surgery."
+        answer: "It is a highly specialised procedure that requires careful planning, custom implants, and a skilled surgeon, as there is often less bone stock to work with than in a primary surgery."
       }
     ],
     relatedConditions: ["knee-arthritis"],
@@ -912,12 +912,12 @@ export const treatmentsData: Record<string, TreatmentData> = {
     name: "Preparing for Surgery",
     category: "recovery",
     shortDescription: "Practical advice and exercises to prepare your body and home for an upcoming knee operation.",
-    introduction: "Preoperative preparation is key to a smooth surgical experience and faster recovery. This page covers health optimization, 'prehab' exercises, and home safety.",
-    whatIs: "Preparing for surgery involves taking active steps in the weeks leading up to your operation to optimize your physical health and organize your home environment. This includes performing prehab exercises to build muscle strength, addressing medical factors, and arranging supportive equipment. Wording is cautious: preparation supports recovery but individual timelines vary.",
+    introduction: "Preoperative preparation is key to a smooth surgical experience and faster recovery. This page covers health optimisation, 'prehab' exercises, and home safety.",
+    whatIs: "Preparing for surgery involves taking active steps in the weeks leading up to your operation to optimise your physical health and organise your home environment. This includes performing prehab exercises to build muscle strength, addressing medical factors, and arranging supportive equipment. Wording is cautious: preparation supports recovery but individual timelines vary.",
     whatItInvolves: [
       "Attending preoperative assessment clinics to check blood pressure, heart, and blood tests",
       "Performing 'prehab' exercises (straight leg raises, quadriceps sets) to build muscle bulk",
-      "Optimizing nutrition, stopping smoking, and managing weight where appropriate",
+      "Optimising nutrition, stopping smoking, and managing weight where appropriate",
       "Preparing your home (removing trip hazards, arranging handrails, placing chairs with armrests)",
       "Planning post-discharge support (arranging lifts, stocking meals)"
     ],
@@ -932,14 +932,14 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     risks: [
       "Temporary fatigue or muscle soreness from starting prehab exercises",
-      "Delaying surgery if preoperative health optimizations are not completed (e.g. infection or blood pressure issues)"
+      "Delaying surgery if preoperative health optimisations are not completed (e.g. infection or blood pressure issues)"
     ],
     recovery: [
       "Good preparation correlates with shorter hospital stays and a smoother return home",
       "Follow all specific instructions regarding fasting and medication stops before surgery"
     ],
     rehabilitation: [
-      "Continuing prehab exercises daily until the day of surgery to maximize muscle memory"
+      "Continuing prehab exercises daily until the day of surgery to maximise muscle memory"
     ],
     faqs: [
       {
@@ -958,7 +958,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       { text: "NICE guideline NG180 — Perioperative care in adults", url: "https://www.nice.org.uk/guidance/ng180" }
     ],
     metadataTitle: "Preparing for Knee Surgery | Lincolnshire Knee Clinic",
-    metadataDescription: "Get guidelines on preparing for knee surgery, including prehab exercises, home preparation tips, and optimizing health prior to admission.",
+    metadataDescription: "Get guidelines on preparing for knee surgery, including prehab exercises, home preparation tips, and optimising health prior to admission.",
     reviewStatus: "Draft - Awaiting clinical review"
   },
   "enhanced-recovery": {
@@ -966,12 +966,12 @@ export const treatmentsData: Record<string, TreatmentData> = {
     name: "Enhanced Recovery",
     category: "recovery",
     shortDescription: "A clinical pathway designed to speed up recovery, reduce pain, and get you mobile quickly after surgery.",
-    introduction: "Enhanced Recovery After Surgery (ERAS) focuses on active mobilization and optimal pain control. This page explains key pathway components.",
-    whatIs: "Enhanced Recovery is an evidence-based approach designed to help patients recover more quickly after major surgery. It involves a coordinated pathway between the surgeon, anaesthetist, and physiotherapist, focusing on early mobilization (walking within hours), optimal local pain relief (minimizing grogginess), and early nutrition. Wording is cautious: progression is tailored to safety.",
+    introduction: "Enhanced Recovery After Surgery (ERAS) focuses on active mobilisation and optimal pain control. This page explains key pathway components.",
+    whatIs: "Enhanced Recovery is an evidence-based approach designed to help patients recover more quickly after major surgery. It involves a coordinated pathway between the surgeon, anaesthetist, and physiotherapist, focusing on early mobilisation (walking within hours), optimal local pain relief (minimising grogginess), and early nutrition. Wording is cautious: progression is tailored to safety.",
     whatItInvolves: [
       "Targeted preoperative education so you know what to expect",
-      "Using specialized regional nerve blocks and local anaesthetics to manage pain during and after surgery",
-      "Mobilizing and walking with crutches on the day of surgery",
+      "Using specialised regional nerve blocks and local anaesthetics to manage pain during and after surgery",
+      "Mobilising and walking with crutches on the day of surgery",
       "Early intake of food and drinks once awake, avoiding prolonged fasting",
       "Coordinated discharge planning once safety milestones are achieved"
     ],
@@ -987,14 +987,14 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     risks: [
       "Temporary dizziness or nausea when standing up early",
-      "Minor falls if mobilizing without assistance from staff in the early hours"
+      "Minor falls if mobilising without assistance from staff in the early hours"
     ],
     recovery: [
       "ERAS aims to safely reduce hospital stays to 1 to 2 days for most patients",
       "Early movement helps prevent deep vein thrombosis (DVT) and lung infections"
     ],
     rehabilitation: [
-      "Attending daily ward physical therapy sessions to practice walking and climbing stairs"
+      "Attending daily ward physical therapy sessions to practise walking and climbing stairs"
     ],
     faqs: [
       {
@@ -1022,7 +1022,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "recovery",
     shortDescription: "Structured postoperative physical therapy to restore range of motion, muscle strength, and balance.",
     introduction: "Postoperative physiotherapy is critical to achieving the best long-term outcome from surgery. This page covers phase-based exercises and timelines.",
-    whatIs: "Physiotherapy after surgery involves a structured, progressive exercise program designed to help your knee recover. It focuses on reducing swelling, restoring full knee bending and straightening (extension), rebuilding the quadriceps and hamstring muscles, and retuning balance. Wording is cautious: active participation is essential, and recovery speed varies.",
+    whatIs: "Physiotherapy after surgery involves a structured, progressive exercise programme designed to help your knee recover. It focuses on reducing swelling, restoring full knee bending and straightening (extension), rebuilding the quadriceps and hamstring muscles, and retuning balance. Wording is cautious: active participation is essential, and recovery speed varies.",
     whatItInvolves: [
       "Attending regular outpatient physiotherapy appointments",
       "Performing daily home exercises (bending, straight-leg raises, quad sets)",
@@ -1161,7 +1161,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Typical timeline for heavy manual work: 6-12 weeks (arthroscopy), 3-6 months (replacements)"
     ],
     rehabilitation: [
-      "Job-specific functional exercises (e.g. practicing squatting or lifting techniques with your physio)"
+      "Job-specific functional exercises (e.g. practising squatting or lifting techniques with your physio)"
     ],
     faqs: [
       {
@@ -1189,7 +1189,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "recovery",
     shortDescription: "A safe, milestone-based pathway to return to low-impact and high-impact sporting activities.",
     introduction: "Returning to sport requires achieving specific strength and agility milestones. This page covers low-impact vs. high-impact sports and return criteria.",
-    whatIs: "Returning to sport involves transitioning from clinical rehabilitation back to active sports participation. Wording is cautious: you should prioritize low-impact sports (swimming, cycling, golf) before attempting high-impact or pivoting sports (football, tennis, running). Return should be based on objective strength and balance tests rather than time alone.",
+    whatIs: "Returning to sport involves transitioning from clinical rehabilitation back to active sports participation. Wording is cautious: you should prioritise low-impact sports (swimming, cycling, golf) before attempting high-impact or pivoting sports (football, tennis, running). Return should be based on objective strength and balance tests rather than time alone.",
     whatItInvolves: [
       "Performing objective limb symmetry tests (comparing operated leg strength to unoperated leg)",
       "Progressing from straight-line running to agility and cutting drills",
@@ -1251,7 +1251,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Advice on using crutches, walking aids, and stairs",
       "Information on typical pain levels and medication usage",
       "Timelines for return to work, driving, and travel",
-      "Recognizing warning signs that require clinical review"
+      "Recognising warning signs that require clinical review"
     ],
     suitability: [
       "All patients undergoing or planning knee surgery"
@@ -1301,7 +1301,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     category: "non-surgical",
     shortDescription: "Understanding the role of healthy weight management as one part of a supportive, non-surgical approach to knee care.",
     introduction: "Healthy weight management can help reduce force transmission across the knee joint and forms one component of an overall, multidisciplinary treatment plan where clinically appropriate.",
-    whatIs: "Weight management is a supportive, non-judgmental process focused on gradual, sustainable lifestyle changes. Wording is cautious: body weight is only one of many factors contributing to knee health, alongside age, muscle strength, alignment, prior injury, and inflammation. We do not prescribe restrictive diets, recommend commercial weight-loss programs, or suggest supplements.",
+    whatIs: "Weight management is a supportive, non-judgmental process focused on gradual, sustainable lifestyle changes. Wording is cautious: body weight is only one of many factors contributing to knee health, alongside age, muscle strength, alignment, prior injury, and inflammation. We do not prescribe restrictive diets, recommend commercial weight-loss programmes, or suggest supplements.",
     whatItInvolves: [
       "Objective clinical evaluation of your joint symptoms and metabolic health",
       "Goal setting focused on improving daily function, walking distance, and quality of life",
@@ -1312,7 +1312,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     suitability: [
       "Patients with knee osteoarthritis seeking conservative symptom management",
       "Individuals experiencing patellofemoral pain or tracking concerns",
-      "Patients scheduled for joint replacement surgery looking to optimize health outcomes",
+      "Patients scheduled for joint replacement surgery looking to optimise health outcomes",
       "Active individuals wishing to reduce joint loading during exercise"
     ],
     notSuitable: [
@@ -1336,17 +1336,17 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Focus is on functional improvements, such as walking comfort and stiffness reduction"
     ],
     rehabilitation: [
-      "Outlining individualized low-impact activity plans (walking, cycling, swimming)",
+      "Outlining individualised low-impact activity plans (walking, cycling, swimming)",
       "Strengthening exercises under physical therapy guidance to protect joint structures"
     ],
     faqs: [
       {
         question: "Can losing weight help knee pain?",
-        answer: "Yes, reducing body weight can help lower the forces transmitted across the knee joint during daily activities. However, it is most effective when combined with muscle strengthening exercises to stabilize the joint."
+        answer: "Yes, reducing body weight can help lower the forces transmitted across the knee joint during daily activities. However, it is most effective when combined with muscle strengthening exercises to stabilise the joint."
       },
       {
         question: "Do I need to lose weight before surgery?",
-        answer: "In some cases, optimization of health (including weight management) may be discussed before major surgery like knee replacement to reduce postoperative risks. This is assessed on an individual clinical basis."
+        answer: "In some cases, optimisation of health (including weight management) may be discussed before major surgery like knee replacement to reduce postoperative risks. This is assessed on an individual clinical basis."
       },
       {
         question: "Can I exercise if my knee hurts?",
@@ -1358,7 +1358,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       },
       {
         question: "Should I see a dietitian?",
-        answer: "Consulting a General Practitioner or a Registered Dietitian is highly recommended for structured, personalized nutritional advice to support your weight management journey safely and effectively."
+        answer: "Consulting a General Practitioner or a Registered Dietitian is highly recommended for structured, personalised nutritional advice to support your weight management journey safely and effectively."
       },
       {
         question: "Will weight loss cure arthritis?",
