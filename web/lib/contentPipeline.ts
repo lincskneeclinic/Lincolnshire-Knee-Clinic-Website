@@ -1022,9 +1022,7 @@ export async function submitPipelineReview(
         // captions (correct hashtag counts, save/share framing, keyword phrasing — see
         // SYSTEM_INSTRUCTION in socialWriterAgent.ts) for instagram/facebook/linkedin too,
         // not just Story/Carousel/Reel. These used to be discarded in favor of a generic
-        // hardcoded template with far fewer hashtags than the platform targets (e.g.
-        // Instagram needs 8-15, the template only ever had 3; Facebook/LinkedIn had none
-        // at all) — now used directly, with the old copy kept only as a failure fallback.
+        // hardcoded template (Facebook/LinkedIn had no hashtags at all) — now used directly, with the old copy kept only as a failure fallback.
         let feedAiFormats: { instagram?: SocialCaptionPlatform; facebook?: SocialCaptionPlatform; linkedin?: SocialCaptionPlatform } = {};
         try {
           const generated = await writeSocialCaptions(run.topic);
