@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import Link from "next/link";
 
 interface NewsletterSignupProps {
@@ -15,17 +15,22 @@ interface NewsletterSignupProps {
   primaryInterest?: string;
   /** Overrides the default "newsletter-signup-component" tag so signups from this form can be distinguished by where they came from */
   consentSource?: string;
+  /** Asks only for a name and email address */
+  compact?: boolean;
 }
 
 export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
   variant = "light",
   className = "",
-  title = "Sign up for knee health updates",
-  subtitle = "Receive occasional patient education updates from Lincolnshire Knee Clinic about knee health, clinic services and new educational resources.",
+  title = "Get our free knee health newsletter",
+  subtitle = "Practical advice on knee pain, recovery and staying active, plus clinic news. It is free, and you can unsubscribe at any time.",
   submitLabel = "Subscribe to Updates",
   primaryInterest,
   consentSource,
+  compact = false,
 }) => {
+  // Several of these forms can be on one page, so each needs its own field ids.
+  const id = useId();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [mobile, setMobile] = useState("");
@@ -121,9 +126,9 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         {/* Honeypot — hidden from sighted/keyboard/screen-reader users, bots often fill every field */}
         <div aria-hidden="true" className="absolute opacity-0 pointer-events-none h-0 w-0 overflow-hidden -z-10">
-          <label htmlFor="newsletter-website">Leave this field blank</label>
+          <label htmlFor={`${id}-newsletter-website`}>Leave this field blank</label>
           <input
-            id="newsletter-website"
+            id={`${id}-newsletter-website`}
             type="text"
             tabIndex={-1}
             autoComplete="off"
@@ -135,13 +140,13 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
         {/* Name (Required) */}
         <div className="flex flex-col gap-1">
           <label
-            htmlFor="contact-name"
+            htmlFor={`${id}-contact-name`}
             className={`text-xs font-semibold ${isDark ? "text-[#BFD0DA]" : "text-text-secondary"}`}
           >
             Full Name <span className="text-status-error">*</span>
           </label>
           <input
-            id="contact-name"
+            id={`${id}-contact-name`}
             type="text"
             placeholder="e.g. Jane Smith"
             value={name}
@@ -159,13 +164,13 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
         {/* Email (Required) */}
         <div className="flex flex-col gap-1">
           <label
-            htmlFor="contact-email"
+            htmlFor={`${id}-contact-email`}
             className={`text-xs font-semibold ${isDark ? "text-[#BFD0DA]" : "text-text-secondary"}`}
           >
             Email Address <span className="text-status-error">*</span>
           </label>
           <input
-            id="contact-email"
+            id={`${id}-contact-email`}
             type="email"
             placeholder="e.g. jane@example.com"
             value={email}
@@ -181,40 +186,42 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
         </div>
 
         {/* Mobile Number (Optional) */}
-        <div className="flex flex-col gap-1">
-          <label
-            htmlFor="contact-mobile"
-            className={`text-xs font-semibold ${isDark ? "text-[#BFD0DA]" : "text-text-secondary"}`}
-          >
-            Mobile Number <span className={`font-normal ${isDark ? "text-[#8BA5B5]" : "text-text-muted"}`}>(optional)</span>
-          </label>
-          <input
-            id="contact-mobile"
-            type="tel"
-            placeholder="e.g. 07700 900123"
-            value={mobile}
-            onChange={(e) => setMobile(e.target.value)}
-            autoComplete="tel"
-            className={`w-full rounded-lg px-3.5 py-2.5 text-sm border focus:outline-none focus-visible:outline focus-visible:outline-2 ${
-              isDark
-                ? "focus:border-clinical-teal-bright focus-visible:outline-clinical-teal-bright bg-white/10 border-white/20 text-white placeholder:text-[#D7E0E5]/50 focus:bg-white/15"
-                : "focus:border-clinical-teal focus-visible:outline-clinical-teal bg-white border-border-clinical text-text-primary placeholder:text-text-muted"
-            }`}
-          />
-        </div>
+        {!compact && (
+          <div className="flex flex-col gap-1">
+            <label
+              htmlFor={`${id}-contact-mobile`}
+              className={`text-xs font-semibold ${isDark ? "text-[#BFD0DA]" : "text-text-secondary"}`}
+            >
+              Mobile Number <span className={`font-normal ${isDark ? "text-[#8BA5B5]" : "text-text-muted"}`}>(optional)</span>
+            </label>
+            <input
+              id={`${id}-contact-mobile`}
+              type="tel"
+              placeholder="e.g. 07700 900123"
+              value={mobile}
+              onChange={(e) => setMobile(e.target.value)}
+              autoComplete="tel"
+              className={`w-full rounded-lg px-3.5 py-2.5 text-sm border focus:outline-none focus-visible:outline focus-visible:outline-2 ${
+                isDark
+                  ? "focus:border-clinical-teal-bright focus-visible:outline-clinical-teal-bright bg-white/10 border-white/20 text-white placeholder:text-[#D7E0E5]/50 focus:bg-white/15"
+                  : "focus:border-clinical-teal focus-visible:outline-clinical-teal bg-white border-border-clinical text-text-primary placeholder:text-text-muted"
+              }`}
+            />
+          </div>
+        )}
 
         {/* Consent Checkbox — MUST remain unchecked by default */}
         <div className="flex gap-3 items-start pt-1">
           <input
             type="checkbox"
-            id="contact-consent"
+            id={`${id}-contact-consent`}
             checked={consentChecked}
             onChange={(e) => setConsentChecked(e.target.checked)}
             required
             className="mt-1 shrink-0 w-4 h-4 accent-clinical-teal cursor-pointer"
           />
           <label
-            htmlFor="contact-consent"
+            htmlFor={`${id}-contact-consent`}
             className={`cursor-pointer text-xs leading-relaxed ${isDark ? "text-[#BFD0DA]" : "text-text-secondary"}`}
           >
             I&apos;d like to receive knee health blogs, newsletters, and updates from Lincolnshire Knee Clinic
