@@ -79,7 +79,7 @@ export function ArticleFeedbackWidget({ slug }: { slug: string }) {
                 type="button"
                 onClick={handleThumbsUp}
                 disabled={isSubmitting}
-                className="bg-white border border-border-clinical hover:border-clinical-teal text-deep-navy text-xs font-bold px-4 py-2 rounded-lg cursor-pointer transition-colors disabled:opacity-50"
+                className="bg-white border border-border-clinical hover:border-clinical-teal text-deep-navy text-base font-bold px-4 py-2 rounded-lg cursor-pointer transition-colors disabled:opacity-50"
               >
                 👍 Yes
               </button>
@@ -87,7 +87,7 @@ export function ArticleFeedbackWidget({ slug }: { slug: string }) {
                 type="button"
                 onClick={handleThumbsDown}
                 disabled={isSubmitting}
-                className="bg-white border border-border-clinical hover:border-clinical-teal text-deep-navy text-xs font-bold px-4 py-2 rounded-lg cursor-pointer transition-colors disabled:opacity-50"
+                className="bg-white border border-border-clinical hover:border-clinical-teal text-deep-navy text-base font-bold px-4 py-2 rounded-lg cursor-pointer transition-colors disabled:opacity-50"
               >
                 👎 No
               </button>
@@ -109,7 +109,7 @@ export function ArticleFeedbackWidget({ slug }: { slug: string }) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-deep-navy hover:bg-clinical-teal text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                className="bg-deep-navy hover:bg-clinical-teal text-white text-base font-bold px-4 py-2 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? "Submitting..." : "Submit Feedback"}
               </button>

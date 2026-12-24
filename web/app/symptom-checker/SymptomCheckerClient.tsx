@@ -102,7 +102,7 @@ export function SymptomCheckerClient() {
             <button
               type="button"
               onClick={handleRedFlagContinue}
-              className="w-full font-bold py-3 px-6 rounded-xl transition-all shadow-md text-sm bg-clinical-teal hover:bg-clinical-teal-hover text-white cursor-pointer"
+              className="w-full font-bold py-3 px-6 rounded-xl transition-all shadow-md text-base bg-clinical-teal hover:bg-clinical-teal-hover text-white cursor-pointer"
             >
               Continue
             </button>
@@ -143,7 +143,7 @@ export function SymptomCheckerClient() {
                   key={option.id}
                   type="button"
                   onClick={() => handleComplaintSelect(option)}
-                  className="w-full text-left p-3.5 border border-border-clinical hover:border-clinical-teal bg-warm-off-white hover:bg-pale-clinical-blue rounded-xl text-sm font-semibold text-text-main transition-colors flex items-center justify-between group"
+                  className="w-full text-left p-3.5 border border-border-clinical hover:border-clinical-teal bg-warm-off-white hover:bg-pale-clinical-blue rounded-xl text-base font-semibold text-text-main transition-colors flex items-center justify-between group"
                 >
                   <span>{option.label}</span>
                   <span className="text-clinical-teal opacity-0 group-hover:opacity-100 transition-opacity font-bold shrink-0 ml-2">

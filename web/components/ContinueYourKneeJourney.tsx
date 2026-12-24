@@ -59,7 +59,7 @@ export const ContinueYourKneeJourney: React.FC<ContinueYourKneeJourneyProps> = (
       </div>
       <Link
         href={details.href}
-        className="shrink-0 bg-clinical-teal hover:bg-clinical-teal/90 text-white font-bold text-xs md:text-sm px-5 py-3 rounded-lg shadow-sm transition-colors text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal focus-visible:outline-offset-2"
+        className="shrink-0 bg-clinical-teal hover:bg-clinical-teal-hover text-white font-bold text-base px-5 py-3 rounded-lg shadow-sm transition-colors text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal focus-visible:outline-offset-2"
       >
         {details.buttonText} &rarr;
       </Link>

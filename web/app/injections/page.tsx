@@ -152,7 +152,7 @@ export default async function InjectionsHub() {
             Learn when ultrasound guidance may be used during knee injection procedures, its potential advantages and its limitations.
           </p>
         </div>
-        <Button href="/injections/ultrasound-guided-knee-injections" variant="secondary" className="shrink-0 text-xs font-bold py-2.5">
+        <Button href="/injections/ultrasound-guided-knee-injections" variant="secondary" className="shrink-0 font-bold py-2.5">
           Learn More
         </Button>
       </section>
@@ -239,10 +239,10 @@ export default async function InjectionsHub() {
           </p>
         </div>
         <div className="flex gap-4 shrink-0">
-          <Button href="tel:07770473437" variant="secondary" className="text-sm py-2">
+          <Button href="tel:07770473437" variant="secondary" className="py-2">
             Call Clinic
           </Button>
-          <Button href="/book-appointment" variant="primary" className="text-sm py-2">
+          <Button href="/book-appointment" variant="primary" className="py-2">
             Book Assessment
           </Button>
         </div>

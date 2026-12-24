@@ -105,7 +105,7 @@ export const PlaceholderVisual: React.FC<PlaceholderVisualProps> = ({
     <div
       role="figure"
       aria-label={`${title} (${placeholderLabel})`}
-      className="group relative w-full rounded-xl overflow-hidden bg-pale-clinical-blue/30 border border-border-clinical shadow-sm flex flex-col items-center justify-center p-8 text-center animate-fade-in hover:border-clinical-teal/50 hover:bg-pale-clinical-blue/50 transition-all duration-300 min-h-[260px] md:min-h-[300px]"
+      className="group relative w-full rounded-xl overflow-hidden bg-pale-clinical-blue border border-border-clinical shadow-sm flex flex-col items-center justify-center p-8 text-center animate-fade-in hover:border-clinical-teal/50 hover:bg-pale-clinical-blue/50 transition-all duration-300 min-h-[260px] md:min-h-[300px]"
     >
       {/* Decorative background grid pattern */}
       <div className="absolute inset-0 bg-[radial-gradient(#00afc8_1px,transparent_1px)] [background-size:20px_20px] opacity-[0.04] pointer-events-none"></div>

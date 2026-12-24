@@ -249,7 +249,7 @@ export default function MeetYourConsultant() {
       </div>
 
       {/* 1. Meet Your Consultant (Hero Section) */}
-      <section className="bg-gradient-to-br from-[#0B2D4D] via-[#003B5C] to-[#0A1F33] py-20 md:py-28 relative overflow-hidden w-full border-b-4 border-clinical-teal">
+      <section className="bg-gradient-to-br from-[#0B2D4D] via-[#003B5C] to-[#0A1F33] py-20 md:py-28 relative overflow-hidden w-full border-b-4 border-clinical-teal-bright">
         {/* Decorative subtle medical blue glows */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-clinical-teal/15 rounded-full translate-x-12 -translate-y-12 blur-3xl"></div>
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-soft-blue/5 rounded-full -translate-x-12 translate-y-12 blur-3xl"></div>
@@ -257,7 +257,7 @@ export default function MeetYourConsultant() {
         <div className="max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
           {/* Left Text content */}
           <div className="lg:col-span-7 text-left text-white">
-            <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3.5 font-sans">
+            <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal-bright block mb-3.5 font-sans">
               Meet Your Consultant
             </span>
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold !text-white leading-tight mb-2">
@@ -756,7 +756,7 @@ export default function MeetYourConsultant() {
           <div className="bg-gradient-to-br from-[#0B2D4D] via-[#003B5C] to-[#0A1F33] p-10 md:p-16 rounded-3xl text-white shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-clinical-teal/10 rounded-full translate-x-12 -translate-y-12 blur-2xl"></div>
             
-            <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-4 font-sans relative z-10">
+            <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal-bright block mb-4 font-sans relative z-10">
               Arrange a Consultation
             </span>
             <h2 className="font-serif text-2xl md:text-4xl font-bold !text-white mb-6 relative z-10">

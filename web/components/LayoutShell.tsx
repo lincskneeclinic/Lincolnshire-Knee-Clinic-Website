@@ -28,7 +28,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({
       <>
         <ClarityAnalytics />
         <GoogleAnalytics />
-        <main id="main-content" className="flex-1 flex flex-col focus:outline-none" tabIndex={-1}>
+        <main id="main-content" className="portal-palette flex-1 flex flex-col focus:outline-none" tabIndex={-1}>
           {children}
         </main>
       </>

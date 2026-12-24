@@ -61,7 +61,7 @@ export default function Clinics() {
                   <button
                     key={clinic.id}
                     onClick={() => handleSelectClinic(clinic)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
+                    className={`px-3 py-1.5 rounded-lg text-base font-bold transition-all border ${
                       selectedClinic.id === clinic.id
                         ? "bg-clinical-teal text-white border-clinical-teal shadow-sm"
                         : "bg-white text-text-secondary border-border-clinical hover:bg-pale-clinical-blue"

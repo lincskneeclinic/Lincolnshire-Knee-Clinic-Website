@@ -25,7 +25,7 @@ export const Button: React.FC<ButtonProps> = ({
   rel,
 }) => {
   const baseStyle =
-    "inline-flex items-center justify-center min-h-[48px] px-6 py-2.5 rounded-lg font-sans font-semibold text-base transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinical-teal cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center text-center min-h-[48px] px-6 py-2.5 rounded-lg font-sans font-semibold text-base transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinical-teal cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
   const variantStyles = {
     primary: "bg-primary-navy hover:bg-deep-navy text-white border border-transparent shadow-[0_2px_4px_rgba(0,59,92,0.08)]",

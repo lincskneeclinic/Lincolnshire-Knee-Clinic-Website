@@ -144,25 +144,25 @@ export const ClinicInfoMapBlock: React.FC<ClinicInfoMapBlockProps> = ({
 
       {/* Action Buttons */}
       <div className="flex flex-col sm:flex-row flex-wrap gap-3 border-t border-border-clinical/30 pt-5">
-        <Button href={`tel:${clinic.phone}`} variant="teal" className="flex-1 min-w-[120px] text-xs py-2">
+        <Button href={`tel:${clinic.phone}`} variant="teal" className="flex-1 min-w-[120px] py-2">
           Call Clinic
         </Button>
-        <Button href={clinic.bookingLink || "/book-appointment"} variant="primary" className="flex-1 min-w-[120px] text-xs py-2">
+        <Button href={clinic.bookingLink || "/book-appointment"} variant="primary" className="flex-1 min-w-[120px] py-2">
           Book Appointment
         </Button>
         {onSelect && (
           <Button
             onClick={onSelect}
             variant={isActive ? "primary" : "secondary"}
-            className="flex-1 min-w-[120px] text-xs py-2"
+            className="flex-1 min-w-[120px] py-2"
           >
             {isActive ? "Viewing Map" : "Select on Map"}
           </Button>
         )}
-        <Button href={`/clinics/${clinic.id}`} variant="secondary" className="flex-1 min-w-[120px] text-xs py-2">
+        <Button href={`/clinics/${clinic.id}`} variant="secondary" className="flex-1 min-w-[120px] py-2">
           Full Details
         </Button>
-        <Button href={clinic.mapLink} target="_blank" rel="noopener noreferrer" variant="secondary" className="flex-1 min-w-[120px] text-xs py-2">
+        <Button href={clinic.mapLink} target="_blank" rel="noopener noreferrer" variant="secondary" className="flex-1 min-w-[120px] py-2">
           Directions Link
         </Button>
       </div>

@@ -182,7 +182,7 @@ export const InjectionExplanationBlock: React.FC<InjectionExplanationBlockProps>
         <div className="flex border-b border-border-clinical bg-pale-clinical-blue/20">
           <button
             onClick={() => setActiveTab("procedure")}
-            className={`flex-1 py-3 px-4 text-xs md:text-sm font-bold border-b-2 text-center transition-all ${
+            className={`flex-1 py-3 px-4 text-base font-bold border-b-2 text-center transition-all ${
               activeTab === "procedure"
                 ? "border-clinical-teal text-clinical-teal bg-white"
                 : "border-transparent text-text-secondary hover:text-deep-navy hover:bg-pale-clinical-blue/40"
@@ -192,7 +192,7 @@ export const InjectionExplanationBlock: React.FC<InjectionExplanationBlockProps>
           </button>
           <button
             onClick={() => setActiveTab("aftercare")}
-            className={`flex-1 py-3 px-4 text-xs md:text-sm font-bold border-b-2 text-center transition-all ${
+            className={`flex-1 py-3 px-4 text-base font-bold border-b-2 text-center transition-all ${
               activeTab === "aftercare"
                 ? "border-clinical-teal text-clinical-teal bg-white"
                 : "border-transparent text-text-secondary hover:text-deep-navy hover:bg-pale-clinical-blue/40"
@@ -255,7 +255,7 @@ export const InjectionExplanationBlock: React.FC<InjectionExplanationBlockProps>
           </div>
           <Link
             href="/injections/ultrasound-guided-knee-injections"
-            className="inline-block bg-white hover:bg-clinical-teal/5 border border-clinical-teal text-clinical-teal text-xs font-bold px-4 py-2 rounded-lg text-center shrink-0 self-start sm:self-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal"
+            className="inline-block bg-white hover:bg-clinical-teal/5 border border-clinical-teal text-clinical-teal text-base font-bold px-4 py-2 rounded-lg text-center shrink-0 self-start sm:self-center transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal"
           >
             Learn About Guidance &rarr;
           </Link>

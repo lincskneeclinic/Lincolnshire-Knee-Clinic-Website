@@ -225,7 +225,7 @@ export default function CommunityAccountPage() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full font-bold py-3 px-6 rounded-xl transition-all shadow-md text-sm bg-clinical-teal hover:bg-clinical-teal-hover text-white cursor-pointer disabled:opacity-60"
+            className="w-full font-bold py-3 px-6 rounded-xl transition-all shadow-md text-base bg-clinical-teal hover:bg-clinical-teal-hover text-white cursor-pointer disabled:opacity-60"
           >
             {saving ? "Saving..." : "Save Changes"}
           </button>
@@ -278,7 +278,7 @@ export default function CommunityAccountPage() {
             <button
               type="submit"
               disabled={passwordSaving}
-              className="w-full font-bold py-3 px-6 rounded-xl transition-all shadow-md text-sm bg-deep-navy hover:bg-[#111827] text-white cursor-pointer disabled:opacity-60"
+              className="w-full font-bold py-3 px-6 rounded-xl transition-all shadow-md text-base bg-deep-navy hover:bg-[#111827] text-white cursor-pointer disabled:opacity-60"
             >
               {passwordSaving ? "Updating..." : "Update Password"}
             </button>
@@ -308,7 +308,7 @@ export default function CommunityAccountPage() {
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full text-sm font-semibold text-deep-navy border border-border-clinical rounded-xl py-2.5 hover:bg-warm-off-white cursor-pointer"
+          className="w-full text-base font-semibold text-deep-navy border border-border-clinical rounded-xl py-2.5 hover:bg-warm-off-white cursor-pointer"
         >
           Log Out
         </button>
@@ -326,14 +326,14 @@ export default function CommunityAccountPage() {
                 type="button"
                 onClick={handleDeactivate}
                 disabled={saving}
-                className="text-xs font-bold text-white bg-status-error hover:opacity-90 rounded-lg px-4 py-2 cursor-pointer disabled:opacity-60"
+                className="text-base font-bold text-white bg-status-error hover:opacity-90 rounded-lg px-4 py-2 cursor-pointer disabled:opacity-60"
               >
                 Yes, deactivate my account
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmingDeactivate(false)}
-                className="text-xs font-semibold border border-border-clinical rounded-lg px-4 py-2 cursor-pointer hover:bg-warm-off-white"
+                className="text-base font-semibold border border-border-clinical rounded-lg px-4 py-2 cursor-pointer hover:bg-warm-off-white"
               >
                 Cancel
               </button>

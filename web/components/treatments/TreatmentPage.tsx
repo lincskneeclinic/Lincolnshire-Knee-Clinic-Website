@@ -264,7 +264,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
       <section className="bg-gradient-to-br from-[#0B2D4D] via-[#003B5C] to-[#0A1F33] py-16 md:py-20 relative overflow-hidden w-full border-b border-border-clinical/10">
         <div className="absolute top-0 right-0 w-96 h-96 bg-clinical-teal/10 rounded-full translate-x-12 -translate-y-12 blur-3xl"></div>
         <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10 text-white">
-          <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3 font-sans">
+          <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal-bright block mb-3 font-sans">
             Treatments
           </span>
           <h1 className="font-serif text-3xl md:text-5xl font-bold !text-white leading-tight mb-4 animate-fade-in">
@@ -807,7 +807,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                     <Link
                       key={idx}
                       href={`/treatments/${res.slug}`}
-                      className="bg-white border border-border-clinical/50 p-2.5 rounded text-center text-xs font-bold text-clinical-teal hover:bg-clinical-teal/5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal focus-visible:outline-offset-1"
+                      className="bg-white border border-border-clinical/50 p-2.5 rounded text-center text-base font-bold text-clinical-teal hover:bg-clinical-teal/5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal focus-visible:outline-offset-1"
                     >
                       {res.name}
                     </Link>

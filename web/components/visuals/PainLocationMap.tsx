@@ -237,7 +237,7 @@ export const PainLocationMap: React.FC<PainLocationMapProps> = ({
               setActiveView(view);
               setSelectedRegionId(null);
             }}
-            className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal min-h-[44px] ${
+            className={`px-3 py-1.5 rounded-lg border text-base font-bold transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal min-h-[44px] ${
               activeView === view
                 ? "bg-deep-navy border-deep-navy text-white"
                 : "bg-white border-border-clinical text-text-secondary hover:border-clinical-teal hover:text-deep-navy"
@@ -350,7 +350,7 @@ export const PainLocationMap: React.FC<PainLocationMapProps> = ({
                     <Link
                       key={idx}
                       href={`/conditions/${cond.slug}`}
-                      className="bg-white border border-orange-200 text-orange-800 text-[11px] font-bold px-3 py-1 rounded-md hover:bg-orange-50 hover:border-orange-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500 min-h-[32px] flex items-center justify-center"
+                      className="bg-white border border-orange-200 text-orange-800 text-base font-bold px-3 py-1 rounded-md hover:bg-orange-50 hover:border-orange-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500 min-h-[32px] flex items-center justify-center"
                     >
                       {cond.name} →
                     </Link>
@@ -363,7 +363,7 @@ export const PainLocationMap: React.FC<PainLocationMapProps> = ({
                 <button
                   type="button"
                   onClick={handlePrevRegion}
-                  className="px-3.5 py-2 rounded-lg border border-border-clinical text-xs font-bold text-text-secondary hover:bg-pale-clinical-blue/20 flex items-center gap-1.5 min-h-[44px] min-w-[110px] justify-center transition-colors"
+                  className="px-3.5 py-2 rounded-lg border border-border-clinical text-base font-bold text-text-secondary hover:bg-pale-clinical-blue/20 flex items-center gap-1.5 min-h-[44px] min-w-[110px] justify-center transition-colors"
                 >
                   ← Prev Region
                 </button>
@@ -373,7 +373,7 @@ export const PainLocationMap: React.FC<PainLocationMapProps> = ({
                 <button
                   type="button"
                   onClick={handleNextRegion}
-                  className="px-3.5 py-2 rounded-lg border border-border-clinical text-xs font-bold text-text-secondary hover:bg-pale-clinical-blue/20 flex items-center gap-1.5 min-h-[44px] min-w-[110px] justify-center transition-colors"
+                  className="px-3.5 py-2 rounded-lg border border-border-clinical text-base font-bold text-text-secondary hover:bg-pale-clinical-blue/20 flex items-center gap-1.5 min-h-[44px] min-w-[110px] justify-center transition-colors"
                 >
                   Next Region →
                 </button>
@@ -393,7 +393,7 @@ export const PainLocationMap: React.FC<PainLocationMapProps> = ({
                 <button
                   type="button"
                   onClick={handlePrevRegion}
-                  className="px-3 py-1.5 rounded-lg border border-border-clinical text-xs font-bold text-text-secondary hover:bg-pale-clinical-blue/20 min-h-[44px] min-w-[100px]"
+                  className="px-3 py-1.5 rounded-lg border border-border-clinical text-base font-bold text-text-secondary hover:bg-pale-clinical-blue/20 min-h-[44px] min-w-[100px]"
                 >
                   Start Browsing
                 </button>
@@ -490,7 +490,7 @@ export const PainLocationMap: React.FC<PainLocationMapProps> = ({
                         <Link
                           key={idx}
                           href={`/conditions/${cond.slug}`}
-                          className="bg-white border border-orange-200 text-orange-800 text-[10px] font-bold px-2.5 py-1 rounded hover:bg-orange-50 transition-colors min-h-[44px] flex items-center justify-center"
+                          className="bg-white border border-orange-200 text-orange-800 text-base font-bold px-2.5 py-1 rounded hover:bg-orange-50 transition-colors min-h-[44px] flex items-center justify-center"
                         >
                           {cond.name} →
                         </Link>

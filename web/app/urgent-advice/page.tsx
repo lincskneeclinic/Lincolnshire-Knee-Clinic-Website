@@ -82,7 +82,7 @@ export default function UrgentAdvice() {
                 href="https://111.nhs.uk"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center bg-clinical-blue hover:bg-deep-navy text-white font-semibold text-sm px-4 py-2 rounded-xl transition-colors"
+                className="inline-flex items-center justify-center bg-primary-navy hover:bg-deep-navy text-white font-semibold text-base px-4 py-2 rounded-xl transition-colors"
               >
                 NHS 111 Online
               </a>

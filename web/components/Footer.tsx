@@ -78,7 +78,7 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="bg-deep-navy text-[#FAF8F5] font-sans border-t-4 border-clinical-teal mt-auto shadow-inner">
+    <footer className="bg-deep-navy text-[#FAF8F5] font-sans border-t-4 border-clinical-teal-bright mt-auto shadow-inner">
       <div className="max-w-7xl mx-auto px-6 md:px-8 py-14 md:py-18 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
 
         {/* Column 1: Clinic Overview & Credentials */}
@@ -86,7 +86,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 flex items-center justify-center overflow-hidden shrink-0">
               {logoError ? (
-                <svg className="w-9 h-9 text-clinical-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg className="w-9 h-9 text-clinical-teal-bright" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M6 3v18" />
                   <path d="M18 4l-10 8 10 8" />
                 </svg>
@@ -110,7 +110,7 @@ export const Footer: React.FC = () => {
 
           {/* Social Icons */}
           <div>
-            <span className="block text-xs font-bold text-clinical-teal uppercase tracking-wider mb-2.5">
+            <span className="block text-xs font-bold text-clinical-teal-bright uppercase tracking-wider mb-2.5">
               Follow Us
             </span>
             <div className="flex gap-2 flex-wrap">
@@ -122,7 +122,7 @@ export const Footer: React.FC = () => {
                   title={social.label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-lg bg-white/10 hover:bg-clinical-teal/30 text-[#A8C0CC] hover:text-clinical-teal flex items-center justify-center transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinical-teal"
+                  className="w-11 h-11 rounded-lg bg-white/10 hover:bg-clinical-teal-bright/30 text-[#A8C0CC] hover:text-clinical-teal-bright flex items-center justify-center transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinical-teal-bright"
                 >
                   {social.icon}
                 </a>
@@ -131,7 +131,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="border-t border-[#D7E0E5]/20 pt-4">
-            <span className="block text-xs font-bold text-clinical-teal uppercase tracking-wider mb-2">
+            <span className="block text-xs font-bold text-clinical-teal-bright uppercase tracking-wider mb-2">
               Clinical Registrations
             </span>
             <div className="text-sm text-[#BFD0DA] flex flex-col gap-1.5 font-medium">
@@ -155,12 +155,12 @@ export const Footer: React.FC = () => {
           <h4 className="font-sans text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-[#D7E0E5]/20 pb-2">
             Patient Resources
           </h4>
-          <ul className="grid grid-cols-1 gap-y-2.5 text-sm text-[#BFD0DA] font-medium">
+          <ul className="grid grid-cols-1 gap-y-2.5 text-base text-[#BFD0DA] font-medium">
             {linksHelp.map((link, idx) => (
               <li key={idx}>
                 <Link
                   href={link.href}
-                  className={`hover:text-clinical-teal transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-clinical-teal ${link.name === "Book Appointment" ? "text-clinical-teal font-bold" : ""}`}
+                  className={`hover:text-clinical-teal-bright transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-clinical-teal-bright ${link.name === "Book Appointment" ? "text-clinical-teal-bright font-bold" : ""}`}
                 >
                   {link.name}
                 </Link>
@@ -176,13 +176,13 @@ export const Footer: React.FC = () => {
           </h4>
           <div className="text-sm text-[#BFD0DA] flex flex-col gap-3 font-medium">
             <div className="flex items-center gap-2.5">
-              <svg className="w-4 h-4 text-clinical-teal shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="w-4 h-4 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
               <span className="text-sm text-[#F0F6F8] font-semibold">07770 473437</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <svg className="w-4 h-4 text-clinical-teal shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg className="w-4 h-4 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
               <span className="text-sm text-[#F0F6F8] font-semibold">info@lincsknee.com</span>
@@ -206,12 +206,12 @@ export const Footer: React.FC = () => {
           <div>
             <p className="text-[10px] text-[#D7E0E5]/50">&copy; {new Date().getFullYear()} Lincolnshire Knee Clinic. All rights reserved.</p>
           </div>
-          <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2 font-medium" aria-label="Legal navigation">
+          <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-base font-medium" aria-label="Legal navigation">
             {linksLegal.map((link, idx) => (
               <Link
                 key={idx}
                 href={link.href}
-                className="hover:text-clinical-teal transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-clinical-teal"
+                className="hover:text-clinical-teal-bright transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-clinical-teal-bright"
               >
                 {link.name}
               </Link>
