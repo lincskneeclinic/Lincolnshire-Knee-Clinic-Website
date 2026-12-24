@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MedicalDisclaimerBlock } from "@/components/MedicalDisclaimerBlock";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
+import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { blogArticles } from "@/data/articles";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import Link from "next/link";
@@ -462,6 +463,17 @@ export default async function ArticlePage({ params }: PageProps) {
             <FaqAccordion items={data.faqs} />
           </section>
         )}
+
+        <section className="bg-pale-clinical-blue border border-clinical-teal/20 rounded-xl p-6 md:p-8">
+          <NewsletterSignup
+            compact
+            className="max-w-xl mx-auto"
+            title="Want more practical knee advice?"
+            subtitle="Get our free newsletter by email. You can unsubscribe at any time."
+            submitLabel="Send me the newsletter"
+            consentSource={`education-article:${article}`}
+          />
+        </section>
 
         {/* Related Reading — same-category internal links, boosts topical
             authority and gives crawlers/readers another path into the section. */}
