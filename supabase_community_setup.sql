@@ -56,6 +56,16 @@ CREATE POLICY "Service role full access to profiles"
   TO service_role
   USING (true);
 
+-- Column permissions. Row policies decide WHICH rows a member can reach; these
+-- decide which columns they can change. Profiles are created by the server, and
+-- is_admin/status are managed by the clinic only.
+REVOKE ALL ON community_profiles FROM PUBLIC, anon, authenticated;
+GRANT SELECT ON community_profiles TO authenticated;
+GRANT UPDATE (display_name, newsletter_opt_in) ON community_profiles TO authenticated;
+
+REVOKE ALL ON community_profiles_public FROM PUBLIC, anon, authenticated;
+GRANT SELECT ON community_profiles_public TO anon, authenticated;
+
 -- ============================================================
 -- 2. Rooms (discussion topics/categories)
 -- ============================================================
@@ -264,3 +274,5 @@ CREATE POLICY "Service role full access to reports"
 -- breaking the feature in the meantime.
 ALTER TABLE community_profiles
   ADD COLUMN IF NOT EXISTS reply_notifications_opt_out BOOLEAN NOT NULL DEFAULT false;
+
+GRANT UPDATE (reply_notifications_opt_out) ON community_profiles TO authenticated;

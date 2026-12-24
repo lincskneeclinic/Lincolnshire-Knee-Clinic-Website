@@ -10,6 +10,7 @@ import { ProactivePagePrompt } from "@/components/ProactivePagePrompt";
 import { PageInterestCapture } from "@/components/PageInterestCapture";
 import { ClarityAnalytics } from "@/components/ClarityAnalytics";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { PortalAnalyticsGuard } from "@/components/PortalAnalyticsGuard";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 
 // Routes that should render fullscreen without the global header/footer/banner
@@ -26,9 +27,14 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({
   if (isFullscreen) {
     return (
       <>
-        <ClarityAnalytics />
-        <GoogleAnalytics />
-        <main id="main-content" className="portal-palette flex-1 flex flex-col focus:outline-none" tabIndex={-1}>
+        <PortalAnalyticsGuard />
+        {/* Tells Microsoft Clarity to hide all content, as a second safeguard */}
+        <main
+          id="main-content"
+          className="portal-palette flex-1 flex flex-col focus:outline-none"
+          tabIndex={-1}
+          data-clarity-mask="True"
+        >
           {children}
         </main>
       </>

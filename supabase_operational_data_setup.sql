@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS app_kv_store (
 );
 
 ALTER TABLE app_kv_store ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON app_kv_store FROM PUBLIC, anon, authenticated;
 
 CREATE POLICY "Service role full access to app_kv_store"
   ON app_kv_store FOR ALL
@@ -81,6 +82,7 @@ CREATE TABLE IF NOT EXISTS intake_registry (
 CREATE INDEX IF NOT EXISTS idx_intake_registry_patient ON intake_registry(patient_id);
 
 ALTER TABLE intake_registry ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON intake_registry FROM PUBLIC, anon, authenticated;
 
 CREATE POLICY "Service role full access to intake_registry"
   ON intake_registry FOR ALL

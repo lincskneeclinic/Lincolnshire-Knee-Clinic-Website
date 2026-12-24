@@ -223,7 +223,6 @@ export interface DiagnosticsEnquiry {
   scan: string;
   location: string;
   scheme: string;
-  details?: string;
 }
 
 /**
@@ -248,7 +247,6 @@ export async function sendDiagnosticsEnquiryEmail(enquiry: DiagnosticsEnquiry): 
         ${row("Requested scan", enquiry.scan)}
         ${row("Preferred Vista location", enquiry.location)}
         ${row("Referral route", enquiry.scheme)}
-        ${row("Symptoms / clinical brief", enquiry.details || "(none given)")}
       </div>
       <p style="font-size: 12px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 12px;">
         Submitted via the Diagnostics page. Patient gave consent for the clinic to use these details to respond. Reply to this email to contact the patient. Contains health information - do not forward outside the clinic.

@@ -14,7 +14,6 @@ export function DiagnosticsClient() {
   const [requestedScan, setRequestedScan] = useState("MRI One Part – Standard (£360)");
   const [preferredLocation, setPreferredLocation] = useState("Lincoln (Newark Road, North Hykeham)");
   const [referralScheme, setReferralScheme] = useState("Self-Pay Direct");
-  const [additionalDetails, setAdditionalDetails] = useState("");
   const [enquiryConsent, setEnquiryConsent] = useState(false);
   const [enquiryWebsite, setEnquiryWebsite] = useState(""); // honeypot — must stay empty
   const [enquirySubmitting, setEnquirySubmitting] = useState(false);
@@ -36,7 +35,6 @@ export function DiagnosticsClient() {
           scan: requestedScan,
           location: preferredLocation,
           scheme: referralScheme,
-          details: additionalDetails,
           consent: enquiryConsent,
           website: enquiryWebsite,
         }),
@@ -53,7 +51,6 @@ export function DiagnosticsClient() {
         setPatientName("");
         setPatientEmail("");
         setPatientPhone("");
-        setAdditionalDetails("");
         setEnquiryConsent(false);
       }, 4000);
     } catch {
@@ -532,18 +529,6 @@ export function DiagnosticsClient() {
                     </div>
                   </div>
 
-                  <div>
-                    <label htmlFor="enquiry-details" className="font-bold block mb-1 text-deep-navy">Knee Symptoms / Clinical Brief</label>
-                    <textarea
-                      id="enquiry-details"
-                      rows={2}
-                      value={additionalDetails}
-                      onChange={(e) => setAdditionalDetails(e.target.value)}
-                      placeholder="e.g. Inner knee pain, suspected meniscal tear following sports injury..."
-                      className="w-full px-3.5 py-2.5 border border-border-clinical rounded-xl bg-slate-50 focus:outline-none focus:border-clinical-teal"
-                    />
-                  </div>
-
                   {/* Honeypot: hidden from real visitors */}
                   <div style={{ position: "absolute", left: "-9999px" }} aria-hidden="true">
                     <label htmlFor="enquiry-website">Leave this field blank</label>
@@ -566,7 +551,7 @@ export function DiagnosticsClient() {
                       className="mt-0.5"
                     />
                     <span>
-                      I agree to Lincolnshire Knee Clinic using these details, including any symptoms I have described, to respond to my enquiry, as set out in the{" "}
+                      I agree to Lincolnshire Knee Clinic using these details to respond to my enquiry, as set out in the{" "}
                       <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline text-clinical-teal">Privacy Policy</a>.
                       This form is not for urgent problems &mdash; call 111, or 999 in an emergency.
                     </span>

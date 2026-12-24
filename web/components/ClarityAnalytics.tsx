@@ -1,9 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { isPortalPath } from "@/lib/portalPath";
 
 export const ClarityAnalytics: React.FC = () => {
+  const inPortal = isPortalPath(usePathname());
+
   useEffect(() => {
+    // Staff pages show patient details, so never record them.
+    if (inPortal) return;
+
     const projectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
     if (!projectId) return;
 
@@ -34,7 +41,7 @@ export const ClarityAnalytics: React.FC = () => {
 
     window.addEventListener("lkc_cookie_consent_change", initClarity);
     return () => window.removeEventListener("lkc_cookie_consent_change", initClarity);
-  }, []);
+  }, [inPortal]);
 
   return null;
 };
