@@ -12,6 +12,42 @@ interface ReferencesListProps {
   title?: string;
 }
 
+/**
+ * Typed citations leave out "www.", but some NHS sites do not answer without
+ * it. The NCBI hosts (pubmed, pmc) are the exception: they have no "www." form.
+ */
+function toPageUrl(address: string): string {
+  const needsWww = !address.startsWith("www.") && !/^[^/]*ncbi\.nlm\.nih\.gov\//.test(address);
+  return `https://${needsWww ? "www." : ""}${address}`;
+}
+
+/**
+ * Parses the portal's free-text evidence source, one entry per line. An entry
+ * is either "Title — https://…" (added from the portal's reference search) or
+ * a typed citation such as "NHS — Arthroscopy, nhs.uk/arthroscopy/; Other
+ * Trust — Leaflet, trust.nhs.uk". Typed citations are split on ";" and linked
+ * only when they end in the address of a specific page. A bare domain stays as
+ * plain text, so citation wording is never used as a link address.
+ */
+function parseEvidenceSource(evidenceSource: string): StaticReference[] {
+  return evidenceSource
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .flatMap((line): StaticReference[] => {
+      const titled = line.match(/^(.+) — (https?:\/\/\S+)$/);
+      if (titled) return [{ text: titled[1].trim(), url: titled[2] }];
+
+      return line
+        .split(/;\s+/)
+        .filter(Boolean)
+        .map((citation) => {
+          const page = citation.match(/^(.+), ((?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s]*[^\s.])\.?$/i);
+          return page ? { text: page[1], url: toPageUrl(page[2]) } : { text: citation };
+        });
+    });
+}
+
 export const ReferencesList: React.FC<ReferencesListProps> = ({
   staticReferences,
   evidenceSource,
@@ -40,24 +76,7 @@ export const ReferencesList: React.FC<ReferencesListProps> = ({
     });
   };
 
-  // Parse evidenceSource into { text, url } items (splitting on " — ")
-  const parsedEvidence: StaticReference[] = [];
-  if (evidenceSource) {
-    evidenceSource
-      .split("\n")
-      .map((line) => line.trim())
-      .filter(Boolean)
-      .forEach((line) => {
-        const parts = line.split(" — ");
-        if (parts.length >= 2) {
-          const text = parts[0].trim();
-          const url = parts.slice(1).join(" — ").trim();
-          parsedEvidence.push({ text, url });
-        } else {
-          parsedEvidence.push({ text: line });
-        }
-      });
-  }
+  const parsedEvidence = evidenceSource ? parseEvidenceSource(evidenceSource) : [];
 
   // Convert staticReferences into normalized { text, url } objects
   const normalizedStatic: StaticReference[] = [];
