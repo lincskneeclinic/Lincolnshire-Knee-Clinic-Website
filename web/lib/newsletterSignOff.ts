@@ -1,7 +1,7 @@
 export const NEWSLETTER_SIGNATURE = `Warm regards,
 
 **Mr Ricardo J Pacheco**
-Consultant Trauma & Orthopaedic Surgeon
+Consultant Knee and Sports Injuries Surgeon
 Lincolnshire Knee Clinic`;
 
 /** Greeting for the festive season, or null for the rest of the year. */
