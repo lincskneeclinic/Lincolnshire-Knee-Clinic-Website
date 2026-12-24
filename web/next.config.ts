@@ -52,20 +52,13 @@ const nextConfig: NextConfig = {
   ],
   async redirects() {
     return [
-      // TEMPORARY, removed before merge: shows which host the hosting proxy passes on.
+      // Temporary: shows which host name the hosting proxy passes on, so the
+      // lincsknee.com -> www redirect can be added without risking a loop.
       {
         source: "/host-check",
         has: [{ type: "host", value: "(?<seen>.*)" }],
         destination: "/newsletter?host=:seen",
         permanent: false,
-      },
-      // One address for search engines: lincsknee.com goes to www.lincsknee.com.
-      // API routes are left alone so callers that don't follow redirects keep working.
-      {
-        source: "/:path((?!api/).*)",
-        has: [{ type: "host", value: "lincsknee.com" }],
-        destination: "https://www.lincsknee.com/:path",
-        permanent: true,
       },
       {
         source: "/clinician",
