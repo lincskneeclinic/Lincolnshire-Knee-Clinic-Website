@@ -90,7 +90,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
   if (submitted) {
     return (
       <div className={`p-6 rounded-xl text-center ${isDark ? "bg-white/5 border border-white/10" : "bg-pale-clinical-blue border border-clinical-teal/20"} ${className}`}>
-        <div className={`text-lg font-bold mb-2 ${isDark ? "text-clinical-teal" : "text-deep-navy"}`}>
+        <div className={`text-lg font-bold mb-2 ${isDark ? "text-clinical-teal-bright" : "text-deep-navy"}`}>
           ✓ Thank you for signing up!
         </div>
         <p className={`text-xs leading-relaxed ${isDark ? "text-[#D7E0E5]/80" : "text-text-secondary"}`}>
@@ -102,7 +102,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
 
   return (
     <div className={className}>
-      <p className={`text-xs font-bold uppercase tracking-widest mb-1 ${isDark ? "text-clinical-teal" : "text-clinical-teal"}`}>
+      <p className={`text-xs font-bold uppercase tracking-widest mb-1 ${isDark ? "text-clinical-teal-bright" : "text-clinical-teal"}`}>
         Stay Informed
       </p>
       <h3 className={`font-serif text-lg md:text-xl font-bold mb-2 ${isDark ? "text-white" : "text-deep-navy"}`}>
@@ -148,10 +148,10 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
             onChange={(e) => setName(e.target.value)}
             required
             autoComplete="name"
-            className={`w-full rounded-lg px-3.5 py-2.5 text-sm border focus:outline-none focus:border-clinical-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal ${
+            className={`w-full rounded-lg px-3.5 py-2.5 text-sm border focus:outline-none focus-visible:outline focus-visible:outline-2 ${
               isDark
-                ? "bg-white/10 border-white/20 text-white placeholder:text-[#D7E0E5]/50 focus:bg-white/15"
-                : "bg-white border-border-clinical text-text-primary placeholder:text-text-muted"
+                ? "focus:border-clinical-teal-bright focus-visible:outline-clinical-teal-bright bg-white/10 border-white/20 text-white placeholder:text-[#D7E0E5]/50 focus:bg-white/15"
+                : "focus:border-clinical-teal focus-visible:outline-clinical-teal bg-white border-border-clinical text-text-primary placeholder:text-text-muted"
             }`}
           />
         </div>
@@ -172,10 +172,10 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
             onChange={(e) => setEmail(e.target.value)}
             required
             autoComplete="email"
-            className={`w-full rounded-lg px-3.5 py-2.5 text-sm border focus:outline-none focus:border-clinical-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal ${
+            className={`w-full rounded-lg px-3.5 py-2.5 text-sm border focus:outline-none focus-visible:outline focus-visible:outline-2 ${
               isDark
-                ? "bg-white/10 border-white/20 text-white placeholder:text-[#D7E0E5]/50 focus:bg-white/15"
-                : "bg-white border-border-clinical text-text-primary placeholder:text-text-muted"
+                ? "focus:border-clinical-teal-bright focus-visible:outline-clinical-teal-bright bg-white/10 border-white/20 text-white placeholder:text-[#D7E0E5]/50 focus:bg-white/15"
+                : "focus:border-clinical-teal focus-visible:outline-clinical-teal bg-white border-border-clinical text-text-primary placeholder:text-text-muted"
             }`}
           />
         </div>
@@ -195,10 +195,10 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
             value={mobile}
             onChange={(e) => setMobile(e.target.value)}
             autoComplete="tel"
-            className={`w-full rounded-lg px-3.5 py-2.5 text-sm border focus:outline-none focus:border-clinical-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal ${
+            className={`w-full rounded-lg px-3.5 py-2.5 text-sm border focus:outline-none focus-visible:outline focus-visible:outline-2 ${
               isDark
-                ? "bg-white/10 border-white/20 text-white placeholder:text-[#D7E0E5]/50 focus:bg-white/15"
-                : "bg-white border-border-clinical text-text-primary placeholder:text-text-muted"
+                ? "focus:border-clinical-teal-bright focus-visible:outline-clinical-teal-bright bg-white/10 border-white/20 text-white placeholder:text-[#D7E0E5]/50 focus:bg-white/15"
+                : "focus:border-clinical-teal focus-visible:outline-clinical-teal bg-white border-border-clinical text-text-primary placeholder:text-text-muted"
             }`}
           />
         </div>
@@ -224,10 +224,12 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
         <button
           type="submit"
           disabled={loading || !consentChecked || !name.trim() || !email.trim()}
-          className={`w-full rounded-lg py-3 text-sm font-bold transition-all min-h-[44px] ${
+          className={`w-full rounded-lg py-3 text-base font-bold transition-all min-h-[44px] ${
             !loading && consentChecked && name.trim() && email.trim()
-              ? "bg-clinical-teal text-white hover:bg-[#009DB5] cursor-pointer shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinical-teal"
-              : "bg-clinical-teal/30 text-white/50 cursor-not-allowed"
+              ? "bg-clinical-teal text-white hover:bg-clinical-teal-hover cursor-pointer shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinical-teal"
+              : isDark
+                ? "bg-white/15 text-white/80 cursor-not-allowed"
+                : "bg-border-clinical text-text-secondary cursor-not-allowed"
           }`}
         >
           {loading ? "Submitting..." : submitLabel}
@@ -237,7 +239,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
           We respect your privacy. You can unsubscribe at any time. Read our{" "}
           <a
             href="/privacy-policy"
-            className="text-clinical-teal hover:underline font-semibold"
+            className={`${isDark ? "text-clinical-teal-bright" : "text-clinical-teal"} hover:underline font-semibold`}
           >
             Privacy Policy
           </a>.
@@ -247,7 +249,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
           Prefer to discuss knee health with other patients?{" "}
           <Link
             href="/community"
-            className="text-clinical-teal hover:underline font-semibold"
+            className={`${isDark ? "text-clinical-teal-bright" : "text-clinical-teal"} hover:underline font-semibold`}
           >
             Join our patient Community
           </Link>{" "}

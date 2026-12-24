@@ -115,7 +115,7 @@ export const AnnotatedImagingViewer: React.FC<AnnotatedImagingViewerProps> = ({
                   setActiveAnnotation(null);
                 }}
                 aria-pressed={showAnnotations}
-                className="text-[11px] font-bold text-clinical-teal hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal rounded"
+                className="text-base font-bold text-clinical-teal-bright hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal rounded"
               >
                 {showAnnotations ? "Hide Annotations" : "Show Annotations"}
               </button>

@@ -91,7 +91,7 @@ export const ProactivePagePrompt: React.FC = () => {
         onClick={handleMessageClick}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 bg-[#25D366] text-white text-xs font-bold px-3 py-2 rounded-lg hover:brightness-95 transition-all"
+        className="inline-flex items-center gap-2 bg-[#25D366] text-white text-base font-bold px-3 py-2 rounded-lg hover:brightness-95 transition-all"
       >
         💬 Message us on WhatsApp
       </a>

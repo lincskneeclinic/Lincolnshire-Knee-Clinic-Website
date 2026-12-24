@@ -212,7 +212,7 @@ export const InjectionStepViewer: React.FC<InjectionStepViewerProps> = ({
               onClick={goPrev}
               disabled={currentStep === 0}
               aria-label="Previous step"
-              className="flex items-center gap-1.5 text-xs font-bold text-deep-navy disabled:opacity-30 disabled:cursor-not-allowed hover:text-clinical-teal transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal rounded"
+              className="flex items-center gap-1.5 text-base font-bold text-deep-navy disabled:opacity-30 disabled:cursor-not-allowed hover:text-clinical-teal transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal rounded"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -229,7 +229,7 @@ export const InjectionStepViewer: React.FC<InjectionStepViewerProps> = ({
               onClick={goNext}
               disabled={currentStep === steps.length - 1}
               aria-label="Next step"
-              className="flex items-center gap-1.5 text-xs font-bold text-deep-navy disabled:opacity-30 disabled:cursor-not-allowed hover:text-clinical-teal transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal rounded"
+              className="flex items-center gap-1.5 text-base font-bold text-deep-navy disabled:opacity-30 disabled:cursor-not-allowed hover:text-clinical-teal transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal rounded"
             >
               Next
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>

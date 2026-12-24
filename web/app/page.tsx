@@ -56,7 +56,7 @@ export default async function Home() {
 
             {/* Hero Left: Text & CTAs */}
             <div className="lg:col-span-7 text-center sm:text-left pb-0">
-              <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3.5 font-sans">
+              <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal-bright block mb-3.5 font-sans">
                 Specialist Orthopaedic Practice
               </span>
               <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold !text-white leading-tight mb-6">
@@ -89,7 +89,7 @@ export default async function Home() {
                   priority
                 />
                 <div className="absolute bottom-4 left-4 right-4 bg-black/70 backdrop-blur-sm border border-white/10 p-3 rounded-lg text-center shadow-sm">
-                  <span className="text-[10px] font-bold text-clinical-teal block uppercase tracking-widest">
+                  <span className="text-[10px] font-bold text-clinical-teal-bright block uppercase tracking-widest">
                     Lincolnshire Knee Clinic
                   </span>
                   <span className="text-[11px] text-[#DFF3F5]/90 block mt-0.5 font-medium">
@@ -106,25 +106,25 @@ export default async function Home() {
           {/* Full-width Trust Markers — 4-column grid across entire width */}
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2.5 text-xs font-semibold text-[#DFF3F5]">
             <span className="flex items-center gap-1.5">
-              <svg className="w-4.5 h-4.5 text-clinical-teal shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <svg className="w-4.5 h-4.5 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               GMC Specialist Register: 4145976
             </span>
             <span className="flex items-center gap-1.5">
-              <svg className="w-4.5 h-4.5 text-clinical-teal shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <svg className="w-4.5 h-4.5 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               Consultant Orthopaedic Knee Surgeon
             </span>
             <span className="flex items-center gap-1.5">
-              <svg className="w-4.5 h-4.5 text-clinical-teal shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <svg className="w-4.5 h-4.5 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               Clinical Lead for Elective Orthopaedics
             </span>
             <span className="flex items-center gap-1.5">
-              <svg className="w-4.5 h-4.5 text-clinical-teal shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <svg className="w-4.5 h-4.5 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               Evidence-based practice

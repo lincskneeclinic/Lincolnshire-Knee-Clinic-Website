@@ -119,7 +119,7 @@ export const ReviewPlatformCard: React.FC<ReviewPlatformCardProps> = ({
       <div className="border-t border-border-clinical/20 pt-4 mt-2">
         {isPlaceholder(platformUrl) ? (
           <div className="flex flex-col gap-2">
-            <Button disabled variant="secondary" className="w-full text-sm py-2 h-10 min-h-[40px]">
+            <Button disabled variant="secondary" className="w-full py-2">
               View Reviews
             </Button>
             <span className="text-[10px] text-text-muted text-center italic">
@@ -132,7 +132,7 @@ export const ReviewPlatformCard: React.FC<ReviewPlatformCardProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             variant="secondary"
-            className="w-full text-sm py-2 h-10 min-h-[40px]"
+            className="w-full py-2"
           >
             View Reviews on {platformName}
           </Button>

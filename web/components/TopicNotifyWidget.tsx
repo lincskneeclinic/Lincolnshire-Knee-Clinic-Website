@@ -60,7 +60,7 @@ export function TopicNotifyWidget({ topicId, topicLabel }: { topicId: string; to
         <button
           type="submit"
           disabled={submitting}
-          className="bg-deep-navy hover:bg-clinical-teal text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+          className="bg-deep-navy hover:bg-clinical-teal text-white text-base font-bold px-4 py-2.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50 shrink-0"
         >
           {submitting ? "Submitting..." : "Notify Me"}
         </button>

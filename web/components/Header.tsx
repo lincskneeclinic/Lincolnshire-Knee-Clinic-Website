@@ -119,10 +119,10 @@ export const Header: React.FC = () => {
   }, [pathname, hoveredIndex, activeIndex, updateIndicator]);
 
   return (
-    <header className="relative w-full z-40 bg-white border-b border-border-clinical shadow-[0_2px_15px_rgba(0,43,69,0.03)]">
+    <header className={`relative w-full ${mobileMenuOpen ? "z-[60]" : "z-40"} bg-white border-b border-border-clinical shadow-[0_2px_15px_rgba(0,43,69,0.03)]`}>
       {/* Utility Navigation Bar (Desktop Only) */}
       <div className="hidden md:block bg-soft-blue-grey border-b border-border-clinical">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 py-2 flex justify-end gap-6 text-sm font-sans text-text-secondary">
+        <div className="max-w-7xl mx-auto px-6 md:px-8 py-2 flex justify-end gap-6 text-base font-sans text-text-secondary">
           {utilityNavigation.map((link, idx) => (
             <Link
               key={idx}
@@ -180,7 +180,7 @@ export const Header: React.FC = () => {
         <nav
           ref={navRef}
           onMouseLeave={() => setHoveredIndex(null)}
-          className="hidden xl:flex items-center justify-center gap-1.5 xl:gap-2.5 2xl:gap-4 px-1 relative py-1.5"
+          className="hidden xl:flex items-center justify-center gap-2 px-1 relative py-1.5"
           aria-label="Main navigation"
         >
           {desktopNavigation.map((link, idx) => {
@@ -202,9 +202,9 @@ export const Header: React.FC = () => {
                   setHoveredIndex(idx);
                   updateIndicator(idx);
                 }}
-                className={`font-sans text-[10px] xl:text-xs 2xl:text-sm font-semibold py-1.5 transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-clinical-teal ${
+                className={`font-sans text-base font-semibold py-1.5 transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-clinical-teal ${
                   isHighlighted
-                    ? "text-deep-navy font-bold"
+                    ? "text-deep-navy"
                     : "text-text-secondary hover:text-deep-navy"
                 }`}
               >
@@ -241,7 +241,7 @@ export const Header: React.FC = () => {
                   body: JSON.stringify({ eventType: "book_appointment" }),
                 }).catch(() => {});
               }}
-              className="text-[11px] 2xl:text-sm py-1.5 px-3 2xl:px-5 min-h-[36px] 2xl:min-h-[40px] shadow-[0_2px_4px_rgba(0,175,200,0.08)] whitespace-nowrap"
+              className="py-2 !px-3 !min-h-[44px] shadow-[0_2px_4px_rgba(0,175,200,0.08)] whitespace-nowrap"
               variant="teal"
             >
               Book Appointment
@@ -289,7 +289,7 @@ export const Header: React.FC = () => {
           closed) so the slide-in/out can transition smoothly. */}
       <div
         id="mobile-menu"
-        className={`xl:hidden fixed top-0 left-0 w-[75%] sm:w-[50%] md:w-[35%] min-w-[240px] max-w-[320px] h-[66.67vh] max-h-[66.67vh] rounded-br-2xl bg-white shadow-2xl z-50 flex flex-col transition-transform duration-300 ease-out ${
+        className={`xl:hidden fixed top-0 left-0 w-[75%] sm:w-[50%] md:w-[35%] min-w-[240px] max-w-[320px] max-h-[92dvh] rounded-br-2xl bg-white shadow-2xl z-50 flex flex-col transition-transform duration-300 ease-out ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
         role="dialog"
@@ -297,7 +297,7 @@ export const Header: React.FC = () => {
         aria-label="Site navigation"
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-border-clinical shrink-0">
-          <span className="font-serif text-sm font-bold text-deep-navy">Menu</span>
+          <span className="font-serif text-lg font-bold text-deep-navy">Menu</span>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
@@ -317,7 +317,7 @@ export const Header: React.FC = () => {
                 key={idx}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`font-sans text-[11px] sm:text-xs font-semibold py-1 px-2 rounded-md transition-colors flex items-center ${
+                className={`font-sans text-base font-semibold min-h-[44px] py-1.5 px-3 rounded-md transition-colors flex items-center ${
                   isActive(link.href)
                     ? "bg-soft-blue text-deep-navy font-bold"
                     : "text-text-secondary hover:bg-warm-off-white hover:text-deep-navy"
@@ -335,18 +335,18 @@ export const Header: React.FC = () => {
             <Link
               href="/urgent-advice"
               onClick={() => setMobileMenuOpen(false)}
-              className="font-sans text-[10px] font-bold text-status-error transition-colors"
+              className="font-sans text-base py-1.5 font-bold text-status-error transition-colors"
             >
               Urgent Advice
             </Link>
-            <div className="flex flex-row gap-3 text-[10px] font-bold text-text-secondary">
-              <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="hover:text-deep-navy">
+            <div className="flex flex-row gap-4 text-base font-bold text-text-secondary">
+              <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-deep-navy">
                 About
               </Link>
-              <Link href="/community" onClick={() => setMobileMenuOpen(false)} className="hover:text-deep-navy">
+              <Link href="/community" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-deep-navy">
                 Community
               </Link>
-              <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="hover:text-deep-navy">
+              <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-deep-navy">
                 Contact
               </Link>
             </div>
@@ -355,7 +355,7 @@ export const Header: React.FC = () => {
           <div className="pt-1">
             <Button
               href="/book-appointment"
-              className="w-full justify-center py-1.5 text-[11px] sm:text-xs shadow-md"
+              className="w-full justify-center shadow-md"
               variant="teal"
               onClick={() => setMobileMenuOpen(false)}
             >

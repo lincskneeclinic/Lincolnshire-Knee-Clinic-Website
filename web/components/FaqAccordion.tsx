@@ -36,7 +36,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, className = "
               aria-controls={`faq-answer-${idx}`}
               id={`faq-btn-${idx}`}
             >
-              <span className="text-sm md:text-base leading-snug">{item.question}</span>
+              <span className="text-base leading-snug">{item.question}</span>
               <span className="shrink-0 text-clinical-teal">
                 {isOpen ? (
                   <svg className="w-5 h-5 transition-transform duration-200 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">

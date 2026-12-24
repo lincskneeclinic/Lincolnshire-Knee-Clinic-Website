@@ -128,7 +128,7 @@ export const PainLocationDiagramBlock: React.FC<PainLocationDiagramBlockProps> =
                   key={regId}
                   type="button"
                   onClick={() => setSelectedRegion(regId)}
-                  className={`py-3 px-3 rounded-lg border text-xs font-bold transition-all text-center focus-visible:outline-2 focus-visible:outline-clinical-teal ${
+                  className={`py-3 px-3 rounded-lg border text-base font-bold transition-all text-center focus-visible:outline-2 focus-visible:outline-clinical-teal ${
                     isActive
                       ? "bg-deep-navy border-deep-navy text-white shadow-xs"
                       : "bg-white border-border-clinical text-text-secondary hover:border-clinical-teal/60 hover:text-deep-navy hover:bg-pale-clinical-blue/20"
@@ -193,7 +193,7 @@ export const PainLocationDiagramBlock: React.FC<PainLocationDiagramBlockProps> =
                 <Link
                   key={idx}
                   href={`/conditions/${cond.slug}`}
-                  className="bg-white border border-orange-200 text-orange-800 text-[11px] font-bold px-3 py-1 rounded-md hover:bg-orange-50 hover:border-orange-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500"
+                  className="bg-white border border-orange-200 text-orange-800 text-base font-bold px-3 py-1 rounded-md hover:bg-orange-50 hover:border-orange-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500"
                 >
                   {cond.name} &gt;
                 </Link>

@@ -73,7 +73,7 @@ function ArchivedList({ items }: { items: Article[] }) {
                 <Button
                   href={article.href}
                   variant="secondary"
-                  className="py-1 px-3 text-xs self-start sm:self-auto shrink-0"
+                  className="py-1 px-3 self-start sm:self-auto shrink-0"
                 >
                   Read Article
                 </Button>
@@ -101,7 +101,7 @@ export function EducationCategoryTabs({ blogs, articles }: EducationCategoryTabs
           role="tab"
           aria-selected={activeTab === "blog"}
           onClick={() => setActiveTab("blog")}
-          className={`px-4 py-3 text-sm font-bold font-sans rounded-t-lg transition-colors cursor-pointer border-b-2 -mb-px ${
+          className={`px-4 py-3 text-base font-bold font-sans rounded-t-lg transition-colors cursor-pointer border-b-2 -mb-px ${
             activeTab === "blog"
               ? "text-clinical-teal border-clinical-teal"
               : "text-text-secondary border-transparent hover:text-deep-navy"
@@ -114,7 +114,7 @@ export function EducationCategoryTabs({ blogs, articles }: EducationCategoryTabs
           role="tab"
           aria-selected={activeTab === "article"}
           onClick={() => setActiveTab("article")}
-          className={`px-4 py-3 text-sm font-bold font-sans rounded-t-lg transition-colors cursor-pointer border-b-2 -mb-px ${
+          className={`px-4 py-3 text-base font-bold font-sans rounded-t-lg transition-colors cursor-pointer border-b-2 -mb-px ${
             activeTab === "article"
               ? "text-clinical-teal border-clinical-teal"
               : "text-text-secondary border-transparent hover:text-deep-navy"

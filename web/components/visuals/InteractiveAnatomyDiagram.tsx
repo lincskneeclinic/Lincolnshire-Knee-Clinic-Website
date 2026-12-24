@@ -235,7 +235,7 @@ export const InteractiveAnatomyDiagram: React.FC<InteractiveAnatomyDiagramProps>
               setActiveCategory(cat.id);
               setSelectedId(null);
             }}
-            className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal min-h-[44px] ${
+            className={`px-3 py-1.5 rounded-lg border text-base font-bold transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal min-h-[44px] ${
               activeCategory === cat.id
                 ? "bg-deep-navy border-deep-navy text-white"
                 : "bg-white border-border-clinical text-text-secondary hover:border-clinical-teal hover:text-deep-navy"
@@ -339,7 +339,7 @@ export const InteractiveAnatomyDiagram: React.FC<InteractiveAnatomyDiagramProps>
                 <button
                   type="button"
                   onClick={handlePrevAnatomy}
-                  className="px-3.5 py-2 rounded-lg border border-border-clinical text-xs font-bold text-text-secondary hover:bg-pale-clinical-blue/20 flex items-center gap-1.5 min-h-[44px] min-w-[110px] justify-center transition-colors"
+                  className="px-3.5 py-2 rounded-lg border border-border-clinical text-base font-bold text-text-secondary hover:bg-pale-clinical-blue/20 flex items-center gap-1.5 min-h-[44px] min-w-[110px] justify-center transition-colors"
                 >
                   ← Prev Structure
                 </button>
@@ -349,7 +349,7 @@ export const InteractiveAnatomyDiagram: React.FC<InteractiveAnatomyDiagramProps>
                 <button
                   type="button"
                   onClick={handleNextAnatomy}
-                  className="px-3.5 py-2 rounded-lg border border-border-clinical text-xs font-bold text-text-secondary hover:bg-pale-clinical-blue/20 flex items-center gap-1.5 min-h-[44px] min-w-[110px] justify-center transition-colors"
+                  className="px-3.5 py-2 rounded-lg border border-border-clinical text-base font-bold text-text-secondary hover:bg-pale-clinical-blue/20 flex items-center gap-1.5 min-h-[44px] min-w-[110px] justify-center transition-colors"
                 >
                   Next Structure →
                 </button>
@@ -369,7 +369,7 @@ export const InteractiveAnatomyDiagram: React.FC<InteractiveAnatomyDiagramProps>
                 <button
                   type="button"
                   onClick={handlePrevAnatomy}
-                  className="px-3 py-1.5 rounded-lg border border-border-clinical text-xs font-bold text-text-secondary hover:bg-pale-clinical-blue/20 min-h-[44px] min-w-[100px]"
+                  className="px-3 py-1.5 rounded-lg border border-border-clinical text-base font-bold text-text-secondary hover:bg-pale-clinical-blue/20 min-h-[44px] min-w-[100px]"
                 >
                   Start Browsing
                 </button>

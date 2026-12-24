@@ -153,7 +153,7 @@ export default async function UltrasoundGuidedPage() {
       <section className="bg-gradient-to-br from-[#0B2D4D] via-[#003B5C] to-[#0A1F33] py-16 md:py-20 relative overflow-hidden w-full">
         <div className="absolute top-0 right-0 w-96 h-96 bg-clinical-teal/10 rounded-full translate-x-12 -translate-y-12 blur-3xl"></div>
         <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10 text-white font-sans">
-          <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3">
+          <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal-bright block mb-3">
             Injection Treatments
           </span>
           <h1 className="font-serif text-3xl md:text-5xl font-bold !text-white leading-tight mb-4">
@@ -272,7 +272,7 @@ export default async function UltrasoundGuidedPage() {
                 <Link
                   key={idx}
                   href={item.href}
-                  className="bg-white border border-border-clinical/80 hover:border-clinical-teal p-4 rounded-xl text-center font-bold text-xs md:text-sm text-deep-navy hover:bg-clinical-teal/5 transition-all block"
+                  className="bg-white border border-border-clinical/80 hover:border-clinical-teal p-4 rounded-xl text-center font-bold text-base text-deep-navy hover:bg-clinical-teal/5 transition-all block"
                 >
                   {item.name} &rarr;
                 </Link>
@@ -343,10 +343,10 @@ export default async function UltrasoundGuidedPage() {
               </p>
             </div>
             <div className="flex gap-4 shrink-0">
-              <Button href="/clinics" variant="secondary" className="text-sm py-2">
+              <Button href="/clinics" variant="secondary" className="py-2">
                 Find a Clinic
               </Button>
-              <Button href="/book-appointment" variant="primary" className="text-sm py-2">
+              <Button href="/book-appointment" variant="primary" className="py-2">
                 Book Appointment
               </Button>
             </div>

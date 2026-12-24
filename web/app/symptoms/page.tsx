@@ -83,7 +83,7 @@ export default function SymptomsHub() {
       <div className="w-full bg-gradient-to-r from-[#003B5C] to-[#082F49] text-white py-10 md:py-14 border-b border-border-clinical/10 relative overflow-hidden rounded-xl mb-8 animate-fade-in">
         <div className="absolute top-0 right-0 w-64 h-64 bg-clinical-teal/10 rounded-full translate-x-12 -translate-y-12 blur-2xl"></div>
         <div className="px-6 md:px-8 relative z-10">
-          <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-2 font-sans">
+          <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal-bright block mb-2 font-sans">
             Symptom-Led Education
           </span>
           <h1 className="font-serif text-2xl md:text-3xl lg:text-4xl font-bold !text-white leading-tight">

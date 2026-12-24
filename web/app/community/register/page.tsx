@@ -183,7 +183,7 @@ export default function CommunityRegisterPage() {
             <button
               type="submit"
               disabled={loading || !disclaimerAccepted}
-              className={`w-full font-bold py-3.5 px-6 rounded-xl transition-all shadow-md text-sm ${
+              className={`w-full font-bold py-3.5 px-6 rounded-xl transition-all shadow-md text-base ${
                 disclaimerAccepted
                   ? "bg-clinical-teal hover:bg-clinical-teal-hover text-white cursor-pointer"
                   : "bg-gray-300 text-gray-500 cursor-not-allowed"

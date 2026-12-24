@@ -223,7 +223,7 @@ export default function NewsletterPageClient() {
                 setActiveMode("subscribe");
                 setStatusMsg("");
               }}
-              className={`text-xs sm:text-sm font-semibold pb-2 border-b-2 transition-colors cursor-pointer ${
+              className={`text-base font-semibold pb-2 border-b-2 transition-colors cursor-pointer ${
                 activeMode === "subscribe"
                   ? "border-clinical-teal text-clinical-teal font-bold"
                   : "border-transparent text-text-secondary hover:text-deep-navy"
@@ -237,7 +237,7 @@ export default function NewsletterPageClient() {
                 setActiveMode("archive");
                 setStatusMsg("");
               }}
-              className={`text-xs sm:text-sm font-semibold pb-2 border-b-2 transition-colors cursor-pointer ${
+              className={`text-base font-semibold pb-2 border-b-2 transition-colors cursor-pointer ${
                 activeMode === "archive"
                   ? "border-clinical-teal text-clinical-teal font-bold"
                   : "border-transparent text-text-secondary hover:text-deep-navy"
@@ -251,7 +251,7 @@ export default function NewsletterPageClient() {
                 setActiveMode("unsubscribe");
                 setStatusMsg("");
               }}
-              className={`text-xs sm:text-sm font-semibold pb-2 border-b-2 transition-colors cursor-pointer ${
+              className={`text-base font-semibold pb-2 border-b-2 transition-colors cursor-pointer ${
                 activeMode === "unsubscribe"
                   ? "border-clinical-teal text-clinical-teal font-bold"
                   : "border-transparent text-text-secondary hover:text-deep-navy"
@@ -274,7 +274,7 @@ export default function NewsletterPageClient() {
                 <div className="pt-4 space-y-3">
                   <Link
                     href="/education"
-                    className="bg-clinical-teal text-white font-bold text-sm py-3 px-6 rounded-xl hover:bg-clinical-teal-hover transition-colors inline-block"
+                    className="bg-clinical-teal text-white font-bold text-base py-3 px-6 rounded-xl hover:bg-clinical-teal-hover transition-colors inline-block"
                   >
                     Explore Knee Knowledge Hub →
                   </Link>
@@ -420,7 +420,7 @@ export default function NewsletterPageClient() {
                 <button
                   type="submit"
                   disabled={isSubmitting || !gdprConsent}
-                  className={`w-full font-bold py-3.5 px-6 rounded-xl transition-all shadow-md text-sm flex items-center justify-center gap-2 ${
+                  className={`w-full font-bold py-3.5 px-6 rounded-xl transition-all shadow-md text-base flex items-center justify-center gap-2 ${
                     gdprConsent
                       ? "bg-clinical-teal hover:bg-clinical-teal-hover text-white cursor-pointer"
                       : "bg-gray-300 text-gray-500 cursor-not-allowed"
@@ -499,7 +499,7 @@ export default function NewsletterPageClient() {
                         setUnsubscribeEmail("");
                         setUnsubscribeStatus("");
                       }}
-                      className="bg-clinical-teal text-white font-bold text-sm py-3 px-6 rounded-xl hover:bg-clinical-teal-hover transition-colors inline-block cursor-pointer"
+                      className="bg-clinical-teal text-white font-bold text-base py-3 px-6 rounded-xl hover:bg-clinical-teal-hover transition-colors inline-block cursor-pointer"
                     >
                       Resubscribe to Newsletters
                     </button>
@@ -535,7 +535,7 @@ export default function NewsletterPageClient() {
                   <button
                     type="submit"
                     disabled={isSubmittingUnsubscribe}
-                    className="w-full bg-deep-navy hover:bg-clinical-teal text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-md text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full bg-deep-navy hover:bg-clinical-teal text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-md text-base flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {isSubmittingUnsubscribe ? "Processing Request..." : "Unsubscribe from All Updates"}
                   </button>
@@ -594,7 +594,7 @@ export default function NewsletterPageClient() {
             </p>
             <Link
               href="/community"
-              className="inline-block bg-deep-navy hover:bg-clinical-teal text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-colors"
+              className="inline-block bg-deep-navy hover:bg-clinical-teal text-white font-bold text-base px-4 py-2.5 rounded-xl transition-colors"
             >
               Explore the Community →
             </Link>
@@ -683,7 +683,7 @@ function NewsletterPollWidget() {
               key={idx}
               onClick={() => handleVote(opt)}
               disabled={isSubmittingPoll}
-              className="w-full text-left p-3 border border-border-clinical hover:border-clinical-teal bg-warm-off-white hover:bg-pale-clinical-blue rounded-xl text-xs font-semibold text-text-main transition-colors flex items-center justify-between group"
+              className="w-full text-left p-3 border border-border-clinical hover:border-clinical-teal bg-warm-off-white hover:bg-pale-clinical-blue rounded-xl text-base font-semibold text-text-main transition-colors flex items-center justify-between group"
             >
               <span>{opt}</span>
               <span className="text-clinical-teal opacity-0 group-hover:opacity-100 transition-opacity font-bold">Vote →</span>
@@ -706,7 +706,7 @@ function NewsletterPollWidget() {
               <button
                 type="submit"
                 disabled={isSubmittingPoll || !customSuggestion.trim()}
-                className="bg-deep-navy hover:bg-clinical-teal text-white text-xs font-bold px-3.5 py-2 rounded-lg transition-colors shrink-0"
+                className="bg-deep-navy hover:bg-clinical-teal text-white text-base font-bold px-3.5 py-2 rounded-lg transition-colors shrink-0"
               >
                 Submit
               </button>

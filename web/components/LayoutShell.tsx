@@ -31,7 +31,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({
         {/* Tells Microsoft Clarity to hide all content, as a second safeguard */}
         <main
           id="main-content"
-          className="flex-1 flex flex-col focus:outline-none"
+          className="portal-palette flex-1 flex flex-col focus:outline-none"
           tabIndex={-1}
           data-clarity-mask="True"
         >

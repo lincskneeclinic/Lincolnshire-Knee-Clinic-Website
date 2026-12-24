@@ -98,7 +98,7 @@ export default function CommunityResetPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full font-bold py-3.5 px-6 rounded-xl transition-all shadow-md text-sm bg-clinical-teal hover:bg-clinical-teal-hover text-white cursor-pointer disabled:opacity-60"
+              className="w-full font-bold py-3.5 px-6 rounded-xl transition-all shadow-md text-base bg-clinical-teal hover:bg-clinical-teal-hover text-white cursor-pointer disabled:opacity-60"
             >
               {loading ? "Saving..." : "Save New Password"}
             </button>
