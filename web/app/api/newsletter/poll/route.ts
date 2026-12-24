@@ -15,9 +15,11 @@ async function writePollData(data: typeof DEFAULT_POLL) {
   return setStoreValue(POLL_KEY, data);
 }
 
+// This route is public, so responses carry vote counts only. Free-text
+// suggestions can contain personal or health details and are never returned.
 export async function GET() {
   const data = await readPollData();
-  return NextResponse.json({ success: true, poll: data });
+  return NextResponse.json({ success: true, poll: { votes: data.votes } });
 }
 
 export async function POST(request: Request) {
@@ -43,7 +45,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       success: true,
       message: "Thank you for voting! Your feedback helps us shape future clinical newsletters.",
-      poll: data,
+      poll: { votes: data.votes },
     });
   } catch (error) {
     console.error("Poll submission error:", error);
