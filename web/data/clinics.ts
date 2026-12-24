@@ -58,9 +58,9 @@ export const clinicLocations: ClinicLocation[] = [
     name: "Inspire Health",
     town: "Scunthorpe",
     region: "North Lincolnshire",
-    street: "290 Ashby Road",
-    postcode: "DN16 2RS",
-    address: "290 Ashby Road, Scunthorpe, North Lincolnshire, DN16 2RS",
+    street: "74 Oswald Road",
+    postcode: "DN15 7PG",
+    address: "74 Oswald Road, Scunthorpe, North Lincolnshire, DN15 7PG",
     phone: "01724 413333",
     email: "info@lincsknee.com",
     services: "Consultations, Joint Injections, Diagnostic Referrals",
@@ -68,9 +68,9 @@ export const clinicLocations: ClinicLocation[] = [
     accessibility: "Ground floor clinics with accessible access.",
     facilities: "Private consulting suites and clinical assessment rooms.",
     availability: "Please contact clinic for scheduling.",
-    mapLink: "https://www.google.com/maps/search/?api=1&query=Inspire+Health+290+Ashby+Road+Scunthorpe",
+    mapLink: "https://www.google.com/maps/search/?api=1&query=Inspire+Health+74+Oswald+Road+Scunthorpe",
     bookingLink: "/book-appointment",
-    mapEmbedCode: `<iframe width="100%" height="100%" style="border:0;" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Inspire%20Health%20290%20Ashby%20Road%20Scunthorpe%20DN16%202RS&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Inspire Health Google Map Embed"></iframe>`,
+    mapEmbedCode: `<iframe width="100%" height="100%" style="border:0;" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Inspire%20Health%2074%20Oswald%20Road%20Scunthorpe%20DN15%207PG&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Inspire Health Google Map Embed"></iframe>`,
     disabledAccess: "Ground floor access throughout.",
     accessibleEntrance: "Level threshold entry doors.",
     receptionContact: "01724 413333",
@@ -108,7 +108,7 @@ export const clinicLocations: ClinicLocation[] = [
     street: "Nettleham Road",
     postcode: "LN2 1QU",
     address: "Nettleham Road, Lincoln, Lincolnshire, LN2 1QU",
-    phone: "01522 712420",
+    phone: "01522 578000",
     email: "info@lincsknee.com",
     services: "Consultations, Joint Injections, Surgical Procedures, Diagnostic Referrals",
     parking: "On-site patient parking available.",
@@ -120,7 +120,7 @@ export const clinicLocations: ClinicLocation[] = [
     mapEmbedCode: `<iframe width="100%" height="100%" style="border:0;" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Lincoln%20Private%20Hospital%20Nettleham%20Road%20Lincoln%20LN2%201QU&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Lincoln Private Hospital Google Map Embed"></iframe>`,
     disabledAccess: "Accessible parking bays and step-free routes.",
     accessibleEntrance: "Low-slope ramped access to main doors.",
-    receptionContact: "01522 712420"
+    receptionContact: "01522 578000"
   }
 ];
 
