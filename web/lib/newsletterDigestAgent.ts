@@ -2,6 +2,7 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 import { blogArticles, HIDDEN_TEMPLATED_ARTICLE_SLUGS } from "@/data/articles";
 import { getStoreValue } from "./dataStore";
 import { convertNewsletterMarkdownToHtml } from "./newsletterMarkdown";
+import { NEWSLETTER_SIGNATURE, seasonalGreeting, signOffInstructions } from "./newsletterSignOff";
 import { getTrendingCommunityTopics } from "./communityDigest";
 import { SITE_URL } from "./site";
 
@@ -93,7 +94,7 @@ TIP_BODY:
 <2-3 short paragraphs, plain language, giving one genuinely useful, evidence-informed educational tip about ${theme}. Use "###" for a sub-heading if useful, and **bold** for key takeaways>
 
 CLOSING:
-<a short closing paragraph with a call to action to book a consultation or message the clinic, plus the sign-off "Warm regards,\\nThe Lincolnshire Knee Clinic Team">`,
+<a short closing paragraph with a call to action to book a consultation or message the clinic. ${signOffInstructions()}>`,
   });
 
   const userPrompt = `Write the ${monthLabel} digest connective prose now, following the exact section format from your instructions. This month's rotating educational theme is: "${theme}".`;
@@ -116,7 +117,7 @@ CLOSING:
   const tipHeading = extract("TIP_HEADING", "TIP_BODY") || theme;
   const tipBody = extract("TIP_BODY", "CLOSING") || "";
   const closing = extract("CLOSING", null) ||
-    `Ready to take the next step in your joint health?\n\nWarm regards,\nThe Lincolnshire Knee Clinic Team`;
+    ["Ready to take the next step in your joint health?", seasonalGreeting(), NEWSLETTER_SIGNATURE].filter(Boolean).join("\n\n");
 
   const sections: string[] = [intro];
 

@@ -12,7 +12,9 @@ export const NEWSLETTER_POLL_TOPICS = [
 
 const P_STYLE = "margin-top: 12px; margin-bottom: 12px; font-size: 15px; line-height: 1.6; color: #334155;";
 const H3_STYLE = "color: #0c4a6e; font-family: Georgia, serif; font-size: 18px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;";
-const LI_STYLE = "margin-bottom: 6px; font-size: 14px; color: #475569;";
+const LI_STYLE = "margin-bottom: 8px; font-size: 15px; line-height: 1.6; color: #334155;";
+const OL_STYLE = "margin-top: 12px; margin-bottom: 12px; padding-left: 26px;";
+const OL_LI_STYLE = "margin-bottom: 14px; padding-left: 4px; font-size: 15px; line-height: 1.6; color: #334155;";
 const UL_STYLE = "margin-top: 8px; margin-bottom: 8px; padding-left: 20px;";
 const A_STYLE = "color: #0d9488; font-weight: bold; text-decoration: underline;";
 
@@ -39,18 +41,21 @@ function formatInline(text: string): string {
 /**
  * Line-based markdown -> email-safe HTML conversion. Only supports the small
  * subset the newsletter writer prompt is instructed to produce: ### headers,
- * **bold**, "- " bullet lists, and blank-line-separated paragraphs. A prior
+ * **bold**, "- " bullet lists, "1. " numbered lists, and blank-line-separated
+ * paragraphs. A single line break stays a line break, so text pasted without
+ * blank lines, or a signature, doesn't run together. A prior
  * global-regex version matched "-" and "###" anywhere in the string (no line
  * anchors), which shredded headers and paragraphs into stray <li>/<ul> tags
  * whenever a hyphen appeared mid-sentence.
  */
 export function markdownToEmailHtml(markdown: string): string {
-  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  const lines = markdown.split(/\r\n|[\r\n\v\f\u2028\u2029]/);
 
   const blocks: string[] = [];
   let paragraphLines: string[] = [];
   let listItems: string[] = [];
   let orderedListItems: string[] = [];
+  let orderedListStart = 1;
 
   const formatInline = (text: string): string => {
     return text
@@ -61,7 +66,7 @@ export function markdownToEmailHtml(markdown: string): string {
 
   const flushParagraph = () => {
     if (paragraphLines.length > 0) {
-      blocks.push(`<p style="${P_STYLE}">${formatInline(paragraphLines.join(" "))}</p>`);
+      blocks.push(`<p style="${P_STYLE}">${paragraphLines.map(formatInline).join("<br />")}</p>`);
       paragraphLines = [];
     }
   };
@@ -76,8 +81,8 @@ export function markdownToEmailHtml(markdown: string): string {
 
   const flushOrderedList = () => {
     if (orderedListItems.length > 0) {
-      const items = orderedListItems.map((item, index) => `<li style="${LI_STYLE}; list-style-type: none; margin-bottom: 8px;">${index + 1}. ${formatInline(item)}</li>`).join("");
-      blocks.push(`<ul style="margin-top: 8px; margin-bottom: 8px; padding-left: 0; margin-left: 0; list-style-type: none;">${items}</ul>`);
+      const items = orderedListItems.map((item) => `<li style="${OL_LI_STYLE}">${formatInline(item)}</li>`).join("");
+      blocks.push(`<ol start="${orderedListStart}" style="${OL_STYLE}">${items}</ol>`);
       orderedListItems = [];
     }
   };
@@ -85,10 +90,10 @@ export function markdownToEmailHtml(markdown: string): string {
   for (const rawLine of lines) {
     const line = rawLine.trim();
 
+    // Lists stay open across blank lines, so spaced-out items keep one list
+    // and one run of numbers.
     if (!line) {
       flushParagraph();
-      flushList();
-      flushOrderedList();
       continue;
     }
 
@@ -113,6 +118,7 @@ export function markdownToEmailHtml(markdown: string): string {
     if (orderedListMatch) {
       flushParagraph();
       flushList();
+      if (orderedListItems.length === 0) orderedListStart = Number(orderedListMatch[1]);
       orderedListItems.push(orderedListMatch[2].trim());
       continue;
     }
@@ -165,7 +171,7 @@ function buildNewsletterPollHtml(recipientEmailPlaceholder: string): string {
       <tr>
         <td style="padding-top: 4px;">
           <a href="${SITE_URL}/newsletter#poll" style="color: #0d9488; font-weight: bold; font-size: 13px; text-decoration: underline;">
-            💬 Got a different question? Tell us →
+            💡 Suggest a different topic for a future newsletter →
           </a>
         </td>
       </tr>
@@ -233,8 +239,6 @@ export function wrapNewsletterEmailTemplate(
               Read verified patient stories or leave your feedback:
               <br />
               <a href="https://g.page/r/CYqSfdXK1SGEEBM/review" target="_blank" style="color: #0d9488; font-weight: bold; text-decoration: underline; margin: 0 8px; display: inline-block;">Google Reviews</a>
-              &bull;
-              <a href="https://www.iwantgreatcare.org/doctors/mr-ricardo-pacheco" target="_blank" style="color: #0d9488; font-weight: bold; text-decoration: underline; margin: 0 8px; display: inline-block;">iWantGreatCare</a>
             </div>
 
             <div style="margin: 20px 0 12px 0; text-align: center;">

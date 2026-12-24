@@ -1,6 +1,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { ResearchBrief } from "./researchAgent";
 import { convertNewsletterMarkdownToHtml } from "./newsletterMarkdown";
+import { signOffInstructions } from "./newsletterSignOff";
 
 const apiKey = process.env.GEMINI_API_KEY;
 
@@ -30,7 +31,7 @@ Guidelines:
    - PRACTICAL ACTION STEPS: 3-5 specific, evidence-based recommendations, exercises, or lifestyle changes the patient can make.
    - LANDMARK REFERENCES: A dedicated section at the bottom listing the clinical studies and guidelines (with PMIDs/journals) so patients know it is fully evidence-based.
    - CALL TO ACTION: A welcoming closing inviting them to book a consultation, learn more on our website, or message our clinical team.
-   - SIGNATURE: "Warm regards,\nThe Lincolnshire Knee Clinic Team"
+   - SIGN-OFF: ${signOffInstructions()}
    - DISCLAIMER: A brief note that the newsletter is for educational purposes and doesn't replace formal medical advice.
 4. Formatting: Write in markdown. Do NOT use H1 (#) or H2 (##) headers. Only use H3 (###) headers for main sections to ensure compatibility with email template formatting. Use bold text for key takeaways. Keep paragraphs around 3-4 sentences.`,
   });

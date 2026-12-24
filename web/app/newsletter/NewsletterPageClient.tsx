@@ -608,6 +608,7 @@ export default function NewsletterPageClient() {
 function NewsletterPollWidget() {
   const [pollVoted, setPollVoted] = useState(false);
   const [votedOption, setVotedOption] = useState("");
+  const [isSuggestion, setIsSuggestion] = useState(false);
   const [customSuggestion, setCustomSuggestion] = useState("");
   const [isSubmittingPoll, setIsSubmittingPoll] = useState(false);
 
@@ -650,7 +651,8 @@ function NewsletterPollWidget() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ customSuggestion }),
       });
-      setVotedOption(`"${customSuggestion.trim()}"`);
+      setVotedOption(customSuggestion.trim());
+      setIsSuggestion(true);
       setPollVoted(true);
     } catch (err) {
       console.error("Poll suggestion error:", err);
@@ -671,9 +673,9 @@ function NewsletterPollWidget() {
 
       {pollVoted ? (
         <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-center space-y-2">
-          <div className="text-emerald-700 font-bold text-xs">✓ Vote Registered!</div>
+          <div className="text-emerald-700 font-bold text-xs">✓ {isSuggestion ? "Suggestion received" : "Vote registered"}</div>
           <p className="text-[11px] text-text-main">
-            Thank you for voting for <strong>{votedOption}</strong>. Our clinical team will review this for the next newsletter release.
+            Thank you for {isSuggestion ? "suggesting" : "voting for"} <strong>{votedOption}</strong>. Our clinical team will review this for the next newsletter release.
           </p>
         </div>
       ) : (
@@ -693,7 +695,7 @@ function NewsletterPollWidget() {
           {/* Custom Topic Suggestion Input */}
           <form onSubmit={handleCustomSubmit} className="pt-2 space-y-2">
             <label className="block text-[11px] font-bold text-text-muted uppercase tracking-wider">
-              Or suggest a custom question for the consultant:
+              Or suggest a topic for a future newsletter:
             </label>
             <div className="flex gap-2">
               <input
@@ -711,6 +713,9 @@ function NewsletterPollWidget() {
                 Submit
               </button>
             </div>
+            <p className="text-xs text-text-secondary leading-relaxed">
+              Suggestions help us choose what to write about. We can&apos;t reply to them or give personal medical advice here, so please leave out personal details.
+            </p>
           </form>
         </div>
       )}

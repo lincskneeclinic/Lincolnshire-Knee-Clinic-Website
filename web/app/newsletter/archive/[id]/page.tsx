@@ -100,7 +100,8 @@ export default async function NewsletterArchiveDetailPage({ params }: PageProps)
             ),
           }}
         >
-          {edition.bodyMarkdown}
+          {/* Keep single line breaks, as the email does, so signatures don't run together. */}
+          {edition.bodyMarkdown.replace(/([^\n])\n(?=[^\n])/g, "$1  \n")}
         </ReactMarkdown>
       </article>
 
