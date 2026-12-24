@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { isPortalPath } from "@/lib/portalPath";
 
 // Mirrors ClarityAnalytics.tsx's pattern exactly (same env-var-gated,
 // cookie-consent-gated, duplicate-injection-guarded approach) — the two are
@@ -8,7 +10,12 @@ import { useEffect } from "react";
 // where from, did they convert" with aggregate reports, Clarity answers "why"
 // with session recordings and heatmaps of actual visitor behavior.
 export const GoogleAnalytics: React.FC = () => {
+  const inPortal = isPortalPath(usePathname());
+
   useEffect(() => {
+    // Staff pages show patient details, so never measure them.
+    if (inPortal) return;
+
     const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
     if (!measurementId) return;
 
@@ -37,7 +44,7 @@ export const GoogleAnalytics: React.FC = () => {
 
     window.addEventListener("lkc_cookie_consent_change", initGA);
     return () => window.removeEventListener("lkc_cookie_consent_change", initGA);
-  }, []);
+  }, [inPortal]);
 
   return null;
 };
