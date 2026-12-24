@@ -72,6 +72,9 @@ function BusinessDashboardPageInner() {
   const [newsletterEditSubject, setNewsletterEditSubject] = useState("");
   const [newsletterEditMarkdown, setNewsletterEditMarkdown] = useState("");
   const [newsletterHtmlPreview, setNewsletterHtmlPreview] = useState("");
+  const [newsletterHasUnsavedEdits, setNewsletterHasUnsavedEdits] = useState(false);
+  const [isSavingNewsletter, setIsSavingNewsletter] = useState(false);
+  const [isSendingNewsletterTest, setIsSendingNewsletterTest] = useState(false);
   const [subscribers, setSubscribers] = useState<any[]>([]);
   const [selectedSendTopic, setSelectedSendTopic] = useState("all");
   const [selectedSendPatient, setSelectedSendPatient] = useState("all");
@@ -1306,6 +1309,74 @@ function BusinessDashboardPageInner() {
     }
   }, [activeTab, fetchNewsletterEditions]);
 
+  useEffect(() => {
+    if (!newsletterHasUnsavedEdits) return;
+    const warnBeforeLeaving = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warnBeforeLeaving);
+    return () => window.removeEventListener("beforeunload", warnBeforeLeaving);
+  }, [newsletterHasUnsavedEdits]);
+
+  // Returns true when the stored draft matches the editor, so callers can
+  // stop before sending or switching drafts if the save did not work.
+  const saveNewsletterDraft = async (): Promise<boolean> => {
+    if (!selectedNewsletter || !newsletterHasUnsavedEdits) return true;
+    setIsSavingNewsletter(true);
+    try {
+      const res = await fetch("/api/portal/newsletter/update", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          editionId: selectedNewsletter.id,
+          subject: newsletterEditSubject,
+          bodyMarkdown: newsletterEditMarkdown,
+        }),
+      });
+      const data = await res.json();
+      if (!data.success) {
+        toast.error(data.error || "Your changes were not saved.");
+        return false;
+      }
+      setNewsletterEditions(prev => prev.map(e => (e.id === data.edition.id ? data.edition : e)));
+      setSelectedNewsletter(data.edition);
+      setNewsletterHasUnsavedEdits(false);
+      return true;
+    } catch (err) {
+      console.error(err);
+      toast.error("Network error. Your changes were not saved.");
+      return false;
+    } finally {
+      setIsSavingNewsletter(false);
+    }
+  };
+
+  const handleSaveNewsletterDraft = async () => {
+    if (await saveNewsletterDraft()) toast.success("Draft saved.");
+  };
+
+  const handleSendNewsletterTest = async () => {
+    if (!selectedNewsletter) return;
+    setIsSendingNewsletterTest(true);
+    try {
+      if (!(await saveNewsletterDraft())) return;
+      const res = await fetch("/api/portal/newsletter/send-test", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ editionId: selectedNewsletter.id }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        toast.success(`Test email sent to ${data.sentTo}. Nothing was published.`);
+      } else {
+        toast.error(data.error || "Failed to send the test email.");
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Network error sending the test email.");
+    } finally {
+      setIsSendingNewsletterTest(false);
+    }
+  };
+
   const clientConvertMarkdownToHtml = (subject: string, markdown: string): string => {
     if (!markdown) return "";
     const html = markdownToEmailHtml(markdown);
@@ -1344,6 +1415,7 @@ function BusinessDashboardPageInner() {
 
   const handleGenerateNewsletter = async () => {
     if (!newNewsletterTopic.trim()) return;
+    if (!(await saveNewsletterDraft())) return;
     setIsGeneratingNewsletter(true);
     try {
       const res = await fetch("/api/portal/newsletter/generate", {
@@ -1374,6 +1446,7 @@ function BusinessDashboardPageInner() {
   };
 
   const handleGenerateDigestNewsletter = async () => {
+    if (!(await saveNewsletterDraft())) return;
     setIsGeneratingDigest(true);
     try {
       const res = await fetch("/api/portal/newsletter/generate-digest", { method: "POST" });
@@ -1399,6 +1472,7 @@ function BusinessDashboardPageInner() {
     if (!selectedNewsletter) return;
     setIsSendingNewsletter(true);
     try {
+      if (!(await saveNewsletterDraft())) return;
       const res = await fetch("/api/portal/newsletter/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1416,6 +1490,16 @@ function BusinessDashboardPageInner() {
             : `Newsletter successfully distributed to ${data.sentCount} subscribed patients!`
         );
         setShowNewsletterSendConfirm(false);
+        setSelectedNewsletter((prev: typeof selectedNewsletter) =>
+          prev
+            ? {
+                ...prev,
+                status: "sent",
+                dateSent: new Date().toISOString(),
+                recipientsCount: (prev.recipientsCount || 0) + data.sentCount,
+              }
+            : prev
+        );
         fetchNewsletterEditions();
       } else {
         toast.error(data.error || "Failed to send newsletter.");
@@ -1450,6 +1534,7 @@ function BusinessDashboardPageInner() {
           setNewsletterEditSubject("");
           setNewsletterEditMarkdown("");
           setNewsletterHtmlPreview("");
+          setNewsletterHasUnsavedEdits(false);
         }
       } else {
         toast.error(data.error || "Failed to discard draft.");
@@ -1462,7 +1547,9 @@ function BusinessDashboardPageInner() {
     }
   };
 
-  const selectNewsletterForEdit = (edition: any) => {
+  const selectNewsletterForEdit = async (edition: any) => {
+    if (edition.id === selectedNewsletter?.id) return;
+    if (!(await saveNewsletterDraft())) return;
     setSelectedNewsletter(edition);
     setNewsletterEditSubject(edition.subject);
     setNewsletterEditMarkdown(edition.bodyMarkdown);
@@ -1472,7 +1559,8 @@ function BusinessDashboardPageInner() {
   const handleUpdateNewsletterContent = (subject: string, markdown: string) => {
     setNewsletterEditSubject(subject);
     setNewsletterEditMarkdown(markdown);
-    
+    setNewsletterHasUnsavedEdits(true);
+
     const compiledHtml = clientConvertMarkdownToHtml(subject, markdown);
     setNewsletterHtmlPreview(compiledHtml);
 
@@ -2942,6 +3030,11 @@ function BusinessDashboardPageInner() {
                 htmlPreview={newsletterHtmlPreview}
                 showSendConfirm={showNewsletterSendConfirm}
                 onShowSendConfirmChange={setShowNewsletterSendConfirm}
+                hasUnsavedEdits={newsletterHasUnsavedEdits}
+                isSaving={isSavingNewsletter}
+                onSaveDraft={handleSaveNewsletterDraft}
+                isSendingTest={isSendingNewsletterTest}
+                onSendTest={handleSendNewsletterTest}
                 isSending={isSendingNewsletter}
                 onSendNewsletter={handleSendNewsletter}
                 subscribers={subscribers}

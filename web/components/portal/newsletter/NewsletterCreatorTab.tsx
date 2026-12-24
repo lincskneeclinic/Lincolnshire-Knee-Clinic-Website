@@ -33,6 +33,11 @@ interface NewsletterCreatorTabProps {
   htmlPreview: string;
   showSendConfirm: boolean;
   onShowSendConfirmChange: (value: boolean) => void;
+  hasUnsavedEdits: boolean;
+  isSaving: boolean;
+  onSaveDraft: () => void;
+  isSendingTest: boolean;
+  onSendTest: () => void;
   isSending: boolean;
   onSendNewsletter: () => void;
   subscribers?: any[];
@@ -63,6 +68,11 @@ export function NewsletterCreatorTab({
   htmlPreview,
   showSendConfirm,
   onShowSendConfirmChange,
+  hasUnsavedEdits,
+  isSaving,
+  onSaveDraft,
+  isSendingTest,
+  onSendTest,
   isSending,
   onSendNewsletter,
   subscribers = [],
@@ -71,6 +81,9 @@ export function NewsletterCreatorTab({
   selectedSendPatient = "all",
   onSelectedSendPatientChange = () => {},
 }: NewsletterCreatorTabProps) {
+  const isBusy = isSaving || isSendingTest || isSending || isGeneratingNewsletter || isGeneratingDigest;
+  const editingDisabled = selectedNewsletter?.status === "sent" || isBusy;
+
   return (
     <div className="space-y-6">
       <PortalCard className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -228,12 +241,17 @@ export function NewsletterCreatorTab({
         <div className="lg:col-span-8">
           {selectedNewsletter ? (
             <PortalCard className="space-y-6">
-              <div className="flex justify-between items-center pb-3 border-b border-portal-border/10">
+              <div className="flex flex-wrap justify-between items-center gap-3 pb-3 border-b border-portal-border/10">
                 <div>
                   <span className="text-[10px] font-bold text-portal-accent-text uppercase tracking-wider block">Editing Newsletter Draft</span>
                   <span className="text-portal-text text-xs font-mono font-bold">{selectedNewsletter.id}</span>
+                  {selectedNewsletter.status === "draft" && (
+                    <span role="status" className="block text-[11px] text-portal-text/60 mt-1">
+                      {isSaving ? "Saving..." : hasUnsavedEdits ? "Unsaved changes" : "All changes saved"}
+                    </span>
+                  )}
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={() => onDeleteNewsletter(selectedNewsletter.id)}
@@ -241,10 +259,30 @@ export function NewsletterCreatorTab({
                   >
                     {selectedNewsletter.status === "sent" ? "🗑️ Remove from Website" : "Discard Draft"}
                   </button>
+                  {selectedNewsletter.status === "draft" && (
+                    <button
+                      type="button"
+                      onClick={onSaveDraft}
+                      disabled={!hasUnsavedEdits || isBusy}
+                      className="text-portal-text text-xs font-bold px-3 py-1.5 rounded-lg border border-portal-border/20 hover:bg-portal-text/10 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      Save Draft
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={onSendTest}
+                    disabled={isBusy}
+                    title="Emails one copy to your own login address. It does not publish the newsletter."
+                    className="text-portal-text text-xs font-bold px-3 py-1.5 rounded-lg border border-portal-border/20 hover:bg-portal-text/10 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {isSendingTest ? "Sending test..." : "Send Test to Me"}
+                  </button>
                   <button
                     type="button"
                     onClick={() => onShowSendConfirmChange(true)}
-                    className="bg-clinical-teal hover:bg-clinical-teal-hover text-white text-xs font-bold px-4 py-1.5 rounded-lg shadow-md transition-all cursor-pointer"
+                    disabled={isBusy}
+                    className="disabled:opacity-50 disabled:cursor-not-allowed bg-clinical-teal hover:bg-clinical-teal-hover text-white text-xs font-bold px-4 py-1.5 rounded-lg shadow-md transition-all cursor-pointer"
                   >
                     {selectedNewsletter.status === "draft" ? "🚀 Send Newsletter" : "🔁 Send Again"}
                   </button>
@@ -258,7 +296,7 @@ export function NewsletterCreatorTab({
                   type="text"
                   value={editSubject}
                   onChange={(e) => onUpdateContent(e.target.value, editMarkdown)}
-                  disabled={selectedNewsletter.status === "sent"}
+                  disabled={editingDisabled}
                   className="w-full bg-portal-surface-alt border border-portal-border/15 text-portal-text text-xs rounded-xl p-3 focus:outline-none focus:border-clinical-teal"
                 />
               </div>
@@ -272,7 +310,7 @@ export function NewsletterCreatorTab({
                     rows={16}
                     value={editMarkdown}
                     onChange={(e) => onUpdateContent(editSubject, e.target.value)}
-                    disabled={selectedNewsletter.status === "sent"}
+                    disabled={editingDisabled}
                     placeholder="Draft your newsletter text here..."
                     className="w-full h-[400px] bg-portal-surface-alt border border-portal-border/15 text-portal-text placeholder-portal-text/30 text-xs font-mono rounded-xl p-4 focus:outline-none focus:border-clinical-teal"
                   />
@@ -313,8 +351,14 @@ export function NewsletterCreatorTab({
                 {selectedNewsletter.status === "sent" ? "Confirm Resend" : "Confirm Distribution"}
               </h3>
               <p className="text-xs text-portal-text/70">
-                You are about to distribute the newsletter **"{selectedNewsletter.subject}"**.
+                You are about to distribute the newsletter **"{editSubject}"**.
               </p>
+              {selectedNewsletter.status !== "sent" && (
+                <p className="text-xs text-portal-text/70">
+                  Sending also adds it to the public Past Newsletters page, even if you choose one patient. To check it
+                  privately, cancel and use &ldquo;Send Test to Me&rdquo;.
+                </p>
+              )}
               {selectedNewsletter.status === "sent" && (
                 <p className="text-[11px] text-amber-400 bg-amber-500/10 border border-amber-500/25 rounded-lg p-2.5 mt-2">
                   ⚠️ This was already sent to {selectedNewsletter.recipientsCount} patient
