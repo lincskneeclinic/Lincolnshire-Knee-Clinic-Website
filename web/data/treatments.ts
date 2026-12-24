@@ -1282,7 +1282,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       },
       {
         question: "What warning signs should I watch out for?",
-        answer: "Contact the clinic immediately if you notice calf swelling or tenderness (possible DVT), shortness of breath (possible PE), spreading redness, or discharge from the wound."
+        answer: "Call 999 or go to A&E straight away if you become short of breath or have sudden difficulty breathing, pain in your chest or upper back, a very fast heartbeat, or if you pass out. These can be signs of a blood clot in the lung (pulmonary embolism). Do not drive yourself. Ask for an urgent GP appointment or call NHS 111 if you have new pain, swelling or tenderness in your calf or thigh, which can be a sign of a blood clot in the leg (DVT), or if you cough up blood. If the wound becomes increasingly red, hot, painful or swollen, starts to discharge, or you have a fever, contact the hospital where you had your surgery the same day, or NHS 111 if you cannot reach them."
       }
     ],
     relatedConditions: ["knee-arthritis", "acl-injury", "meniscal-tear"],
