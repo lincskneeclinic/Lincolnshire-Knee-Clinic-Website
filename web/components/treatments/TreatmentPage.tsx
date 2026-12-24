@@ -12,6 +12,8 @@ import { treatmentsData } from "@/data/treatments";
 import { getClinicalReviewStatus } from "@/lib/clinicalReview";
 import { getTreatmentWithOverrides } from "@/lib/contentFieldOverrides";
 import { SITE_URL } from "@/lib/site";
+import { localServiceTitle } from "@/lib/searchTitles";
+import { RelatedReading } from "@/components/RelatedReading";
 import { conditionsData } from "@/data/conditions";
 import { symptomsData } from "@/data/symptoms";
 import { getVisualAsset } from "@/data/visualsInventory";
@@ -76,6 +78,13 @@ export function getTreatmentMetadata(slug: string): Metadata {
     };
   }
 
+  // Only operations carry the local wording; self-care and recovery guides are not
+  // something people look for by county.
+  const title =
+    treatment.category === "surgical"
+      ? localServiceTitle(treatment.name)
+      : `${treatment.name} | Lincolnshire Knee Clinic`;
+
   const visualAsset = getVisualAsset(`treatments/${slug}`, "overview");
   const shareImage = visualAsset.imagePath
     ? {
@@ -92,13 +101,13 @@ export function getTreatmentMetadata(slug: string): Metadata {
       };
 
   return {
-    title: `${treatment.name} | Lincolnshire Knee Clinic`,
+    title,
     description: treatment.metadataDescription,
     alternates: {
       canonical: `${SITE_URL}/treatments/${treatment.slug}`,
     },
     openGraph: {
-      title: `${treatment.name} | Lincolnshire Knee Clinic`,
+      title,
       description: treatment.metadataDescription,
       url: `${SITE_URL}/treatments/${treatment.slug}`,
       type: "article",
@@ -106,7 +115,7 @@ export function getTreatmentMetadata(slug: string): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${treatment.name} | Lincolnshire Knee Clinic`,
+      title,
       description: treatment.metadataDescription,
       images: [shareImage.url],
     },
@@ -961,6 +970,8 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                 })}
               </div>
             </div>
+
+            <RelatedReading section="treatments" slug={slug} />
           </section>
 
           {/* 18. Clinical Review card */}

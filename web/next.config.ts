@@ -52,6 +52,14 @@ const nextConfig: NextConfig = {
   ],
   async redirects() {
     return [
+      // Temporary: shows which host name the hosting proxy passes on, so the
+      // lincsknee.com -> www redirect can be added without risking a loop.
+      {
+        source: "/host-check",
+        has: [{ type: "host", value: "(?<seen>.*)" }],
+        destination: "/newsletter?host=:seen",
+        permanent: false,
+      },
       {
         source: "/clinician",
         destination: "/portal/clinician-intake",

@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MedicalDisclaimerBlock } from "@/components/MedicalDisclaimerBlock";
@@ -10,6 +11,7 @@ import { CONSULTANT_TITLE } from "@/data/consultant";
 
 export const metadata: Metadata = {
   title: "Meet Your Consultant | Mr Ricardo J Pacheco | Lincolnshire Knee Clinic",
+  alternates: { canonical: `${SITE_URL}/about` },
   description: `Mr Ricardo J Pacheco is a ${CONSULTANT_TITLE} and Clinical Lead for Elective Orthopaedics at Humber Health Partnership. Read about his philosophy of care and specialist expertise.`,
 };
 

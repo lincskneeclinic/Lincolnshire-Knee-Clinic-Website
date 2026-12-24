@@ -9,6 +9,7 @@ import { blogArticles } from "@/data/articles";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
+import { articleSearchTitle } from "@/lib/searchTitles";
 import { getRemovedArticleSlugs, getArticleOverride, getArticleViewCounts, ArticleOverride, getDynamicArticles } from "@/lib/educationArticles";
 import { ArticleViewCounter } from "@/components/ArticleViewCounter";
 import { ArticleFeedbackWidget } from "@/components/education/ArticleFeedbackWidget";
@@ -61,7 +62,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = override?.excerpt || data.description;
   const image = override?.featuredImage || data.image;
 
-  const pageTitle = `${title} | Blog & Article`;
+  const pageTitle = articleSearchTitle(title);
   const pageUrl = `${SITE_URL}/education/${category}/${article}`;
   const imageUrl = image ? (image.startsWith("http") ? image : `${SITE_URL}${image}`) : `${SITE_URL}/brand/lkc-logo-k-transparent.png`;
 

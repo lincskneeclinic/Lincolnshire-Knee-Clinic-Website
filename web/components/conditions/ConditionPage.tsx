@@ -16,6 +16,7 @@ import { getVisualAsset } from "@/data/visualsInventory";
 import { getClinicalReviewStatus } from "@/lib/clinicalReview";
 import { getConditionWithOverrides } from "@/lib/contentFieldOverrides";
 import { SITE_URL } from "@/lib/site";
+import { RelatedReading } from "@/components/RelatedReading";
 import { ContinueYourKneeJourney } from "@/components/ContinueYourKneeJourney";
 import { TopicNotifyWidget } from "@/components/TopicNotifyWidget";
 import { MedicalIllustrationBlock } from "@/components/visuals/MedicalIllustrationBlock";
@@ -690,6 +691,8 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
                 ))}
               </div>
             </div>
+
+            <RelatedReading section="conditions" slug={slug} />
           </section>
 
           {/* 22. Clinical Review */}

@@ -17,6 +17,8 @@ import Image from "next/image";
 import { InjectionExplanationBlock } from "@/components/visuals/InjectionExplanationBlock";
 import { getVisualAsset } from "@/data/visualsInventory";
 import { SITE_URL } from "@/lib/site";
+import { localServiceTitle } from "@/lib/searchTitles";
+import { RelatedReading } from "@/components/RelatedReading";
 
 interface InjectionPageProps {
   slug: string;
@@ -27,15 +29,16 @@ export function getInjectionMetadata(slug: string): Metadata {
   if (!injection) return {};
   
   const siteUrl = SITE_URL;
+  const title = localServiceTitle(injection.metaTitle);
   
   return {
-    title: injection.metaTitle,
+    title,
     description: injection.metaDescription,
     alternates: {
       canonical: `${siteUrl}/injections/${slug}`,
     },
     openGraph: {
-      title: injection.metaTitle,
+      title,
       description: injection.metaDescription,
       url: `${siteUrl}/injections/${slug}`,
       type: "website",
@@ -44,12 +47,12 @@ export function getInjectionMetadata(slug: string): Metadata {
           url: `${siteUrl}/images/injections/${slug}-anatomy.png`,
           width: 800,
           height: 600,
-          alt: injection.metaTitle,
+          alt: title,
         }
       ]
     },
     twitter: {
-      title: injection.metaTitle,
+      title,
       description: injection.metaDescription,
       card: "summary_large_image",
     },
@@ -472,6 +475,8 @@ export const InjectionPage = async ({ slug }: InjectionPageProps) => {
               </div>
 
             </div>
+
+            <RelatedReading section="injections" slug={slug} />
           </section>
 
           {/* Shared Educational Section: Choosing an injection */}

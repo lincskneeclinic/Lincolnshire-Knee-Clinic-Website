@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Card } from "@/components/Card";
 import { MedicalDisclaimerBlock } from "@/components/MedicalDisclaimerBlock";
@@ -8,6 +9,7 @@ import { ContinueYourKneeJourney } from "@/components/ContinueYourKneeJourney";
 
 export const metadata: Metadata = {
   title: "Knee Surgery Recovery & Rehabilitation | Lincolnshire Knee Clinic",
+  alternates: { canonical: `${SITE_URL}/recovery` },
   description: "Understand the postoperative recovery process, physiotherapy rehabilitation stages, and guidelines for returning to work, driving, and sports.",
 };
 

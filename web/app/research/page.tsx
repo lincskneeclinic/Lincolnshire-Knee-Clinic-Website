@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MedicalDisclaimerBlock } from "@/components/MedicalDisclaimerBlock";
 import { PageHeader } from "@/components/PageHeader";
@@ -7,6 +8,7 @@ import { CONSULTANT_TITLE } from "@/data/consultant";
 
 export const metadata: Metadata = {
   title: "Research, Publications & Presentations | Mr Ricardo J Pacheco",
+  alternates: { canonical: `${SITE_URL}/research` },
   description: `Explore the academic contributions, peer-reviewed publications, abstracts, and national and international presentations of Mr Ricardo J Pacheco, ${CONSULTANT_TITLE}.`,
 };
 

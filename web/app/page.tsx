@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button";
@@ -12,6 +13,7 @@ import { CONSULTANT_TITLE } from "@/data/consultant";
 
 export const metadata: Metadata = {
   title: "Lincolnshire Knee Clinic | Consultant-Led Knee Care",
+  alternates: { canonical: `${SITE_URL}` },
   description:
     "Consultant-led specialist assessment and treatment for knee pain, arthritis, sports knee injuries, injections and knee replacement across Lincolnshire.",
   openGraph: {

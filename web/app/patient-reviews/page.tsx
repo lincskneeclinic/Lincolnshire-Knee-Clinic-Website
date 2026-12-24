@@ -1,5 +1,6 @@
 import React from "react";
 import { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHeader } from "@/components/PageHeader";
 import { ReviewPlatformCard } from "@/components/ReviewPlatformCard";
@@ -10,6 +11,7 @@ import { getGoogleReviews } from "@/lib/googleReviews";
 
 export const metadata: Metadata = {
   title: "Patient Reviews | Lincolnshire Knee Clinic",
+  alternates: { canonical: `${SITE_URL}/patient-reviews` },
   description: "Read verified patient reviews and experiences for Lincolnshire Knee Clinic from trusted independent review platforms.",
 };
 
