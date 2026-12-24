@@ -34,9 +34,22 @@ const NEWSLETTER_SUBSCRIBERS_PATH = path.join(DATA_DIR, "newsletter-subscribers.
 
 const NEWSLETTER_EDITIONS_STORE_KEY = "newsletter-editions";
 
+/**
+ * Rebuilds the email HTML of drafts, so a draft saved before a layout change
+ * is previewed and sent in the current layout. Sent editions are the public
+ * record and scheduled ones were checked as they are, so both stay unchanged.
+ */
+function withCurrentLayout(editions: NewsletterEdition[]): NewsletterEdition[] {
+  return editions.map((edition) =>
+    edition.status === "sent" || edition.scheduledFor || !edition.bodyMarkdown
+      ? edition
+      : { ...edition, bodyHtml: convertNewsletterMarkdownToHtml(edition.subject, edition.bodyMarkdown) }
+  );
+}
+
 export async function getNewsletterEditions(): Promise<NewsletterEdition[]> {
   const stored = await getStoreValue<NewsletterEdition[]>(NEWSLETTER_EDITIONS_STORE_KEY, []);
-  if (stored.length > 0) return stored;
+  if (stored.length > 0) return withCurrentLayout(stored);
 
   // One-time migration path: this store used to be a local JSON file, which doesn't
   // persist reliably on Hostinger's filesystem. If Supabase has nothing yet but a
@@ -62,7 +75,7 @@ export async function saveNewsletterEditions(editions: NewsletterEdition[]): Pro
 
 async function readEditionsForWriting(): Promise<NewsletterEdition[]> {
   const stored = await readStoreValueStrict<NewsletterEdition[]>(NEWSLETTER_EDITIONS_STORE_KEY);
-  return stored && stored.length > 0 ? stored : getNewsletterEditions();
+  return stored && stored.length > 0 ? withCurrentLayout(stored) : getNewsletterEditions();
 }
 
 /** Adds a new draft at the top of the list. Throws if it could not be stored. */
