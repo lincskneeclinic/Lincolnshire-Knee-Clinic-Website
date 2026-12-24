@@ -122,7 +122,7 @@ export const Header: React.FC = () => {
     <header className={`relative w-full ${mobileMenuOpen ? "z-[60]" : "z-40"} bg-white border-b border-border-clinical shadow-[0_2px_15px_rgba(0,43,69,0.03)]`}>
       {/* Utility Navigation Bar (Desktop Only) */}
       <div className="hidden md:block bg-soft-blue-grey border-b border-border-clinical">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 py-2 flex justify-end gap-6 text-base font-sans text-text-secondary">
+        <div className="max-w-[1600px] mx-auto px-6 md:px-8 lg:px-16 xl:px-6 py-2 flex justify-end gap-6 text-base font-sans text-text-secondary">
           {utilityNavigation.map((link, idx) => (
             <Link
               key={idx}
@@ -138,7 +138,7 @@ export const Header: React.FC = () => {
       </div>
 
       {/* Main Header Bar */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 md:px-8 py-3.5 sm:py-4 flex items-center justify-between gap-2 sm:gap-4">
+      <div className="max-w-[1600px] mx-auto px-3 sm:px-6 md:px-8 lg:px-16 xl:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2 sm:gap-4">
         {/* Logo Lockup - Left Side */}
         <Link
           href="/"
@@ -171,8 +171,10 @@ export const Header: React.FC = () => {
               />
             )}
           </div>
-          <div className="font-serif text-[11px] min-[380px]:text-sm sm:text-base md:text-lg lg:text-base xl:text-lg 2xl:text-xl font-bold text-deep-navy tracking-tight leading-none whitespace-nowrap">
-            Lincolnshire Knee Clinic
+          <div className="font-serif text-[11px] min-[380px]:text-sm sm:text-base md:text-lg lg:text-base xl:text-lg 2xl:text-xl font-bold text-deep-navy tracking-tight leading-none xl:max-[1439px]:leading-tight whitespace-nowrap">
+            {/* Two lines on smaller laptops, to leave room between the menu items */}
+            Lincolnshire <br className="hidden xl:max-[1439px]:inline" />
+            Knee Clinic
           </div>
         </Link>
 
@@ -180,7 +182,7 @@ export const Header: React.FC = () => {
         <nav
           ref={navRef}
           onMouseLeave={() => setHoveredIndex(null)}
-          className="hidden xl:flex items-center justify-center gap-2 px-1 relative py-1.5"
+          className="hidden xl:flex items-center justify-center gap-5 min-[1360px]:gap-6 min-[1440px]:gap-7 min-[1600px]:gap-9 px-1 relative py-1.5"
           aria-label="Main navigation"
         >
           {desktopNavigation.map((link, idx) => {
