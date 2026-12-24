@@ -7,6 +7,7 @@ import { MIN_BLOG_BODY_LENGTH } from "@/lib/contentPipelineConstants";
 import { ARTICLE_CATEGORIES } from "@/lib/articleCategories";
 import { SocialOnlyPost } from "@/lib/socialOnlyPosts";
 import { convertNewsletterMarkdownToHtml } from "@/lib/newsletterMarkdown";
+import { formatLondonDateTime } from "@/lib/londonTime";
 import { DashboardFeedbackProvider, useToast, useConfirm, usePrompt } from "@/components/portal/DashboardFeedback";
 import { PortalThemeProvider, usePortalTheme } from "@/components/portal/PortalThemeProvider";
 import { PortalSidebar } from "@/components/portal/PortalSidebar";
@@ -74,6 +75,7 @@ function BusinessDashboardPageInner() {
   const [newsletterHtmlPreview, setNewsletterHtmlPreview] = useState("");
   const [newsletterHasUnsavedEdits, setNewsletterHasUnsavedEdits] = useState(false);
   const [isSavingNewsletter, setIsSavingNewsletter] = useState(false);
+  const [isSchedulingNewsletter, setIsSchedulingNewsletter] = useState(false);
   const [isSendingNewsletterTest, setIsSendingNewsletterTest] = useState(false);
   const [subscribers, setSubscribers] = useState<any[]>([]);
   const [selectedSendTopic, setSelectedSendTopic] = useState("all");
@@ -1293,6 +1295,10 @@ function BusinessDashboardPageInner() {
       const data = await res.json();
       if (data.success) {
         setNewsletterEditions(data.editions || []);
+        // A scheduled newsletter is locked, so it can be refreshed without losing edits.
+        setSelectedNewsletter((prev: typeof selectedNewsletter) =>
+          prev?.scheduledFor ? data.editions?.find((e: typeof prev) => e.id === prev.id) ?? prev : prev
+        );
         setActiveSubscribersCount(data.activeSubscribersCount || 0);
         setSubscribers(data.subscribers || []);
       }
@@ -1308,6 +1314,14 @@ function BusinessDashboardPageInner() {
       fetchNewsletterEditions();
     }
   }, [activeTab, fetchNewsletterEditions]);
+
+  // Shows when a scheduled newsletter has gone out, without a page refresh.
+  const hasScheduledNewsletter = newsletterEditions.some((e) => e.status === "draft" && e.scheduledFor);
+  useEffect(() => {
+    if (activeTab !== "newsletterCreator" || !hasScheduledNewsletter) return;
+    const timer = setInterval(fetchNewsletterEditions, 60_000);
+    return () => clearInterval(timer);
+  }, [activeTab, hasScheduledNewsletter, fetchNewsletterEditions]);
 
   useEffect(() => {
     if (!newsletterHasUnsavedEdits) return;
@@ -1432,7 +1446,36 @@ function BusinessDashboardPageInner() {
     }
   };
 
-  const handleSendNewsletter = async () => {
+  // `sendAt` is an exact moment, or null to cancel the schedule.
+  const handleScheduleNewsletter = async (sendAt: string | null) => {
+    if (!selectedNewsletter) return;
+    setIsSchedulingNewsletter(true);
+    try {
+      if (!(await saveNewsletterDraft())) return;
+      const res = await fetch("/api/portal/newsletter/schedule", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ editionId: selectedNewsletter.id, sendAt }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSelectedNewsletter(data.edition);
+        setNewsletterEditions(prev => prev.map(e => (e.id === data.edition.id ? data.edition : e)));
+        setShowNewsletterSendConfirm(false);
+        toast.success(sendAt ? `Scheduled for ${formatLondonDateTime(sendAt)}.` : "Schedule cancelled. Nothing will be sent.");
+      } else {
+        toast.error(data.error || "The schedule was not changed.");
+        fetchNewsletterEditions();
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Network error. Refresh the page to see whether the schedule changed.");
+    } finally {
+      setIsSchedulingNewsletter(false);
+    }
+  };
+
+  const handleSendNewsletter = async (expectedCount: number) => {
     if (!selectedNewsletter) return;
     setIsSendingNewsletter(true);
     try {
@@ -1444,6 +1487,7 @@ function BusinessDashboardPageInner() {
           editionId: selectedNewsletter.id,
           targetTopic: selectedSendTopic,
           targetEmail: selectedSendPatient === "all" ? undefined : selectedSendPatient,
+          expectedCount,
         }),
       });
       const data = await res.json();
@@ -1451,8 +1495,9 @@ function BusinessDashboardPageInner() {
         toast.success(
           selectedSendPatient !== "all"
             ? `Newsletter successfully sent to ${selectedSendPatient}!`
-            : `Newsletter successfully distributed to ${data.sentCount} subscribed patients!`
+            : `Newsletter sent to ${data.sentCount} ${data.sentCount === 1 ? "subscriber" : "subscribers"}.`
         );
+        if (data.warning) toast.error(data.warning);
         setShowNewsletterSendConfirm(false);
         setSelectedNewsletter((prev: typeof selectedNewsletter) =>
           prev
@@ -1467,6 +1512,9 @@ function BusinessDashboardPageInner() {
         fetchNewsletterEditions();
       } else {
         toast.error(data.error || "Failed to send newsletter.");
+        // The list may have changed, so show the current number before another try.
+        setShowNewsletterSendConfirm(false);
+        fetchNewsletterEditions();
       }
     } catch (err) {
       console.error(err);
@@ -3001,6 +3049,8 @@ function BusinessDashboardPageInner() {
                 onSendTest={handleSendNewsletterTest}
                 isSending={isSendingNewsletter}
                 onSendNewsletter={handleSendNewsletter}
+                isScheduling={isSchedulingNewsletter}
+                onSchedule={handleScheduleNewsletter}
                 subscribers={subscribers}
                 selectedSendTopic={selectedSendTopic}
                 onSelectedSendTopicChange={setSelectedSendTopic}

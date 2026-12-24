@@ -13,10 +13,10 @@ export const NEWSLETTER_POLL_TOPICS = [
 const P_STYLE = "margin-top: 12px; margin-bottom: 12px; font-size: 15px; line-height: 1.6; color: #334155;";
 const H3_STYLE = "color: #0c4a6e; font-family: Georgia, serif; font-size: 18px; font-weight: bold; margin-top: 24px; margin-bottom: 12px;";
 const LI_STYLE = "margin-bottom: 8px; font-size: 15px; line-height: 1.6; color: #334155;";
-const OL_STYLE = "margin-top: 12px; margin-bottom: 12px; padding-left: 26px;";
+const OL_STYLE = "list-style-type: decimal; margin-top: 12px; margin-bottom: 12px; padding-left: 26px;";
 const OL_LI_STYLE = "margin-bottom: 14px; padding-left: 4px; font-size: 15px; line-height: 1.6; color: #334155;";
 const SIGNATURE_STYLE = "margin-top: 20px; margin-bottom: 28px; font-size: 15px; line-height: 1.6; color: #334155;";
-const UL_STYLE = "margin-top: 8px; margin-bottom: 8px; padding-left: 20px;";
+const UL_STYLE = "list-style-type: disc; margin-top: 8px; margin-bottom: 8px; padding-left: 20px;";
 const A_STYLE = "color: #0d9488; font-weight: bold; text-decoration: underline;";
 
 /**
@@ -42,6 +42,8 @@ function formatInline(text: string): string {
 const LINE_BREAK = /\r\n|[\r\n\v\f\u2028\u2029]/;
 const MARKER_ONLY = /^(?:\d{1,2}[.)]|[-*•]|###)$/;
 const SHORT_LINE_LENGTH = 60;
+/** A link to the booking page on a line of its own is shown as a button. */
+const BOOKING_LINE = /^\[([^\]]+)\]\(((?:https?:\/\/[^\s)]+)?\/book-appointment)\)$/;
 
 /** A line of running text, as opposed to a heading, list item, image, quote or table row. */
 function isTextLine(line: string): boolean {
@@ -53,7 +55,9 @@ function isTightPair(line: string, next: string): boolean {
   const visible = (text: string) => text.replace(/\[(.*?)\]\(.*?\)/g, "$1").replace(/\*\*/g, "");
   return visible(line).length <= SHORT_LINE_LENGTH
     && visible(next).length <= SHORT_LINE_LENGTH
-    && !/[.,:;!?]$/.test(visible(line));
+    && !/[.,:;!?]$/.test(visible(line))
+    && !BOOKING_LINE.test(line)
+    && !BOOKING_LINE.test(next);
 }
 
 /**
@@ -99,13 +103,13 @@ export function normalizeNewsletterMarkdown(markdown: string): string {
  * Line-based markdown -> email-safe HTML conversion. Only supports the small
  * subset the newsletter writer prompt is instructed to produce: ### headers,
  * **bold**, "- " bullet lists, "1. " numbered lists, and blank-line-separated
- * paragraphs. Pasted text is repaired first (see normalizeNewsletterMarkdown),
+ * paragraphs, plus the booking link described at BOOKING_LINE. Pasted text is repaired first (see normalizeNewsletterMarkdown),
  * and the lines of a signature stay together with space around them. A prior
  * global-regex version matched "-" and "###" anywhere in the string (no line
  * anchors), which shredded headers and paragraphs into stray <li>/<ul> tags
  * whenever a hyphen appeared mid-sentence.
  */
-export function markdownToEmailHtml(markdown: string): string {
+export function markdownToEmailHtml(markdown: string, { bookingButtons = true } = {}): string {
   const lines = normalizeNewsletterMarkdown(markdown).split("\n");
 
   const blocks: string[] = [];
@@ -122,6 +126,11 @@ export function markdownToEmailHtml(markdown: string): string {
   };
 
   const flushParagraph = () => {
+    const booking = bookingButtons && paragraphLines.length === 1 ? paragraphLines[0].match(BOOKING_LINE) : null;
+    if (booking) {
+      blocks.push(`<table border="0" cellpadding="0" cellspacing="0" style="margin: 18px 0 22px 0;"><tr><td style="background-color: #0f766e; border-radius: 8px;"><a href="${absolutizeUrl(booking[2])}" style="display: inline-block; padding: 12px 22px; color: #ffffff; font-size: 15px; font-weight: bold; text-decoration: none;">${booking[1]}</a></td></tr></table>`);
+      paragraphLines = [];
+    }
     if (paragraphLines.length > 0) {
       const style = paragraphLines.length > 1 ? SIGNATURE_STYLE : P_STYLE;
       blocks.push(`<p style="${style}">${paragraphLines.map(formatInline).join("<br />")}</p>`);

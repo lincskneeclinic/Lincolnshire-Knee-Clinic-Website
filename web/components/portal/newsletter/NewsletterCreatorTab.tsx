@@ -1,7 +1,11 @@
 "use client";
 
-import React from "react";
-import { PortalCard, PortalModal, PortalEmptyState } from "@/components/portal/ui";
+import React, { useState } from "react";
+import { PortalCard, PortalEmptyState } from "@/components/portal/ui";
+import { formatLondonDateTime } from "@/lib/londonTime";
+import { DraftKeyCard } from "./DraftKeyCard";
+import { NewsletterTextEditor } from "./NewsletterTextEditor";
+import { SendNewsletterModal } from "./SendNewsletterModal";
 
 const SUGGESTED_TOPICS = [
   "PRP Injections vs Cortisone for Knee Osteoarthritis",
@@ -39,7 +43,9 @@ interface NewsletterCreatorTabProps {
   isSendingTest: boolean;
   onSendTest: () => void;
   isSending: boolean;
-  onSendNewsletter: () => void;
+  onSendNewsletter: (expectedCount: number) => void;
+  isScheduling: boolean;
+  onSchedule: (sendAt: string | null) => void;
   subscribers?: any[];
   selectedSendTopic?: string;
   onSelectedSendTopicChange?: (value: string) => void;
@@ -75,14 +81,18 @@ export function NewsletterCreatorTab({
   onSendTest,
   isSending,
   onSendNewsletter,
+  isScheduling,
+  onSchedule,
   subscribers = [],
   selectedSendTopic = "all",
   onSelectedSendTopicChange = () => {},
   selectedSendPatient = "all",
   onSelectedSendPatientChange = () => {},
 }: NewsletterCreatorTabProps) {
-  const isBusy = isSaving || isSendingTest || isSending || isGeneratingNewsletter || isGeneratingDigest;
-  const editingDisabled = selectedNewsletter?.status === "sent" || isBusy;
+  const [showCode, setShowCode] = useState(false);
+  const isBusy = isSaving || isSendingTest || isSending || isScheduling || isGeneratingNewsletter || isGeneratingDigest;
+  const scheduledFor: string | undefined = selectedNewsletter?.status === "draft" ? selectedNewsletter.scheduledFor : undefined;
+  const editingDisabled = selectedNewsletter?.status === "sent" || !!scheduledFor || isBusy;
 
   return (
     <div className="space-y-6">
@@ -221,12 +231,18 @@ export function NewsletterCreatorTab({
                           item.status === "sent" ? "bg-emerald-500/10 text-emerald-400" : "bg-orange-500/10 text-orange-400"
                         }`}
                       >
-                        {item.status}
+                        {item.status === "draft" && item.scheduledFor ? "scheduled" : item.status}
                       </span>
                       <span>{new Date(item.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" })}</span>
                     </div>
                     <h4 className="font-bold text-portal-text text-xs truncate">{item.subject}</h4>
                     <p className="text-[10px] text-portal-text/60 truncate mt-1">Topic: {item.topic}</p>
+                    {item.status === "draft" && item.scheduledFor && (
+                      <p className="text-[11px] text-portal-accent-text mt-1">{formatLondonDateTime(item.scheduledFor)}</p>
+                    )}
+                    {item.status === "draft" && item.source === "claude" && (
+                      <p className="text-[11px] text-portal-text/70 mt-1">Placed by Claude</p>
+                    )}
                     {item.status === "sent" && (
                       <p className="text-[9px] text-emerald-400 font-mono mt-1">✓ Sent to {item.recipientsCount} patients</p>
                     )}
@@ -235,6 +251,8 @@ export function NewsletterCreatorTab({
               </div>
             )}
           </PortalCard>
+
+          <DraftKeyCard />
         </div>
 
         {/* Side-by-Side Live Editor & Preview */}
@@ -247,7 +265,7 @@ export function NewsletterCreatorTab({
                   <span className="text-portal-text text-xs font-mono font-bold">{selectedNewsletter.id}</span>
                   {selectedNewsletter.status === "draft" && (
                     <span role="status" className="block text-[11px] text-portal-text/60 mt-1">
-                      {isSaving ? "Saving..." : hasUnsavedEdits ? "Unsaved changes" : "All changes saved"}
+                      {scheduledFor ? "Scheduled" : isSaving ? "Saving..." : hasUnsavedEdits ? "Unsaved changes" : "All changes saved"}
                     </span>
                   )}
                 </div>
@@ -259,7 +277,7 @@ export function NewsletterCreatorTab({
                   >
                     {selectedNewsletter.status === "sent" ? "🗑️ Remove from Website" : "Discard Draft"}
                   </button>
-                  {selectedNewsletter.status === "draft" && (
+                  {selectedNewsletter.status === "draft" && !scheduledFor && (
                     <button
                       type="button"
                       onClick={onSaveDraft}
@@ -278,16 +296,41 @@ export function NewsletterCreatorTab({
                   >
                     {isSendingTest ? "Sending test..." : "Send Test to Me"}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => onShowSendConfirmChange(true)}
-                    disabled={isBusy}
-                    className="disabled:opacity-50 disabled:cursor-not-allowed bg-clinical-teal hover:bg-clinical-teal-hover text-white text-xs font-bold px-4 py-1.5 rounded-lg shadow-md transition-all cursor-pointer"
-                  >
-                    {selectedNewsletter.status === "draft" ? "🚀 Send Newsletter" : "🔁 Send Again"}
-                  </button>
+                  {/* Kept apart from the test button, so one is not pressed for the other. */}
+                  {!scheduledFor && (
+                    <button
+                      type="button"
+                      onClick={() => onShowSendConfirmChange(true)}
+                      disabled={isBusy}
+                      className="ml-6 disabled:opacity-50 disabled:cursor-not-allowed bg-clinical-teal hover:bg-clinical-teal-hover text-white text-xs font-bold px-4 py-1.5 rounded-lg shadow-md transition-all cursor-pointer"
+                    >
+                      {selectedNewsletter.status === "draft" ? "Send or schedule..." : "Send again..."}
+                    </button>
+                  )}
                 </div>
               </div>
+
+              {scheduledFor && (
+                <div className="flex flex-wrap items-center justify-between gap-3 bg-portal-surface-alt border border-clinical-teal/40 rounded-xl p-4 text-sm text-portal-text">
+                  <p>
+                    Goes to all subscribers on <strong>{formatLondonDateTime(scheduledFor)}</strong> (UK time). Cancel the schedule to change the
+                    text.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onSchedule(null)}
+                    disabled={isBusy}
+                    className="min-h-10 px-4 rounded-lg border border-portal-border/25 text-xs font-bold hover:bg-portal-text/10 cursor-pointer disabled:opacity-50"
+                  >
+                    {isScheduling ? "Cancelling..." : "Cancel schedule"}
+                  </button>
+                </div>
+              )}
+              {selectedNewsletter.status === "draft" && selectedNewsletter.scheduleError && !scheduledFor && (
+                <p role="alert" className="text-sm text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-xl p-4">
+                  The scheduled newsletter was not sent. {selectedNewsletter.scheduleError}
+                </p>
+              )}
 
               {/* Subject Editor */}
               <div className="space-y-2">
@@ -307,20 +350,39 @@ export function NewsletterCreatorTab({
               <div className="grid grid-cols-1 @6xl:grid-cols-[minmax(0,1fr)_660px] gap-5 pt-2">
                 {/* Markdown Text Area */}
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold text-portal-text/80">Newsletter Body (Markdown)</label>
-                  <textarea
-                    rows={16}
-                    value={editMarkdown}
-                    onChange={(e) => onUpdateContent(editSubject, e.target.value)}
-                    disabled={editingDisabled}
-                    placeholder="Draft your newsletter text here..."
-                    className="w-full h-[50vh] min-h-[400px] @6xl:h-[calc(100vh-8rem)] @6xl:min-h-[600px] bg-portal-surface-alt border border-portal-border/15 text-portal-text placeholder-portal-text/30 text-sm leading-relaxed font-mono rounded-xl p-4 focus:outline-none focus:border-clinical-teal"
-                  />
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="block text-xs font-semibold text-portal-text/80">Newsletter Text</span>
+                    <button
+                      type="button"
+                      onClick={() => setShowCode(!showCode)}
+                      className="text-xs text-portal-accent-text underline cursor-pointer"
+                    >
+                      {showCode ? "Hide layout codes" : "Show layout codes"}
+                    </button>
+                  </div>
+                  <div className="h-[60vh] min-h-[400px] @6xl:h-[calc(100vh-8rem)] @6xl:min-h-[600px]">
+                    {showCode ? (
+                      <textarea
+                        aria-label="Newsletter text with layout codes"
+                        value={editMarkdown}
+                        onChange={(e) => onUpdateContent(editSubject, e.target.value)}
+                        disabled={editingDisabled}
+                        className="w-full h-full bg-portal-surface-alt border border-portal-border/15 text-portal-text text-sm leading-relaxed font-mono rounded-xl p-4 focus:outline-none focus:border-clinical-teal"
+                      />
+                    ) : (
+                      <NewsletterTextEditor
+                        key={selectedNewsletter.id}
+                        initialMarkdown={editMarkdown}
+                        onChange={(markdown) => onUpdateContent(editSubject, markdown)}
+                        disabled={editingDisabled}
+                      />
+                    )}
+                  </div>
                 </div>
 
                 {/* Live HTML Inbox Preview */}
                 <div className="space-y-2">
-                  <label className="block text-xs font-semibold text-portal-text/80">Inbox Preview (HTML Rendering)</label>
+                  <label className="block text-xs font-semibold text-portal-text/80">Inbox Preview</label>
                   <div className="w-full h-[calc(100vh-8rem)] min-h-[600px] bg-[#f8fafc] border border-portal-border/10 rounded-xl overflow-y-auto">
                     {htmlPreview ? (
                       <div dangerouslySetInnerHTML={{ __html: htmlPreview }} />
@@ -343,174 +405,21 @@ export function NewsletterCreatorTab({
         </div>
       </div>
 
-      {/* Newsletter Campaign Distribution Confirmation Modal */}
-      <PortalModal isOpen={showSendConfirm && !!selectedNewsletter} maxWidth="md">
-        {selectedNewsletter && (
-          <>
-            <div className="text-center space-y-2">
-              <span className="text-4xl block">📣</span>
-              <h3 className="font-serif text-lg font-bold text-portal-text">
-                {selectedNewsletter.status === "sent" ? "Confirm Resend" : "Confirm Distribution"}
-              </h3>
-              <p className="text-xs text-portal-text/70">
-                You are about to distribute the newsletter **"{editSubject}"**.
-              </p>
-              {selectedNewsletter.status !== "sent" && (
-                <p className="text-xs text-portal-text/70">
-                  Sending also adds it to the public Past Newsletters page, even if you choose one patient. To check it
-                  privately, cancel and use &ldquo;Send Test to Me&rdquo;.
-                </p>
-              )}
-              {selectedNewsletter.status === "sent" && (
-                <p className="text-[11px] text-amber-400 bg-amber-500/10 border border-amber-500/25 rounded-lg p-2.5 mt-2">
-                  ⚠️ This was already sent to {selectedNewsletter.recipientsCount} patient
-                  {selectedNewsletter.recipientsCount === 1 ? "" : "s"} on{" "}
-                  {selectedNewsletter.dateSent ? new Date(selectedNewsletter.dateSent).toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }) : "an earlier date"}.
-                  Sending again will email every currently active subscriber a second time.
-                </p>
-              )}
-            </div>
-
-            {/* Target Selection Selectors */}
-            <div className="space-y-4 mt-6 text-left border border-portal-border/10 rounded-xl p-4 bg-portal-surface-alt">
-              <h4 className="text-xs uppercase font-bold text-portal-accent-text tracking-wider">Target Recipients</h4>
-              
-              {/* Send Mode Selection */}
-              <div className="space-y-1.5">
-                <label className="block text-[11px] font-semibold text-portal-text/80">Recipient Segment</label>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onSelectedSendPatientChange("all");
-                    }}
-                    className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
-                      selectedSendPatient === "all"
-                        ? "bg-clinical-teal border-clinical-teal text-white font-bold"
-                        : "bg-white/5 border-portal-border/15 text-portal-text/70 hover:bg-portal-text/10"
-                    }`}
-                  >
-                    Group Segment
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (subscribers.length > 0) {
-                        onSelectedSendPatientChange(subscribers[0].email);
-                      } else {
-                        onSelectedSendPatientChange("none");
-                      }
-                    }}
-                    className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
-                      selectedSendPatient !== "all"
-                        ? "bg-clinical-teal border-clinical-teal text-white font-bold"
-                        : "bg-white/5 border-portal-border/15 text-portal-text/70 hover:bg-portal-text/10"
-                    }`}
-                  >
-                    Individual Patient
-                  </button>
-                </div>
-              </div>
-
-              {selectedSendPatient === "all" ? (
-                /* Segment Dropdown Selector */
-                <div className="space-y-1.5">
-                  <label className="block text-[11px] font-semibold text-portal-text/80">Filter by Topic Interest</label>
-                  <select
-                    value={selectedSendTopic}
-                    onChange={(e) => onSelectedSendTopicChange(e.target.value)}
-                    className="w-full bg-portal-surface border border-portal-border/15 text-portal-text text-xs rounded-lg p-2 focus:outline-none focus:border-clinical-teal"
-                  >
-                    <option value="all">All Subscribed Patients ({activeSubscribersCount})</option>
-                    {Array.from(new Set(subscribers.map(s => s.primary_interest || "General Knee Health"))).map((interest) => (
-                      <option key={interest} value={interest}>
-                        Interested in: {interest} ({subscribers.filter(s => s.primary_interest === interest).length})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              ) : (
-                /* Patient Dropdown Selector */
-                <div className="space-y-1.5">
-                  <label className="block text-[11px] font-semibold text-portal-text/80">Select Patient</label>
-                  <select
-                    value={selectedSendPatient}
-                    onChange={(e) => onSelectedSendPatientChange(e.target.value)}
-                    className="w-full bg-portal-surface border border-portal-border/15 text-portal-text text-xs rounded-lg p-2 focus:outline-none focus:border-clinical-teal"
-                  >
-                    {subscribers.map((sub) => (
-                      <option key={sub.email} value={sub.email}>
-                        {sub.name} &lt;{sub.email}&gt; (Pref: {sub.primary_interest || "General Knee Health"})
-                      </option>
-                    ))}
-                    {subscribers.length === 0 && (
-                      <option value="none" disabled>No subscribers found</option>
-                    )}
-                  </select>
-                </div>
-              )}
-            </div>
-
-            {/* Campaign Summary */}
-            <div className="bg-portal-surface-alt border border-portal-border/5 rounded-xl p-4 space-y-3 mt-4 text-left">
-              <div className="flex justify-between items-center text-xs">
-                <span className="text-portal-text/60">Campaign Topic:</span>
-                <span className="text-portal-text font-bold">{selectedNewsletter.topic}</span>
-              </div>
-              <div className="flex justify-between items-center text-xs">
-                <span className="text-portal-text/60">Target:</span>
-                <span className="text-portal-accent-text font-bold">
-                  {selectedSendPatient !== "all"
-                    ? `Patient: ${subscribers.find(s => s.email === selectedSendPatient)?.name || "Selected Patient"}`
-                    : selectedSendTopic === "all"
-                    ? "All Subscribed Patients"
-                    : `Topic: ${selectedSendTopic}`}
-                </span>
-              </div>
-              <div className="flex justify-between items-center text-xs">
-                <span className="text-portal-text/60">Recipient Count:</span>
-                <span className="text-portal-accent-text font-mono font-bold">
-                  {selectedSendPatient !== "all"
-                    ? "1 patient"
-                    : selectedSendTopic === "all"
-                    ? `${activeSubscribersCount} active subscribers`
-                    : `${subscribers.filter(s => s.primary_interest === selectedSendTopic).length} active subscribers`}
-                </span>
-              </div>
-            </div>
-
-            <div className="bg-teal-500/10 border border-teal-500/25 text-teal-400 text-[10px] leading-relaxed p-3.5 rounded-xl mt-4">
-              🔒 **Clinical Guidelines Enforcement**: The newsletter contents utilize layman's terms with
-              jargon-control filters and direct consultation booking links for patient safety.
-            </div>
-
-            <div className="flex gap-3 mt-6">
-              <button
-                type="button"
-                onClick={() => onShowSendConfirmChange(false)}
-                className="flex-1 bg-white/10 hover:bg-portal-text/15 text-portal-text text-xs font-semibold py-3 px-4 rounded-xl transition-all cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={onSendNewsletter}
-                disabled={isSending}
-                className="flex-1 bg-clinical-teal hover:bg-clinical-teal-hover text-white text-xs font-bold py-3 px-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                {isSending ? (
-                  <>
-                    <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin inline-block" />
-                    Distributing...
-                  </>
-                ) : (
-                  "Confirm Send"
-                )}
-              </button>
-            </div>
-          </>
-        )}
-      </PortalModal>
+      {showSendConfirm && selectedNewsletter && (
+        <SendNewsletterModal
+          newsletter={selectedNewsletter}
+          subject={editSubject}
+          subscribers={subscribers}
+          topic={selectedSendTopic}
+          onTopicChange={onSelectedSendTopicChange}
+          patient={selectedSendPatient}
+          onPatientChange={onSelectedSendPatientChange}
+          isBusy={isBusy}
+          onClose={() => onShowSendConfirmChange(false)}
+          onSend={onSendNewsletter}
+          onSchedule={onSchedule}
+        />
+      )}
     </div>
   );
 }
