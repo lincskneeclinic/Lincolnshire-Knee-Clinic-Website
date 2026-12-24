@@ -2965,7 +2965,7 @@ function BusinessDashboardPageInner() {
       )}
 
       {/* Dashboard Body */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <main className={`flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 ${activeTab === "newsletterCreator" ? "max-w-[1640px]" : "max-w-7xl"}`}>
         {loading ? (
           <div className="py-20 text-center space-y-4">
             <div className="w-12 h-12 border-4 border-clinical-teal border-t-transparent rounded-full animate-spin mx-auto" />

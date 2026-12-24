@@ -100,9 +100,9 @@ export function NewsletterCreatorTab({
         </div>
       </PortalCard>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 xl:grid-cols-[320px_minmax(0,1fr)] gap-6">
         {/* Topic Planner and List column */}
-        <div className="lg:col-span-4 space-y-6">
+        <div className="space-y-6">
           {/* Monthly Digest Generator */}
           <PortalCard padding="md" className="border-clinical-teal/30 space-y-3">
             <div>
@@ -238,7 +238,7 @@ export function NewsletterCreatorTab({
         </div>
 
         {/* Side-by-Side Live Editor & Preview */}
-        <div className="lg:col-span-8">
+        <div className="@container min-w-0">
           {selectedNewsletter ? (
             <PortalCard className="space-y-6">
               <div className="flex flex-wrap justify-between items-center gap-3 pb-3 border-b border-portal-border/10">
@@ -302,7 +302,9 @@ export function NewsletterCreatorTab({
               </div>
 
               {/* Markdown / Live HTML Preview Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+              {/* Emails are 600px wide, so the preview column is sized to show them at full width. When there
+                  isn't room for that beside the text box, the preview goes underneath instead of shrinking. */}
+              <div className="grid grid-cols-1 @6xl:grid-cols-[minmax(0,1fr)_660px] gap-5 pt-2">
                 {/* Markdown Text Area */}
                 <div className="space-y-2">
                   <label className="block text-xs font-semibold text-portal-text/80">Newsletter Body (Markdown)</label>
@@ -312,14 +314,14 @@ export function NewsletterCreatorTab({
                     onChange={(e) => onUpdateContent(editSubject, e.target.value)}
                     disabled={editingDisabled}
                     placeholder="Draft your newsletter text here..."
-                    className="w-full h-[400px] bg-portal-surface-alt border border-portal-border/15 text-portal-text placeholder-portal-text/30 text-xs font-mono rounded-xl p-4 focus:outline-none focus:border-clinical-teal"
+                    className="w-full h-[50vh] min-h-[400px] @6xl:h-[calc(100vh-8rem)] @6xl:min-h-[600px] bg-portal-surface-alt border border-portal-border/15 text-portal-text placeholder-portal-text/30 text-sm leading-relaxed font-mono rounded-xl p-4 focus:outline-none focus:border-clinical-teal"
                   />
                 </div>
 
                 {/* Live HTML Inbox Preview */}
                 <div className="space-y-2">
                   <label className="block text-xs font-semibold text-portal-text/80">Inbox Preview (HTML Rendering)</label>
-                  <div className="w-full h-[400px] bg-[#f8fafc] border border-portal-border/10 rounded-xl overflow-y-auto">
+                  <div className="w-full h-[calc(100vh-8rem)] min-h-[600px] bg-[#f8fafc] border border-portal-border/10 rounded-xl overflow-y-auto">
                     {htmlPreview ? (
                       <div dangerouslySetInnerHTML={{ __html: htmlPreview }} />
                     ) : (
