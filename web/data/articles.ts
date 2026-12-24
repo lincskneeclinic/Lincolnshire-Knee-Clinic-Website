@@ -1,3 +1,4 @@
+import { CONSULTANT_TITLE } from "@/data/consultant";
 export interface ArticleContent {
   id: string;
   slug: string;
@@ -55,7 +56,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "10 min read",
     datePublished: "2026-08-01",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/knee-exercises-main-photo.png",
     takeaways: [
       'Movement acts as natural joint lubrication by circulating synovial fluid.',
@@ -162,7 +163,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "8 min read",
     datePublished: "2026-08-01",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/knee-preservation-brace.png",
     takeaways: [
       'Non-surgical treatments are the vital first line of defence for preserving native knee joint structures.',
@@ -233,7 +234,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "10 min read",
     datePublished: "2026-08-01",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/knee-consultation-cartilage.png",
     takeaways: [
       'Articular cartilage is a highly specialised, friction-free tissue that cushions joint bones.',
@@ -306,7 +307,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "6 min read",
     datePublished: "2026-11-29",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/how-long-does-knee-replacement-last.png",
     takeaways: [
       "Most knee replacements work well for a very long time. In large international registries, about 8 in 10 total knee replacements were still working 25 years later.",
@@ -370,7 +371,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "5 min read",
     datePublished: "2026-11-29",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/how-long-does-knee-replacement-last.png",
     contentType: "article",
     takeaways: [
@@ -420,7 +421,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "8 min read",
     datePublished: "2026-05-20",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/total-vs-partial-knee-replacement.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
@@ -485,7 +486,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "10 min read",
     datePublished: "2026-07-05",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/revision-knee-replacement-guide.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
@@ -550,7 +551,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "10 min read",
     datePublished: "2026-04-18",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/acl-tears-surgery-vs-conservative.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
@@ -614,7 +615,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "7 min read",
     datePublished: "2026-05-11",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/meniscus-tears-repair-vs-meniscectomy.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
@@ -678,7 +679,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "12 min read",
     datePublished: "2026-06-03",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/returning-to-sport-safely.png",
     takeaways: [
       'Return-to-sport decisions must be based on objective clinical criteria and strength milestones, not just time elapsed.',
@@ -750,7 +751,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "13 min read",
     datePublished: "2026-07-24",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/running-knees-banner.png",
     takeaways: [
       'Evidence shows that recreational running does not increase the risk of knee osteoarthritis.',
@@ -831,7 +832,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "7 min read",
     datePublished: "2026-05-15",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/steroid-vs-hyaluronic-acid.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
@@ -895,7 +896,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "6 min read",
     datePublished: "2026-06-20",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/prp-therapy-guidelines.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
@@ -959,7 +960,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "10 min read",
     datePublished: "2026-07-01",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/arthrosamid-hydrogel-guide.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
@@ -1023,7 +1024,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "5 min read",
     datePublished: "2026-04-10",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/returning-to-driving-safely.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
@@ -1087,7 +1088,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "6 min read",
     datePublished: "2026-05-02",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/returning-to-work-checklist.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
@@ -1151,7 +1152,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "9 min read",
     datePublished: "2026-06-18",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/milestone-targets-replacement.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
@@ -1215,7 +1216,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "5 min read",
     datePublished: "2026-05-10",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/prepare-for-consultation.png",
     takeaways: [
       'Write down your symptoms before the appointment — when they started, where the pain is, and what makes it better or worse.',
@@ -1303,7 +1304,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "6 min read",
     datePublished: "2026-06-01",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/preparing-home-for-surgery.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
@@ -1366,7 +1367,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "7 min read",
     datePublished: "2026-07-10",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/what-to-expect-surgery-day.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
@@ -1429,7 +1430,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "10 min read",
     datePublished: "2026-07-20",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/recovery-and-rehabilitation.png",
     takeaways: [
       'Rehabilitation is a progressive process that requires consistent, daily dedication.',
@@ -1500,7 +1501,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "8 min read",
     datePublished: "2026-05-01",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/why-knee-clicks-pops.png",
     takeaways: [
       'Knee clicking and popping (crepitus) is very common and usually harmless if not accompanied by pain or swelling.',
@@ -1571,7 +1572,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "6 min read",
     datePublished: "2026-06-10",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/how-knee-pain-diagnosed.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',
@@ -1634,7 +1635,7 @@ export const blogArticles: Record<string, ArticleContent> = {
     readTime: "5 min read",
     datePublished: "2026-07-15",
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/when-to-see-specialist.png",
     takeaways: [
       'Movement is gentle medicine: light daily activity lubricates your joint and eases stiffness.',

@@ -6,10 +6,11 @@ import { MedicalDisclaimerBlock } from "@/components/MedicalDisclaimerBlock";
 import { Button } from "@/components/Button";
 import { CredentialsGlance } from "@/components/CredentialsGlance";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { CONSULTANT_TITLE } from "@/data/consultant";
 
 export const metadata: Metadata = {
   title: "Meet Your Consultant | Mr Ricardo J Pacheco | Lincolnshire Knee Clinic",
-  description: "Mr Ricardo J Pacheco is a Consultant Trauma & Orthopaedic Surgeon and Clinical Lead for Elective Orthopaedics at Humber Health Partnership. Read about his philosophy of care and specialist expertise.",
+  description: `Mr Ricardo J Pacheco is a ${CONSULTANT_TITLE} and Clinical Lead for Elective Orthopaedics at Humber Health Partnership. Read about his philosophy of care and specialist expertise.`,
 };
 
 export default function MeetYourConsultant() {
@@ -198,7 +199,7 @@ export default function MeetYourConsultant() {
         "@type": "Person",
         "name": "Mr Ricardo J Pacheco",
         "alternateName": "Ricardo Javier Pacheco Castañera",
-        "jobTitle": "Consultant Trauma & Orthopaedic Surgeon",
+        "jobTitle": CONSULTANT_TITLE,
         "worksFor": [
           {
             "@type": "MedicalOrganization",
@@ -264,7 +265,7 @@ export default function MeetYourConsultant() {
               Mr Ricardo J Pacheco
             </h1>
             <p className="font-sans text-base md:text-lg font-bold text-[#DFF3F5]/90 uppercase tracking-wider leading-none">
-              Consultant Trauma & Orthopaedic Surgeon
+              {CONSULTANT_TITLE}
             </p>
             
             {/* Teal accent line */}
@@ -285,7 +286,7 @@ export default function MeetYourConsultant() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/consultant/ricardo-pacheco.jpg"
-                  alt="Mr Ricardo J Pacheco - Consultant Trauma & Orthopaedic Surgeon"
+                  alt={`Mr Ricardo J Pacheco - ${CONSULTANT_TITLE}`}
                   className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               </div>

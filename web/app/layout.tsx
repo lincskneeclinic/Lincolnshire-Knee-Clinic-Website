@@ -15,6 +15,7 @@ import "./globals.css";
 import { LayoutShell } from "@/components/LayoutShell";
 import { SITE_URL } from "@/lib/site";
 import { clinicLocations, clinicSchema, clinicTownList } from "@/data/clinics";
+import { CONSULTANT_TITLE } from "@/data/consultant";
 
 // Bounds how long a static page's cached HTML (and the CDN's copy of it) can
 // possibly stay stale after a deploy. Without this, Next.js's default for a
@@ -83,7 +84,7 @@ const organizationJsonLd = {
       founder: {
         "@type": "Person",
         name: "Mr Ricardo J Pacheco",
-        jobTitle: "Consultant Trauma & Orthopaedic Surgeon",
+        jobTitle: CONSULTANT_TITLE,
       },
       location: clinicLocations.map((c) => ({ "@id": `${SITE_URL}/clinics/${c.id}#clinic` })),
     },

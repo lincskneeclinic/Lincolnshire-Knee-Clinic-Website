@@ -1,6 +1,7 @@
 import { getStoreValue, setStoreValue } from "./dataStore";
 import { createAdminClient } from "./supabase/admin";
 import { type ArticleContent, HIDDEN_TEMPLATED_ARTICLE_SLUGS } from "@/data/articles";
+import { CONSULTANT_TITLE } from "@/data/consultant";
 
 // Articles live as static entries in data/articles.ts (title, body, images, etc. are
 // authored/edited via code changes and a redeploy, same as the rest of the site).
@@ -257,7 +258,7 @@ export async function publishBlogDraftToWebsite(run: any): Promise<string> {
     readTime: "15 min read", // Technical deep dive is 12-15 min read
     datePublished: new Date().toISOString().split("T")[0],
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: technicalImageUrl,
     imageAlt: technicalImageAlt,
     takeaways: [],
@@ -291,7 +292,7 @@ export async function publishBlogDraftToWebsite(run: any): Promise<string> {
     readTime: "8 min read", // Layman blog is 8-10 min read
     datePublished: new Date().toISOString().split("T")[0],
     author: "Mr Ricardo J Pacheco",
-    authorTitle: "Consultant Orthopaedic Surgeon",
+    authorTitle: CONSULTANT_TITLE,
     image: imageUrl,
     imageAlt: featuredImage?.label || draft.title || run.topic,
     takeaways: [],

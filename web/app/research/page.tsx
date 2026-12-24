@@ -3,10 +3,11 @@ import { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MedicalDisclaimerBlock } from "@/components/MedicalDisclaimerBlock";
 import { PageHeader } from "@/components/PageHeader";
+import { CONSULTANT_TITLE } from "@/data/consultant";
 
 export const metadata: Metadata = {
   title: "Research, Publications & Presentations | Mr Ricardo J Pacheco",
-  description: "Explore the academic contributions, peer-reviewed publications, abstracts, and national and international presentations of Mr Ricardo J Pacheco, Consultant Trauma & Orthopaedic Surgeon.",
+  description: `Explore the academic contributions, peer-reviewed publications, abstracts, and national and international presentations of Mr Ricardo J Pacheco, ${CONSULTANT_TITLE}.`,
 };
 
 interface PublicationItem {
@@ -243,7 +244,7 @@ export default function ResearchPage() {
       <PageHeader
         category="Academic Contributions"
         title="Research, Publications & Presentations"
-        subtitle="Explore the academic and scientific research contributions of Mr Ricardo J Pacheco, Consultant Trauma & Orthopaedic Surgeon. Discover peer-reviewed literature, clinical studies, and presentations delivered at national and international conferences."
+        subtitle={`Explore the academic and scientific research contributions of Mr Ricardo J Pacheco, ${CONSULTANT_TITLE}. Discover peer-reviewed literature, clinical studies, and presentations delivered at national and international conferences.`}
       />
 
       {/* Research Background */}
