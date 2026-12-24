@@ -4,6 +4,7 @@ import { isSupabaseConfigured, fetchContactsFromSupabase } from "./supabase";
 import { sendGraphMail } from "./graphMail";
 import { sendBrevoMail } from "./brevo";
 import { getStoreValue, setStoreValue } from "./dataStore";
+import { convertNewsletterMarkdownToHtml } from "./newsletterMarkdown";
 
 export interface NewsletterEdition {
   id: string;
@@ -57,6 +58,58 @@ export async function deleteNewsletterEdition(id: string): Promise<boolean> {
   if (filtered.length === editions.length) return false;
   await saveNewsletterEditions(filtered);
   return true;
+}
+
+export type UpdateNewsletterDraftResult =
+  | { success: true; edition: NewsletterEdition }
+  | { success: false; reason: "not_found" | "already_sent" | "save_failed" };
+
+/**
+ * Saves the text a reviewer edited in the portal. The email HTML is rebuilt
+ * here from the markdown, so what gets sent always matches the saved text.
+ * Editions that were already sent are the public record and stay unchanged.
+ */
+export async function updateNewsletterDraft(
+  id: string,
+  subject: string,
+  bodyMarkdown: string
+): Promise<UpdateNewsletterDraftResult> {
+  const editions = await getNewsletterEditions();
+  const index = editions.findIndex(e => e.id === id);
+  if (index === -1) return { success: false, reason: "not_found" };
+  if (editions[index].status === "sent") return { success: false, reason: "already_sent" };
+
+  const edition: NewsletterEdition = {
+    ...editions[index],
+    subject,
+    bodyMarkdown,
+    bodyHtml: convertNewsletterMarkdownToHtml(subject, bodyMarkdown),
+  };
+  editions[index] = edition;
+
+  const saved = await setStoreValue(NEWSLETTER_EDITIONS_STORE_KEY, editions);
+  return saved ? { success: true, edition } : { success: false, reason: "save_failed" };
+}
+
+/**
+ * Emails one copy of an edition for checking. Never touches the stored
+ * edition, so a draft stays a draft and does not appear in the public archive.
+ */
+export async function sendNewsletterTest(
+  id: string,
+  toEmail: string
+): Promise<{ success: boolean; error?: string }> {
+  const editions = await getNewsletterEditions();
+  const edition = editions.find(e => e.id === id);
+  if (!edition) return { success: false, error: "Newsletter edition not found." };
+
+  const subject = `[TEST] ${edition.subject}`;
+  const htmlBody = edition.bodyHtml.replace(/\{\{RECIPIENT_EMAIL\}\}/g, encodeURIComponent(toEmail));
+
+  if (process.env.BREVO_API_KEY) return sendBrevoMail(subject, htmlBody, toEmail);
+
+  const sent = await sendGraphMail(subject, htmlBody, toEmail);
+  return sent ? { success: true } : { success: false, error: "The test email could not be sent. Check the email settings." };
 }
 
 export interface Subscriber {
