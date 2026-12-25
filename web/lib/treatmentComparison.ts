@@ -6,6 +6,11 @@ export const TREATMENT_COMPARISON_SLUGS = new Set([
   "physiotherapy",
   "knee-arthroscopy",
   "cartilage-procedures",
-  "osteotomy",
   "revision-knee-replacement",
 ]);
+
+/**
+ * Treatment pages on the shorter layout: one recovery timeline, no generic
+ * pathway map, and related pages as links instead of cards.
+ */
+export const SHORT_LAYOUT_SLUGS = new Set(["osteotomy", "total-knee-replacement"]);

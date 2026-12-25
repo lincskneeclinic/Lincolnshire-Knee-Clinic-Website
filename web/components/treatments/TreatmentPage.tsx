@@ -20,12 +20,11 @@ import { getVisualAsset } from "@/data/visualsInventory";
 import { ContinueYourKneeJourney } from "@/components/ContinueYourKneeJourney";
 import { TopicNotifyWidget } from "@/components/TopicNotifyWidget";
 import { MedicalIllustrationBlock } from "@/components/visuals/MedicalIllustrationBlock";
-import { TREATMENT_COMPARISON_SLUGS } from "@/lib/treatmentComparison";
+import { SHORT_LAYOUT_SLUGS, TREATMENT_COMPARISON_SLUGS } from "@/lib/treatmentComparison";
 import { ComparisonDiagramBlock } from "@/components/visuals/ComparisonDiagramBlock";
 import { RecoveryTimelineBlock } from "@/components/visuals/RecoveryTimelineBlock";
 import { VisualPathwayBlock } from "@/components/visuals/VisualPathwayBlock";
 import { VisualSectionHeading } from "@/components/visuals/VisualSectionHeading";
-import { TreatmentPathway } from "@/components/visuals/TreatmentPathway";
 import { RecoveryPathway } from "@/components/visuals/RecoveryPathway";
 import physiotherapyConservative from "@/public/images/treatments/physiotherapy-conservative.png";
 import physiotherapyInterventional from "@/public/images/treatments/physiotherapy-interventional.png";
@@ -123,6 +122,41 @@ export function getTreatmentMetadata(slug: string): Metadata {
   };
 }
 
+/** Compact related links for the short layout, in place of the cards. */
+const RelatedLinks = ({ treatment }: { treatment: (typeof treatmentsData)[string] }) => {
+  const groups = [
+    {
+      title: "Related Conditions",
+      links: treatment.relatedConditions.flatMap((s) => conditionsData[s] ? [{ name: conditionsData[s].name, href: `/conditions/${s}` }] : []),
+    },
+    {
+      title: "Related Symptoms",
+      links: treatment.relatedSymptoms.flatMap((s) => symptomsData[s] ? [{ name: symptomsData[s].name, href: `/symptoms/${s}` }] : []),
+    },
+    {
+      // Recovery guides are already listed under Surgical Recovery Resources
+      title: "Related Treatments",
+      links: treatment.relatedTreatments.flatMap((s) => treatmentsData[s] && treatmentsData[s].category !== "recovery" ? [{ name: treatmentsData[s].name, href: `/treatments/${s}` }] : []),
+    },
+  ];
+  return (
+    <div className="border-t border-border-clinical/30 pt-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
+      {groups.map((group) => (
+        <div key={group.title}>
+          <h3 className="font-sans text-sm font-bold text-deep-navy uppercase tracking-wider mb-3">{group.title}</h3>
+          <ul className="space-y-2">
+            {group.links.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="text-base font-bold text-clinical-teal hover:underline">{link.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+};
+
 interface TreatmentPageProps {
   slug: string;
 }
@@ -143,6 +177,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
 
   // Anchor navigation index
   const isWeightManagement = slug === "weight-management";
+  const isShortLayout = SHORT_LAYOUT_SLUGS.has(slug);
   const tableOfContents = isWeightManagement
     ? [
         { label: "Overview", id: "overview" },
@@ -302,7 +337,9 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
             </h2>
             <div className="space-y-4 text-sm md:text-base text-text-secondary leading-relaxed font-medium">
               <p>{renderBold(treatment.introduction)}</p>
-              <p>{renderBold(treatment.whatIs)}</p>
+              {treatment.whatIs.split("\n\n").map((paragraph, idx) => (
+                <p key={idx}>{renderBold(paragraph)}</p>
+              ))}
               <div className="bg-pale-clinical-blue/40 border border-border-clinical/30 px-4 py-3 rounded-lg text-xs italic text-text-muted mt-2">
                 This information is for general patient education and does not replace an individual clinical assessment. Suitability and outcomes depend on joint condition and physical health.
               </div>
@@ -564,133 +601,6 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                 </div>
               </section>
 
-              {/* Pass 2 — TreatmentPathway + RecoveryPathway (total-knee-replacement demonstration) */}
-              {slug === "total-knee-replacement" && (
-                <>
-                  <section className="space-y-4">
-                    <h2 className="font-serif text-2xl md:text-3xl font-bold text-deep-navy">
-                      Treatment Decision Pathway
-                    </h2>
-                    <TreatmentPathway
-                      title="Total Knee Replacement — Decision Pathway"
-                      subtitle="A general educational overview of the stages from first assessment to post-operative care."
-                      showBranchLabels={true}
-                      steps={[
-                        {
-                          id: "tkr-1",
-                          label: "Initial Consultation",
-                          description: "Clinical examination, X-rays, and symptom review to confirm diagnosis and discuss suitability.",
-                          tag: "Assessment",
-                          href: "/clinics",
-                          branch: "both",
-                        },
-                        {
-                          id: "tkr-2",
-                          label: "Optimisation",
-                          description: "Pre-operative preparation including health optimisation, anaesthetic assessment, and consent.",
-                          tag: "Pre-op",
-                          branch: "surgical",
-                        },
-                        {
-                          id: "tkr-3",
-                          label: "Surgery",
-                          description: "Total knee replacement performed under general or spinal anaesthetic. Duration approximately 1-2 hours.",
-                          tag: "Procedure",
-                          branch: "surgical",
-                          isCurrent: false,
-                        },
-                        {
-                          id: "tkr-4",
-                          label: "Inpatient Recovery",
-                          description: "Typically 1-3 nights. Early mobilisation begins on the day of surgery.",
-                          tag: "Acute Care",
-                          branch: "surgical",
-                        },
-                        {
-                          id: "tkr-5",
-                          label: "Rehabilitation",
-                          description: "Physiotherapy-led programme. Timeline varies by individual progress and clinical findings.",
-                          tag: "Recovery",
-                          href: "/treatments/physiotherapy",
-                          branch: "surgical",
-                        },
-                      ]}
-                    />
-                  </section>
-
-                  <section className="space-y-4">
-                    <h2 className="font-serif text-2xl md:text-3xl font-bold text-deep-navy">
-                      Phased Recovery Overview
-                    </h2>
-                    <RecoveryPathway
-                      title="Total Knee Replacement Recovery Phases"
-                      procedureName="TKR"
-                      subtitle="A general educational guide. Your actual progression will be guided by your surgeon and physiotherapist."
-                      phases={[
-                        {
-                          phaseNumber: 1,
-                          title: "Initial Mobilisation",
-                          timeframe: "Weeks 1–2",
-                          focus: "Swelling control, initial knee extension, early activation of quadriceps and calf muscles.",
-                          milestones: [
-                            "Stand and walk short distances with mobility aids",
-                            "Achieve full passive knee extension",
-                            "Begin gentle ankle pump and quad set exercises",
-                            "Wound inspection at 10–14 days",
-                          ],
-                          weightBearing: "Weight-bearing as tolerated",
-                          mobilityAid: "Crutches or frame",
-                          drivingStatus: "Not permitted",
-                          warningNote: "Inform the clinical team if you notice increasing warmth, swelling, redness, offensive discharge, fever, or severe pain at any stage.",
-                        },
-                        {
-                          phaseNumber: 2,
-                          title: "Gait and Range Restoration",
-                          timeframe: "Weeks 3–6",
-                          focus: "Normal walking pattern, progressive knee flexion beyond 90°, reduced reliance on mobility aids.",
-                          milestones: [
-                            "Walking without aids on flat surfaces",
-                            "Knee flexion progressing toward 100-110°",
-                            "Introducing stair climbing with support",
-                          ],
-                          weightBearing: "Full weight-bearing (progress with physio guidance)",
-                          mobilityAid: "Single crutch or stick as needed",
-                          drivingStatus: "Usually at about 4 to 6 weeks, once emergency stop control is confirmed",
-                        },
-                        {
-                          phaseNumber: 3,
-                          title: "Function and Strength",
-                          timeframe: "Weeks 6–12",
-                          focus: "Strengthening quadriceps and glutes, improving functional capacity and walking endurance.",
-                          milestones: [
-                            "Managing stairs without support rails",
-                            "Walking increasingly longer distances",
-                            "Return to light social activities",
-                          ],
-                          weightBearing: "Full weight-bearing",
-                          mobilityAid: "None for most patients",
-                          drivingStatus: "Permitted once emergency stop control is confirmed",
-                        },
-                        {
-                          phaseNumber: 4,
-                          title: "Long-Term Activity",
-                          timeframe: "3–12 Months",
-                          focus: "Consolidating strength, returning to appropriate low-impact activities, and longer-term joint maintenance.",
-                          milestones: [
-                            "Return to low-impact leisure activities (e.g. swimming, cycling)",
-                            "Sustained improvements in pain and function",
-                            "Annual review if recommended",
-                          ],
-                          weightBearing: "Full weight-bearing",
-                          drivingStatus: "Permitted once emergency stop control is confirmed",
-                          warningNote: "High-impact activities (running, contact sports, heavy jumping) are generally not recommended after total knee replacement. Discuss your activity goals with your surgeon.",
-                        },
-                      ]}
-                    />
-                  </section>
-                </>
-              )}
-
               {/* 7. Recovery & Rehabilitation */}
               <section id="recovery-rehab" className="scroll-mt-8 space-y-6">
                 <h2 className="font-serif text-2xl md:text-3xl font-bold text-deep-navy">
@@ -698,6 +608,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                 </h2>
                 <p className="text-sm md:text-base text-text-secondary font-medium">
                   Post-treatment rehabilitation and timelines are key to restoring joint health. We do not provide guaranteed recovery times.
+                  {isShortLayout && " Your progress depends on the findings at surgery, tissue quality, and the advice of your surgeon and physiotherapist."}
                 </p>
 
                 {/* Suitability Pathway and Comparison System */}
@@ -727,7 +638,80 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                   </div>
                 </div>
 
-                {/* Phased Timeline Visual */}
+                {slug === "total-knee-replacement" && (
+                    <RecoveryPathway
+                      title="Total Knee Replacement Recovery Phases"
+                      procedureName="TKR"
+                      subtitle="A general educational guide. Your actual progression will be guided by your surgeon and physiotherapist."
+                      phases={[
+                        {
+                          phaseNumber: 1,
+                          title: "Initial Mobilisation",
+                          timeframe: "Weeks 1–2",
+                          focus: "Swelling control, initial knee extension, early activation of quadriceps and calf muscles.",
+                          milestones: [
+                            "Stand and walk short distances with mobility aids",
+                            "Achieve full passive knee extension",
+                            "Bend the knee gently, up to about 90°",
+                            "Begin gentle ankle pump and quad set exercises",
+                            "Raise the leg and use ice for swelling",
+                            "Wound inspection at 10–14 days",
+                          ],
+                          weightBearing: "Weight-bearing as tolerated",
+                          mobilityAid: "Crutches or frame",
+                          drivingStatus: "Not permitted",
+                          warningNote: "Inform the clinical team if you notice increasing warmth, swelling, redness, offensive discharge, fever, or severe pain at any stage.",
+                        },
+                        {
+                          phaseNumber: 2,
+                          title: "Gait and Range Restoration",
+                          timeframe: "Weeks 3–6",
+                          focus: "Normal walking pattern, progressive knee flexion beyond 90°, reduced reliance on mobility aids.",
+                          milestones: [
+                            "Walking without aids on flat surfaces",
+                            "Knee flexion progressing toward 100-110°",
+                            "Introducing stair climbing with support",
+                            "Starting squats and calf raises",
+                          ],
+                          weightBearing: "Full weight-bearing (progress with physio guidance)",
+                          mobilityAid: "Single crutch or stick as needed",
+                          drivingStatus: "Usually at about 4 to 6 weeks, once emergency stop control is confirmed",
+                        },
+                        {
+                          phaseNumber: 3,
+                          title: "Function and Strength",
+                          timeframe: "Weeks 6–12",
+                          focus: "Strengthening quadriceps and glutes, improving functional capacity and walking endurance.",
+                          milestones: [
+                            "Leg press, cycling and balance exercises",
+                            "Managing stairs without support rails",
+                            "Walking increasingly longer distances",
+                            "Return to light social activities",
+                          ],
+                          weightBearing: "Full weight-bearing",
+                          mobilityAid: "None for most patients",
+                          drivingStatus: "Permitted once emergency stop control is confirmed",
+                        },
+                        {
+                          phaseNumber: 4,
+                          title: "Long-Term Activity",
+                          timeframe: "3–12 Months",
+                          focus: "Consolidating strength, returning to appropriate low-impact activities, and longer-term joint maintenance.",
+                          milestones: [
+                            "Return to low-impact leisure activities (e.g. swimming, cycling)",
+                            "Sustained improvements in pain and function",
+                            "Annual review if recommended",
+                          ],
+                          weightBearing: "Full weight-bearing",
+                          drivingStatus: "Permitted once emergency stop control is confirmed",
+                          warningNote: "High-impact activities (running, contact sports, heavy jumping) are generally not recommended after total knee replacement. Discuss your activity goals with your surgeon.",
+                        },
+                      ]}
+                    />
+                )}
+
+                {/* Phased Timeline Visual (repeats the cards above, so left out of the short layout) */}
+                {!isShortLayout && (
                 <div className="pt-4">
                   <RecoveryTimelineBlock
                     title={treatment.category === "surgical" ? `${treatment.name} Recovery Timeline` : `${treatment.name}: Typical Stages`}
@@ -796,6 +780,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                 })()}
               />
             </div>
+                )}
 
             {/* Surgical to Recovery Resource linking */}
             {treatment.category === "surgical" && (
@@ -814,6 +799,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                     { name: "Returning to Driving", slug: "returning-to-driving" },
                     { name: "Returning to Work", slug: "returning-to-work" },
                     { name: "Returning to Sport", slug: "returning-to-sport" },
+                    ...(isShortLayout ? [{ name: "Warning Signs After Surgery", slug: "recovery-faqs" }] : []),
                   ].map((res, idx) => (
                     <Link
                       key={idx}
@@ -828,10 +814,12 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
             )}
 
             {/* Suitability Pathway mapping */}
+            {!isShortLayout && (
             <div className="pt-6 border-t border-border-clinical/30">
               <VisualSectionHeading title="Clinical Pathway Map" subtitle="Staged treatment and recovery journey." />
               <VisualPathwayBlock type="recovery" className="mt-4" />
             </div>
+            )}
 
             {/* Comparison Diagram showing treatments comparisons */}
             {TREATMENT_COMPARISON_SLUGS.has(slug) && (
@@ -901,6 +889,10 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
           {/* Related information (conditions, symptoms, treatments) */}
           <section id="related-info" className="scroll-mt-8 space-y-6">
             
+            {isShortLayout ? (
+              <RelatedLinks treatment={treatment} />
+            ) : (
+            <>
             {/* 9. Related Conditions */}
             <div className="border-t border-border-clinical/30 pt-6">
               <h3 className="font-sans text-sm font-bold text-deep-navy uppercase tracking-wider mb-4">
@@ -972,6 +964,8 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                 })}
               </div>
             </div>
+            </>
+            )}
 
             <RelatedReading section="treatments" slug={slug} />
           </section>
