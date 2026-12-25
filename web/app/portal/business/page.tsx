@@ -7,7 +7,7 @@ import { MIN_BLOG_BODY_LENGTH } from "@/lib/contentPipelineConstants";
 import { ARTICLE_CATEGORIES } from "@/lib/articleCategories";
 import { SocialOnlyPost } from "@/lib/socialOnlyPosts";
 import { convertNewsletterMarkdownToHtml } from "@/lib/newsletterMarkdown";
-import { formatLondonDateTime } from "@/lib/londonTime";
+import { formatLondonDate, formatLondonDateTime } from "@/lib/londonTime";
 import { DashboardFeedbackProvider, useToast, useConfirm, usePrompt } from "@/components/portal/DashboardFeedback";
 import { PortalThemeProvider, usePortalTheme } from "@/components/portal/PortalThemeProvider";
 import { PortalSidebar } from "@/components/portal/PortalSidebar";
@@ -1939,15 +1939,9 @@ function BusinessDashboardPageInner() {
     setReviewFormReviewed(page.review.reviewed);
     setReviewFormReviewerName(page.review.reviewerName || "Mr Ricardo J Pacheco (GMC 4145976)");
     setReviewFormReviewerTitle(page.review.reviewerTitle || CONSULTANT_TITLE);
-    
-    // Pre-populate with today's date in "D MMMM YYYY" format (e.g. "30 July 2026")
-    const today = new Date();
-    const day = today.getDate();
-    const month = today.toLocaleString("en-GB", { month: "long" });
-    const year = today.getFullYear();
-    const todayFormatted = `${day} ${month} ${year}`;
-    
-    setReviewFormLastReviewedDate(page.review.lastReviewedDate || todayFormatted);
+
+    // Opening a page keeps its saved date; ticking "reviewed" sets today's (see handleReviewedChange).
+    setReviewFormLastReviewedDate(page.review.lastReviewedDate || formatLondonDate(new Date()));
     // Evidence Sources starts blank — it's populated only by ticking references
     // from the search panel, not pre-filled from any previously-saved draft text.
     setReviewFormEvidenceSource("");
@@ -1957,6 +1951,12 @@ function BusinessDashboardPageInner() {
     setAiReviewResult(null);
     setAiReviewError(null);
     fetchPageContent(page.pageId);
+  };
+
+  // A fresh tick is a new review, so it replaces any older saved date with today's.
+  const handleReviewedChange = (reviewed: boolean) => {
+    setReviewFormReviewed(reviewed);
+    if (reviewed) setReviewFormLastReviewedDate(formatLondonDate(new Date()));
   };
 
   const fetchPageContent = async (pageId: string) => {
@@ -3068,7 +3068,7 @@ function BusinessDashboardPageInner() {
                 onSelectPage={handleSelectReviewPage}
                 onBackToList={() => setSelectedReviewPageId(null)}
                 formReviewed={reviewFormReviewed}
-                onFormReviewedChange={setReviewFormReviewed}
+                onFormReviewedChange={handleReviewedChange}
                 formReviewerName={reviewFormReviewerName}
                 onFormReviewerNameChange={setReviewFormReviewerName}
                 formReviewerTitle={reviewFormReviewerTitle}
