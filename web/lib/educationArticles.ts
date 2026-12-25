@@ -1,6 +1,6 @@
 import { getStoreValue, setStoreValue } from "./dataStore";
 import { createAdminClient } from "./supabase/admin";
-import { type ArticleContent, HIDDEN_TEMPLATED_ARTICLE_SLUGS } from "@/data/articles";
+import { type ArticleContent, HIDDEN_TEMPLATED_ARTICLE_SLUGS, MERGED_ARTICLE_SLUGS } from "@/data/articles";
 import { CONSULTANT_TITLE } from "@/data/consultant";
 
 // Articles live as static entries in data/articles.ts (title, body, images, etc. are
@@ -22,7 +22,7 @@ export async function getRemovedArticles(): Promise<Record<string, string>> {
 
 export async function getRemovedArticleSlugs(): Promise<string[]> {
   const removed = Object.keys(await getRemovedArticles());
-  return Array.from(new Set([...removed, ...HIDDEN_TEMPLATED_ARTICLE_SLUGS]));
+  return Array.from(new Set([...removed, ...HIDDEN_TEMPLATED_ARTICLE_SLUGS, ...MERGED_ARTICLE_SLUGS]));
 }
 
 export async function removeArticleFromEducationHub(slug: string): Promise<void> {
@@ -311,8 +311,12 @@ export async function publishBlogDraftToWebsite(run: any): Promise<string> {
 }
 
 export function cleanClinicalReviewFlags(text: string): string {
-  // Removes any line containing [NEEDS CLINICAL REVIEW] (gi handles global, case-insensitive)
-  return text.replace(/\[NEEDS CLINICAL REVIEW[^\n\r]*/gi, "").trim();
+  // Removes the rest of any line from [NEEDS CLINICAL REVIEW, and whole lines that are
+  // a "Consultant Note:" (plain, bold, italic or quoted) left by the AI writer.
+  return text
+    .replace(/\[NEEDS CLINICAL REVIEW[^\n\r]*/gi, "")
+    .replace(/^[ \t>*_-]*Consultant Note\b[^\n\r]*/gim, "")
+    .trim();
 }
 
 // The AI writer always inserts [FEATURED IMAGE PLACEHOLDER: ...] / [IMAGE
