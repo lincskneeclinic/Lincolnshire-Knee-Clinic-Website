@@ -1,11 +1,36 @@
 import React from "react";
+import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/Button";
 import { createClient } from "@/lib/supabase/server";
+import { SITE_URL } from "@/lib/site";
 import { attachDisplayNames } from "@/lib/community";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ room: string }>;
+}): Promise<Metadata> {
+  const { room: roomSlug } = await params;
+  const supabase = await createClient();
+  const { data: room } = await supabase
+    .from("community_rooms")
+    .select("slug, name, description")
+    .eq("slug", roomSlug)
+    .eq("is_active", true)
+    .maybeSingle();
+
+  if (!room) return {};
+
+  return {
+    title: `${room.name} | Patient Community | Lincolnshire Knee Clinic`,
+    description: room.description || undefined,
+    alternates: { canonical: `${SITE_URL}/community/${room.slug}` },
+  };
+}
 
 export default async function CommunityRoomPage({
   params,

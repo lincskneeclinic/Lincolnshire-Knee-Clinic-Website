@@ -1,4 +1,5 @@
 import React from "react";
+import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Button } from "@/components/Button";
@@ -6,7 +7,41 @@ import { ReplyComposer } from "@/components/community/ReplyComposer";
 import { ReportButton } from "@/components/community/ReportButton";
 import { DeleteOwnContentButton } from "@/components/community/DeleteOwnContentButton";
 import { createClient } from "@/lib/supabase/server";
+import { SITE_URL } from "@/lib/site";
 import { attachDisplayNames } from "@/lib/community";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ room: string; postId: string }>;
+}): Promise<Metadata> {
+  const { room: roomSlug, postId } = await params;
+  const supabase = await createClient();
+  const { data: room } = await supabase
+    .from("community_rooms")
+    .select("id, slug, name")
+    .eq("slug", roomSlug)
+    .maybeSingle();
+
+  if (!room) return {};
+
+  const { data: post } = await supabase
+    .from("community_posts")
+    .select("id, title")
+    .eq("id", postId)
+    .eq("room_id", room.id)
+    .maybeSingle();
+
+  if (!post) return {};
+
+  // The post's own words stay out of the description, because members may
+  // write about their health there.
+  return {
+    title: `${post.title} | Patient Community | Lincolnshire Knee Clinic`,
+    description: `“${post.title}”, a discussion in the ${room.name} room of the Lincolnshire Knee Clinic patient community.`,
+    alternates: { canonical: `${SITE_URL}/community/${room.slug}/${post.id}` },
+  };
+}
 
 export default async function CommunityPostPage({
   params,
