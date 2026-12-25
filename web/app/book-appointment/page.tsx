@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MedicalDisclaimerBlock } from "@/components/MedicalDisclaimerBlock";
 import { Button } from "@/components/Button";
 import { PageHeader } from "@/components/PageHeader";
+import { CallbackForm } from "@/components/CallbackForm";
 import { clinicLocations } from "@/data/clinics";
 
 export default function BookAppointment() {
@@ -24,6 +25,9 @@ export default function BookAppointment() {
         title="Book an Appointment"
         subtitle="Lincolnshire Knee Clinic offers face-to-face specialist consultations across regional hospital locations."
       />
+
+      {/* Call-back request */}
+      <CallbackForm />
 
       {/* 2. Introductory booking explanation */}
       <div className="my-8 bg-pale-clinical-blue border border-clinical-teal/20 rounded-xl p-5 md:p-6 text-sm text-text-secondary leading-relaxed">
@@ -176,7 +180,7 @@ export default function BookAppointment() {
       <div className="my-8 border-t border-border-clinical/30 pt-6 text-xs text-text-muted leading-relaxed">
         <h4 className="font-bold text-text-secondary mb-1">Booking Privacy &amp; Data Security</h4>
         <p>
-          To protect patient confidentiality, face-to-face clinic telephone bookings do not collect or store patient medical data through this website. For full terms, please read our{" "}
+          To protect patient confidentiality, face-to-face clinic telephone bookings do not collect or store patient medical data through this website. If you ask us to call you back, we use the details you give only to arrange your appointment. For full terms, please read our{" "}
           <a href="/privacy-policy" className="text-clinical-teal hover:underline font-semibold">
             Privacy Policy
           </a>.

@@ -53,7 +53,11 @@ export const ProactivePagePrompt: React.FC = () => {
     if (!config) return;
     if (sessionStorage.getItem(SESSION_DISMISS_KEY) === "1") return;
 
-    const timer = setTimeout(() => setVisible(true), config.delayMs ?? DEFAULT_PROMPT_DELAY_MS);
+    const timer = setTimeout(() => {
+      // Don't cover a form the visitor is filling in.
+      if (document.activeElement?.closest("form")) return;
+      setVisible(true);
+    }, config.delayMs ?? DEFAULT_PROMPT_DELAY_MS);
     return () => clearTimeout(timer);
   }, [pathname, config]);
 

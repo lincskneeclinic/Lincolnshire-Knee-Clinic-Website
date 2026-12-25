@@ -67,9 +67,16 @@ export default function PrivacyPolicy() {
             for marketing unless you have separately provided explicit consent.
           </p>
 
+          <h3 className="font-bold text-text-primary mb-1 mt-4">Call-Back Requests</h3>
+          <p>
+            If you ask us to call you back, we collect your name, telephone number, preferred clinic and how you
+            expect to pay. We use these details only to call you and help arrange an appointment. They are sent to
+            our clinic inbox by our email provider, Brevo, and are not saved in the website&apos;s database.
+          </p>
+
           <h3 className="font-bold text-text-primary mb-1 mt-4">Booking Information</h3>
           <p>
-            For face-to-face consultations, appointments are arranged directly with the local reception team at your preferred clinic location by telephone. No patient details, contact details, or clinical information are collected or stored through this website for face-to-face bookings.
+            For face-to-face consultations, appointments are arranged directly with the local reception team at your preferred clinic location by telephone. Apart from call-back requests, no patient details, contact details, or clinical information are collected or stored through this website for face-to-face bookings.
           </p>
           <p className="mt-2">
             For video consultations, bookings are scheduled online using Google Calendar, and any required payments are processed securely through Stripe. Google Calendar collects your name, contact details, and appointment preferences, while Google Meet handles video consultation connectivity. We do not receive, store, or process payment card details on this website.
