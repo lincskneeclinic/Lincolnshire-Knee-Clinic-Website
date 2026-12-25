@@ -82,7 +82,7 @@ export default async function Home() {
                   injections and knee replacement concerns.
                 </p>
 
-                <div className="flex flex-wrap gap-3 sm:gap-4">
+                <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
                   <Button href="/book-appointment" variant="teal" className="flex-auto sm:flex-none !px-2 sm:!px-6 border-white/40">
                     Book Appointment
                   </Button>
@@ -101,13 +101,13 @@ export default async function Home() {
                 )}
 
                 <div className="mt-6 lg:mt-8">
-                  <h2 className="font-sans text-base font-bold !text-white mb-2">Clinics in</h2>
+                  <h2 className="font-sans text-base font-bold !text-white text-center mb-2.5">Find your nearest clinic</h2>
                   <ul className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
                     {clinicLocations.map((clinic) => (
                       <li key={clinic.id}>
                         <Link
                           href={`/clinics/${clinic.id}`}
-                          className="flex flex-col justify-center h-full min-h-[48px] px-3 py-1.5 rounded-lg border border-white/25 bg-white/5 hover:bg-white/15 text-white transition-colors focus-visible:!outline-white"
+                          className="flex flex-col justify-center text-center h-full min-h-[48px] px-3 py-1.5 rounded-lg border border-white/25 bg-white/5 hover:bg-white/15 text-white transition-colors focus-visible:!outline-white"
                         >
                           <span className="font-semibold leading-snug">{clinic.town}</span>
                           {clinic.opensLabel && (
@@ -186,7 +186,7 @@ export default async function Home() {
           </div>
 
           {/* Full-width athlete experience text */}
-          <p className="text-[#DFF3F5]/60 font-medium text-[11px] mt-4 text-center tracking-wide">
+          <p className="text-[#DFF3F5] font-medium text-base mt-5 text-center leading-relaxed">
             Experience treating professional and recreational athletes across football, cycling, dance, motorsport and endurance sport.
           </p>
         </div>
