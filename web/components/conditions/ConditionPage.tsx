@@ -1,3 +1,4 @@
+import { PhoneFold } from "@/components/PhoneFold";
 import React from "react";
 import { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -327,7 +328,7 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
         <TableOfContents items={tableOfContents} />
 
         {/* Main Content Area */}
-        <main className="lg:col-span-9 space-y-12">
+        <main className="lg:col-span-9 space-y-3 md:space-y-12">
           
           {/* 4. What is the condition? */}
           <section id="overview" className="scroll-mt-8 space-y-4">
@@ -344,14 +345,17 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
 
           {/* Reusable Medical Illustration Block */}
           <section className="space-y-4">
+            <PhoneFold title="Anatomical Overview">
             <h3 className="font-sans text-base font-bold text-deep-navy uppercase tracking-wider border-b border-border-clinical/30 pb-2">
               Anatomical Overview
             </h3>
             <MedicalIllustrationBlock pageSlug={`conditions/${slug}`} section="overview" />
+            </PhoneFold>
           </section>
 
           {/* Normal vs Abnormal Comparison Block */}
           <section className="space-y-4">
+            <PhoneFold title="Healthy vs Affected Joint Comparison">
             <ComparisonDiagramBlock
               title={`Healthy vs Affected Joint Comparison`}
               subtitle={`Understanding structural differences caused by ${condition.name.toLowerCase()}.`}
@@ -400,11 +404,13 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
                   : undefined
               }
             />
+            </PhoneFold>
           </section>
 
           {/* Pass 2 — Interactive Anatomy Diagram (knee-arthritis demonstration) */}
           {slug === "knee-arthritis" && (
             <section className="space-y-4">
+              <PhoneFold title="Interactive Knee Anatomy">
               <h3 className="font-sans text-base font-bold text-deep-navy uppercase tracking-wider border-b border-border-clinical/30 pb-2">
                 Interactive Knee Anatomy
               </h3>
@@ -412,6 +418,7 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
                 conditionContext="Osteoarthritis"
                 activePathologyId="articular-cartilage"
               />
+              </PhoneFold>
             </section>
           )}
 
@@ -444,10 +451,12 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
             if (!imagingAsset) return null;
             return (
               <section className="space-y-4">
+                <PhoneFold title="Annotated Imaging Example">
                 <h3 className="font-sans text-base font-bold text-deep-navy uppercase tracking-wider border-b border-border-clinical/30 pb-2">
                   Annotated Imaging Example
                 </h3>
                 <AnnotatedImagingViewer imagingAsset={imagingAsset} />
+                </PhoneFold>
               </section>
             );
           })()}
@@ -455,6 +464,7 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
           {/* Pass 2 — Before/After Comparison (acl-injury demonstration) */}
           {slug === "acl-injury" && (
             <section className="space-y-4">
+              <PhoneFold title="Anatomy Comparison — Intact versus Torn ACL">
               <h3 className="font-sans text-base font-bold text-deep-navy uppercase tracking-wider border-b border-border-clinical/30 pb-2">
                 Anatomy Comparison — Intact versus Torn ACL
               </h3>
@@ -469,11 +479,13 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
                 rightPlaceholderLabel="Torn ACL illustration pending clinical review"
                 disclaimer="Both panels are educational illustrations. They do not represent any individual patient's anatomy. ACL injury diagnosis requires clinical examination and MRI."
               />
+              </PhoneFold>
             </section>
           )}
 
           {/* 10. Symptoms section */}
           <section id="symptoms" className="scroll-mt-8 space-y-4">
+            <PhoneFold title="Common symptoms">
             <h2 className="font-serif text-2xl md:text-3xl font-bold text-deep-navy">
               Common symptoms
             </h2>
@@ -487,10 +499,12 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
                 </div>
               ))}
             </div>
+            </PhoneFold>
           </section>
 
           {/* 8. Causes and risk factors */}
           <section id="causes" className="scroll-mt-8 space-y-4">
+            <PhoneFold title="Causes and associated factors">
             <h2 className="font-serif text-2xl md:text-3xl font-bold text-deep-navy">
               Causes and associated factors
             </h2>
@@ -502,6 +516,7 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
                 <li key={idx}>{cause}</li>
               ))}
             </ul>
+            </PhoneFold>
           </section>
 
           {/* 11. Urgent advice */}
@@ -509,6 +524,7 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
 
           {/* 12. Assessment and diagnosis */}
           <section id="assessment" className="scroll-mt-8 space-y-4">
+            <PhoneFold title="Clinical assessment and diagnosis">
             <h2 className="font-serif text-2xl md:text-3xl font-bold text-deep-navy">
               Clinical assessment and diagnosis
             </h2>
@@ -523,10 +539,12 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
             <div className="bg-pale-clinical-blue/40 border border-border-clinical/30 px-4 py-3 rounded-lg text-xs italic text-text-muted mt-2">
               A diagnosis should not be made from website information alone.
             </div>
+            </PhoneFold>
           </section>
 
           {/* 13. Investigations */}
           <section id="investigations" className="scroll-mt-8 space-y-4">
+            <PhoneFold title="Investigations">
             <h2 className="font-serif text-2xl md:text-3xl font-bold text-deep-navy">
               Investigations
             </h2>
@@ -553,10 +571,12 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
             <div className="mt-6">
               <ImagingExampleBlock pageSlug={`conditions/${slug}`} section="imaging" />
             </div>
+            </PhoneFold>
           </section>
 
           {/* 14. Treatment options */}
           <section id="treatment" className="scroll-mt-8 space-y-6">
+            <PhoneFold title="Treatment options">
             <h2 className="font-serif text-2xl md:text-3xl font-bold text-deep-navy">
               Treatment options
             </h2>
@@ -609,6 +629,7 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
                 </div>
               </div>
             )}
+            </PhoneFold>
           </section>
 
           {/* 16. Shared decision-making */}
@@ -623,14 +644,17 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
 
           {/* 17. FAQs */}
           <section id="faqs" className="scroll-mt-8 space-y-4">
+            <PhoneFold title="Frequently Asked Questions">
             <h2 className="font-serif text-2xl md:text-3xl font-bold text-deep-navy mb-2">
               Frequently Asked Questions
             </h2>
             <FaqAccordion items={condition.faqs} />
+            </PhoneFold>
           </section>
 
           {/* 17/18. Related info & conditions */}
           <section id="related-info" className="scroll-mt-8 space-y-6">
+            <PhoneFold title="Related Conditions">
             <div className="border-t border-border-clinical/30 pt-6">
               <h3 className="font-sans text-sm font-bold text-deep-navy uppercase tracking-wider mb-4">
                 Related Conditions
@@ -702,6 +726,7 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
             </div>
 
             <RelatedReading section="conditions" slug={slug} />
+            </PhoneFold>
           </section>
 
           {/* 22. Clinical Review */}

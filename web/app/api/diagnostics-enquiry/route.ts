@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { saveEnquiry } from "@/lib/enquiries";
 import { sendDiagnosticsEnquiryEmail } from "@/lib/graphMail";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -58,6 +59,9 @@ export async function POST(request: Request) {
         { status: 502 }
       );
     }
+
+    // Not which scan: that says something about their health
+    await saveEnquiry({ kind: "scan", name, email, phone });
 
     return NextResponse.json({ success: true });
   } catch (error) {

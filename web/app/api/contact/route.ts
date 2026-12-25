@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getStoreValue, setStoreValue } from "@/lib/dataStore";
+import { saveEnquiry } from "@/lib/enquiries";
 import { sendContactEnquiryNotificationEmail } from "@/lib/graphMail";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -114,6 +115,15 @@ export async function POST(request: Request) {
       message: message.trim(),
       preferredClinic: typeof preferredClinic === "string" ? preferredClinic.trim() : undefined,
     }).catch((err) => console.error("Failed to send contact enquiry notification email:", err));
+
+    // Contact details only: the message itself may be about their health
+    await saveEnquiry({
+      kind: "contact",
+      name: name.trim().slice(0, 120),
+      email: email.trim().slice(0, 200),
+      phone: typeof phone === "string" ? phone.trim().slice(0, 40) : "",
+      clinic: typeof preferredClinic === "string" ? preferredClinic.trim().slice(0, 160) : "",
+    });
 
     return NextResponse.json({
       success: true,

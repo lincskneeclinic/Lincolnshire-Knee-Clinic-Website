@@ -98,7 +98,7 @@ export default function TreatmentsHub() {
         <h2 className="font-serif text-xl md:text-2xl font-bold text-deep-navy border-b border-border-clinical/30 pb-2">
           Non-Surgical Treatments
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-6">
           {nonSurgical.map((item, idx) => {
             const visual = item.slug === "injections" 
               ? { imagePath: "/images/injections/steps/step-5-injection.jpg", cardImagePath: undefined, objectPosition: undefined } 
@@ -107,6 +107,7 @@ export default function TreatmentsHub() {
             return (
               <Card
                 key={idx}
+                compactOnPhone
                 category="Non-Surgical"
                 title={item.name}
                 description={item.shortDescription}
@@ -125,12 +126,13 @@ export default function TreatmentsHub() {
         <h2 className="font-serif text-xl md:text-2xl font-bold text-deep-navy border-b border-border-clinical/30 pb-2">
           Surgical Treatments
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-6">
           {surgical.map((item, idx) => {
             const visual = getVisualAsset(`treatments/${item.slug}`, "overview");
             return (
               <Card
                 key={idx}
+                compactOnPhone
                 category="Surgical"
                 title={item.name}
                 description={item.shortDescription}
@@ -149,12 +151,13 @@ export default function TreatmentsHub() {
         <h2 className="font-serif text-xl md:text-2xl font-bold text-deep-navy border-b border-border-clinical/30 pb-2">
           Recovery & Rehabilitation
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-6">
           {recovery.map((item, idx) => {
             const visual = getVisualAsset(`treatments/${item.slug}`, "overview");
             return (
               <Card
                 key={idx}
+                compactOnPhone
                 category="Recovery Resource"
                 title={item.name}
                 description={item.shortDescription}

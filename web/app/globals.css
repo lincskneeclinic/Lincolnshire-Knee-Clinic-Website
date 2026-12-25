@@ -314,3 +314,14 @@ body {
     scroll-padding-bottom: 5rem;
   }
 }
+
+/* Phones: a folded section's heading is its button, so its own heading is not repeated */
+@media (max-width: 767px) {
+  .phone-fold-body > [data-fold-head],
+  .phone-fold-body > h2,
+  .phone-fold-body > h3,
+  .phone-fold-body > h2 ~ div.w-16,
+  .phone-fold-body > span:has(+ h2) {
+    display: none;
+  }
+}
