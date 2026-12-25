@@ -14,10 +14,14 @@ import {
   type NewsKind,
 } from "@/lib/newsBanner";
 import { formatLondonDate } from "@/lib/londonTime";
-import type { NewsPageOption } from "@/app/api/portal/settings/news-banner/route";
+import type { NewsPageGroup } from "@/lib/newsPages";
+import type { NewsIdea } from "@/lib/newsIdeas";
+import { NewsIdeasCard } from "@/components/portal/news/NewsIdeasCard";
 
 const API = "/api/portal/settings/news-banner";
 const OTHER_ADDRESS = "other";
+// News goes stale, so items made from an idea come off by themselves unless the date is changed
+const IDEA_DAYS = 28;
 
 // The preview uses the public website's teal, not the portal's brighter one.
 const PUBLIC_COLOURS = {
@@ -68,7 +72,7 @@ function itemStatus(item: NewsItem, today: string): string {
 export function NewsBannerTab() {
   const [settings, setSettings] = React.useState<NewsBannerSettings | null>(null);
   const [saved, setSaved] = React.useState("");
-  const [pageGroups, setPageGroups] = React.useState<{ group: string; pages: NewsPageOption[] }[]>([]);
+  const [pageGroups, setPageGroups] = React.useState<NewsPageGroup[]>([]);
   const [loadError, setLoadError] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
   const [message, setMessage] = React.useState<{ ok: boolean; text: string } | null>(null);
@@ -119,7 +123,7 @@ export function NewsBannerTab() {
     change({ items });
   };
 
-  const addItem = () =>
+  const addItem = (start: Partial<NewsItem> = {}) =>
     change({
       items: [
         {
@@ -132,10 +136,17 @@ export function NewsBannerTab() {
           visible: true,
           showFrom: "",
           showUntil: "",
+          ...start,
         },
         ...settings.items,
       ],
     });
+
+  const addIdea = ({ kind, title, text, href, linkText }: NewsIdea) => {
+    const lastDay = new Date(`${today}T00:00:00Z`);
+    lastDay.setUTCDate(lastDay.getUTCDate() + IDEA_DAYS);
+    addItem({ kind, title, text, href, linkText, showUntil: lastDay.toISOString().slice(0, 10) });
+  };
 
   // Choosing a page fills in its wording, but never replaces words already typed.
   const choosePage = (item: NewsItem, href: string) => {
@@ -228,9 +239,11 @@ export function NewsBannerTab() {
         )}
       </PortalCard>
 
+      <NewsIdeasCard full={settings.items.length >= NEWS_LIMITS.items} onAdd={addIdea} />
+
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="!text-base font-bold text-portal-text">Items, in the order shown</h3>
-        <PortalButton variant="secondary" className="!text-sm" onClick={addItem} disabled={settings.items.length >= NEWS_LIMITS.items}>
+        <PortalButton variant="secondary" className="!text-sm" onClick={() => addItem()} disabled={settings.items.length >= NEWS_LIMITS.items}>
           {settings.items.length >= NEWS_LIMITS.items ? `Up to ${NEWS_LIMITS.items} items` : "+ Add an item"}
         </PortalButton>
       </div>
