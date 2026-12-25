@@ -151,7 +151,7 @@ export default function MeetYourConsultant() {
     {
       period: "2011 – Present",
       title: "Consultant Appointment",
-      description: "Consultant Trauma & Orthopaedic Surgeon, Northern Lincolnshire & Goole Hospitals NHS Foundation Trust (NLAG)",
+      description: `${CONSULTANT_TITLE}, Northern Lincolnshire & Goole Hospitals NHS Foundation Trust (NLAG)`,
       context: "Formal consultant status in orthopaedic surgery, leading patient pathways in NHS and private sectors.",
     },
   ];
@@ -322,7 +322,7 @@ export default function MeetYourConsultant() {
               Mr Pacheco completed his Higher Orthopaedic Training on the Yorkshire Deanery rotation between 2004 and 2009, obtaining his Fellowship of the Royal College of Surgeons (FRCS Tr & Orth) in 2008. He further subspecialised by completing prestigious Senior Knee Fellowships in soft tissue knee surgery and arthroplasty in Bradford and Leicester, training under eminent knee and sports injury specialists.
             </p>
             <p>
-              Since August 2011, Mr Pacheco has practised as a Consultant Trauma and Orthopaedic Surgeon at the Northern Lincolnshire and Goole Hospitals NHS Foundation Trust (NLAG). He has established a specialist practice focusing on knee reconstruction, sports knee injuries, joint preservation, and arthritic knee care.
+              Since August 2011, Mr Pacheco has practised as a {CONSULTANT_TITLE} at the Northern Lincolnshire and Goole Hospitals NHS Foundation Trust (NLAG). He has established a specialist practice focusing on knee reconstruction, sports knee injuries, joint preservation, and arthritic knee care.
             </p>
             <p>
               An active leader in the NHS and private sectors, he has served as Clinical Lead for Orthopaedics at St Hugh&apos;s Hospital (2014-2021) and Chairman of the Medical Advisory Committee (MAC) at St Hugh&apos;s (2021-2025). In August 2024, he was appointed Clinical Lead for Elective Orthopaedics for the Humber Health Partnership, leading a team of over 45 consultant surgeons across 5 hospitals.
