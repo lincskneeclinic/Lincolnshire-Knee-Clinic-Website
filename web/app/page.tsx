@@ -67,7 +67,7 @@ export default async function Home() {
             {/* Heading, booking buttons and clinic towns. On a phone the
                 photo card sits between the heading and the buttons. */}
             <div className="contents lg:block lg:col-span-7">
-              <div className="order-1">
+              <div className="order-1 text-center lg:text-left">
                 <span className="hidden sm:block text-sm font-bold uppercase tracking-widest text-clinical-teal-bright mb-3.5 font-sans">
                   Consultant-Led Orthopaedic Practice
                 </span>
