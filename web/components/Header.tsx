@@ -30,6 +30,7 @@ const navigation = [
       { name: "Profile", href: "/about" },
       { name: "Patient Reviews", href: "/patient-reviews" },
       { name: "Research", href: "/research" },
+      { name: "Medico-Legal Reports", href: "/medico-legal" },
     ],
   },
   {

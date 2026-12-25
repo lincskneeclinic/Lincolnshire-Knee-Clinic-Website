@@ -1,0 +1,52 @@
+/**
+ * Facts for /medico-legal that only Mr Pacheco can supply. Leave a value null
+ * until he has confirmed it: the page then shows "To be confirmed", carries a
+ * draft notice, and stays out of search results and the sitemap.
+ */
+export const medicoLegalFacts: Record<
+  | "services"
+  | "locations"
+  | "turnaround"
+  | "fees"
+  | "training"
+  | "indemnity"
+  | "medco"
+  | "termsUrl"
+  | "privacyUrl",
+  string | null
+> = {
+  /** Set to "confirmed" once he has agreed the report types and exclusions on the page. */
+  services: null,
+  /** Where claimants are examined. Each hospital must agree to medico-legal clinics. */
+  locations: null,
+  turnaround: null,
+  fees: null,
+  training: null,
+  indemnity: null,
+  medco: null,
+  /** Link to the terms and conditions, e.g. "/documents/medico-legal-terms.pdf". */
+  termsUrl: null,
+  /** Privacy information for claimants. */
+  privacyUrl: null,
+};
+
+export const medicoLegalReady = Object.values(medicoLegalFacts).every((value) => value !== null);
+
+export const MEDICO_LEGAL_EMAIL = "info@lincsknee.com";
+
+/** First enquiry only. It asks for nothing that identifies the claimant, because it travels by ordinary email. */
+const enquiryTemplate = `Please do not include the claimant's name, date of birth or medical details in this email, and do not attach records.
+
+Firm or agency:
+Your name and telephone number:
+Your reference:
+Acting for (claimant / defendant / joint instruction):
+Type of report:
+Date the report is needed:
+Any court deadlines:
+Approximate number of pages of records:
+`;
+
+export const medicoLegalEnquiryLink = `mailto:${MEDICO_LEGAL_EMAIL}?subject=${encodeURIComponent(
+  "Medico-legal enquiry"
+)}&body=${encodeURIComponent(enquiryTemplate.replace(/\n/g, "\r\n"))}`;

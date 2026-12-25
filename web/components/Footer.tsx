@@ -71,6 +71,7 @@ export const Footer: React.FC = () => {
         { name: "Clinics", href: "/clinics" },
         { name: "Patient Reviews", href: "/patient-reviews" },
         { name: "Research & Publications", href: "/research" },
+        { name: "Medico-Legal Reports", href: "/medico-legal" },
         { name: "Patient Newsletter", href: "/newsletter" },
       ],
     },
