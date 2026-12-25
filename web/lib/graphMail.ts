@@ -98,6 +98,14 @@ export async function sendGraphMail(subject: string, htmlBody: string, recipient
 }
 
 /**
+ * Where clinic notifications go. admin@ is always included: a test sent only to
+ * the first address on 25 December 2026 was accepted by Brevo but not found in the inbox.
+ */
+function clinicInboxes(): string[] {
+  return [process.env.CLINIC_ADMIN_EMAIL || "info@lincsknee.com", "admin@lincsknee.com"];
+}
+
+/**
  * Sends an email alert when a content pipeline run requires clinician review.
  * Prefers Brevo (already configured with a real API key) over MS Graph
  * (credentials never actually filled in) — same provider-preference pattern
@@ -107,7 +115,7 @@ export async function sendContentPipelineNotificationEmail(
   run: ContentPipelineRun,
   stage: "blog" | "social"
 ): Promise<{ success: boolean; error?: string }> {
-  const recipientEmail = [process.env.CLINIC_ADMIN_EMAIL || "info@lincsknee.com", "admin@lincsknee.com"];
+  const recipientEmail = clinicInboxes();
   const stageTitle = stage === "blog" ? "Blog Article Draft" : "Multi-Platform Social Media Captions";
   const dashboardLink = `${SITE_URL}/portal/business?tab=pipeline&runId=${run.run_id}`;
   const flagsCount = run.blog_drafts[0]?.flags?.length || 0;
@@ -166,7 +174,7 @@ export interface ContactEnquiry {
  * Sends an email alert to clinic admin when a visitor submits the public contact form.
  */
 export async function sendContactEnquiryNotificationEmail(enquiry: ContactEnquiry): Promise<boolean> {
-  const recipientEmail = process.env.CLINIC_ADMIN_EMAIL || "info@lincsknee.com";
+  const recipientEmail = clinicInboxes();
   const subject = `[Website Enquiry] New contact form submission from ${enquiry.name}`;
 
   const htmlBody = `
@@ -230,7 +238,7 @@ export interface DiagnosticsEnquiry {
  * success/failure so the website never tells a patient their request was sent when it wasn't.
  */
 export async function sendDiagnosticsEnquiryEmail(enquiry: DiagnosticsEnquiry): Promise<{ success: boolean; error?: string }> {
-  const recipientEmail = process.env.CLINIC_ADMIN_EMAIL || "info@lincsknee.com";
+  const recipientEmail = clinicInboxes();
   const subject = `[Scan Enquiry] ${enquiry.scan} - ${enquiry.name}`;
   const row = (label: string, value: string) =>
     `<p style="margin: 0 0 4px 0; font-size: 12px; color: #64748b; font-weight: bold; text-transform: uppercase;">${label}</p>
@@ -269,7 +277,7 @@ export interface CallbackRequest {
  * sensitive data, so never add health questions to this form or email.
  */
 export async function sendCallbackRequestEmail(request: CallbackRequest): Promise<{ success: boolean; error?: string }> {
-  const recipientEmail = process.env.CLINIC_ADMIN_EMAIL || "info@lincsknee.com";
+  const recipientEmail = clinicInboxes();
   const row = (label: string, value: string) =>
     `<p style="margin: 0 0 4px 0; font-size: 12px; color: #64748b; font-weight: bold; text-transform: uppercase;">${label}</p>
      <p style="margin: 0 0 12px 0; font-size: 15px; color: #0f172a;">${escapeHtml(value)}</p>`;
