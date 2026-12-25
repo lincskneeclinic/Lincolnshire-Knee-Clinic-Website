@@ -255,7 +255,7 @@ export function ClinicalReviewTab({
               <div>
                 <h3 className="text-sm font-bold text-portal-text">Suggested Evidence Sources</h3>
                 <p className="text-[11px] text-portal-text/50 mt-0.5">
-                  Web search results for &quot;{selectedPage.name}&quot;. Tick any to add them, then press
+                  NHS, NICE and published research about &quot;{selectedPage.name}&quot;. Tick any to add them, then press
                   &quot;Save sources to page&quot;.
                 </p>
               </div>
@@ -329,7 +329,7 @@ export function ClinicalReviewTab({
               </div>
             ) : suggestedResults.length === 0 ? (
               <div className="text-center text-portal-text/50 text-xs py-10">
-                {searchResults.length > 0 ? "All of these suggestions have been added." : "No results found."}
+                {searchResults.length > 0 ? "All of these suggestions have been added." : "No relevant results on this search. Try Refresh Search."}
               </div>
             ) : (
               <div className="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
