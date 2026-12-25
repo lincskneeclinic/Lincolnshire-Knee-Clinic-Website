@@ -153,7 +153,11 @@ export async function getReviewRegistry(): Promise<Record<string, ClinicalReview
   }
 }
 
-/** Upserts a single page's review entry — used by the admin dashboard's save action. */
+/**
+ * Upserts a single page's review entry — used by the admin dashboard's save action.
+ * An undefined evidenceSource leaves the page's saved sources as they are, so signing
+ * a page (singly or in bulk) never removes them; an empty string clears them.
+ */
 export async function upsertReviewEntry(pageId: string, entry: ClinicalReviewEntry): Promise<boolean> {
   try {
     const admin = createAdminClient();
@@ -163,7 +167,7 @@ export async function upsertReviewEntry(pageId: string, entry: ClinicalReviewEnt
       reviewer_name: entry.reviewerName || null,
       reviewer_title: entry.reviewerTitle || null,
       last_reviewed_date: entry.lastReviewedDate || null,
-      evidence_source: entry.evidenceSource || null,
+      ...(entry.evidenceSource === undefined ? {} : { evidence_source: entry.evidenceSource || null }),
       reviewed_content_hash: entry.reviewedContentHash || null,
       updated_at: entry.updatedAt || new Date().toISOString(),
     });
@@ -174,6 +178,26 @@ export async function upsertReviewEntry(pageId: string, entry: ClinicalReviewEnt
     return true;
   } catch (err) {
     console.error("Failed to write clinical review entry:", err);
+    return false;
+  }
+}
+
+/** Saves only a page's evidence sources, leaving its clinical sign-off untouched. */
+export async function saveEvidenceSource(pageId: string, evidenceSource: string): Promise<boolean> {
+  try {
+    const admin = createAdminClient();
+    const { error } = await admin.from("clinical_review_status").upsert({
+      page_id: pageId,
+      evidence_source: evidenceSource || null,
+      updated_at: new Date().toISOString(),
+    });
+    if (error) {
+      console.error("Failed to save evidence sources:", error);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.error("Failed to save evidence sources:", err);
     return false;
   }
 }
