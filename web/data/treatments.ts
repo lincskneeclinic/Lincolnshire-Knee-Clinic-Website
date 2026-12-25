@@ -486,12 +486,13 @@ export const treatmentsData: Record<string, TreatmentData> = {
     name: "Cartilage Procedures",
     category: "surgical",
     shortDescription: "Surgical options to repair, stimulate, or restore focal areas of damaged joint cartilage.",
-    introduction: "Cartilage restoration procedures target symptomatic focal cartilage defects. This page explains microfracture, osteochondral grafting, and other preservation options.",
-    whatIs: "Cartilage procedures are joint preservation surgeries designed to address localised cartilage defects (potholes) in the knee. Techniques include microfracture (making small holes in the bone to stimulate healing) and osteochondral grafting (transferring cartilage/bone plugs). Cartilage cell transplant (autologous chondrocyte implantation, or ACI) is not offered at this clinic. NICE recommends it for certain patients, at specialist centres. These procedures are not suitable for generalised arthritis.",
+    introduction: "Cartilage restoration procedures target symptomatic focal cartilage defects. This page explains collagen scaffold repair, microfracture, and cartilage plug grafts.",
+    whatIs: "Cartilage procedures are joint preservation surgeries designed to address localised cartilage defects (potholes) in the knee. The main technique used at this clinic is a collagen scaffold, such as Chondro-Gide: a thin membrane placed over the defect, usually combined with small holes made in the bone, to support new repair tissue. Microfracture (making small holes in the bone to stimulate healing) can also be done on its own. Occasionally, a small defect is treated with a plug of cartilage and bone (osteochondral graft). Cartilage cell transplant (autologous chondrocyte implantation, or ACI) is not offered at this clinic. NICE recommends it for certain patients, at specialist centres. These procedures are not suitable for generalised arthritis.",
     whatItInvolves: [
-      "Preoperative assessment, anaesthetic, and knee arthroscopy",
+      "Preoperative assessment, anaesthetic, and knee arthroscopy. Some procedures also need a small open incision",
+      "For Collagen Scaffold Repair: clearing the damaged cartilage, making small holes in the bone, then cutting a collagen membrane to size and fixing it over the defect with tissue glue or fine stitches",
       "For Microfracture: using a small awl to make tiny holes in the exposed bone surface, releasing bone marrow stem cells",
-      "For Osteochondral Grafting: harvesting a plug of healthy cartilage/bone and inserting it into the defect site",
+      "For a Cartilage Plug Graft: taking a plug of healthy cartilage and bone from another part of the knee and inserting it into the defect site",
       "Closing wounds and applying a protective dressing"
     ],
     suitability: [
@@ -502,7 +503,8 @@ export const treatmentsData: Record<string, TreatmentData> = {
     notSuitable: [
       "Generalised osteoarthritis with widespread, bone-on-bone cartilage wear",
       "Severe joint malalignment that has not been surgically corrected",
-      "Patients unable to comply with non-weight-bearing restrictions post-surgery"
+      "Patients unable to comply with non-weight-bearing restrictions post-surgery",
+      "For a collagen scaffold: a known allergy to pig (porcine) collagen, an infection at the surgical site, or inflammatory joint disease"
     ],
     alternatives: [
       "Physiotherapy and joint loading modifications",
@@ -512,7 +514,8 @@ export const treatmentsData: Record<string, TreatmentData> = {
     risks: [
       "The repaired cartilage tissue (often fibrocartilage) may fail to heal or wear out over time",
       "Persistent joint pain, stiffness, or recurrent swelling",
-      "Deep vein thrombosis (DVT) or infection"
+      "Deep vein thrombosis (DVT) or infection",
+      "After a plug graft: pain or problems where the plug was taken from"
     ],
     recovery: [
       "Non-weight-bearing or restricted weight-bearing on crutches for 4 to 6 weeks is commonly required to protect the healing cells",
@@ -526,6 +529,10 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     faqs: [
       {
+        question: "What is the collagen scaffold made from?",
+        answer: "Chondro-Gide is made from pig (porcine) collagen and is absorbed by the body over time. Please tell your surgeon if you have an allergy to pig products, or if you would prefer not to have them for religious or other personal reasons, so that you can discuss the alternatives."
+      },
+      {
         question: "Can these procedures cure knee arthritis?",
         answer: "No. Cartilage restoration is designed for focal, localised defects in an otherwise healthy knee. It is not effective for widespread, generalised wear (osteoarthritis)."
       },
@@ -538,10 +545,12 @@ export const treatmentsData: Record<string, TreatmentData> = {
     relatedSymptoms: ["knee-pain", "swollen-knee", "clicking-knee", "locked-knee"],
     relatedTreatments: ["knee-arthroscopy", "preparing-for-surgery", "enhanced-recovery", "physiotherapy-after-surgery", "returning-to-driving", "returning-to-work", "returning-to-sport", "recovery-faqs"],
     references: [
+      { text: "NICE guidance HTG728 — Single-step scaffold insertion for repairing symptomatic chondral knee defects", url: "https://www.nice.org.uk/guidance/htg728" },
+      { text: "NICE guidance HTG463 — Mosaicplasty for symptomatic articular cartilage defects of the knee", url: "https://www.nice.org.uk/guidance/htg463" },
       { text: "NICE guidance TA477 — Autologous chondrocyte implantation for treating symptomatic articular cartilage defects of the knee", url: "https://www.nice.org.uk/guidance/ta477" }
     ],
     metadataTitle: "Cartilage Procedures & Restoration | Lincolnshire Knee Clinic",
-    metadataDescription: "Learn about knee cartilage procedures, including microfracture, osteochondral grafting, suitability, and recovery restrictions.",
+    metadataDescription: "Learn about knee cartilage procedures, including collagen scaffold repair, microfracture, plug grafts, suitability, and recovery.",
     reviewStatus: "Draft - Awaiting clinical review"
   },
   "patellar-stabilisation": {
