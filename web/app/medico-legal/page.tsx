@@ -65,11 +65,11 @@ const steps = [
   },
   {
     title: "Conflict check and quote",
-    text: "We send you a secure link for the parties' names. Once there is no conflict, you receive a fee estimate, a date and the terms to sign.",
+    text: "We ask you to send the parties' names by your firm's secure system. If there is no conflict, you receive a fee estimate, a date and the terms to sign.",
   },
   {
     title: "Send the instruction securely",
-    text: "Upload the letter of instruction, records and scans through the secure link, or invite us to your firm's own secure system.",
+    text: "Share the letter of instruction, records and scans through your firm's or agency's secure portal or encrypted email. We download them from there.",
   },
   {
     title: "Assessment and report",
@@ -106,7 +106,7 @@ const faqs = [
   {
     question: "Can I email you the medical records?",
     answer:
-      "No. Please do not send records, or anything that identifies the claimant, by ordinary email, WhatsApp or the forms on this website. We send you a secure link once the first enquiry has been answered.",
+      "No. Please do not send records, or anything that identifies the claimant, by ordinary email, WhatsApp or the forms on this website. Once we have answered your first enquiry, please share them through your firm's secure portal or encrypted email.",
   },
   {
     question: "Can Mr Pacheco report on a patient he has treated?",
@@ -310,7 +310,7 @@ export default function MedicoLegalPage() {
 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="bg-white border border-border-clinical rounded-2xl p-6 md:p-8">
-              <h3 className="text-lg font-bold text-deep-navy mb-4">What to include once you have the secure link</h3>
+              <h3 className="text-lg font-bold text-deep-navy mb-4">What to include in the full instruction</h3>
               <ul className="space-y-3 text-base text-text-secondary">
                 {instructionChecklist.map((item) => (
                   <li key={item} className="flex gap-3">
