@@ -58,8 +58,9 @@ export default function CookiePolicy() {
             coordinating scheduling requests, and managing navigation. The website cannot function properly without these.
           </li>
           <li>
-            <strong>Performance/Analytics Cookies:</strong> Help us understand how visitors interact with the public pages 
-            by collecting anonymous usage statistics.
+            <strong>Analytics Cookies:</strong> Set by Google Analytics (names starting _ga) and Microsoft Clarity
+            (including _clck and _clsk), and only if you accept them. They show us how visitors find and use the public
+            pages. You can change your choice at any time through &quot;Cookie Settings&quot; at the foot of every page.
           </li>
         </ul>
 

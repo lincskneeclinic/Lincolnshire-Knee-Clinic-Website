@@ -52,14 +52,6 @@ const navigation = [
 
 const CALL_MENU = "call";
 
-const trackEvent = (eventType: "call_now" | "book_appointment") => {
-  fetch("/api/events", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ eventType }),
-  }).catch(() => {});
-};
-
 const Chevron: React.FC<{ open: boolean }> = ({ open }) => (
   <svg
     className={`w-4 h-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
@@ -255,7 +247,6 @@ export const Header: React.FC = () => {
                   <li key={clinic.id}>
                     <a
                       href={`tel:${clinic.phone.replace(/\s/g, "")}`}
-                      onClick={() => trackEvent("call_now")}
                       className="flex items-center justify-between gap-3 min-h-[56px] px-3 py-1.5 rounded-lg bg-soft-blue hover:bg-border-clinical/60 text-deep-navy"
                     >
                       <span className="leading-snug">
@@ -281,7 +272,6 @@ export const Header: React.FC = () => {
           <div className="hidden md:block">
             <Button
               href="/book-appointment"
-              onClick={() => trackEvent("book_appointment")}
               className="py-2 !px-3 !min-h-[44px] whitespace-nowrap"
               variant="teal"
             >

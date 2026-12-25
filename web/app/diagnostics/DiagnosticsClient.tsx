@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { trackAction } from "@/lib/trackAction";
 
 export function DiagnosticsClient() {
   const [selectedModality, setSelectedModality] = useState<"mri" | "ultrasound" | "xray" | "ct" | "arthrogram">("mri");
@@ -45,6 +46,7 @@ export function DiagnosticsClient() {
         return;
       }
       setEnquirySuccess(true);
+      trackAction("scan_enquiry");
       setTimeout(() => {
         setIsEnquiryModalOpen(false);
         setEnquirySuccess(false);
@@ -449,7 +451,7 @@ export function DiagnosticsClient() {
                   </p>
                 </div>
 
-                <form onSubmit={handleEnquirySubmit} className="space-y-4 text-xs">
+                <form onSubmit={handleEnquirySubmit} className="space-y-4 text-xs" data-clarity-mask="True">
                   <div>
                     <label htmlFor="enquiry-patient-name" className="font-bold block mb-1 text-deep-navy">Full Patient Name</label>
                     <input

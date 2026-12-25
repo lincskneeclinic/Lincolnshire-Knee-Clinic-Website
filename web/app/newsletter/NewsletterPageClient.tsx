@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHeader } from "@/components/PageHeader";
 import { NEWSLETTER_POLL_TOPICS } from "@/lib/newsletterMarkdown";
+import { trackAction } from "@/lib/trackAction";
 
 export default function NewsletterPageClient() {
   const [activeMode, setActiveMode] = useState<"subscribe" | "archive" | "unsubscribe">("subscribe");
@@ -68,6 +69,9 @@ export default function NewsletterPageClient() {
       if (isUnsub) {
         setActiveMode("unsubscribe");
         if (emailParam) {
+          // Take the address out of the page's link, so it is not passed on to
+          // analytics or to the next page.
+          window.history.replaceState(window.history.state, "", `${window.location.pathname}?unsubscribe=true`);
           setUnsubscribeEmail(emailParam);
           setIsSubmittingUnsubscribe(true);
           setUnsubscribeStatus("Processing unsubscribe request...");
@@ -157,6 +161,7 @@ export default function NewsletterPageClient() {
       const data = await res.json();
       if (res.ok && data.success) {
         setIsSuccess(true);
+        trackAction("newsletter_signup");
         setStatusMsg("Thank you for subscribing! You will receive tailored knee care updates.");
       } else {
         setStatusMsg(data.message || data.error || "Failed to subscribe. Please try again.");

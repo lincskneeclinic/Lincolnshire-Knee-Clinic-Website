@@ -7,6 +7,7 @@ import { Button } from "@/components/Button";
 import { PageHeader } from "@/components/PageHeader";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { SITE_URL } from "@/lib/site";
+import { trackAction } from "@/lib/trackAction";
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -48,6 +49,7 @@ export default function Contact() {
       const data = await res.json();
       if (res.ok && data.success) {
         setSubmitted(true);
+        trackAction("contact_message");
       } else {
         setErrorMessage(data.error || "Something went wrong. Please try again, or contact us by phone or email.");
       }
@@ -165,7 +167,7 @@ export default function Contact() {
               </p>
             </div>
           ) : (
-            <form className="space-y-4 text-sm" onSubmit={handleSubmit} noValidate>
+            <form className="space-y-4 text-sm" onSubmit={handleSubmit} noValidate data-clarity-mask="True">
               {errorMessage && (
                 <div className="text-xs p-3 rounded-lg bg-status-error-bg text-status-error border border-status-error/20 font-medium">
                   {errorMessage}

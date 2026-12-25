@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/Button";
 import { clinicLocations } from "@/data/clinics";
 import { callbackClinics, callbackFunding, isValidPhone } from "@/lib/callback";
+import { trackAction } from "@/lib/trackAction";
 
 const phoneOnlyClinics = clinicLocations.filter((c) => c.bookByPhone);
 
@@ -51,8 +52,10 @@ export const CallbackForm: React.FC = () => {
         body: JSON.stringify({ name, phone: phone.trim(), clinic, funding, website }),
       });
       const data = await res.json();
-      if (res.ok && data.success) setSent(true);
-      else setError(data.error || "We couldn't send your request. Please call the clinic instead.");
+      if (res.ok && data.success) {
+        setSent(true);
+        trackAction("callback_request");
+      } else setError(data.error || "We couldn't send your request. Please call the clinic instead.");
     } catch {
       setError("We couldn't send your request. Please check your connection, or call the clinic instead.");
     } finally {
@@ -79,7 +82,7 @@ export const CallbackForm: React.FC = () => {
           </p>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate>
+        <form onSubmit={handleSubmit} noValidate data-clarity-mask="True">
           <p className="text-text-secondary mb-5">
             Leave your number and we will ring you to help arrange an appointment. Please do not use this form for
             urgent medical problems.
