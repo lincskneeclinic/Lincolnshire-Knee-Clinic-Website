@@ -33,18 +33,18 @@ const navigation = [
     ],
   },
   {
-    name: "Clinics & Contact",
-    links: [
-      { name: "Our Clinics", href: "/clinics" },
-      { name: "Contact Us", href: "/contact" },
-    ],
-  },
-  {
     name: "Advice",
     links: [
       { name: "Articles", href: "/education" },
       { name: "Newsletter", href: "/newsletter" },
       { name: "Community", href: "/community" },
+    ],
+  },
+  {
+    name: "Clinics & Contact",
+    links: [
+      { name: "Our Clinics", href: "/clinics" },
+      { name: "Contact Us", href: "/contact" },
     ],
   },
 ];
