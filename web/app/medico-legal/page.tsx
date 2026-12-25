@@ -93,7 +93,7 @@ const instructionChecklist = [
 ];
 
 const termsCover = [
-  "Fees, estimates and hourly rates",
+  "Fees, estimates and the time to report",
   "When payment is due, and who pays",
   "Missed appointments and late cancellation",
   "Conferences, court attendance and travel",

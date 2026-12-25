@@ -1,3 +1,5 @@
+import { clinicTownList } from "@/data/clinics";
+
 /**
  * Facts for /medico-legal that only Mr Pacheco can supply. Leave a value null
  * until he has confirmed it: the page then shows "To be confirmed", carries a
@@ -17,13 +19,13 @@ export const medicoLegalFacts: Record<
 > = {
   /** Set to "confirmed" once he has agreed the report types and exclusions on the page. */
   services: null,
-  /** Where claimants are examined. Each hospital must agree to medico-legal clinics. */
-  locations: null,
-  turnaround: null,
-  fees: null,
-  training: null,
-  indemnity: null,
-  medco: null,
+  /** The hospitals have agreed (Mr Pacheco, 25 December 2026). */
+  locations: `At our clinics in ${clinicTownList()} (Lincoln from 23 January 2027)`,
+  turnaround: "Set out in the terms and conditions",
+  fees: "By quote, before any work starts",
+  training: "Completed",
+  indemnity: "In place, and covers medico-legal work",
+  medco: "Not registered. Where the rules require a MedCo expert, please instruct through MedCo.",
   /** Link to the terms and conditions, e.g. "/documents/medico-legal-terms.pdf". */
   termsUrl: null,
   /** Privacy information for claimants. */
