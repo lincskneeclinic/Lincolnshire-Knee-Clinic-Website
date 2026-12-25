@@ -20,12 +20,9 @@ import { getVisualAsset } from "@/data/visualsInventory";
 import { ContinueYourKneeJourney } from "@/components/ContinueYourKneeJourney";
 import { TopicNotifyWidget } from "@/components/TopicNotifyWidget";
 import { MedicalIllustrationBlock } from "@/components/visuals/MedicalIllustrationBlock";
-import { SHORT_LAYOUT_SLUGS, TREATMENT_COMPARISON_SLUGS } from "@/lib/treatmentComparison";
+import { TREATMENT_COMPARISON_SLUGS } from "@/lib/treatmentComparison";
 import { ComparisonDiagramBlock } from "@/components/visuals/ComparisonDiagramBlock";
 import { RecoveryTimelineBlock } from "@/components/visuals/RecoveryTimelineBlock";
-import { VisualPathwayBlock } from "@/components/visuals/VisualPathwayBlock";
-import { VisualSectionHeading } from "@/components/visuals/VisualSectionHeading";
-import { RecoveryPathway } from "@/components/visuals/RecoveryPathway";
 import physiotherapyConservative from "@/public/images/treatments/physiotherapy-conservative.png";
 import physiotherapyInterventional from "@/public/images/treatments/physiotherapy-interventional.png";
 import activityModificationConservative from "@/public/images/treatments/activity-modification-conservative.png";
@@ -52,6 +49,7 @@ import totalKneeReplacementConservative from "@/public/images/treatments/total-k
 import totalKneeReplacementInterventional from "@/public/images/treatments/total-knee-replacement-interventional.png";
 import revisionKneeReplacementConservative from "@/public/images/treatments/revision-knee-replacement-conservative.png";
 import revisionKneeReplacementInterventional from "@/public/images/treatments/revision-knee-replacement-interventional.png";
+import { RecoveryPathway } from "@/components/visuals/RecoveryPathway";
 
 // Converts inline **bold** markdown to <strong> — treatment content
 // (e.g. data/treatments.ts's "whatIs" field) is occasionally authored with
@@ -122,7 +120,7 @@ export function getTreatmentMetadata(slug: string): Metadata {
   };
 }
 
-/** Compact related links for the short layout, in place of the cards. */
+/** Related conditions, symptoms and treatments as plain links. */
 const RelatedLinks = ({ treatment }: { treatment: (typeof treatmentsData)[string] }) => {
   const groups = [
     {
@@ -134,14 +132,14 @@ const RelatedLinks = ({ treatment }: { treatment: (typeof treatmentsData)[string
       links: treatment.relatedSymptoms.flatMap((s) => symptomsData[s] ? [{ name: symptomsData[s].name, href: `/symptoms/${s}` }] : []),
     },
     {
-      // Recovery guides are already listed under Surgical Recovery Resources
+      // On surgical pages the recovery guides are already listed under Surgical Recovery Resources
       title: "Related Treatments",
-      links: treatment.relatedTreatments.flatMap((s) => treatmentsData[s] && treatmentsData[s].category !== "recovery" ? [{ name: treatmentsData[s].name, href: `/treatments/${s}` }] : []),
+      links: treatment.relatedTreatments.flatMap((s) => treatmentsData[s] && !(treatment.category === "surgical" && treatmentsData[s].category === "recovery") ? [{ name: treatmentsData[s].name, href: `/treatments/${s}` }] : []),
     },
   ];
   return (
     <div className="border-t border-border-clinical/30 pt-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
-      {groups.map((group) => (
+      {groups.filter((group) => group.links.length > 0).map((group) => (
         <div key={group.title}>
           <h3 className="font-sans text-sm font-bold text-deep-navy uppercase tracking-wider mb-3">{group.title}</h3>
           <ul className="space-y-2">
@@ -177,7 +175,9 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
 
   // Anchor navigation index
   const isWeightManagement = slug === "weight-management";
-  const isShortLayout = SHORT_LAYOUT_SLUGS.has(slug);
+  // These have week-by-week phases of their own. On other pages the timeline only
+  // repeated the recovery and rehabilitation cards, so it is not shown.
+  const hasPhasedTimeline = ["partial-knee-replacement", "revision-knee-replacement", "acl-reconstruction"].includes(slug);
   const tableOfContents = isWeightManagement
     ? [
         { label: "Overview", id: "overview" },
@@ -608,7 +608,11 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                 </h2>
                 <p className="text-sm md:text-base text-text-secondary font-medium">
                   Post-treatment rehabilitation and timelines are key to restoring joint health. We do not provide guaranteed recovery times.
-                  {isShortLayout && " Your progress depends on the findings at surgery, tissue quality, and the advice of your surgeon and physiotherapist."}
+                  {!hasPhasedTimeline && (treatment.category === "surgical"
+                    ? " Your progress depends on the findings at surgery, tissue quality, and the advice of your surgeon and physiotherapist."
+                    : treatment.category === "recovery"
+                    ? " Your progress depends on your operation and the advice of your surgeon and physiotherapist."
+                    : " Your progress depends on your condition and the advice of your surgeon and physiotherapist.")}
                 </p>
 
                 {/* Suitability Pathway and Comparison System */}
@@ -710,15 +714,13 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                     />
                 )}
 
-                {/* Phased Timeline Visual (repeats the cards above, so left out of the short layout) */}
-                {!isShortLayout && (
+                {/* Phased Timeline Visual */}
+                {hasPhasedTimeline && (
                 <div className="pt-4">
                   <RecoveryTimelineBlock
-                    title={treatment.category === "surgical" ? `${treatment.name} Recovery Timeline` : `${treatment.name}: Typical Stages`}
+                    title={`${treatment.name} Recovery Timeline`}
                     subtitle="Typical phase-based progression and return to functional activity guidelines."
-                    phases={(() => {
-                      if (slug === "total-knee-replacement" || slug === "partial-knee-replacement" || slug === "revision-knee-replacement" || slug === "acl-reconstruction") {
-                        return [
+                    phases={[
                           {
                             timeframe: "Phase 1 (Weeks 1-2)",
                             title: "Initial Mobility & Healing",
@@ -743,9 +745,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                               "Increase active movement and daily walking distances"
                         ],
                         weightBearing: slug === "revision-knee-replacement" ? "Full weight-bearing, unless your surgeon advises otherwise" : "Full weight-bearing",
-                        drivingText: slug === "total-knee-replacement"
-                              ? "Permitted once emergency stop is safe (about 4 to 6 weeks)"
-                              : slug === "partial-knee-replacement" || slug === "acl-reconstruction"
+                        drivingText: slug === "partial-knee-replacement" || slug === "acl-reconstruction"
                               ? "Permitted once emergency stop is safe (about 3 to 4 weeks)"
                               : "Permitted once emergency stop is safe (approx. 6 weeks)"
                       },
@@ -761,23 +761,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                         weightBearing: "Unrestricted",
                         drivingText: "Permitted"
                       }
-                    ];
-                  }
-                  return [
-                    {
-                      timeframe: "Phase 1 (Early Stage)",
-                      title: "Immediate Recovery & Adaptation",
-                      focus: "Pain control, local tissue protection, and load modification.",
-                      guidelines: treatment.recovery
-                    },
-                    {
-                      timeframe: "Phase 2 (Active Rehab)",
-                      title: "Strength & Movement Restoration",
-                      focus: "Targeted exercise to rebuild joint capacity and confidence.",
-                      guidelines: treatment.rehabilitation
-                    }
-                  ];
-                })()}
+                    ]}
               />
             </div>
                 )}
@@ -799,7 +783,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                     { name: "Returning to Driving", slug: "returning-to-driving" },
                     { name: "Returning to Work", slug: "returning-to-work" },
                     { name: "Returning to Sport", slug: "returning-to-sport" },
-                    ...(isShortLayout ? [{ name: "Warning Signs After Surgery", slug: "recovery-faqs" }] : []),
+                    { name: "Warning Signs After Surgery", slug: "recovery-faqs" },
                   ].map((res, idx) => (
                     <Link
                       key={idx}
@@ -811,14 +795,6 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                   ))}
                 </div>
               </div>
-            )}
-
-            {/* Suitability Pathway mapping */}
-            {!isShortLayout && (
-            <div className="pt-6 border-t border-border-clinical/30">
-              <VisualSectionHeading title="Clinical Pathway Map" subtitle="Staged treatment and recovery journey." />
-              <VisualPathwayBlock type="recovery" className="mt-4" />
-            </div>
             )}
 
             {/* Comparison Diagram showing treatments comparisons */}
@@ -889,83 +865,7 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
           {/* Related information (conditions, symptoms, treatments) */}
           <section id="related-info" className="scroll-mt-8 space-y-6">
             
-            {isShortLayout ? (
-              <RelatedLinks treatment={treatment} />
-            ) : (
-            <>
-            {/* 9. Related Conditions */}
-            <div className="border-t border-border-clinical/30 pt-6">
-              <h3 className="font-sans text-sm font-bold text-deep-navy uppercase tracking-wider mb-4">
-                Related Conditions
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                {treatment.relatedConditions.map((relatedSlug) => {
-                  const cond = conditionsData[relatedSlug];
-                  if (!cond) return null;
-                  return (
-                    <div key={relatedSlug} className="bg-white border border-border-clinical rounded-xl p-4 shadow-sm flex flex-col justify-between">
-                      <div>
-                        <h4 className="font-sans text-xs md:text-sm font-bold text-deep-navy mb-1">{cond.name}</h4>
-                        <p className="text-[11px] text-text-secondary leading-normal mb-3 font-medium">{cond.shortDescription}</p>
-                      </div>
-                      <Link href={`/conditions/${relatedSlug}`} className="text-xs font-bold text-clinical-teal hover:underline">
-                        View Condition Profile &gt;
-                      </Link>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 10. Related Symptoms */}
-            <div className="border-t border-border-clinical/30 pt-6">
-              <h3 className="font-sans text-sm font-bold text-deep-navy uppercase tracking-wider mb-4">
-                Related Symptoms
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                {treatment.relatedSymptoms.map((relatedSlug) => {
-                  const sym = symptomsData[relatedSlug];
-                  if (!sym) return null;
-                  return (
-                    <div key={relatedSlug} className="bg-white border border-border-clinical rounded-xl p-4 shadow-sm flex flex-col justify-between">
-                      <div>
-                        <h4 className="font-sans text-xs md:text-sm font-bold text-deep-navy mb-1">{sym.name}</h4>
-                        <p className="text-[11px] text-text-secondary leading-normal mb-3 font-medium">{sym.shortDescription}</p>
-                      </div>
-                      <Link href={`/symptoms/${relatedSlug}`} className="text-xs font-bold text-clinical-teal hover:underline">
-                        View Symptom Profile &gt;
-                      </Link>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 13. Related Treatments */}
-            <div className="border-t border-border-clinical/30 pt-6">
-              <h3 className="font-sans text-sm font-bold text-deep-navy uppercase tracking-wider mb-4">
-                Related Treatments
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                {treatment.relatedTreatments.map((relatedSlug) => {
-                  const treat = treatmentsData[relatedSlug];
-                  if (!treat) return null;
-                  return (
-                    <div key={relatedSlug} className="bg-white border border-border-clinical rounded-xl p-4 shadow-sm flex flex-col justify-between">
-                      <div>
-                        <h4 className="font-sans text-xs md:text-sm font-bold text-deep-navy mb-1">{treat.name}</h4>
-                        <p className="text-[11px] text-text-secondary leading-normal mb-3 font-medium">{treat.shortDescription}</p>
-                      </div>
-                      <Link href={`/treatments/${relatedSlug}`} className="text-xs font-bold text-clinical-teal hover:underline">
-                        View Treatment &gt;
-                      </Link>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            </>
-            )}
+            <RelatedLinks treatment={treatment} />
 
             <RelatedReading section="treatments" slug={slug} />
           </section>
