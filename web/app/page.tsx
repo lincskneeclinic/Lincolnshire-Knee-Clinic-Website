@@ -8,6 +8,8 @@ import { Card } from "@/components/Card";
 import { clinicLocations, clinicTownList } from "@/data/clinics";
 import { GoogleReviewsBlock, StarRating } from "@/components/GoogleReviewsBlock";
 import { getGoogleReviews } from "@/lib/googleReviews";
+import { NewsBanner } from "@/components/NewsBanner";
+import { getHomepageNews } from "@/lib/newsBannerStore";
 import { CONSULTANT_TITLE } from "@/data/consultant";
 
 export const metadata: Metadata = {
@@ -41,10 +43,18 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const googleReviews = await getGoogleReviews();
+  const [googleReviews, news] = await Promise.all([getGoogleReviews(), getHomepageNews()]);
   return (
     <div className="flex flex-col min-h-screen">
       {/* Structured Data: sitewide MedicalClinic/Organization schema now lives in app/layout.tsx */}
+      {/* News and announcements, managed in the staff portal. On phones and
+          tablets it sits under the booking buttons instead (see below). */}
+      {news && (
+        <div className="hidden lg:block">
+          <NewsBanner items={news.items} moving={news.moving} layout="strip" />
+        </div>
+      )}
+
       {/* 1. Rich Medical Navy-to-Blue Hero Section */}
       <section className="bg-gradient-to-br from-[#0B2D4D] via-[#003B5C] to-[#0A1F33] pt-7 pb-10 md:py-20 border-b border-border-clinical relative overflow-hidden">
         {/* Decorative subtle background highlights for premium depth */}
@@ -84,6 +94,12 @@ export default async function Home() {
                     Call me back
                   </Button>
                 </div>
+
+                {news && (
+                  <div className="lg:hidden mt-6">
+                    <NewsBanner items={news.items} moving={news.moving} layout="card" />
+                  </div>
+                )}
 
                 <div className="mt-6 lg:mt-8">
                   <h2 className="font-sans text-base font-bold !text-white mb-2">Clinics in</h2>
