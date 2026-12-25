@@ -22,7 +22,6 @@ import unableToStraightenKnee from "@/public/images/symptoms/unable-to-straighte
 import kneeArthritisOverview from "@/public/images/conditions/knee-arthritis-overview.png";
 import meniscalTearOverview from "@/public/images/conditions/meniscal-tear-overview.png";
 import aclInjuryOverview from "@/public/images/conditions/acl-injury-overview.png";
-import patellofemoralPainOverview from "@/public/images/conditions/patellofemoral-pain-overview.png";
 import cartilageInjuryOverview from "@/public/images/conditions/cartilage-injury-overview.png";
 import kneeInstabilityOverview from "@/public/images/conditions/knee-instability-overview.png";
 import bakersCystOverview from "@/public/images/conditions/bakers-cyst-overview.png";
@@ -48,7 +47,6 @@ const staticImages: Record<string, any> = {
   "conditions/knee-arthritis-overview": kneeArthritisOverview,
   "conditions/meniscal-tear-overview": meniscalTearOverview,
   "conditions/acl-injury-overview": aclInjuryOverview,
-  "conditions/patellofemoral-pain-overview": patellofemoralPainOverview,
   "conditions/cartilage-injury-overview": cartilageInjuryOverview,
   "conditions/knee-instability-overview": kneeInstabilityOverview,
   "conditions/bakers-cyst-overview": bakersCystOverview,

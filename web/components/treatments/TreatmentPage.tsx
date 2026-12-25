@@ -20,7 +20,7 @@ import { getVisualAsset } from "@/data/visualsInventory";
 import { ContinueYourKneeJourney } from "@/components/ContinueYourKneeJourney";
 import { TopicNotifyWidget } from "@/components/TopicNotifyWidget";
 import { MedicalIllustrationBlock } from "@/components/visuals/MedicalIllustrationBlock";
-import { TREATMENT_COMPARISON_SLUGS, WITHHELD_OVERVIEW_IMAGES } from "@/lib/withheldImages";
+import { TREATMENT_COMPARISON_SLUGS } from "@/lib/treatmentComparison";
 import { ComparisonDiagramBlock } from "@/components/visuals/ComparisonDiagramBlock";
 import { RecoveryTimelineBlock } from "@/components/visuals/RecoveryTimelineBlock";
 import { VisualPathwayBlock } from "@/components/visuals/VisualPathwayBlock";
@@ -310,14 +310,12 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
           </section>
 
           {/* Reusable Medical Illustration Block */}
-          {!WITHHELD_OVERVIEW_IMAGES.has(`treatments/${slug}`) && (
           <section className="space-y-4">
             <h3 className="font-sans text-base font-bold text-deep-navy uppercase tracking-wider border-b border-border-clinical/30 pb-2">
               Clinical Overview Illustration
             </h3>
             <MedicalIllustrationBlock pageSlug={`treatments/${slug}`} section="overview" />
           </section>
-          )}
 
           {isWeightManagement ? (
             <>
