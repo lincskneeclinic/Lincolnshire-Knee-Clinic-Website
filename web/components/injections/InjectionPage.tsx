@@ -498,7 +498,7 @@ export const InjectionPage = async ({ slug }: InjectionPageProps) => {
               <li>Available non-injection treatment alternatives</li>
             </ul>
             <p className="text-sm text-text-secondary font-semibold leading-relaxed border-t border-border-clinical/20 pt-4 mt-2">
-              ⚠️ <span className="text-deep-navy">Only an individual consultation with our consultant orthopaedic surgeon can determine whether a knee injection is clinically appropriate for your condition.</span>
+              ⚠️ <span className="text-deep-navy">Only an individual consultation with our consultant knee and sports injuries surgeon can determine whether a knee injection is clinically appropriate for your condition.</span>
             </p>
           </section>
 

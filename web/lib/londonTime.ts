@@ -36,6 +36,11 @@ export function londonTimeToDate(date: string, time: string): Date | null {
   return null;
 }
 
+/** For example "5 January 2027". */
+export function formatLondonDate(value: string | Date): string {
+  return new Date(value).toLocaleDateString("en-GB", { timeZone: LONDON, day: "numeric", month: "long", year: "numeric" });
+}
+
 /** For example "Tuesday 5 January 2027 at 09:00". */
 export function formatLondonDateTime(value: string | Date): string {
   const date = new Date(value);
