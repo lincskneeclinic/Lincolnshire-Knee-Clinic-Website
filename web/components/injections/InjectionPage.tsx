@@ -190,7 +190,7 @@ export const InjectionPage = async ({ slug }: InjectionPageProps) => {
           {/* Section 2: What is this injection? */}
           <section id="overview" className="scroll-mt-8 space-y-4">
             <h2 className="font-serif text-2xl md:text-3xl font-bold text-deep-navy">
-              What is a {injection.title}?
+              What is {/^[aeiou]/i.test(injection.title) ? "an" : "a"} {injection.title}?
             </h2>
             <div className="space-y-4 text-sm md:text-base text-text-secondary leading-relaxed font-medium">
               <p>{injection.description}</p>
@@ -406,7 +406,9 @@ export const InjectionPage = async ({ slug }: InjectionPageProps) => {
               After the injection
             </h2>
             <p className="text-sm md:text-base text-text-secondary leading-relaxed mb-4 font-medium">
-              Aftercare is focused on protecting the joint and monitoring for rare complications. Guidelines are outlined in the interactive tabs above. Remember to rest the joint for the first 48 hours and avoid unaccustomed heavy loads.
+              Aftercare is focused on protecting the joint and monitoring for rare complications. Guidelines are outlined in the interactive tabs above. {slug === "arthrosamid"
+                ? "Avoid strenuous activity, such as tennis, jogging or long walks, for the first few weeks."
+                : "Remember to rest the joint for the first 48 hours and avoid unaccustomed heavy loads."}
             </p>
           </section>
 

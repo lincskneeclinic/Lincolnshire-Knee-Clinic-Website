@@ -79,7 +79,7 @@ export const VisualPathwayBlock: React.FC<VisualPathwayBlockProps> = ({
           },
           {
             label: "Surgery",
-            description: "Arthroscopy or joint replacements when conservative options fail.",
+            description: "Surgery may be discussed when other options have not helped enough.",
             route: "/treatments",
             statusText: "Surgical Options"
           },
