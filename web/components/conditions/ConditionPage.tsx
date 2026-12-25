@@ -20,7 +20,6 @@ import { RelatedReading } from "@/components/RelatedReading";
 import { ContinueYourKneeJourney } from "@/components/ContinueYourKneeJourney";
 import { TopicNotifyWidget } from "@/components/TopicNotifyWidget";
 import { MedicalIllustrationBlock } from "@/components/visuals/MedicalIllustrationBlock";
-import { WITHHELD_COMPARISON_IMAGES, WITHHELD_OVERVIEW_IMAGES } from "@/lib/withheldImages";
 import { ComparisonDiagramBlock } from "@/components/visuals/ComparisonDiagramBlock";
 import { ImagingExampleBlock } from "@/components/visuals/ImagingExampleBlock";
 import { VisualPathwayBlock } from "@/components/visuals/VisualPathwayBlock";
@@ -35,7 +34,7 @@ import kneeArthritisPathological from "@/public/images/conditions/knee-arthritis
 import aclIntact from "@/public/images/conditions/acl-intact.png";
 import aclTorn from "@/public/images/conditions/acl-torn.png";
 import meniscalTearComparison from "@/public/images/conditions/meniscal-tear-comparison.png";
-import patellofemoralPainComparison from "@/public/images/conditions/patellofemoral-pain-comparison.png";
+import patellofemoralPainComparison from "@/public/images/conditions/patellofemoral-pain-comparison-diagram.png";
 import cartilageInjuryComparison from "@/public/images/conditions/cartilage-injury-comparison.png";
 import bakersCystComparison from "@/public/images/conditions/bakers-cyst-comparison.png";
 import kneeInstabilityComparison from "@/public/images/conditions/knee-instability-comparison.png";
@@ -344,19 +343,16 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
           </section>
 
           {/* Reusable Medical Illustration Block */}
-          {!WITHHELD_OVERVIEW_IMAGES.has(`conditions/${slug}`) && (
           <section className="space-y-4">
             <h3 className="font-sans text-base font-bold text-deep-navy uppercase tracking-wider border-b border-border-clinical/30 pb-2">
               Anatomical Overview
             </h3>
             <MedicalIllustrationBlock pageSlug={`conditions/${slug}`} section="overview" />
           </section>
-          )}
 
           {/* Normal vs Abnormal Comparison Block */}
           <section className="space-y-4">
             <ComparisonDiagramBlock
-              hideImages={WITHHELD_COMPARISON_IMAGES.has(slug)}
               title={`Healthy vs Affected Joint Comparison`}
               subtitle={`Understanding structural differences caused by ${condition.name.toLowerCase()}.`}
               leftPlaceholderLabel="Illustration of healthy knee structures and joint spacing"
