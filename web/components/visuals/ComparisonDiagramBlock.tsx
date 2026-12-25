@@ -25,6 +25,8 @@ interface ComparisonDiagramBlockProps {
   singleImageSrc?: StaticImageData;
   leftBadgeLabel?: string;
   rightBadgeLabel?: string;
+  /** Show only the comparison table, without pictures. */
+  tableOnly?: boolean;
 }
 
 export const ComparisonDiagramBlock: React.FC<ComparisonDiagramBlockProps> = ({
@@ -43,20 +45,23 @@ export const ComparisonDiagramBlock: React.FC<ComparisonDiagramBlockProps> = ({
   singleImageSrc,
   leftBadgeLabel = "Normal X-ray",
   rightBadgeLabel = "Arthritic X-ray",
+  tableOnly = false,
 }) => {
   return (
     <div className={`space-y-6 ${className} font-sans`}>
       {/* Title block */}
       <div className="border-b border-border-clinical/30 pb-3">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-clinical-teal bg-clinical-teal/5 px-2.5 py-0.5 rounded-full">
-          Anatomy Comparison
-        </span>
+        {!tableOnly && (
+          <span className="text-[10px] font-bold uppercase tracking-wider text-clinical-teal bg-clinical-teal/5 px-2.5 py-0.5 rounded-full">
+            Anatomy Comparison
+          </span>
+        )}
         <h4 className="text-sm md:text-base font-bold text-deep-navy mt-1.5">{title}</h4>
         {subtitle && <p className="text-xs text-text-secondary mt-1">{subtitle}</p>}
       </div>
 
       {/* Side-by-Side Image Placeholders / Single Comparison Image */}
-      {singleImageSrc ? (
+      {tableOnly ? null : singleImageSrc ? (
         <div className="group relative w-full rounded-xl overflow-hidden bg-white border border-border-clinical shadow-sm flex flex-col p-3 hover:border-clinical-teal/50 transition-all duration-300">
           <div className="relative w-full aspect-[16/10] sm:aspect-[21/10] bg-[#0F172A] rounded-lg overflow-hidden">
             <Image
@@ -182,7 +187,7 @@ export const ComparisonDiagramBlock: React.FC<ComparisonDiagramBlockProps> = ({
             <table className="w-full min-w-[560px] table-fixed text-left border-collapse">
               <thead>
                 <tr className="bg-pale-clinical-blue/40 border-b border-border-clinical">
-                  <th className="w-1/4 p-3 text-xs font-bold uppercase text-deep-navy break-words">Anatomical Feature</th>
+                  <th className="w-1/4 p-3 text-xs font-bold uppercase text-deep-navy break-words">{tableOnly ? "Feature" : "Anatomical Feature"}</th>
                   <th className="w-[37.5%] p-3 text-xs font-bold uppercase text-[#003B5C] border-l border-border-clinical/60 break-words">{leftTitle}</th>
                   <th className="w-[37.5%] p-3 text-xs font-bold uppercase text-orange-800 border-l border-border-clinical/60 break-words">{rightTitle}</th>
                 </tr>

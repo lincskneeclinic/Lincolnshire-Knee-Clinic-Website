@@ -101,7 +101,7 @@ export default function TreatmentsHub() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {nonSurgical.map((item, idx) => {
             const visual = item.slug === "injections" 
-              ? { imagePath: "/images/injections/corticosteroid-anatomy.png" } 
+              ? { imagePath: "/images/injections/steps/step-5-injection.jpg", cardImagePath: undefined, objectPosition: undefined } 
               : getVisualAsset(`treatments/${item.slug}`, "overview");
 
             return (
@@ -112,7 +112,8 @@ export default function TreatmentsHub() {
                 description={item.shortDescription}
                 href={"customHref" in item ? item.customHref : `/treatments/${item.slug}`}
                 linkText="Explore Treatment"
-                imageUrl={visual.imagePath || undefined}
+                imageUrl={visual.cardImagePath || visual.imagePath || undefined}
+                imagePosition={visual.objectPosition}
               />
             );
           })}
@@ -135,7 +136,8 @@ export default function TreatmentsHub() {
                 description={item.shortDescription}
                 href={`/treatments/${item.slug}`}
                 linkText="Explore Treatment"
-                imageUrl={visual.imagePath || undefined}
+                imageUrl={visual.cardImagePath || visual.imagePath || undefined}
+                imagePosition={visual.objectPosition}
               />
             );
           })}
@@ -158,7 +160,8 @@ export default function TreatmentsHub() {
                 description={item.shortDescription}
                 href={`/treatments/${item.slug}`}
                 linkText="Explore Resource"
-                imageUrl={visual.imagePath || undefined}
+                imageUrl={visual.cardImagePath || visual.imagePath || undefined}
+                imagePosition={visual.objectPosition}
               />
             );
           })}

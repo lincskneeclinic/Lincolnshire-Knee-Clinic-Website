@@ -23,32 +23,6 @@ import { MedicalIllustrationBlock } from "@/components/visuals/MedicalIllustrati
 import { TREATMENT_COMPARISON_SLUGS } from "@/lib/treatmentComparison";
 import { ComparisonDiagramBlock } from "@/components/visuals/ComparisonDiagramBlock";
 import { RecoveryTimelineBlock } from "@/components/visuals/RecoveryTimelineBlock";
-import physiotherapyConservative from "@/public/images/treatments/physiotherapy-conservative.png";
-import physiotherapyInterventional from "@/public/images/treatments/physiotherapy-interventional.png";
-import activityModificationConservative from "@/public/images/treatments/activity-modification-conservative.png";
-import activityModificationInterventional from "@/public/images/treatments/activity-modification-interventional.png";
-import painManagementConservative from "@/public/images/treatments/pain-management-conservative.png";
-import painManagementInterventional from "@/public/images/treatments/pain-management-interventional.png";
-import kneeBracingConservative from "@/public/images/treatments/knee-bracing-conservative.png";
-import kneeBracingInterventional from "@/public/images/treatments/knee-bracing-interventional.png";
-import kneeArthroscopyConservative from "@/public/images/treatments/knee-arthroscopy-conservative.png";
-import kneeArthroscopyInterventional from "@/public/images/treatments/knee-arthroscopy-interventional.png";
-import meniscalSurgeryConservative from "@/public/images/treatments/meniscal-surgery-conservative.png";
-import meniscalSurgeryInterventional from "@/public/images/treatments/meniscal-surgery-interventional.png";
-import aclReconstructionConservative from "@/public/images/treatments/acl-reconstruction-conservative.png";
-import aclReconstructionInterventional from "@/public/images/treatments/acl-reconstruction-interventional.png";
-import cartilageProceduresConservative from "@/public/images/treatments/cartilage-procedures-conservative.png";
-import cartilageProceduresInterventional from "@/public/images/treatments/cartilage-procedures-interventional.png";
-import patellarStabilisationConservative from "@/public/images/treatments/patellar-stabilisation-conservative.png";
-import patellarStabilisationInterventional from "@/public/images/treatments/patellar-stabilisation-interventional.png";
-import partialKneeReplacementConservative from "@/public/images/treatments/partial-knee-replacement-conservative.png";
-import partialKneeReplacementInterventional from "@/public/images/treatments/partial-knee-replacement-interventional.png";
-import osteotomyConservative from "@/public/images/treatments/osteotomy-conservative.png";
-import osteotomyInterventional from "@/public/images/treatments/osteotomy-interventional.png";
-import totalKneeReplacementConservative from "@/public/images/treatments/total-knee-replacement-conservative.png";
-import totalKneeReplacementInterventional from "@/public/images/treatments/total-knee-replacement-interventional.png";
-import revisionKneeReplacementConservative from "@/public/images/treatments/revision-knee-replacement-conservative.png";
-import revisionKneeReplacementInterventional from "@/public/images/treatments/revision-knee-replacement-interventional.png";
 import { RecoveryPathway } from "@/components/visuals/RecoveryPathway";
 
 // Converts inline **bold** markdown to <strong> — treatment content
@@ -348,9 +322,11 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
 
           {/* Reusable Medical Illustration Block */}
           <section className="space-y-4">
-            <h3 className="font-sans text-base font-bold text-deep-navy uppercase tracking-wider border-b border-border-clinical/30 pb-2">
-              Clinical Overview Illustration
-            </h3>
+            {visualAsset.photographyOrIllustration !== "photography" && (
+              <h3 className="font-sans text-base font-bold text-deep-navy uppercase tracking-wider border-b border-border-clinical/30 pb-2">
+                Clinical Overview Illustration
+              </h3>
+            )}
             <MedicalIllustrationBlock pageSlug={`treatments/${slug}`} section="overview" />
           </section>
 
@@ -805,48 +781,12 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                 subtitle="Comparing conservative treatment with active intervention options."
                 leftTitle="Conservative Path"
                 rightTitle="Interventional Path"
-                leftPlaceholderLabel="Non-operative pathway illustration"
-                rightPlaceholderLabel="Operative/active intervention illustration"
+                tableOnly
                 comparisonPoints={[
                   { feature: "Primary Focus", normal: "Symptom management, quad strength, offloading", abnormal: "Structural correction, joint resurfacing or repair" },
                   { feature: "Timeframe", normal: "Gradual ongoing adaptation over 3-6 months", abnormal: "Structured acute healing followed by targeted rehab" },
                   { feature: "Expected Outcome", normal: "Improved function and pain control, preserved anatomy", abnormal: "Restored mechanical stability, reconstructed tissue" }
                 ]}
-                pathologyHighlightLabel="Intervention Options"
-                leftBadgeLabel="Conservative Path"
-                rightBadgeLabel="Interventional Path"
-                leftImageSrc={
-                  slug === "physiotherapy" ? physiotherapyConservative :
-                  slug === "activity-modification" ? activityModificationConservative :
-                  slug === "pain-management" ? painManagementConservative :
-                  slug === "knee-bracing" ? kneeBracingConservative :
-                  slug === "knee-arthroscopy" ? kneeArthroscopyConservative :
-                  slug === "meniscal-surgery" ? meniscalSurgeryConservative :
-                  slug === "acl-reconstruction" ? aclReconstructionConservative :
-                  slug === "cartilage-procedures" ? cartilageProceduresConservative :
-                  slug === "patellar-stabilisation" ? patellarStabilisationConservative :
-                  slug === "partial-knee-replacement" ? partialKneeReplacementConservative :
-                  slug === "osteotomy" ? osteotomyConservative :
-                  slug === "total-knee-replacement" ? totalKneeReplacementConservative :
-                  slug === "revision-knee-replacement" ? revisionKneeReplacementConservative :
-                  undefined
-                }
-                rightImageSrc={
-                  slug === "physiotherapy" ? physiotherapyInterventional :
-                  slug === "activity-modification" ? activityModificationInterventional :
-                  slug === "pain-management" ? painManagementInterventional :
-                  slug === "knee-bracing" ? kneeBracingInterventional :
-                  slug === "knee-arthroscopy" ? kneeArthroscopyInterventional :
-                  slug === "meniscal-surgery" ? meniscalSurgeryInterventional :
-                  slug === "acl-reconstruction" ? aclReconstructionInterventional :
-                  slug === "cartilage-procedures" ? cartilageProceduresInterventional :
-                  slug === "patellar-stabilisation" ? patellarStabilisationInterventional :
-                  slug === "partial-knee-replacement" ? partialKneeReplacementInterventional :
-                  slug === "osteotomy" ? osteotomyInterventional :
-                  slug === "total-knee-replacement" ? totalKneeReplacementInterventional :
-                  slug === "revision-knee-replacement" ? revisionKneeReplacementInterventional :
-                  undefined
-                }
               />
             </div>
             )}

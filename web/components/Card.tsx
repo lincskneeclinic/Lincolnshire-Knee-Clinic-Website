@@ -10,6 +10,8 @@ interface CardProps {
   category?: string;
   icon?: React.ReactNode;
   imageUrl?: string;
+  /** CSS object-position, for photos whose subject is not central. */
+  imagePosition?: string;
   className?: string;
 }
 
@@ -21,6 +23,7 @@ export const Card: React.FC<CardProps> = ({
   category,
   icon,
   imageUrl,
+  imagePosition,
   className = "",
 }) => {
   const cardContent = (
@@ -33,6 +36,7 @@ export const Card: React.FC<CardProps> = ({
               alt={title}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              style={{ objectPosition: imagePosition }}
               className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
           </div>

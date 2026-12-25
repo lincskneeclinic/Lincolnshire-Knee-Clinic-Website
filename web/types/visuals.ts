@@ -51,6 +51,10 @@ export interface VisualAsset {
   title: string;
   type: VisualType;
   imagePath: string;
+  /** Label-free picture for list cards, where imagePath has text that would be cropped or too small. */
+  cardImagePath?: string;
+  /** CSS object-position, for photos cropped to the page frame. */
+  objectPosition?: string;
   altText: string;
   caption: string;
   placeholderLabel: string;
