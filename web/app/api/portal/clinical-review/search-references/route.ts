@@ -1,30 +1,30 @@
 import { NextResponse } from "next/server";
-import { getAllReviewablePages, ContentType } from "@/lib/clinicalReview";
+import { getAllReviewablePages } from "@/lib/clinicalReview";
+import { buildEvidenceQueries, selectRelevantResults } from "@/lib/evidenceSearch";
 import { fetchEnrichedSummary, getHostname, isSerperKeyConfigured, type SerperSearchResult } from "@/lib/webSourceFetch";
 
 export type SearchReferenceResult = SerperSearchResult;
 
-const MAX_RESULTS = 15;
+const RESULTS_PER_SEARCH = 10;
 const MAX_PAGE_CURSOR = 3;
 
-// Tailors the search terms to the page's content type instead of one fixed
-// generic suffix for every page — a treatment page needs NICE/orthopaedic
-// guideline sources, a symptom page needs differential-diagnosis/patient-
-// facing sources, an injection page needs procedure-specific clinical
-// evidence, etc. Also skips appending "knee" when the page name already
-// contains it (most condition/treatment/injection names already do), since
-// the redundant term dilutes an already-specific query.
-const CONTENT_TYPE_QUERY_SUFFIX: Record<ContentType, string> = {
-  symptoms: "symptoms causes differential diagnosis when to see a doctor NHS patient information",
-  conditions: "diagnosis NHS NICE clinical guideline patient information",
-  treatments: "NICE guideline orthopaedic surgical technique clinical evidence outcomes",
-  injections: "clinical evidence NICE guideline injection technique",
-};
+async function searchWeb(query: string, page: number, apiKey: string): Promise<SearchReferenceResult[]> {
+  const res = await fetch("https://google.serper.dev/search", {
+    method: "POST",
+    headers: {
+      "X-API-KEY": apiKey,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ q: query, num: RESULTS_PER_SEARCH, page }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) throw new Error(`Search request failed (${res.status})`);
 
-function buildEvidenceQuery(pageName: string, contentType: ContentType): string {
-  const suffix = CONTENT_TYPE_QUERY_SUFFIX[contentType];
-  const needsKneeTerm = !/knee/i.test(pageName);
-  return `${pageName}${needsKneeTerm ? " knee" : ""} ${suffix}`;
+  const json = await res.json();
+  const organic: { title?: string; link?: string; snippet?: string }[] = Array.isArray(json.organic) ? json.organic : [];
+  return organic.flatMap(({ title, link, snippet }) =>
+    title && link ? [{ title, url: link, source: getHostname(link), summary: snippet || "" }] : []
+  );
 }
 
 export async function POST(request: Request) {
@@ -50,47 +50,30 @@ export async function POST(request: Request) {
     }
 
     const pageCursor = typeof page === "number" && page >= 1 && page <= MAX_PAGE_CURSOR ? page : 1;
-    const query = buildEvidenceQuery(reviewablePage.name, reviewablePage.contentType);
+    const queries = buildEvidenceQueries(reviewablePage);
+    const [guidance, research] = await Promise.all(queries.map((query) => searchWeb(query, pageCursor, apiKey)));
 
-    const serperRes = await fetch("https://google.serper.dev/search", {
-      method: "POST",
-      headers: {
-        "X-API-KEY": apiKey,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ q: query, num: MAX_RESULTS, page: pageCursor }),
-      signal: AbortSignal.timeout(8000),
-    });
-
-    if (!serperRes.ok) {
-      return NextResponse.json(
-        { success: false, error: `Search request failed (${serperRes.status})` },
-        { status: 200 }
-      );
-    }
-
-    const serperJson = await serperRes.json();
-    const organic: any[] = Array.isArray(serperJson.organic) ? serperJson.organic : [];
-
-    const baseResults = organic
-      .filter((item) => item?.title && item?.link)
-      .slice(0, MAX_RESULTS)
-      .map((item) => ({
-        title: item.title as string,
-        url: item.link as string,
-        source: getHostname(item.link),
-        summary: (item.snippet as string) || "",
-      }));
+    // Alternate the two lists so neither guidance nor research is pushed out of view.
+    const seenUrls = new Set<string>();
+    const found = Array.from({ length: Math.max(guidance.length, research.length) })
+      .flatMap((_, i) => [guidance[i], research[i]])
+      .filter((result) => {
+        if (!result || seenUrls.has(result.url)) return false;
+        seenUrls.add(result.url);
+        return true;
+      });
 
     // Enrich each result's summary in parallel (bounded per-request timeout above).
-    const results: SearchReferenceResult[] = await Promise.all(
-      baseResults.map(async (r) => ({
+    // This runs before filtering because a short search snippet can leave out the knee.
+    const enriched: SearchReferenceResult[] = await Promise.all(
+      found.map(async (r) => ({
         ...r,
         summary: await fetchEnrichedSummary(r.url, r.summary),
       }))
     );
+    const results = selectRelevantResults(reviewablePage, enriched);
 
-    return NextResponse.json({ success: true, query, page: pageCursor, results });
+    return NextResponse.json({ success: true, queries, page: pageCursor, results });
   } catch (error) {
     console.error("Clinical review search-references error:", error);
     const message = error instanceof Error ? error.message : "Unknown error";

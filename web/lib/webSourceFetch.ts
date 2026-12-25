@@ -69,6 +69,8 @@ export function extractBodyParagraphText(html: string): string {
   let combinedLength = 0;
   for (const match of paragraphs) {
     const text = match[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    // The banner on every US government page says nothing about the article.
+    if (/^(?:Official websites use \.gov|Secure \.gov websites)/i.test(text)) continue;
     if (text.length > 60) {
       texts.push(text);
       combinedLength += text.length;
