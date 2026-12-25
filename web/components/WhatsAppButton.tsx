@@ -41,8 +41,10 @@ export const WhatsAppButton: React.FC = () => {
       aria-label="Contact us on WhatsApp — administrative enquiries only"
       title="Contact us on WhatsApp (administrative enquiries only)"
       className={[
-        // Positioning — bottom-right, above the cookie bar while that is open
-        "fixed bottom-[calc(1.5rem+var(--cookie-bar-height,0px))] right-5 z-50",
+        // Positioning — bottom-right. On wide screens it sits above the cookie bar
+        // while that is open; on phones it waits behind the bar, because lifting
+        // it there would cover the booking buttons.
+        "fixed bottom-6 lg:bottom-[calc(1.5rem+var(--cookie-bar-height,0px))] right-5 z-50",
         // Shape and size
         "w-14 h-14 rounded-full",
         // WhatsApp green colour with accessible contrast

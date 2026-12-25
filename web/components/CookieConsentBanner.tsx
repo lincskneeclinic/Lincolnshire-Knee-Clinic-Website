@@ -3,8 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
-// Height of this bar while it is open. The floating WhatsApp button and pop-up
-// cards add it to their own offset, so the bar never covers them.
+// Height of this bar while it is open. The pop-up cards, and on wide screens the
+// WhatsApp button, add it to their own offset so that the bar does not cover them.
 const HEIGHT_VAR = "--cookie-bar-height";
 
 export const CookieConsentBanner: React.FC = () => {
