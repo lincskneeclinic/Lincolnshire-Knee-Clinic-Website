@@ -11,7 +11,6 @@ import {
   MEDICO_LEGAL_EMAIL,
   medicoLegalEnquiryLink,
   medicoLegalFacts,
-  medicoLegalReady,
 } from "@/data/medicoLegal";
 import { SITE_URL } from "@/lib/site";
 
@@ -25,7 +24,6 @@ export const metadata: Metadata = {
   alternates: { canonical: url },
   openGraph: { title, description, url, type: "website" },
   twitter: { card: "summary", title, description },
-  ...(medicoLegalReady ? {} : { robots: { index: false, follow: false } }),
 };
 
 const reportTypes = [
@@ -125,12 +123,6 @@ const faqs = [
   },
 ];
 
-const ToConfirm: React.FC<{ children?: React.ReactNode }> = ({ children = "To be confirmed" }) => (
-  <span className="inline-block rounded-md border border-status-warning/40 bg-status-warning-bg px-2.5 py-1 !text-sm font-bold text-[#7A4F0E]">
-    {children}
-  </span>
-);
-
 const Tick: React.FC = () => (
   <svg className="w-5 h-5 mt-0.5 shrink-0 text-clinical-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -181,17 +173,10 @@ export default function MedicoLegalPage() {
 
   return (
     <div className="flex flex-col font-sans">
-      {medicoLegalReady && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <div className="max-w-7xl mx-auto px-6 md:px-8 pt-6 pb-2 w-full">
         <Breadcrumbs items={[{ label: "Medico-Legal Reports" }]} />
-        {!medicoLegalReady && (
-          <p className="bg-status-warning-bg border border-status-warning/30 text-[#7A4F0E] p-4 rounded-xl my-4 text-base">
-            <strong>Draft page.</strong> Items marked in yellow are waiting for Mr Pacheco.
-          </p>
-        )}
       </div>
 
       {/* Hero */}
@@ -250,7 +235,6 @@ export default function MedicoLegalPage() {
       <section className="bg-pale-clinical-blue py-14 md:py-20 w-full border-y border-border-clinical/40">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           <SectionHeading label="Services" title="Knee injury and negligence reports">
-            {!facts.services && <ToConfirm>Suggested list, to be confirmed</ToConfirm>}
           </SectionHeading>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {reportTypes.map((report) => (
@@ -296,7 +280,7 @@ export default function MedicoLegalPage() {
             {details.map((detail) => (
               <div key={detail.label} className="grid grid-cols-1 sm:grid-cols-[260px_1fr] gap-1.5 sm:gap-6 px-6 py-4 sm:items-center">
                 <dt className="text-base font-bold text-deep-navy">{detail.label}</dt>
-                <dd className="text-base text-text-secondary">{detail.value ?? <ToConfirm />}</dd>
+                <dd className="text-base text-text-secondary">{detail.value}</dd>
               </div>
             ))}
           </dl>
@@ -343,15 +327,6 @@ export default function MedicoLegalPage() {
                 Once we have replied to your enquiry, please share them through your firm&apos;s secure portal or
                 encrypted email.
               </p>
-              <p className="mt-6 text-base text-[#DFF3F5]">
-                {facts.privacyUrl ? (
-                  <Link href={facts.privacyUrl} className="font-bold text-white underline">
-                    How we use claimants&apos; information
-                  </Link>
-                ) : (
-                  <ToConfirm>Privacy information for claimants, to be added</ToConfirm>
-                )}
-              </p>
             </div>
           </div>
         </div>
@@ -361,7 +336,7 @@ export default function MedicoLegalPage() {
       <section id="terms" className="scroll-mt-6 bg-white py-14 md:py-20 w-full">
         <div className="max-w-4xl mx-auto px-6">
           <SectionHeading label="Before you instruct" title="Terms and conditions">
-            Please read the terms before you send an instruction. Work starts only once you have accepted them. They cover:
+            We send the terms with each quote. Work starts only once you have accepted them. They cover:
           </SectionHeading>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-base text-text-secondary">
             {termsCover.map((item) => (
@@ -371,15 +346,6 @@ export default function MedicoLegalPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 text-center">
-            {facts.termsUrl ? (
-              <Button href={facts.termsUrl} variant="teal">
-                Read the full terms
-              </Button>
-            ) : (
-              <ToConfirm>The &ldquo;Read the full terms&rdquo; button goes here once the terms are supplied</ToConfirm>
-            )}
-          </div>
         </div>
       </section>
 

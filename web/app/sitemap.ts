@@ -6,7 +6,6 @@ import { treatmentsData } from "@/data/treatments";
 import { injectionsData } from "@/data/injections";
 import { SITE_URL } from "@/lib/site";
 import { clinicLocations } from "@/data/clinics";
-import { medicoLegalReady } from "@/data/medicoLegal";
 import { getRemovedArticleSlugs, getDynamicArticles } from "@/lib/educationArticles";
 
 export const revalidate = 300;
@@ -37,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/diagnostics",
     "/newsletter",
     // Stays out until Mr Pacheco has confirmed every fact on the page.
-    ...(medicoLegalReady ? ["/medico-legal", "/medico-legal/terms", "/medico-legal/privacy"] : []),
+    "/medico-legal",
   ];
 
   const conditionSlugs = Object.keys(conditionsData);
