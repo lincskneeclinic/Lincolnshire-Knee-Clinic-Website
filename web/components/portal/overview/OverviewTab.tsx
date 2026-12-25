@@ -2,6 +2,7 @@
 
 import React from "react";
 import { PortalCard, PortalEmptyState } from "@/components/portal/ui";
+import type { ArticleReading } from "@/lib/articleReading";
 import { OverviewCharts, type ArticleViews, type Contact } from "@/components/portal/overview/OverviewCharts";
 import { VisitorActionsCard } from "@/components/portal/overview/VisitorActionsCard";
 import type { MonthlyActions } from "@/lib/siteActions";
@@ -125,6 +126,8 @@ interface OverviewTabProps {
   totalClicks: number;
   /** Null when the views could not be loaded. */
   articleViews: ArticleViews[] | null;
+  /** Null when the reading times could not be loaded. */
+  articleReading: ArticleReading[] | null;
   /** Everyone on the contact list, including people who have not agreed to emails. */
   contacts: Contact[];
   reviewNeededRunsCount: number;
@@ -144,6 +147,7 @@ export function OverviewTab({
   bannerTitles,
   totalClicks,
   articleViews,
+  articleReading,
   contacts,
   reviewNeededRunsCount,
   publishedAssetsCount,
@@ -258,7 +262,7 @@ export function OverviewTab({
         )}
       </PortalCard>
 
-      <OverviewCharts months={monthlyActions} articleViews={articleViews} contacts={contacts} />
+      <OverviewCharts months={monthlyActions} articleViews={articleViews} articleReading={articleReading} contacts={contacts} />
 
       <VisitorActionsCard months={monthlyActions} bannerTitles={bannerTitles} />
 
