@@ -210,8 +210,8 @@ export const Footer: React.FC = () => {
 
       {/* Bottom bar: Legal and copyright */}
       <div className="border-t border-[#D7E0E5]/20">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 py-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4 text-[#BFD0DA]">
-          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-base font-medium xl:order-last" aria-label="Legal navigation">
+        <div className="max-w-7xl mx-auto px-6 md:px-8 py-6 flex flex-col gap-4 text-[#BFD0DA]">
+          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-base font-medium" aria-label="Legal navigation">
             {linksLegal.map((link) => (
               <Link key={link.href} href={link.href} className={linkClass}>
                 {link.name}
@@ -222,7 +222,7 @@ export const Footer: React.FC = () => {
               onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
               className={`cursor-pointer ${linkClass}`}
             >
-              Cookie settings
+              Cookie Settings
             </button>
           </nav>
           <p className="!text-sm">&copy; {new Date().getFullYear()} Lincolnshire Knee Clinic. All rights reserved.</p>
