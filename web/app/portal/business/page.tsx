@@ -13,6 +13,7 @@ import { PortalThemeProvider, usePortalTheme } from "@/components/portal/PortalT
 import { PortalSidebar } from "@/components/portal/PortalSidebar";
 import { CommunityReportsTab, CommunityReport } from "@/components/portal/community/CommunityReportsTab";
 import { OverviewTab, NeedsAttentionItem } from "@/components/portal/overview/OverviewTab";
+import { NewsBannerTab } from "@/components/portal/news/NewsBannerTab";
 import { SubscribersTab } from "@/components/portal/subscribers/SubscribersTab";
 import { EducationHubTab, EducationArticleSummary } from "@/components/portal/education/EducationHubTab";
 import { ClinicalReviewTab, ClinicalReviewListItem, SearchReference } from "@/components/portal/clinical-review/ClinicalReviewTab";
@@ -44,7 +45,7 @@ function BusinessDashboardPageInner() {
   const promptAction = usePrompt();
   const { theme, toggleTheme } = usePortalTheme();
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
-  const [activeTab, setActiveTab] = useState<"overview" | "newsletter" | "newsletterCreator" | "pipeline" | "clinicalReview" | "community" | "educationHub" | "socialOnly">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "newsletter" | "newsletterCreator" | "pipeline" | "clinicalReview" | "community" | "educationHub" | "socialOnly" | "newsBanner">("overview");
   const [statsData, setStatsData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [subscriberSearch, setSubscriberSearch] = useState("");
@@ -2708,6 +2709,7 @@ function BusinessDashboardPageInner() {
           icon: "📱",
           badge: socialOnlyNeedsReviewCount > 0 ? socialOnlyNeedsReviewCount : null,
         },
+        { id: "newsBanner", label: "News Banner", icon: "📣" },
       ],
     },
     {
@@ -3007,6 +3009,9 @@ function BusinessDashboardPageInner() {
                 }}
               />
             )}
+
+            {/* TAB: NEWS BANNER */}
+            {activeTab === "newsBanner" && <NewsBannerTab />}
 
             {/* TAB: NEWSLETTER */}
             {activeTab === "newsletter" && (
