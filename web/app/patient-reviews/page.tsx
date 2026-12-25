@@ -60,7 +60,7 @@ export default async function PatientReviewsPage() {
       <div className="bg-white border border-border-clinical rounded-xl p-6 md:p-8 my-8 shadow-sm">
         <h3 className="font-serif text-xl font-bold text-deep-navy mb-4">Featured Patient Comments</h3>
         {googleReviews && googleReviews.reviews.length > 0 ? (
-          <GoogleReviewsBlock data={googleReviews} limit={5} fullText />
+          <GoogleReviewsBlock data={googleReviews} limit={5} fullText showAllReviewsButton />
         ) : (
           <>
             <p className="text-sm text-text-secondary leading-relaxed mb-6">
