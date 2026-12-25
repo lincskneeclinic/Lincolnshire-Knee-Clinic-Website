@@ -32,8 +32,11 @@ export const GoogleAnalytics: React.FC = () => {
       document.head.appendChild(script);
 
       (window as any).dataLayer = (window as any).dataLayer || [];
-      function gtag(...args: unknown[]) {
-        (window as any).dataLayer.push(args);
+      // Must push the `arguments` object itself, as in Google's own snippet:
+      // Google's script ignores plain arrays, so nothing would be recorded.
+      function gtag(..._args: unknown[]) {
+        // eslint-disable-next-line prefer-rest-params
+        (window as any).dataLayer.push(arguments);
       }
       (window as any).gtag = gtag;
       gtag("js", new Date());
