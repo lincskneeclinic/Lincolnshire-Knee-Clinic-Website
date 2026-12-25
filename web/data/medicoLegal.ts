@@ -20,7 +20,7 @@ export const medicoLegalFacts: Record<
   /** Set to "confirmed" once he has agreed the report types and exclusions on the page. */
   services: "confirmed",
   /** The hospitals have agreed (Mr Pacheco, 25 December 2026). */
-  locations: `At our clinics in ${clinicTownList()} (Lincoln from 23 January 2027)`,
+  locations: `At hospitals and clinics in ${clinicTownList()} (Lincoln from 23 January 2027)`,
   turnaround: "Set out in the terms and conditions",
   fees: "By quote, before any work starts",
   training: "Completed",

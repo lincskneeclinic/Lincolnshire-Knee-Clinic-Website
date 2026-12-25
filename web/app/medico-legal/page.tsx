@@ -206,8 +206,8 @@ export default function MedicoLegalPage() {
               {CONSULTANT_TITLE}.
             </p>
             <p className="mt-4 text-base md:text-lg text-[#DFF3F5] leading-relaxed max-w-2xl">
-              From January 2027, instructions are accepted from across England and Wales. Claimants are seen at our
-              clinics in Lincolnshire and South Yorkshire.
+              From January 2027, instructions are accepted from across England and Wales. Claimants are seen at
+              hospitals and clinics in Lincolnshire and South Yorkshire.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Button href="#instruct" variant="teal">
