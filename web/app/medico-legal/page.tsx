@@ -212,8 +212,8 @@ export default function MedicoLegalPage() {
             </p>
             <p className="mt-4 text-base md:text-lg text-[#DFF3F5] leading-relaxed max-w-2xl">
               From 1 February 2027, instructions are accepted from across the UK. Claimants are usually seen in Lincolnshire and
-              South Yorkshire. Mr Pacheco can also travel to examine claimants elsewhere in the UK, subject to his
-              availability and travel fees.
+              South Yorkshire. Mr Pacheco can also travel elsewhere in England, subject to his availability and travel
+              fees. Claimants from Wales, Scotland and Northern Ireland are seen at his clinics in England.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Button href="#instruct" variant="teal">

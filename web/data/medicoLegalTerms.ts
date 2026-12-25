@@ -24,7 +24,7 @@ export const medicoLegalTerms: { title: string; blocks: (string | string[])[] }[
       "1.4 Where more than one party instructs, each is jointly and severally liable for the fees, subject to any court order about a single joint expert's fees under CPR 35.8.",
       "1.5 The Instructing Party accepts these terms by signing them, by confirming acceptance in writing, or by sending instructions or records after receiving them. No work starts until one of these has happened.",
       "1.6 These terms prevail over any terms in a letter of instruction or in the Instructing Party's own standard terms, unless the Company agrees otherwise in writing.",
-      "1.7 Instructions are accepted from across the United Kingdom. References in these terms to the Civil Procedure Rules apply to proceedings in England and Wales. In Scotland and Northern Ireland, the Expert’s duty to the court and the form of the report follow the rules and practice directions of the court concerned, which the Instructing Party must identify in its instructions."
+      "1.7 Instructions are accepted from across the United Kingdom. The Expert does not travel to Wales, Scotland or Northern Ireland for medicolegal work: claimants from those countries are examined only if they travel to the Expert’s clinics in England. References in these terms to the Civil Procedure Rules apply to proceedings in England and Wales. In Scotland and Northern Ireland, the Expert’s duty to the court and the form of the report follow the rules and practice directions of the court concerned, which the Instructing Party must identify in its instructions."
     ]
   },
   {
@@ -58,7 +58,7 @@ export const medicoLegalTerms: { title: string; blocks: (string | string[])[] }[
       "3.2 The Instructing Party must supply all relevant medical records, imaging and documents with the letter of instruction, and disclose anything that might reasonably affect the opinion. Records should be paginated and indexed, preferably as a single searchable PDF. Imaging should be supplied by secure link.",
       "3.3 The Expert may rely on the completeness and accuracy of the material supplied and is not responsible for verifying it. The Expert will identify any material gap that affects the opinion.",
       "3.4 Where the claim is funded by legal aid, or by any scheme or body that applies fixed expert rates, the Instructing Party must say so at the time of instruction. Such instructions fall outside the fee schedule and are accepted only by separate written agreement.",
-      "3.5 The Expert is not registered with MedCo. Instructions that must be made through MedCo are not accepted."
+      "3.5 The Expert is not currently registered with MedCo. Instructions that must be made through MedCo are not accepted."
     ]
   },
   {
@@ -70,7 +70,7 @@ export const medicoLegalTerms: { title: string; blocks: (string | string[])[] }[
       "4.4 Where an interpreter is needed, the Instructing Party arranges and pays for a professional interpreter. Family members will not act as interpreters.",
       "4.5 The examination may be audio- or video-recorded only by prior written agreement.",
       "4.6 Home, prison or care-home visits are available by agreement. Remote examinations are offered only where the Expert considers them clinically appropriate.",
-      "4.7 Examinations away from the Expert’s usual clinics are available across the United Kingdom, subject to the Expert’s availability. Travel time, travel expenses and any room hire are charged under clause 9 and agreed in writing before the appointment is booked."
+      "4.7 Examinations away from the Expert’s usual clinics are available in England only, subject to the Expert’s availability. Travel time, travel expenses and any room hire are charged under clause 9 and agreed in writing before the appointment is booked."
     ]
   },
   {
@@ -134,7 +134,7 @@ export const medicoLegalTerms: { title: string; blocks: (string | string[])[] }[
     "blocks": [
       "10.1 All instructions, records and images are confidential. They are used only for the instruction, and for any later complaint, claim or regulatory matter arising from it.",
       "10.2 The Company acts as an independent controller of personal data, is registered with the Information Commissioner's Office (registration no. {{ICO registration number}}) and complies with the UK GDPR and the Data Protection Act 2018. The privacy notice is at www.lincsknee.com/medico-legal/privacy.",
-      "10.3 Records are held securely. They are securely destroyed or returned within 6 months of the Instructing Party confirming the case has concluded. The report, letters of instruction, correspondence and invoices are kept for 7 years and then securely destroyed.",
+      "10.3 Records are held securely. They are securely destroyed or returned within 6 months of the Instructing Party confirming the case has concluded. The report, letters of instruction, correspondence and invoices are kept for 7 years after the case has concluded and then securely destroyed.",
       "10.4 The Company may use trusted service providers, such as IT, secretarial and software suppliers, under written contracts that protect the data. Any processing outside the UK takes place only with the safeguards required by UK data protection law.",
       "10.5 The Instructing Party is responsible for having a lawful basis to disclose the claimant's records to the Expert, and must send them only by secure means."
     ]

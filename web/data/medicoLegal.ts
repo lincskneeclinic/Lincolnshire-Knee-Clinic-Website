@@ -22,7 +22,7 @@ export const medicoLegalFacts: Record<
   /** Set to "confirmed" once he has agreed the report types and exclusions on the page. */
   services: "confirmed",
   /** The hospitals have agreed (Mr Pacheco, 25 December 2026). */
-  locations: `At hospitals and clinics in ${clinicTownList()}. Elsewhere in the UK by agreement, with travel time and expenses charged.`,
+  locations: `At hospitals and clinics in ${clinicTownList()}. Elsewhere in England by agreement, with travel time and expenses charged. Mr Pacheco does not travel to Wales, Scotland or Northern Ireland, but claimants from there can be seen at the clinics.`,
   turnaround: "Within 21 working days of the examination, once we have the complete records",
   fees: "By quote before any work starts. The fee schedule is sent with each quote, or on request.",
   training: "Completed",
