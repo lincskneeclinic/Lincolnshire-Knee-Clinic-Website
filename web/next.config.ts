@@ -66,6 +66,12 @@ const nextConfig: NextConfig = {
         destination: "/education/sports-knee-injuries/is-running-bad-for-knees",
         permanent: true,
       },
+      // Replaced by the corrected evidence review (see MERGED_ARTICLE_SLUGS).
+      {
+        source: "/education/faqs/is-running-bad-for-your-knees-what-modern-joint-science-actually-says-technical",
+        destination: "/education/sports-knee-injuries/running-and-knee-osteoarthritis-evidence-review",
+        permanent: true,
+      },
       {
         source: "/clinician",
         destination: "/portal/clinician-intake",
