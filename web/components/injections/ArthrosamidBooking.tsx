@@ -18,6 +18,8 @@ export function ArthrosamidBooking() {
         Mr Pacheco offers Arthrosamid injections in {offering.map((c) => c.town).join(" and ")}. The
         first step is a consultation. He will examine your knee, look at any scans and explain
         whether the injection is likely to suit you, or whether another treatment would be better.
+        The injection is not given at this first visit. If it suits you, it is ordered for you and
+        you come back to have it, usually 5 to 7 days later.
       </p>
       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {offering.map((clinic) => (

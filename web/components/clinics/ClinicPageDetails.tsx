@@ -102,9 +102,7 @@ export function ClinicPageDetails({ clinic }: { clinic: ClinicLocation }) {
           {offersInjections && (
             <LinkList
               heading="Knee injections"
-              links={injectionsData
-                .filter((i) => i.slug !== "arthrosamid" || clinic.offersArthrosamid)
-                .map((i) => ({ href: `/injections/${i.slug}`, label: i.title }))}
+              links={injectionsData.map((i) => ({ href: `/injections/${i.slug}`, label: i.title }))}
             />
           )}
           {offersSurgery && (
