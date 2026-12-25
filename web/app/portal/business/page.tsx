@@ -3018,8 +3018,9 @@ function BusinessDashboardPageInner() {
                 clickEvents={clickEvents}
                 monthlyActions={statsData?.monthlyActions ?? null}
                 bannerTitles={statsData?.bannerTitles || {}}
+                articleViews={statsData?.articleViews ?? null}
+                contacts={subscribersList}
                 totalClicks={totalClicks}
-                totalSignups={totalSignups}
                 reviewNeededRunsCount={reviewNeededRuns.length}
                 publishedAssetsCount={pipelineRuns.filter((r) => r.status === "published").length}
                 onNavigate={handleNavTabClick}
