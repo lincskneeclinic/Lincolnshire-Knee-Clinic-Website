@@ -29,20 +29,16 @@ export const metadata: Metadata = {
 
 const reportTypes = [
   {
-    title: "Condition and prognosis",
-    text: "Examination, review of the records, and an opinion on the injury, its cause, recovery and likely long-term effects.",
+    title: "Personal injury",
+    text: "Examination, review of the records, and an opinion on the knee injury, its cause, recovery and likely long-term effects.",
   },
   {
     title: "Clinical negligence",
     text: "An opinion on standard of care, causation, or both, in knee surgery and the treatment of knee injuries.",
   },
   {
-    title: "Records-only reports",
-    text: "An opinion from the medical records and scans where the claimant does not need to be examined.",
-  },
-  {
-    title: "Follow-up work",
-    text: "Addendum reports, answers to written questions, experts' discussions and joint statements, and conferences with counsel.",
+    title: "Standard report structure",
+    text: "Every report follows the structure set by the Civil Procedure Rules, with a summary of conclusions and the statement of truth.",
   },
 ];
 
@@ -242,10 +238,10 @@ export default function MedicoLegalPage() {
       {/* Reports */}
       <section className="bg-pale-clinical-blue py-14 md:py-20 w-full border-y border-border-clinical/40">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <SectionHeading label="Services" title="Reports offered">
+          <SectionHeading label="Services" title="Knee injury and negligence reports">
             {!facts.services && <ToConfirm>Suggested list, to be confirmed</ToConfirm>}
           </SectionHeading>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {reportTypes.map((report) => (
               <div key={report.title} className="bg-white border border-border-clinical rounded-2xl p-6 shadow-sm">
                 <h3 className="text-lg font-bold text-deep-navy mb-3">{report.title}</h3>
