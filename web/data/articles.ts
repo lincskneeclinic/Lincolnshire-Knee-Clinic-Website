@@ -363,6 +363,110 @@ export const blogArticles: Record<string, ArticleContent> = {
       "Patient Dissatisfaction Following Total Knee Arthroplasty: A Systematic Review of the Literature. J Arthroplasty 2017;32:3854-3860. doi:10.1016/j.arth.2017.07.021 (PMID 28844632)",
     ],
   },
+  "when-is-it-time-for-a-knee-replacement": {
+    id: "when-is-it-time-for-a-knee-replacement",
+    slug: "when-is-it-time-for-a-knee-replacement",
+    category: "knee-replacement",
+    categoryLabel: "Knee Replacement",
+    contentType: "blog",
+    title: "When Is It Time for a Knee Replacement?",
+    description: "When is it time for a knee replacement? The signs to look for, what to try first, good reasons to wait, and how age, weight and X-rays affect the decision.",
+    readTime: "7 min read",
+    datePublished: "2026-12-25",
+    author: "Mr Ricardo J Pacheco",
+    authorTitle: CONSULTANT_TITLE,
+    image: "/images/blog/total-vs-partial-knee-replacement.png",
+    imageAlt: "Two diagrams of the front of the knee: a partial knee replacement on the left and a total knee replacement on the right",
+    takeaways: [
+      "It may be time to talk about a knee replacement when arthritis has a big effect on your life and other treatments no longer help enough.",
+      "No single age, X-ray or pain score decides it.",
+      "Try exercise, weight loss if you need it, and pain relief first. Many people can put off surgery, sometimes for years.",
+      "You do not have to wait until you can hardly walk.",
+      "It is your choice. A knee replacement is planned surgery, so there is time to think.",
+    ],
+    sections: [
+      {
+        heading: "How Do You Know When It Is Time for a Knee Replacement?",
+        content: "It may be time for a knee replacement when two things are both true:\n\n- **Your knee is having a big effect on your life,** through pain, stiffness or not being able to do what matters to you.\n- **Treatment without surgery has not helped enough,** or is not suitable for you.\n\nThis is how NICE, the body that writes national health guidance, describes when to consider referring someone for a joint replacement. This article is about [knee arthritis](/conditions/knee-arthritis) (osteoarthritis), the most common reason for the operation.",
+      },
+      {
+        heading: "Signs It May Be Time to Talk About Surgery",
+        content: "Think about an ordinary week. It is worth having a conversation if several of these sound familiar:\n\n- Knee pain often wakes you or stops you sleeping\n- You walk much less than you used to, or avoid stairs\n- You have given up things you enjoy, such as gardening, golf or playing with grandchildren\n- Washing, dressing, shopping or work has become difficult\n- You need pain relief on most days, and it no longer does enough\n- Your knee is getting stiffer or changing shape\n\nThis list cannot tell you whether you need an operation. It can help you decide when to ask.",
+      },
+      {
+        heading: "What Should You Try First?",
+        content: "Most people should try these before thinking about surgery:\n\n- [Exercise](/education/knee-arthritis/best-exercises-for-knee-arthritis) to strengthen the muscles around the knee. It can hurt a little at first, and it works best when you keep it up.\n- [Losing weight](/treatments/weight-management), if you are overweight. Any amount helps, and losing 10% of your body weight is likely to help more than losing 5%.\n- [Pain relief](/treatments/pain-management), often starting with an anti-inflammatory gel. Ask your pharmacist or GP what is safe for you.\n- A [steroid injection](/injections/corticosteroid), if other pain relief has not worked. Relief is usually short, around 2 to 10 weeks.\n\nThis is worth doing properly. In one trial, 50 people who were already suitable for a knee replacement had a 12-week programme of exercise, advice and pain relief instead. Two years later, about 2 in 3 of them had still not had the operation.",
+      },
+      {
+        heading: "What Can a Knee Replacement Offer?",
+        content: "In the same trial, another 50 people had a total knee replacement followed by the 12-week programme. A year later, their pain and everyday movement had improved about twice as much as in the group without surgery. They also had more serious complications.\n\nMost people are pleased with the result. In a large Australian study, about 8 in 10 were satisfied six months after surgery, and about 1 in 10 were dissatisfied. A new knee can still ache, click or feel different from a natural one.\n\nThe main risks include infection, blood clots, lasting pain or stiffness, and needing another operation later. You can read more about [total knee replacement](/treatments/total-knee-replacement) and [partial knee replacement](/treatments/partial-knee-replacement), which may be an option if only one part of the knee is worn.",
+      },
+      {
+        heading: "Can You Have a Knee Replacement Too Early?",
+        content: "Yes, it is possible. Having surgery while your symptoms are manageable means taking on the risks for less benefit.\n\n- **If the arthritis is mild on X-ray,** people are more likely to be left with pain or to be dissatisfied, according to a review of 29 studies. Not every study has found this, but it is a reason to check carefully that arthritis is the cause of your pain.\n- **If you are younger,** the new knee has more years to last, so the chance of needing another operation is higher. Our article on [how long a knee replacement lasts](/education/knee-replacement/how-long-does-knee-replacement-last) explains this.",
+      },
+      {
+        heading: "Can You Leave It Too Late?",
+        content: "You do not need to wait until you can hardly walk. An older study followed 165 people for two years after hip or knee replacement. Those who had the most difficulty before surgery improved, but they did not catch up with those who had surgery when they were managing better.\n\nAmerican guidelines from 2023 also advise against long delays to try yet more treatments once three things are clear: the arthritis is moderate or severe, other treatments have not worked, and you have decided on surgery. The evidence behind this advice is limited, so it is a guide and not a deadline.",
+      },
+      {
+        heading: "Good Reasons to Wait a Little",
+        content: "Sometimes a short delay makes surgery safer:\n\n- **Smoking:** stopping or cutting down before the operation is recommended.\n- **Diabetes:** it is worth getting your blood sugar under better control first.\n- **A recent steroid injection:** some studies found more infections when a knee was replaced within 3 months of an injection. Tell us the date of your last one.\n- **An infection** anywhere in your body needs to be treated first.\n- **Life at home:** you will need help at first, so it is sensible to plan around work, caring for someone or a big family event.",
+      },
+      {
+        heading: "Do Age, Weight or X-rays Decide It?",
+        content: "Not on their own.\n\n- **Age:** the typical person having a knee replacement in the UK is about 70, but there is no set lower or upper limit. Older people can do well, although the risk of complications rises with age.\n- **Weight:** NICE says people should not be refused a referral because of their weight. Being overweight does raise some of the risks, so losing weight beforehand can help.\n- **X-rays:** these show how worn the joint is, not how much it hurts. Some people with a badly worn knee manage well.",
+      },
+      {
+        heading: "Questions to Ask Yourself Before You Decide",
+        content: "- What do I most want to do that my knee is stopping me from doing?\n- Have I really given exercise and other treatments a fair try?\n- Is my knee getting worse, staying the same or going through a bad patch?\n- Do I understand the risks, and do I accept them?\n- Am I ready for the exercises and several months of recovery?\n- What is likely to happen if I wait six months?\n\nTake your answers to your appointment. Our guide to [preparing for your knee appointment](/education/patient-guides/prepare-for-consultation) can help.",
+      },
+      {
+        heading: "Talking It Through in Lincolnshire",
+        content: "Your GP or physiotherapist can advise you and refer you for NHS care. You can also see Mr Pacheco at [our clinics](/clinics) in Grimsby, Scunthorpe, Doncaster and Lincoln.\n\nAt the appointment, we ask how your knee affects you, examine it and look at your X-rays. We then go through all your options, including carrying on without surgery. Coming to see us does not mean you have to have an operation.",
+      },
+      {
+        content: "Get medical help the same day if your knee suddenly becomes hot, red and very swollen, if you have a fever with a painful knee, or if you cannot put weight on your leg after an injury. Call NHS 111 or go to A&E. For life-threatening symptoms, call 999.",
+        isWarning: true,
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the best age for a knee replacement?",
+        answer: "There is no best age. The typical patient in the UK is about 70, but the decision depends on your symptoms, your health and what you want to be able to do. Younger people have a higher chance of needing another operation during their lifetime.",
+      },
+      {
+        question: "My X-ray shows bone on bone. Do I need a knee replacement?",
+        answer: "Not always. \"Bone on bone\" means the cartilage is badly worn in at least part of the knee. If you are managing well, you do not need surgery because of the X-ray alone.",
+      },
+      {
+        question: "Can I have a knee replacement if I am overweight?",
+        answer: "Often, yes. Your weight alone should not stop you being referred. It can raise the risk of some complications, so we will talk about this with you and about help to lose weight if you would like it.",
+      },
+      {
+        question: "Is it dangerous to put off a knee replacement?",
+        answer: "For most people with knee arthritis, it is safe to take time to decide. Your knee may become stiffer or weaker while you wait, so keep exercising and ask for another review if things get worse.",
+      },
+      {
+        question: "How soon could I drive after a knee replacement?",
+        answer: "Usually about 4 to 6 weeks after a total knee replacement, and about 3 to 4 weeks after a partial knee replacement. You must be able to do an emergency stop safely.",
+      },
+    ],
+    references: [
+      "National Institute for Health and Care Excellence. Osteoarthritis in over 16s: diagnosis and management. NICE guideline NG226. 2022. https://www.nice.org.uk/guidance/ng226",
+      "NHS. Knee replacement: why it's done. https://www.nhs.uk/tests-and-treatments/knee-replacement/why-its-done/",
+      "Skou ST, Roos EM, Laursen MB, et al. A randomized, controlled trial of total knee replacement. N Engl J Med. 2015;373(17):1597-1606. doi:10.1056/NEJMoa1505467",
+      "Skou ST, Roos EM, Laursen MB, et al. Total knee replacement and non-surgical treatment of knee osteoarthritis: 2-year outcome from two parallel randomized controlled trials. Osteoarthritis Cartilage. 2018;26(9):1170-1180. doi:10.1016/j.joca.2018.04.014",
+      "Heath EL, Ackerman IN, Cashman K, et al. Patient-reported outcomes after hip and knee arthroplasty: results from a large national registry. Bone Jt Open. 2021;2(6):422-432. doi:10.1302/2633-1462.26.BJO-2021-0053.R1",
+      "Shohat N, Heller S, Sudya D, et al. Mild radiographic osteoarthritis is associated with increased pain and dissatisfaction following total knee arthroplasty when compared with severe osteoarthritis: a systematic review and meta-analysis. Knee Surg Sports Traumatol Arthrosc. 2022;30(3):965-981. doi:10.1007/s00167-021-06487-x",
+      "Lange JK, Yang HY, Collins JE, Losina E, Katz JN. Association between preoperative radiographic severity of osteoarthritis and patient-reported outcomes of total knee replacement. JB JS Open Access. 2020;5(3). doi:10.2106/JBJS.OA.19.00073",
+      "Fortin PR, Penrod JR, Clarke AE, et al. Timing of total joint replacement affects clinical outcomes among patients with osteoarthritis of the hip or knee. Arthritis Rheum. 2002;46(12):3327-3330. doi:10.1002/art.10631",
+      "Hannon CP, Goodman SM, Austin MS, et al. 2023 American College of Rheumatology and American Association of Hip and Knee Surgeons clinical practice guideline for the optimal timing of elective hip or knee arthroplasty. Arthritis Rheumatol. 2023;75(11):1877-1888. doi:10.1002/art.42630",
+      "Yang X, Li L, Ren X, Nie L. Do preoperative intra-articular injections of corticosteroids or hyaluronic acid increase the risk of infection after total knee arthroplasty? A meta-analysis. Bone Joint Res. 2022;11(3):171-179. doi:10.1302/2046-3758.113.BJR-2021-0350.R1",
+      "Murphy BPD, Dowsey MM, Choong PFM. The impact of advanced age on the outcomes of primary total hip and knee arthroplasty for osteoarthritis: a systematic review. JBJS Rev. 2018;6(2):e6. doi:10.2106/JBJS.RVW.17.00077",
+      "National Joint Registry. 23rd Annual Report 2026: executive summary. https://reports.njrcentre.org.uk/ar-executive-summary",
+    ],
+  },
   "knee-replacement-survivorship-registry-data": {
     id: "knee-replacement-survivorship-registry-data",
     slug: "knee-replacement-survivorship-registry-data",

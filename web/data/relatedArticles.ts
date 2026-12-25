@@ -10,6 +10,7 @@ const ARTHRITIS = [
   "non-surgical-preservation-options",
   "understanding-cartilage-wear",
 ];
+const REPLACEMENT_TIMING = "when-is-it-time-for-a-knee-replacement";
 const REPLACEMENT = [
   "how-long-does-knee-replacement-last",
   "knee-replacement-survivorship-registry-data",
@@ -17,7 +18,7 @@ const REPLACEMENT = [
 const SPORT = ["returning-to-sport-safely", "rehabilitation-guide"];
 
 export const relatedArticleSlugs: Record<string, string[]> = {
-  "conditions/knee-arthritis": [...ARTHRITIS, ARTHROSAMID, "how-long-does-knee-replacement-last"],
+  "conditions/knee-arthritis": [...ARTHRITIS, ARTHROSAMID, REPLACEMENT_TIMING, "how-long-does-knee-replacement-last"],
   "conditions/cartilage-injury": ["understanding-cartilage-wear", "is-running-bad-for-knees"],
   "conditions/meniscal-tear": ["returning-to-sport-safely", "why-knee-clicks-pops"],
   "conditions/acl-injury": SPORT,
@@ -30,8 +31,8 @@ export const relatedArticleSlugs: Record<string, string[]> = {
   "symptoms/clicking-knee": ["why-knee-clicks-pops"],
   "symptoms/stiff-knee": ["best-exercises-for-knee-arthritis", "understanding-cartilage-wear"],
   "symptoms/knee-pain-after-injury": ["returning-to-sport-safely", "prepare-for-consultation"],
-  "treatments/total-knee-replacement": [...REPLACEMENT, "rehabilitation-guide"],
-  "treatments/partial-knee-replacement": [...REPLACEMENT, "rehabilitation-guide"],
+  "treatments/total-knee-replacement": [REPLACEMENT_TIMING, ...REPLACEMENT, "rehabilitation-guide"],
+  "treatments/partial-knee-replacement": [REPLACEMENT_TIMING, ...REPLACEMENT, "rehabilitation-guide"],
   "treatments/revision-knee-replacement": REPLACEMENT,
   "treatments/acl-reconstruction": SPORT,
   "treatments/meniscal-surgery": SPORT,
@@ -53,5 +54,10 @@ export const articleServicePage: Record<string, { href: string; text: string; la
     href: "/injections/arthrosamid",
     text: "Thinking about this injection?",
     label: "Arthrosamid injection: suitability, risks and where to book",
+  },
+  [REPLACEMENT_TIMING]: {
+    href: "/treatments/total-knee-replacement",
+    text: "Already thinking about surgery?",
+    label: "Total knee replacement: what it involves, risks and recovery",
   },
 };
