@@ -32,7 +32,8 @@ export default function SymptomCheckerPage() {
         title="Symptom Checker"
         subtitle="Answer a couple of quick questions and we'll point you to the most relevant page. This tool provides general guidance only and does not replace a clinical assessment."
       />
-      <div className="mt-8">
+      {/* The answers describe someone's symptoms, so Microsoft Clarity must not record them */}
+      <div className="mt-8" data-clarity-mask="True">
         <SymptomCheckerClient />
       </div>
     </div>

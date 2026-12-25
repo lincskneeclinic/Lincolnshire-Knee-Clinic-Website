@@ -89,6 +89,21 @@ export default function PrivacyPolicy() {
             UK GDPR and is handled with strict security controls.
           </p>
 
+          <h3 className="font-bold text-text-primary mb-1 mt-4">Website Statistics</h3>
+          <p>
+            If you accept analytics cookies, Google Analytics and Microsoft Clarity receive information about how you
+            use this website: the pages you visit, how you found us, your approximate location, your type of device, and
+            your clicks and scrolling. The pages you read may suggest an interest in a health topic. We use this
+            information to improve the website and to see which of our posts and pages lead to enquiries. It is not used
+            to show you adverts, and we do not send Google or Microsoft your name, contact details or anything you type
+            in a form. Neither service runs in our patient community. You can change your choice at any time through
+            &quot;Cookie Settings&quot; at the foot of every page.
+          </p>
+          <p className="mt-2">
+            We also keep monthly totals of how often our forms and our phone, WhatsApp, email, booking and news links are
+            used. These totals use no cookies and do not identify you.
+          </p>
+
           <h3 className="font-bold text-text-primary mb-1 mt-4">Optional Marketing Consent</h3>
           <p>
             If you choose to tick the optional email updates checkbox on our contact or booking pages, or

@@ -2,14 +2,13 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { isPortalPath } from "@/lib/portalPath";
+import { hasPersonalDetails, isAnalyticsFreePath } from "@/lib/analyticsRules";
 
 export const ClarityAnalytics: React.FC = () => {
-  const inPortal = isPortalPath(usePathname());
+  const pathname = usePathname();
 
   useEffect(() => {
-    // Staff pages show patient details, so never record them.
-    if (inPortal) return;
+    if (isAnalyticsFreePath(pathname)) return;
 
     const projectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
     if (!projectId) return;
@@ -17,6 +16,8 @@ export const ClarityAnalytics: React.FC = () => {
     const initClarity = () => {
       const consent = localStorage.getItem("lkc_cookie_consent");
       if (consent !== "accepted") return;
+
+      if (hasPersonalDetails(window.location.search)) return;
 
       // Prevent duplicate script injection
       if ((window as any).clarity) return;
@@ -35,13 +36,17 @@ export const ClarityAnalytics: React.FC = () => {
           y.parentNode.insertBefore(t, y);
         }
       })(window, document, "clarity", "script", projectId);
+
+      // Without this signal, Clarity treats UK visitors as not having agreed and
+      // can't join the pages of one visit together. It is never used for adverts.
+      (window as any).clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
     };
 
     initClarity();
 
     window.addEventListener("lkc_cookie_consent_change", initClarity);
     return () => window.removeEventListener("lkc_cookie_consent_change", initClarity);
-  }, [inPortal]);
+  }, [pathname]);
 
   return null;
 };

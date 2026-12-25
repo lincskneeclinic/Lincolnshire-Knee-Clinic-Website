@@ -2,6 +2,8 @@
 
 import React from "react";
 import { PortalCard, PortalEmptyState } from "@/components/portal/ui";
+import { VisitorActionsCard } from "@/components/portal/overview/VisitorActionsCard";
+import type { MonthlyActions } from "@/lib/siteActions";
 
 interface EngagementSettings {
   whatsappNudgeEnabled: boolean;
@@ -117,6 +119,8 @@ interface OverviewTabProps {
   pollVotes: Record<string, number>;
   pollVotesTotal: number;
   clickEvents: ClickEvents;
+  monthlyActions: MonthlyActions[] | null;
+  bannerTitles: Record<string, string>;
   totalClicks: number;
   totalSignups: number;
   reviewNeededRunsCount: number;
@@ -132,6 +136,8 @@ export function OverviewTab({
   pollVotes,
   pollVotesTotal,
   clickEvents,
+  monthlyActions,
+  bannerTitles,
   totalClicks,
   totalSignups,
   reviewNeededRunsCount,
@@ -242,6 +248,8 @@ export function OverviewTab({
           </div>
         )}
       </PortalCard>
+
+      <VisitorActionsCard months={monthlyActions} bannerTitles={bannerTitles} />
 
       <SitePromptsToggleCard />
 

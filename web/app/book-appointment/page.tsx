@@ -154,13 +154,6 @@ export default function BookAppointment() {
                 ) : (
                   <Button
                     href={`tel:${clinic.phone}`}
-                    onClick={() => {
-                      fetch("/api/events", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ eventType: "call_now" }),
-                      }).catch(() => {});
-                    }}
                     variant="teal"
                     className="flex-1 py-2"
                   >
