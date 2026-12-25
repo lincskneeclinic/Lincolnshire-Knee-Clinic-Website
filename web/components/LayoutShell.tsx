@@ -10,8 +10,10 @@ import { ProactivePagePrompt } from "@/components/ProactivePagePrompt";
 import { PageInterestCapture } from "@/components/PageInterestCapture";
 import { ClarityAnalytics } from "@/components/ClarityAnalytics";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
-import { PortalAnalyticsGuard } from "@/components/PortalAnalyticsGuard";
+import { NoAnalyticsGuard } from "@/components/NoAnalyticsGuard";
+import { ActionClickTracker } from "@/components/ActionClickTracker";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
+import { isAnalyticsFreePath } from "@/lib/analyticsRules";
 
 // Routes that should render fullscreen without the global header/footer/banner
 const FULLSCREEN_ROUTES = ["/portal/clinician-intake", "/portal/business"];
@@ -27,7 +29,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({
   if (isFullscreen) {
     return (
       <>
-        <PortalAnalyticsGuard />
+        <NoAnalyticsGuard />
         {/* Tells Microsoft Clarity to hide all content, as a second safeguard */}
         <main
           id="main-content"
@@ -41,10 +43,14 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({
     );
   }
 
+  const analyticsFree = isAnalyticsFreePath(pathname);
+
   return (
     <>
+      {analyticsFree && <NoAnalyticsGuard />}
       <ClarityAnalytics />
       <GoogleAnalytics />
+      <ActionClickTracker />
       {/* WCAG 2.1 AA Keyboard Access skip link */}
       <a href="#main-content" className="skip-link">
         Skip to Main Content
@@ -57,7 +63,12 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({
       <Header />
 
       {/* Main Content Area */}
-      <main id="main-content" className="flex-1 flex flex-col focus:outline-none" tabIndex={-1}>
+      <main
+        id="main-content"
+        className="flex-1 flex flex-col focus:outline-none"
+        tabIndex={-1}
+        data-clarity-mask={analyticsFree ? "True" : undefined}
+      >
         {children}
       </main>
 

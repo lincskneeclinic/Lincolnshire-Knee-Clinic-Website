@@ -2,6 +2,7 @@
 
 import React, { useId, useState } from "react";
 import Link from "next/link";
+import { trackAction } from "@/lib/trackAction";
 
 interface NewsletterSignupProps {
   /** Variant changes background/colour treatment for light vs dark contexts */
@@ -84,6 +85,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
       const data = await res.json();
       if (res.ok && data.success) {
         setSubmitted(true);
+        trackAction("newsletter_signup");
       } else {
         setErrorMessage(data.message || "Something went wrong. Please try again.");
       }

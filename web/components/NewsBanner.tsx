@@ -5,6 +5,8 @@ import Link from "next/link";
 import { isNewsItemShowing, londonToday, type NewsItem } from "@/lib/newsBanner";
 
 const SECONDS_PER_ITEM = 8;
+// Longer after the arrows are used, so the item someone chose does not slip away while they read it
+const SECONDS_AFTER_ARROWS = 20;
 const SWIPE_DISTANCE = 50;
 
 interface NewsBannerProps {
@@ -23,7 +25,10 @@ const icon = (path: string) => (
 export const NewsBanner: React.FC<NewsBannerProps> = ({ items: allItems, moving, layout }) => {
   const [items, setItems] = useState(allItems);
   const [current, setCurrent] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  // Plays unless the visitor presses Pause. On devices set to reduce movement the items
+  // still change, but without sliding: globals.css removes the transition.
+  const [paused, setPaused] = useState(false);
+  const [choseByHand, setChoseByHand] = useState(false);
   // Holds the banner still while someone is pointing at it or has moved keyboard focus into it
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -37,11 +42,6 @@ export const NewsBanner: React.FC<NewsBannerProps> = ({ items: allItems, moving,
     setItems(allItems.filter((item) => isNewsItemShowing(item, today)));
   }, [allItems]);
 
-  // Visitors who ask their device for less movement get a still banner; Play is there if they want it.
-  useEffect(() => {
-    setPlaying(moving && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, [moving]);
-
   useEffect(() => {
     if (!rootRef.current) return;
     const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.5 });
@@ -51,19 +51,21 @@ export const NewsBanner: React.FC<NewsBannerProps> = ({ items: allItems, moving,
 
   const count = items.length;
   const index = count > 0 ? current % count : 0;
-  const running = playing && onScreen && !hovered && !focused && count > 1;
+  const running = moving && !paused && onScreen && !hovered && !focused && count > 1;
 
   useEffect(() => {
     if (!running) return;
-    const timer = setTimeout(() => setCurrent((index + 1) % count), SECONDS_PER_ITEM * 1000);
+    const timer = setTimeout(() => {
+      setChoseByHand(false);
+      setCurrent((index + 1) % count);
+    }, (choseByHand ? SECONDS_AFTER_ARROWS : SECONDS_PER_ITEM) * 1000);
     return () => clearTimeout(timer);
-  }, [running, index, count]);
+  }, [running, index, count, choseByHand]);
 
   if (count === 0) return null;
 
-  // Choosing an item by hand also stops the movement, so it does not slide away again.
   const step = (by: number) => {
-    setPlaying(false);
+    setChoseByHand(true);
     setCurrent((index + by + count) % count);
   };
 
@@ -111,6 +113,7 @@ export const NewsBanner: React.FC<NewsBannerProps> = ({ items: allItems, moving,
             {items.map((item, i) => (
               <div
                 key={item.id}
+                data-news-item={item.id}
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${count}`}
@@ -162,11 +165,11 @@ export const NewsBanner: React.FC<NewsBannerProps> = ({ items: allItems, moving,
               <button
                 type="button"
                 className={`${controlClass} px-2 ${strip ? "w-[92px]" : ""}`}
-                onClick={() => setPlaying(!playing)}
-                aria-label={playing ? "Pause the moving news" : "Play the moving news"}
+                onClick={() => setPaused(!paused)}
+                aria-label={paused ? "Play the moving news" : "Pause the moving news"}
               >
-                {icon(playing ? "M9 5v14M15 5v14" : "M8 5l11 7-11 7V5z")}
-                {playing ? "Pause" : "Play"}
+                {icon(paused ? "M8 5l11 7-11 7V5z" : "M9 5v14M15 5v14")}
+                {paused ? "Play" : "Pause"}
               </button>
             )}
           </div>

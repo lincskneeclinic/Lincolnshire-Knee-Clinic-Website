@@ -75,15 +75,6 @@ export const ProactivePagePrompt: React.FC = () => {
     sessionStorage.setItem(SESSION_DISMISS_KEY, "1");
   };
 
-  const handleMessageClick = () => {
-    fetch("/api/events", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ eventType: "whatsapp_click", source: "page_prompt" }),
-    }).catch(() => {});
-    dismiss();
-  };
-
   if (!open) return null;
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -105,7 +96,7 @@ export const ProactivePagePrompt: React.FC = () => {
       <p className="text-sm text-text-main font-medium pr-4 mb-3">{message}</p>
       <a
         href={whatsappUrl}
-        onClick={handleMessageClick}
+        onClick={dismiss}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center gap-2 bg-whatsapp text-white text-base font-bold px-3 py-2 rounded-lg hover:bg-whatsapp-hover transition-all"
