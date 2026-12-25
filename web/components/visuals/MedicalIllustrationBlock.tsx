@@ -5,6 +5,7 @@ import Image from "next/image";
 import { getVisualAsset } from "@/data/visualsInventory";
 import { PlaceholderVisual } from "./PlaceholderVisual";
 import { VisualCaption } from "./VisualCaption";
+import { GuideCards } from "./GuideCards";
 
 // Static imports for overview diagrams to bypass Next.js dev server public folder caching issues
 import backOfKneePain from "@/public/images/symptoms/back-of-knee-pain-overview.png";
@@ -73,6 +74,15 @@ export const MedicalIllustrationBlock: React.FC<MedicalIllustrationBlockProps> =
 
   if (!asset) {
     return null;
+  }
+
+  if (asset.guide) {
+    return (
+      <figure className={className}>
+        <GuideCards steps={asset.guide} />
+        <VisualCaption>{asset.caption}</VisualCaption>
+      </figure>
+    );
   }
 
   // Check if final asset is approved and loaded (Pass 1 has status === "pending" for all)

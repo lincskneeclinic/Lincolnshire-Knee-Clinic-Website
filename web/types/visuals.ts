@@ -37,6 +37,13 @@ export interface Annotation {
   highlightColor?: "teal" | "coral" | "navy";
 }
 
+export interface GuideStep {
+  title: string;
+  text: string;
+  /** Urgency colour for "when to get help" guides; omit for numbered steps. */
+  tone?: "emergency" | "urgent" | "same-day";
+}
+
 export interface VisualAsset {
   id: string;
   page: string;
@@ -48,6 +55,8 @@ export interface VisualAsset {
   caption: string;
   placeholderLabel: string;
   annotations?: Annotation[];
+  /** Shown on the page as text cards instead of the image, which is still used for sharing. */
+  guide?: GuideStep[];
   relatedRoute?: string;
   status: VisualStatus;
   priority: VisualPriority;

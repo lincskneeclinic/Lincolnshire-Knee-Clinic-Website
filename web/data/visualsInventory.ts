@@ -539,7 +539,13 @@ export const visualsInventory: VisualAsset[] = [
     status: "approved",
     priority: "medium",
     clinicalReviewStatus: "pending-clinical-review",
-    requiredDimensions: { width: 800, height: 600 }
+    requiredDimensions: { width: 800, height: 600 },
+    guide: [
+      { title: "Move and strengthen", text: "Exercise, and weight loss if you are overweight, come first." },
+      { title: "Gel or cream", text: "An anti-inflammatory gel is the first medicine to try for knee arthritis." },
+      { title: "Tablets", text: "An anti-inflammatory tablet may be considered if a gel is not enough and it is safe for you." },
+      { title: "Injections", text: "May be discussed if other treatments have not helped enough." }
+    ]
   },
 
   // Knee Bracing
@@ -675,7 +681,15 @@ export const visualsInventory: VisualAsset[] = [
     status: "approved",
     priority: "medium",
     clinicalReviewStatus: "pending-clinical-review",
-    requiredDimensions: { width: 800, height: 600 }
+    requiredDimensions: { width: 800, height: 600 },
+    guide: [
+      { title: "Health checks", text: "Go to your pre-operative assessment." },
+      { title: "Exercises", text: "Build up your thigh muscles before surgery." },
+      { title: "Healthy habits", text: "Eat well, stop smoking, and manage your weight if advised." },
+      { title: "Your home", text: "Clear trip hazards. Set up a firm chair with armrests." },
+      { title: "Help", text: "Arrange a lift home, support, and easy meals." },
+      { title: "Instructions", text: "Follow the advice on fasting and your medicines." }
+    ]
   },
 
   // Enhanced Recovery
@@ -777,7 +791,12 @@ export const visualsInventory: VisualAsset[] = [
     status: "approved",
     priority: "medium",
     clinicalReviewStatus: "pending-clinical-review",
-    requiredDimensions: { width: 800, height: 600 }
+    requiredDimensions: { width: 800, height: 600 },
+    guide: [
+      { title: "Call 999 or go to A&E now", text: "Short of breath, pain in your chest or upper back, a very fast heartbeat, or passing out. Do not drive yourself.", tone: "emergency" },
+      { title: "Urgent GP appointment or NHS 111", text: "New pain, swelling or tenderness in your calf or thigh, or coughing up blood.", tone: "urgent" },
+      { title: "Call your hospital the same day", text: "Wound more red, hot, painful or swollen, or leaking, or you have a fever. Call NHS 111 if you cannot reach them.", tone: "same-day" }
+    ]
   },
 
   // --- INJECTIONS PAGES ---
