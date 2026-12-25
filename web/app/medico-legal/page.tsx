@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Button } from "@/components/Button";
 import { CredentialsGlance } from "@/components/CredentialsGlance";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { MedicoLegalEnquiryForm } from "@/components/MedicoLegalEnquiryForm";
+import { MedicoLegalEnquiryForm, RequestTermsButton } from "@/components/MedicoLegalEnquiryForm";
 import { CONSULTANT_TITLE } from "@/data/consultant";
 import {
   MEDICO_LEGAL_EMAIL,
@@ -91,13 +91,81 @@ const instructionChecklist = [
   "The claimant's consent to the examination and to the use of their records",
 ];
 
-const termsCover = [
-  "Quotes, fees and the time to report",
-  "When payment is due, and who pays",
-  "Missed appointments and late cancellation",
-  "Conferences, court attendance and travel",
-  "Extra records and additional questions",
-  "How records are kept, returned and deleted",
+// A summary of Mr Pacheco's terms of engagement. Change it whenever the terms change. No prices: those go with the quote.
+const termsSummary = [
+  {
+    title: "Fees and quotes",
+    points: [
+      "The fee schedule comes with each quote, or on request",
+      "Where a fee is a range, a fixed fee is confirmed before report work starts",
+      "You are told before work is likely to exceed an agreed fee or estimate by more than 10%",
+      "Fees do not depend on the outcome of the case",
+      "VAT is added if the company is registered for it",
+    ],
+  },
+  {
+    title: "Payment",
+    points: [
+      "Invoices are due within 30 days, whether or not the case has settled",
+      "By prior written agreement: 60 days (3% added) or 90 days (5% added)",
+      "No payment at the end of the case",
+      "Overdue invoices carry 2% interest a month and a £100 charge",
+      "The instructing firm is directly responsible for the fees",
+    ],
+  },
+  {
+    title: "Cancellation and missed appointments",
+    points: [
+      "A charge applies to cancellation with less than 7 working days' notice, or non-attendance without notice",
+      "It is waived if the examination is rebooked to take place within 28 days of the original date",
+      "No further appointment is offered after a second non-attendance",
+      "A cancelled report is charged for the work already done",
+    ],
+  },
+  {
+    title: "Appointments and reports",
+    points: [
+      "An appointment is normally offered within six weeks of complete instructions and records",
+      "Reports within 21 working days of the examination, when records are complete",
+      "Urgent reports, if available: 25% extra for 15 working days, 50% extra for 7",
+      "Factual corrections notified within 20 working days are free",
+      "You arrange and pay for any interpreter",
+    ],
+  },
+  {
+    title: "Court and conferences",
+    points: [
+      "Court attendance is charged by the full or half day",
+      "Please give at least six weeks' notice of a hearing; less than 28 days adds a supplement",
+      "Cancelled or adjourned hearings are charged as set out in the fee schedule",
+      "Conferences, expert discussions and Part 35 questions are charged by the hour, one hour minimum",
+    ],
+  },
+  {
+    title: "Travel and expenses",
+    points: [
+      "Mileage, rail or flight, and parking are charged",
+      "The first hour of travel for each appointment is free, there and back together; after that an hourly rate applies, one hour minimum",
+      "No travel time is charged for court attendance or at the usual clinics",
+      "Overnight stays and room hire are charged at cost, agreed in advance",
+    ],
+  },
+  {
+    title: "Records and confidentiality",
+    points: [
+      "Records must be sent securely, with a lawful basis to share them",
+      "Records are destroyed or returned within 6 months of you confirming the case has ended",
+      "The report, letters and invoices are kept for 7 years",
+    ],
+  },
+  {
+    title: "Agencies and other funding",
+    points: [
+      "Agencies: a fee agreement for each case, agreed in advance",
+      "Legal aid and fixed expert rates: only by separate written agreement",
+      "Instructions that must go through MedCo are not accepted",
+    ],
+  },
 ];
 
 const faqs = [
@@ -334,18 +402,32 @@ export default function MedicoLegalPage() {
 
       {/* Terms */}
       <section id="terms" className="scroll-mt-6 bg-white py-14 md:py-20 w-full">
-        <div className="max-w-4xl mx-auto px-6">
+        <div className="max-w-5xl mx-auto px-6">
           <SectionHeading label="Before you instruct" title="Terms and conditions">
-            We send the terms with each quote. Work starts only once you have accepted them. They cover:
+            Here are the main points. We send the full terms with each quote, or you can ask for them now. Work starts
+            only once you have accepted them.
           </SectionHeading>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-base text-text-secondary">
-            {termsCover.map((item) => (
-              <li key={item} className="flex gap-3">
-                <Tick />
-                {item}
-              </li>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {termsSummary.map((group) => (
+              <div key={group.title} className="border border-border-clinical rounded-2xl p-6 md:p-8">
+                <h3 className="text-lg font-bold text-deep-navy mb-4">{group.title}</h3>
+                <ul className="space-y-3 text-base text-text-secondary">
+                  {group.points.map((point) => (
+                    <li key={point} className="flex gap-3">
+                      <Tick />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
+          <p className="mt-6 text-center !text-sm text-text-secondary">
+            This is a summary. The full terms are what apply.
+          </p>
+          <div className="mt-8 flex justify-center">
+            <RequestTermsButton />
+          </div>
         </div>
       </section>
 
