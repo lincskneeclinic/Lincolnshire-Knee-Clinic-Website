@@ -569,15 +569,6 @@ export default function NewsletterPageClient() {
             </ul>
           </div>
 
-          {/* Patient Testimonial Quote */}
-          <div className="bg-white border border-border-clinical rounded-2xl p-6 space-y-3 shadow-xs">
-            <div className="text-amber-400 font-bold text-sm">★★★★★</div>
-            <p className="text-xs text-text-main italic leading-relaxed">
-              "The tailored emails gave me clear, realistic expectations before my joint preservation injection. Extremely informative and reassuring."
-            </p>
-            <div className="text-[11px] text-text-muted font-bold">— Verified Patient, Lincolnshire</div>
-          </div>
-
           {/* Interactive Patient Topic Poll Widget */}
           <div id="poll">
             <NewsletterPollWidget />

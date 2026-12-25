@@ -1,10 +1,15 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+
+// Height of this bar while it is open. The floating WhatsApp button and pop-up
+// cards add it to their own offset, so the bar never covers them.
+const HEIGHT_VAR = "--cookie-bar-height";
 
 export const CookieConsentBanner: React.FC = () => {
   const [showBanner, setShowBanner] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const consent = localStorage.getItem("lkc_cookie_consent");
@@ -13,47 +18,54 @@ export const CookieConsentBanner: React.FC = () => {
     }
   }, []);
 
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!showBanner || !bar) return;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => {
+      root.style.setProperty(HEIGHT_VAR, `${bar.offsetHeight}px`);
+    });
+    observer.observe(bar);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty(HEIGHT_VAR);
+    };
+  }, [showBanner]);
+
   const handleConsent = (decision: "accepted" | "declined") => {
     localStorage.setItem("lkc_cookie_consent", decision);
     setShowBanner(false);
-    // Dispatch custom event to notify ClarityAnalytics
+    // Tells ClarityAnalytics and GoogleAnalytics about the choice
     window.dispatchEvent(new Event("lkc_cookie_consent_change"));
   };
 
   if (!showBanner) return null;
 
+  // Both choices look the same on purpose: refusing must be as easy as accepting.
+  const buttonClass =
+    "whitespace-nowrap min-h-[44px] lg:min-h-[40px] text-base leading-snug font-semibold px-4 rounded-lg bg-white text-deep-navy hover:bg-pale-clinical-blue transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:!outline-white cursor-pointer";
+
   return (
     <div
+      ref={barRef}
       role="region"
       aria-label="Cookie consent banner"
-      className="fixed bottom-0 left-0 right-0 z-50 bg-deep-navy/95 backdrop-blur-md border-t border-clinical-teal-bright/30 text-white p-4 md:p-6 shadow-2xl transition-all font-sans"
+      className="fixed bottom-0 left-0 right-0 z-50 bg-deep-navy border-t border-white/20 text-white px-4 md:px-8 py-2.5 lg:py-2 shadow-2xl font-sans"
     >
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div className="space-y-1.5 flex-1 pr-4">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-clinical-teal-bright" />
-            <h3 className="text-sm font-bold tracking-tight">Privacy &amp; Cookie Preferences</h3>
-          </div>
-          <p className="text-xs text-[#D7E0E5]/80 leading-relaxed max-w-4xl">
-            Lincolnshire Knee Clinic uses essential cookies for website operation, and optional anonymous web analytics cookies (Microsoft Clarity) to understand visitor interest and improve knee health guides. Read our{" "}
-            <Link href="/privacy-policy" className="text-clinical-teal-bright hover:underline font-semibold">
-              Privacy Policy
-            </Link>.
-          </p>
-        </div>
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-x-6 gap-y-2.5">
+        <p className="!text-sm text-[#D7E0E5] leading-snug">
+          May we use Google Analytics and Microsoft Clarity cookies to see how visitors use this website?{" "}
+          <Link href="/privacy-policy" className="!text-sm text-white underline font-semibold whitespace-nowrap">
+            Privacy Policy
+          </Link>
+        </p>
 
-        <div className="flex items-stretch gap-3 shrink-0 w-full md:w-auto">
-          <button
-            onClick={() => handleConsent("declined")}
-            className="flex-auto md:flex-none text-base leading-snug font-semibold py-2.5 px-3 md:px-4 rounded-xl border border-[#D7E0E5]/30 text-[#D7E0E5] hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal-bright cursor-pointer"
-          >
-            Essential Only
+        <div className="grid grid-cols-2 gap-3 shrink-0">
+          <button onClick={() => handleConsent("declined")} className={buttonClass}>
+            Essential only
           </button>
-          <button
-            onClick={() => handleConsent("accepted")}
-            className="flex-auto md:flex-none text-base leading-snug font-bold py-2.5 px-3 md:px-5 rounded-xl bg-clinical-teal hover:bg-clinical-teal-hover text-white transition-colors shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal-bright cursor-pointer"
-          >
-            Accept Analytics Cookies
+          <button onClick={() => handleConsent("accepted")} className={buttonClass}>
+            Accept analytics
           </button>
         </div>
       </div>

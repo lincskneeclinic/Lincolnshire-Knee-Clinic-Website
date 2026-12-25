@@ -2,7 +2,7 @@ import React from "react";
 import { CommunityDisclaimerStrip } from "@/components/community/CommunityDisclaimerStrip";
 
 export const metadata = {
-  title: "Community | Lincolnshire Knee Clinic",
+  title: "Patient Community | Lincolnshire Knee Clinic",
   description:
     "A discussion community for Lincolnshire Knee Clinic patients to share experiences about knee conditions, treatments and recovery.",
 };

@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
-import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { clinicLocations, clinicTownList } from "@/data/clinics";
 import { GoogleReviewsBlock, StarRating } from "@/components/GoogleReviewsBlock";
 import { getGoogleReviews } from "@/lib/googleReviews";
@@ -387,11 +386,11 @@ export default async function Home() {
               </div>
             </div>
             <p className="text-text-secondary text-sm leading-relaxed mb-6">
-              We are in the process of collecting independent, verified patient reviews via Google and iWantGreatCare.
-              Read our patient feedback and verification policy for full details on how reviews are gathered.
+              Patients can review the clinic on Google and iWantGreatCare. See where our reviews come from and how
+              to leave your own.
             </p>
             <Button href="/patient-reviews" variant="secondary">
-              Read Our Patient Feedback Policy
+              About Our Patient Reviews
             </Button>
           </div>
           )}
@@ -492,13 +491,6 @@ export default async function Home() {
               Call me back
             </Button>
           </div>
-        </div>
-      </section>
-
-      {/* 7. Newsletter Sign-up Section */}
-      <section className="bg-gradient-to-br from-[#0B2D4D] via-[#003B5C] to-[#0A1F33] py-16 md:py-20 w-full">
-        <div className="max-w-3xl mx-auto px-6 md:px-8">
-          <NewsletterSignup variant="dark" className="max-w-xl mx-auto" />
         </div>
       </section>
     </div>

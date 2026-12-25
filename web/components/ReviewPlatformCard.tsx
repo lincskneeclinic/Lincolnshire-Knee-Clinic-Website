@@ -16,7 +16,6 @@ interface ReviewPlatformCardProps {
   reviewCount?: string;
   featuredReviews?: FeaturedReview[];
   platformUrl?: string | null;
-  hideFeaturedReviews?: boolean;
 }
 
 export const ReviewPlatformCard: React.FC<ReviewPlatformCardProps> = ({
@@ -26,7 +25,6 @@ export const ReviewPlatformCard: React.FC<ReviewPlatformCardProps> = ({
   reviewCount,
   featuredReviews = [],
   platformUrl = null,
-  hideFeaturedReviews = false,
 }) => {
   const isGoogle = platformName === "Google";
   const isIWG = platformName === "iWantGreatCare";
@@ -59,7 +57,7 @@ export const ReviewPlatformCard: React.FC<ReviewPlatformCardProps> = ({
               {platformName === "iWantGreatCare" ? "iWantGreatCare" : `${platformName} Reviews`}
             </h3>
             <p className="text-xs text-text-muted italic">
-              Verified third-party platform
+              Independent review website
             </p>
           </div>
         </div>
@@ -68,7 +66,7 @@ export const ReviewPlatformCard: React.FC<ReviewPlatformCardProps> = ({
           {description}
         </p>
 
-        {/* Ratings & Counts — shown only once real, verified figures are available */}
+        {/* Ratings & Counts — shown only when the platform supplies them */}
         {(rating || reviewCount) && (
           <div className="bg-pale-clinical-blue border border-border-clinical/30 rounded-lg p-4 mb-6 space-y-2 text-xs text-text-secondary">
             {rating && (
@@ -87,16 +85,11 @@ export const ReviewPlatformCard: React.FC<ReviewPlatformCardProps> = ({
         )}
 
         {/* Featured reviews list */}
-        {!hideFeaturedReviews && (
+        {featuredReviews.length > 0 && (
         <div className="space-y-4 mb-6">
           <span className="text-xs font-bold uppercase tracking-wider text-deep-navy block">
             Featured Reviews
           </span>
-          {featuredReviews.length === 0 ? (
-            <div className="text-xs text-text-muted bg-warm-off-white/40 border border-dashed border-border-clinical/60 p-3 rounded italic text-center">
-              Featured reviews will be listed here once verified.
-            </div>
-          ) : (
             <div className="space-y-3">
               {featuredReviews.map((rev) => (
                 <div key={rev.id} className="bg-warm-off-white border border-border-clinical/30 p-3 rounded-lg text-xs leading-relaxed text-text-secondary">
@@ -111,7 +104,6 @@ export const ReviewPlatformCard: React.FC<ReviewPlatformCardProps> = ({
                 </div>
               ))}
             </div>
-          )}
         </div>
         )}
       </div>

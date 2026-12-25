@@ -12,7 +12,7 @@ import { getGoogleReviews } from "@/lib/googleReviews";
 export const metadata: Metadata = {
   title: "Patient Reviews | Lincolnshire Knee Clinic",
   alternates: { canonical: `${SITE_URL}/patient-reviews` },
-  description: "Read verified patient reviews and experiences for Lincolnshire Knee Clinic from trusted independent review platforms.",
+  description: "Read what patients say about Lincolnshire Knee Clinic on Google and iWantGreatCare, and how to leave your own review.",
 };
 
 // The clinic's Google Maps listing, used if the reviews can't be fetched from Google.
@@ -30,31 +30,18 @@ export default async function PatientReviewsPage() {
         subtitle="Lincolnshire Knee Clinic values transparency and strives to deliver high-quality, consultant-led orthopaedic care."
       />
 
-      {/* Introductory Paragraph */}
-      <div className="my-8 bg-pale-clinical-blue border border-clinical-teal/20 rounded-xl p-5 md:p-6 text-sm text-text-secondary leading-relaxed">
-        <p className="font-bold text-deep-navy text-base mb-2">Patient Feedback Wording</p>
-        <p className="mb-2">
-          Patient feedback is important to Lincolnshire Knee Clinic.
-          Verified reviews from independent platforms will be displayed here as they become available.
-        </p>
-        <p className="text-xs text-text-muted italic">
-          To maintain transparency, reviews will be collected and verified by independent platforms. Lincolnshire Knee Clinic does not edit or alter patient reviews.
-        </p>
-      </div>
-
       {/* Platform Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto my-10">
         <ReviewPlatformCard
           platformName="Google"
-          description="Read verified patient reviews and ratings left by our patients on Google."
+          description="Read the ratings and reviews patients have left for the clinic on Google."
           platformUrl={googleReviews?.allReviewsUrl ?? GOOGLE_LISTING_URL}
           rating={googleReviews ? `${googleReviews.rating.toFixed(1)} / 5` : undefined}
           reviewCount={googleReviews ? String(googleReviews.count) : undefined}
-          hideFeaturedReviews={!!googleReviews && googleReviews.reviews.length > 0}
         />
         <ReviewPlatformCard
           platformName="iWantGreatCare"
-          description="Read independent patient reviews and feedback for orthopaedic consultations on iWantGreatCare."
+          description="Read or leave a review of Mr Pacheco on iWantGreatCare, a website for patient feedback on doctors."
           platformUrl="https://www.iwantgreatcare.org/doctors/mr-ricardo-pacheco"
         />
       </div>
@@ -65,27 +52,23 @@ export default async function PatientReviewsPage() {
         {googleReviews && googleReviews.reviews.length > 0 ? (
           <GoogleReviewsBlock data={googleReviews} limit={5} fullText showAllReviewsButton />
         ) : (
-          <>
-            <p className="text-sm text-text-secondary leading-relaxed mb-6">
-              Selected comments from our patient satisfaction reviews will be featured here as genuine feedback is published on independent platforms.
-            </p>
-            <div className="border border-dashed border-border-clinical/80 p-6 rounded-lg text-center text-xs text-text-muted italic bg-warm-off-white/20">
-              Featured patient comments will appear here once verified testimonials are published on our review platforms.
-            </div>
-          </>
+          <p className="text-sm text-text-secondary leading-relaxed">
+            Our Google reviews can&apos;t be shown here at the moment. You can read them on Google using the button above.
+          </p>
         )}
       </div>
 
-      {/* How Reviews Are Collected */}
+      {/* Where the reviews come from */}
       <div className="bg-warm-off-white border border-border-clinical/40 rounded-xl p-6 md:p-8 my-8">
-        <h3 className="font-sans text-lg font-bold text-deep-navy mb-3">How Reviews Are Collected</h3>
-        <p className="text-sm text-text-secondary leading-relaxed mb-4">
-          All reviews displayed or linked on this site are collected by independent, third-party feedback platforms. These platforms verify reviewer identities and check submissions against strict guidelines to ensure they represent genuine clinical interactions.
-        </p>
-        <ul className="list-disc pl-5 text-xs text-text-secondary space-y-2">
-          <li><strong>Independent Verification:</strong> Reviews are processed externally on the Google and iWantGreatCare networks.</li>
-          <li><strong>GMC Compliance:</strong> Feedback collection processes follow General Medical Council (GMC) guidelines on clinical transparency.</li>
-          <li><strong>Patient Anonymity:</strong> Patients are free to submit anonymous or pseudonymous reviews as supported by the platforms.</li>
+        <h3 className="font-sans text-lg font-bold text-deep-navy mb-3">About These Reviews</h3>
+        <ul className="list-disc pl-5 text-sm text-text-secondary leading-relaxed space-y-2">
+          <li>The reviews on this page come from Google. We show them in full and do not edit them.</li>
+          <li>
+            Google gives websites up to five written reviews and chooses which ones. We do not pick them. The full list
+            is on Google.
+          </li>
+          <li>Reviews on iWantGreatCare are not shown here. You can read them on its own website.</li>
+          <li>Google and iWantGreatCare each have their own rules for accepting and checking reviews.</li>
         </ul>
       </div>
 
@@ -114,19 +97,6 @@ export default async function PatientReviewsPage() {
           >
             Leave an iWantGreatCare Review
           </Button>
-        </div>
-      </div>
-
-      {/* Review Policy Section */}
-      <div className="bg-pale-clinical-blue border border-clinical-teal/20 rounded-xl p-6 md:p-8 my-8">
-        <h3 className="font-sans text-base font-bold text-deep-navy mb-3">Review Policy &amp; Transparency Statement</h3>
-        <div className="space-y-4 text-xs text-text-secondary leading-relaxed">
-          <p className="font-medium text-clinical-teal">
-            “Reviews shown on this website will be taken from independent third-party platforms. Lincolnshire Knee Clinic does not edit or alter patient reviews. Only genuine reviews published on the original review platforms will be displayed.”
-          </p>
-          <p>
-            Feedback displayed on this page is synced periodically. We do not cherry-pick, filter, or suppress negative reviews. All feedback is valuable and helps maintain our high standards of clinical excellence.
-          </p>
         </div>
       </div>
 

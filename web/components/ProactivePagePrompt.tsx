@@ -93,7 +93,7 @@ export const ProactivePagePrompt: React.FC = () => {
   return (
     <div
       aria-live="polite"
-      className="fixed bottom-24 right-5 z-50 max-w-[260px] bg-white rounded-2xl shadow-xl border border-border-clinical p-4 animate-fadeIn"
+      className="fixed bottom-[calc(6rem+var(--cookie-bar-height,0px))] right-5 z-50 max-w-[260px] bg-white rounded-2xl shadow-xl border border-border-clinical p-4 animate-fadeIn"
     >
       <button
         onClick={dismiss}

@@ -1,10 +1,17 @@
 import React from "react";
+import { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHeader } from "@/components/PageHeader";
 import { Card } from "@/components/Card";
 import { Button } from "@/components/Button";
 import { createClient } from "@/lib/supabase/server";
+import { SITE_URL } from "@/lib/site";
+
+// Title and description come from the community layout.
+export const metadata: Metadata = {
+  alternates: { canonical: `${SITE_URL}/community` },
+};
 
 export default async function CommunityHubPage() {
   const supabase = await createClient();
