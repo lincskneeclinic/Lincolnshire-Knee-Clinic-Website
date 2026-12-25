@@ -1,13 +1,93 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "./Button";
+import { clinicLocations } from "@/data/clinics";
+
+const navigation = [
+  {
+    name: "Knee Problems",
+    links: [
+      { name: "Symptoms", href: "/symptoms" },
+      { name: "Conditions", href: "/conditions" },
+      { name: "Symptom Checker", href: "/symptom-checker" },
+    ],
+  },
+  {
+    name: "Treatments",
+    links: [
+      { name: "All Treatments", href: "/treatments" },
+      { name: "Injections", href: "/injections" },
+      { name: "Scans and Diagnostics", href: "/diagnostics" },
+      { name: "Recovery", href: "/recovery" },
+    ],
+  },
+  {
+    name: "About Mr Pacheco",
+    links: [
+      { name: "Profile", href: "/about" },
+      { name: "Patient Reviews", href: "/patient-reviews" },
+      { name: "Research", href: "/research" },
+    ],
+  },
+  {
+    name: "Clinics & Contact",
+    links: [
+      { name: "Our Clinics", href: "/clinics" },
+      { name: "Contact Us", href: "/contact" },
+    ],
+  },
+  {
+    name: "Advice",
+    links: [
+      { name: "Articles", href: "/education" },
+      { name: "Newsletter", href: "/newsletter" },
+      { name: "Community", href: "/community" },
+    ],
+  },
+];
+
+const CALL_MENU = "call";
+
+const trackEvent = (eventType: "call_now" | "book_appointment") => {
+  fetch("/api/events", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ eventType }),
+  }).catch(() => {});
+};
+
+const Chevron: React.FC<{ open: boolean }> = ({ open }) => (
+  <svg
+    className={`w-4 h-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`}
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    strokeWidth={2.5}
+    aria-hidden="true"
+  >
+    <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+  </svg>
+);
+
+const PhoneIcon: React.FC = () => (
+  <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.5a1 1 0 01-.5 1.2l-2.26 1.14a11 11 0 005.52 5.52l1.13-2.26a1 1 0 011.21-.5l4.49 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"
+    />
+  </svg>
+);
 
 export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null); // desktop dropdown or the clinic phone list
+  const [openGroup, setOpenGroup] = useState<string | null>(null); // section expanded in the phone menu
   const [logoError, setLogoError] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
   // Lock page scroll behind the drawer while it's open — standard off-canvas
@@ -23,121 +103,44 @@ export const Header: React.FC = () => {
     }
   }, [mobileMenuOpen]);
 
-  // Close on route change — otherwise the drawer stays open behind the new page.
+  // Close on route change — otherwise the menus stay open over the new page.
   useEffect(() => {
     setMobileMenuOpen(false);
+    setOpenMenu(null);
+    setOpenGroup(null);
   }, [pathname]);
 
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [indicatorStyle, setIndicatorStyle] = useState<{
-    left: number;
-    width: number;
-    opacity: number;
-  }>({
-    left: 0,
-    width: 0,
-    opacity: 0,
-  });
-
-  const navRef = useRef<HTMLElement>(null);
-  const linkMapRef = useRef<Map<number, HTMLAnchorElement>>(new Map());
-
-  const mainNavigation = [
-    { name: "Home", href: "/" },
-    { name: "Symptoms", href: "/symptoms" },
-    { name: "Conditions", href: "/conditions" },
-    { name: "Treatments", href: "/treatments" },
-    { name: "Injections", href: "/injections" },
-    { name: "Diagnostics", href: "/diagnostics" },
-    { name: "Recovery", href: "/recovery" },
-    { name: "Education", href: "/education" },
-    { name: "Clinics", href: "/clinics" },
-    { name: "Contact", href: "/contact" },
-  ];
-
-  const desktopNavigation = [
-    { name: "Home", href: "/" },
-    { name: "Symptoms", href: "/symptoms" },
-    { name: "Conditions", href: "/conditions" },
-    { name: "Treatments", href: "/treatments" },
-    { name: "Injections", href: "/injections" },
-    { name: "Diagnostics", href: "/diagnostics" },
-    { name: "Recovery", href: "/recovery" },
-    { name: "Education", href: "/education" },
-    { name: "Clinics", href: "/clinics" },
-  ];
-
-  const utilityNavigation = [
-    { name: "Urgent Advice", href: "/urgent-advice", urgent: true },
-    { name: "About", href: "/about" },
-    { name: "Community", href: "/community" },
-    { name: "Contact", href: "/contact" },
-  ];
-
-  const isActive = useCallback(
-    (href: string) => {
-      if (href === "/") {
-        return pathname === "/";
-      }
-      return pathname.startsWith(href);
-    },
-    [pathname]
-  );
-
-  const activeIndex = desktopNavigation.findIndex((link) => isActive(link.href));
-
-  const updateIndicator = useCallback(
-    (targetIndex: number | null) => {
-      const targetIdx =
-        targetIndex !== null
-          ? targetIndex
-          : activeIndex >= 0
-          ? activeIndex
-          : null;
-
-      if (targetIdx !== null) {
-        const el = linkMapRef.current.get(targetIdx);
-        if (el) {
-          setIndicatorStyle({
-            left: el.offsetLeft,
-            width: el.offsetWidth,
-            opacity: 1,
-          });
-          return;
-        }
-      }
-      setIndicatorStyle((prev) => ({ ...prev, opacity: 0 }));
-    },
-    [activeIndex]
-  );
-
+  // Dropdowns also close on Escape, on a click elsewhere, and when keyboard focus leaves.
   useEffect(() => {
-    updateIndicator(hoveredIndex);
-    const handleResize = () => updateIndicator(hoveredIndex);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [pathname, hoveredIndex, activeIndex, updateIndicator]);
+    if (!openMenu) return;
+    const closeIfOutside = (e: Event) => {
+      const menu = headerRef.current?.querySelector(`[data-menu="${openMenu}"]`);
+      if (!menu?.contains(e.target as Node)) setOpenMenu(null);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      headerRef.current?.querySelector<HTMLButtonElement>(`[data-menu="${openMenu}"] button`)?.focus();
+      setOpenMenu(null);
+    };
+    document.addEventListener("pointerdown", closeIfOutside);
+    document.addEventListener("focusin", closeIfOutside);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", closeIfOutside);
+      document.removeEventListener("focusin", closeIfOutside);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [openMenu]);
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const toggleMenu = (name: string) => setOpenMenu((current) => (current === name ? null : name));
+  const callOpen = openMenu === CALL_MENU;
 
   return (
-    <header className={`relative w-full ${mobileMenuOpen ? "z-[60]" : "z-40"} bg-white border-b border-border-clinical shadow-[0_2px_15px_rgba(0,43,69,0.03)]`}>
-      {/* Utility Navigation Bar (Desktop Only) */}
-      <div className="hidden md:block bg-soft-blue-grey border-b border-border-clinical">
-        <div className="max-w-[1600px] mx-auto px-6 md:px-8 lg:px-16 xl:px-6 py-2 flex justify-end gap-6 text-base font-sans text-text-secondary">
-          {utilityNavigation.map((link, idx) => (
-            <Link
-              key={idx}
-              href={link.href}
-              className={`hover:text-deep-navy font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-clinical-teal ${
-                link.urgent ? "text-status-error font-bold" : ""
-              }`}
-            >
-              {link.name}
-            </Link>
-          ))}
-        </div>
-      </div>
-
-      {/* Main Header Bar */}
+    <header
+      ref={headerRef}
+      className={`relative w-full ${mobileMenuOpen ? "z-[60]" : "z-40"} bg-white border-b border-border-clinical shadow-[0_2px_15px_rgba(0,43,69,0.03)]`}
+    >
       <div className="max-w-[1600px] mx-auto px-3 sm:px-6 md:px-8 lg:px-16 xl:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-2 sm:gap-4">
         {/* Logo Lockup - Left Side */}
         <Link
@@ -171,79 +174,114 @@ export const Header: React.FC = () => {
               />
             )}
           </div>
-          <div className="font-serif text-[11px] min-[380px]:text-sm sm:text-base md:text-lg lg:text-base xl:text-lg 2xl:text-xl font-bold text-deep-navy tracking-tight leading-none xl:max-[1439px]:leading-tight whitespace-nowrap">
-            {/* Two lines on smaller laptops, to leave room between the menu items */}
-            Lincolnshire <br className="hidden xl:max-[1439px]:inline" />
+          <div className="font-serif text-[11px] min-[380px]:text-sm sm:text-base md:text-lg lg:text-base xl:text-lg 2xl:text-xl font-bold text-deep-navy tracking-tight leading-none whitespace-nowrap">
+            {/* Two lines where the header is tight: the smallest phones and smaller laptops */}
+            Lincolnshire{" "}
+            <br className="hidden max-[359px]:inline xl:max-[1439px]:inline" />
             Knee Clinic
           </div>
         </Link>
 
-        {/* Main Navigation Links with Mouse-Following Sliding Underscore Indicator */}
-        <nav
-          ref={navRef}
-          onMouseLeave={() => setHoveredIndex(null)}
-          className="hidden xl:flex items-center justify-center gap-5 min-[1360px]:gap-6 min-[1440px]:gap-7 min-[1600px]:gap-9 px-1 relative py-1.5"
-          aria-label="Main navigation"
-        >
-          {desktopNavigation.map((link, idx) => {
-            const active = isActive(link.href);
-            const isHighlighted =
-              hoveredIndex === idx || (hoveredIndex === null && active);
+        {/* Main navigation: each heading opens a short list */}
+        <nav className="hidden xl:flex items-center gap-1 min-[1440px]:gap-3" aria-label="Main navigation">
+          {navigation.map((group, idx) => {
+            const open = openMenu === group.name;
+            const active = group.links.some((link) => isActive(link.href));
             return (
-              <Link
-                key={idx}
-                ref={(el) => {
-                  if (el) {
-                    linkMapRef.current.set(idx, el);
-                  } else {
-                    linkMapRef.current.delete(idx);
-                  }
-                }}
-                href={link.href}
-                onMouseEnter={() => {
-                  setHoveredIndex(idx);
-                  updateIndicator(idx);
-                }}
-                className={`font-sans text-base font-semibold py-1.5 transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-clinical-teal ${
-                  isHighlighted
-                    ? "text-deep-navy"
-                    : "text-text-secondary hover:text-deep-navy"
-                }`}
-              >
-                {link.name}
-              </Link>
+              <div key={group.name} className="relative" data-menu={group.name}>
+                <button
+                  type="button"
+                  onClick={() => toggleMenu(group.name)}
+                  aria-expanded={open}
+                  aria-controls={`nav-menu-${idx}`}
+                  className={`flex items-center gap-1 min-h-[44px] px-2 font-sans text-base font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+                    open || active
+                      ? "text-deep-navy border-clinical-teal"
+                      : "text-text-secondary border-transparent hover:text-deep-navy"
+                  }`}
+                >
+                  {group.name}
+                  <Chevron open={open} />
+                </button>
+                <ul
+                  id={`nav-menu-${idx}`}
+                  hidden={!open}
+                  className="absolute left-0 top-full mt-2 min-w-[230px] bg-white border border-border-clinical rounded-xl shadow-xl p-2"
+                >
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        onClick={() => setOpenMenu(null)}
+                        aria-current={pathname === link.href ? "page" : undefined}
+                        className={`flex items-center min-h-[44px] px-3 rounded-md font-sans text-base font-semibold hover:bg-soft-blue hover:text-deep-navy ${
+                          isActive(link.href) ? "bg-soft-blue text-deep-navy" : "text-text-secondary"
+                        }`}
+                      >
+                        {link.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             );
           })}
-
-          {/* Smooth Mouse-Following Sliding Underscore */}
-          <span
-            className="absolute bottom-0 h-[2.5px] bg-clinical-teal rounded-full transition-all duration-300 ease-out pointer-events-none"
-            style={{
-              left: `${indicatorStyle.left}px`,
-              width: `${indicatorStyle.width}px`,
-              opacity: indicatorStyle.opacity,
-            }}
-          />
         </nav>
 
-        {/* Action Button & Hamburger Toggle - Far Right */}
+        {/* Call, Book and the phone menu button - Far Right */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {/* Lists the clinic receptions, because they take the bookings. The
+              clinic's own mobile is for WhatsApp: it often can't be answered. */}
+          <div data-menu={CALL_MENU}>
+            <button
+              type="button"
+              onClick={() => toggleMenu(CALL_MENU)}
+              aria-expanded={callOpen}
+              aria-controls="call-menu"
+              className="flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg border border-clinical-teal text-clinical-teal hover:bg-soft-blue font-sans text-base font-semibold whitespace-nowrap transition-colors cursor-pointer"
+            >
+              <PhoneIcon />
+              Call<span className="sr-only sm:not-sr-only xl:max-[1439px]:sr-only"> a clinic</span>
+            </button>
+            <div
+              id="call-menu"
+              hidden={!callOpen}
+              className="absolute top-full inset-x-3 sm:left-auto sm:right-6 sm:w-[400px] mt-2 bg-white border border-border-clinical rounded-xl shadow-xl p-3"
+            >
+              <p className="px-2 pb-2 font-sans font-bold text-deep-navy">Call your nearest clinic to book</p>
+              <ul className="space-y-2">
+                {clinicLocations.map((clinic) => (
+                  <li key={clinic.id}>
+                    <a
+                      href={`tel:${clinic.phone.replace(/\s/g, "")}`}
+                      onClick={() => trackEvent("call_now")}
+                      className="flex items-center justify-between gap-3 min-h-[56px] px-3 py-1.5 rounded-lg bg-soft-blue hover:bg-border-clinical/60 text-deep-navy"
+                    >
+                      <span className="leading-snug">
+                        <span className="block font-bold">{clinic.town}</span>
+                        <span className="block !text-sm text-text-secondary">{clinic.name}</span>
+                        {clinic.clinicDays && (
+                          <span className="block !text-sm text-text-secondary">{clinic.clinicDays}</span>
+                        )}
+                      </span>
+                      <span className="font-bold text-clinical-teal whitespace-nowrap">{clinic.phone}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
           {/* Visibility is controlled by this wrapper, not a "hidden" class on
               Button itself — Button's baseStyle hardcodes "inline-flex"
               unconditionally, which wins the same-specificity conflict over
               a "hidden" override passed via className regardless of source
               order, silently keeping the button visible at every width. */}
-          <div className="hidden xl:block">
+          <div className="hidden md:block">
             <Button
               href="/book-appointment"
-              onClick={() => {
-                fetch("/api/events", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ eventType: "book_appointment" }),
-                }).catch(() => {});
-              }}
-              className="py-2 !px-3 !min-h-[44px] shadow-[0_2px_4px_rgba(0,175,200,0.08)] whitespace-nowrap"
+              onClick={() => trackEvent("book_appointment")}
+              className="py-2 !px-3 !min-h-[44px] whitespace-nowrap"
               variant="teal"
             >
               Book Appointment
@@ -254,20 +292,17 @@ export const Header: React.FC = () => {
           <button
             type="button"
             className="xl:hidden min-w-[44px] min-h-[44px] flex items-center justify-center text-deep-navy rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => {
+              setOpenMenu(null);
+              setMobileMenuOpen(true);
+            }}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label="Open navigation menu"
           >
-            {mobileMenuOpen ? (
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
           </button>
         </div>
       </div>
@@ -294,6 +329,7 @@ export const Header: React.FC = () => {
         className={`xl:hidden fixed top-0 left-0 w-[75%] sm:w-[50%] md:w-[35%] min-w-[240px] max-w-[320px] max-h-[92dvh] rounded-br-2xl bg-white shadow-2xl z-50 flex flex-col transition-transform duration-300 ease-out ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
+        inert={!mobileMenuOpen}
         role="dialog"
         aria-modal="true"
         aria-label="Site navigation"
@@ -312,58 +348,58 @@ export const Header: React.FC = () => {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto py-2.5 px-3 flex flex-col gap-2">
-          <nav className="flex flex-col gap-0.5" aria-label="Mobile navigation">
-            {mainNavigation.map((link, idx) => (
-              <Link
-                key={idx}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`font-sans text-base font-semibold min-h-[44px] py-1.5 px-3 rounded-md transition-colors flex items-center ${
-                  isActive(link.href)
-                    ? "bg-soft-blue text-deep-navy font-bold"
-                    : "text-text-secondary hover:bg-warm-off-white hover:text-deep-navy"
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
-          </nav>
-
-          <hr className="border-border-clinical my-0.5" />
-
-          {/* Mobile Utility Navigation */}
-          <div className="flex flex-col gap-1.5 items-center">
+        <div className="flex-1 overflow-y-auto py-2.5 px-3 flex flex-col gap-3">
+          <nav aria-label="Mobile navigation">
+            {navigation.map((group, idx) => {
+              const open = openGroup === group.name;
+              return (
+                <div key={group.name} className="border-b border-border-clinical/60">
+                  <button
+                    type="button"
+                    onClick={() => setOpenGroup(open ? null : group.name)}
+                    aria-expanded={open}
+                    aria-controls={`mobile-group-${idx}`}
+                    className="w-full flex items-center justify-between min-h-[48px] px-3 font-sans text-base font-bold text-deep-navy cursor-pointer"
+                  >
+                    {group.name}
+                    <Chevron open={open} />
+                  </button>
+                  <ul id={`mobile-group-${idx}`} hidden={!open} className="pb-2">
+                    {group.links.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          aria-current={pathname === link.href ? "page" : undefined}
+                          className={`flex items-center min-h-[44px] pl-6 pr-3 rounded-md font-sans text-base font-semibold ${
+                            isActive(link.href) ? "bg-soft-blue text-deep-navy" : "text-text-secondary hover:bg-warm-off-white"
+                          }`}
+                        >
+                          {link.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
             <Link
               href="/urgent-advice"
               onClick={() => setMobileMenuOpen(false)}
-              className="font-sans text-base py-1.5 font-bold text-status-error transition-colors"
+              className="flex items-center min-h-[48px] px-3 font-sans text-base font-bold text-status-error"
             >
               Urgent Advice
             </Link>
-            <div className="flex flex-row gap-4 text-base font-bold text-text-secondary">
-              <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-deep-navy">
-                About
-              </Link>
-              <Link href="/community" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-deep-navy">
-                Community
-              </Link>
-              <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="py-1.5 hover:text-deep-navy">
-                Contact
-              </Link>
-            </div>
-          </div>
+          </nav>
 
-          <div className="pt-1">
-            <Button
-              href="/book-appointment"
-              className="w-full justify-center shadow-md"
-              variant="teal"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Book Appointment
-            </Button>
-          </div>
+          <Button
+            href="/book-appointment"
+            className="w-full justify-center shadow-md"
+            variant="teal"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Book Appointment
+          </Button>
         </div>
       </div>
     </header>

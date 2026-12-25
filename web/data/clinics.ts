@@ -29,6 +29,8 @@ export interface ClinicLocation {
 
   /** When Mr Pacheco sees patients here, e.g. "Saturday mornings, from 23 January 2027". */
   clinicDays?: string;
+  /** Short note shown with the town name until a new clinic opens, e.g. "from 23 January". Remove it afterwards. */
+  opensLabel?: string;
   /** Opening paragraph for this clinic's own page. */
   pageIntro?: string;
   /** Set where patients book by ringing the hospital rather than through the website. */
@@ -129,6 +131,7 @@ export const clinicLocations: ClinicLocation[] = [
     accessibleEntrance: "Low-slope ramped access to main doors.",
     receptionContact: "01522 578000",
     clinicDays: "Saturday mornings, from 23 January 2027",
+    opensLabel: "from 23 January",
     pageIntro:
       "From 23 January 2027, Mr Ricardo J Pacheco sees private patients with knee problems at Lincoln Private Hospital on Nettleham Road. Clinics are on Saturday mornings, which can suit people who find it hard to take time off during the week.",
     bookByPhone: true

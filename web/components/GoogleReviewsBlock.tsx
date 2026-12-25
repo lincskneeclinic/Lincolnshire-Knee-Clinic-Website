@@ -1,10 +1,10 @@
 import React from "react";
 import type { GoogleReviewsData } from "@/lib/googleReviews";
 
-function Stars({ rating }: { rating: number }) {
+export function StarRating({ rating }: { rating: number }) {
   const full = Math.round(rating);
   return (
-    <span aria-label={`${rating} out of 5 stars`} className="text-amber-500 tracking-tight">
+    <span role="img" aria-label={`${rating} out of 5 stars`} className="text-amber-500 tracking-tight">
       {"★".repeat(full)}
       <span className="text-border-clinical">{"★".repeat(Math.max(0, 5 - full))}</span>
     </span>
@@ -25,7 +25,7 @@ export function GoogleReviewsBlock({
     <div>
       <div className="flex flex-wrap items-center justify-center gap-3 mb-6 text-sm">
         <span className="font-serif text-2xl font-bold text-deep-navy">{data.rating.toFixed(1)}</span>
-        <Stars rating={data.rating} />
+        <StarRating rating={data.rating} />
         <span className="text-text-secondary">
           {data.count} Google {data.count === 1 ? "review" : "reviews"}
         </span>
@@ -36,7 +36,7 @@ export function GoogleReviewsBlock({
           {shown.map((r, i) => (
             <figure key={i} className="border border-border-clinical rounded-lg p-4 bg-white">
               <div className="flex items-center justify-between mb-2 text-xs">
-                <Stars rating={r.rating} />
+                <StarRating rating={r.rating} />
                 <span className="text-text-muted">{r.relativeTime}</span>
               </div>
               <blockquote className={`text-sm text-text-secondary leading-relaxed ${fullText ? "" : "line-clamp-6"}`}>

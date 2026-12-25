@@ -7,7 +7,7 @@ import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { clinicLocations, clinicTownList } from "@/data/clinics";
-import { GoogleReviewsBlock } from "@/components/GoogleReviewsBlock";
+import { GoogleReviewsBlock, StarRating } from "@/components/GoogleReviewsBlock";
 import { getGoogleReviews } from "@/lib/googleReviews";
 import { CONSULTANT_TITLE } from "@/data/consultant";
 
@@ -47,58 +47,101 @@ export default async function Home() {
     <div className="flex flex-col min-h-screen">
       {/* Structured Data: sitewide MedicalClinic/Organization schema now lives in app/layout.tsx */}
       {/* 1. Rich Medical Navy-to-Blue Hero Section */}
-      <section className="bg-gradient-to-br from-[#0B2D4D] via-[#003B5C] to-[#0A1F33] py-20 md:py-28 border-b border-border-clinical relative overflow-hidden">
+      <section className="bg-gradient-to-br from-[#0B2D4D] via-[#003B5C] to-[#0A1F33] pt-7 pb-10 md:py-20 border-b border-border-clinical relative overflow-hidden">
         {/* Decorative subtle background highlights for premium depth */}
         <div className="absolute top-0 right-0 w-96 h-96 bg-clinical-teal/15 rounded-full translate-x-12 -translate-y-12 blur-3xl"></div>
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-soft-blue/5 rounded-full -translate-x-12 translate-y-12 blur-3xl"></div>
 
         <div className="max-w-7xl mx-auto px-6 md:px-8 relative z-10">
 
-          {/* Top Row: Text (left) + Image (right) — image top-aligns with label */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 lg:items-center">
 
-            {/* Hero Left: Text & CTAs */}
-            <div className="lg:col-span-7 text-center sm:text-left pb-0">
-              <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal-bright block mb-3.5 font-sans">
-                Specialist Orthopaedic Practice
-              </span>
-              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold !text-white leading-tight mb-6">
-                Consultant-led knee care in Lincolnshire.
-              </h1>
-              <p className="font-sans text-lg md:text-xl text-[#DFF3F5] leading-relaxed mb-8">
-                Specialist assessment and treatment for knee pain, arthritis, sports knee injuries,
-                injections and knee replacement concerns.
-              </p>
+            {/* Heading, booking buttons and clinic towns. On a phone the
+                photo card sits between the heading and the buttons. */}
+            <div className="contents lg:block lg:col-span-7">
+              <div className="order-1">
+                <span className="hidden sm:block text-sm font-bold uppercase tracking-widest text-clinical-teal-bright mb-3.5 font-sans">
+                  Specialist Orthopaedic Practice
+                </span>
+                <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold !text-white leading-tight lg:mb-6">
+                  Consultant-led knee care in Lincolnshire.
+                </h1>
+              </div>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button href="/book-appointment" variant="teal">
-                  Book Appointment
-                </Button>
-                <Button href="/symptoms" className="text-white border-white hover:bg-white/10 bg-transparent border">
-                  Explore Symptoms
-                </Button>
+              <div className="order-3">
+                <p className="hidden lg:block font-sans text-xl text-[#DFF3F5] leading-relaxed mb-8">
+                  Specialist assessment and treatment for knee pain, arthritis, sports knee injuries,
+                  injections and knee replacement concerns.
+                </p>
+
+                <div className="flex flex-wrap gap-3 sm:gap-4">
+                  <Button href="/book-appointment" variant="teal" className="flex-auto sm:flex-none !px-2 sm:!px-6 border-white/40">
+                    Book Appointment
+                  </Button>
+                  <Button
+                    href="/book-appointment#call-me-back"
+                    className="flex-auto sm:flex-none !px-2 sm:!px-6 !bg-white hover:!bg-soft-blue !text-deep-navy"
+                  >
+                    Call me back
+                  </Button>
+                </div>
+
+                <div className="mt-6 lg:mt-8">
+                  <h2 className="font-sans text-base font-bold !text-white mb-2">Clinics in</h2>
+                  <ul className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+                    {clinicLocations.map((clinic) => (
+                      <li key={clinic.id}>
+                        <Link
+                          href={`/clinics/${clinic.id}`}
+                          className="flex flex-col justify-center h-full min-h-[48px] px-3 py-1.5 rounded-lg border border-white/25 bg-white/5 hover:bg-white/15 text-white transition-colors focus-visible:!outline-white"
+                        >
+                          <span className="font-semibold leading-snug">{clinic.town}</span>
+                          {clinic.opensLabel && (
+                            <span className="!text-sm text-[#DFF3F5] leading-snug">{clinic.opensLabel}</span>
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p className="lg:hidden font-sans text-lg text-[#DFF3F5] leading-relaxed mt-6">
+                  Specialist assessment and treatment for knee pain, arthritis, sports knee injuries,
+                  injections and knee replacement concerns.
+                </p>
               </div>
             </div>
 
-            {/* Hero Right: Image — top-aligned with label, constrained height */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-sm h-[280px] rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-white/5 group">
+            {/* Mr Pacheco's photo, title and Google rating */}
+            <div className="order-2 lg:col-span-5 lg:justify-self-end w-full lg:max-w-sm flex lg:block rounded-xl overflow-hidden bg-white shadow-2xl">
+              <div className="relative w-28 sm:w-40 lg:w-full shrink-0 min-h-[132px] sm:min-h-[200px] lg:h-[360px]">
                 <Image
-                  src="/images/knee-clinic-hero.png"
-                  alt="Orthopaedic surgeon and theatre team performing a knee procedure in an operating theatre"
+                  src="/images/consultant/ricardo-pacheco.jpg"
+                  alt="Mr Ricardo J Pacheco"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 400px"
-                  className="object-cover"
+                  sizes="(max-width: 1024px) 160px, 400px"
+                  className="object-cover object-top"
                   priority
                 />
-                <div className="absolute bottom-4 left-4 right-4 bg-black/70 backdrop-blur-sm border border-white/10 p-3 rounded-lg text-center shadow-sm">
-                  <span className="text-[10px] font-bold text-clinical-teal-bright block uppercase tracking-widest">
-                    Lincolnshire Knee Clinic
-                  </span>
-                  <span className="text-[11px] text-[#DFF3F5]/90 block mt-0.5 font-medium">
-                    Specialist Assessment & Treatment
-                  </span>
-                </div>
+              </div>
+              <div className="p-3.5 sm:p-5 self-center">
+                <p className="font-serif text-lg lg:text-xl font-bold text-deep-navy leading-snug">
+                  Mr Ricardo J Pacheco
+                </p>
+                <p className="text-text-secondary font-medium leading-snug mt-0.5">{CONSULTANT_TITLE}</p>
+                {/* Google's live figures; left out if they can't be fetched */}
+                {googleReviews && (
+                  <Link
+                    href="/patient-reviews"
+                    className="mt-2 flex flex-wrap items-center gap-x-2 text-clinical-teal font-semibold hover:underline leading-snug"
+                  >
+                    <span className="font-bold text-deep-navy">{googleReviews.rating.toFixed(1)}</span>
+                    <StarRating rating={googleReviews.rating} />
+                    <span>
+                      {googleReviews.count} Google {googleReviews.count === 1 ? "review" : "reviews"}
+                    </span>
+                  </Link>
+                )}
               </div>
             </div>
           </div>
@@ -106,19 +149,13 @@ export default async function Home() {
           {/* Full-width Divider */}
           <div className="mt-8 border-t border-white/10"></div>
 
-          {/* Full-width Trust Markers — 4-column grid across entire width */}
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2.5 text-xs font-semibold text-[#DFF3F5]">
+          {/* Full-width Trust Markers — one row on wide screens */}
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-x-6 gap-y-2.5 text-xs font-semibold text-[#DFF3F5]">
             <span className="flex items-center gap-1.5">
               <svg className="w-4.5 h-4.5 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               GMC Specialist Register: 4145976
-            </span>
-            <span className="flex items-center gap-1.5">
-              <svg className="w-4.5 h-4.5 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              {CONSULTANT_TITLE}
             </span>
             <span className="flex items-center gap-1.5">
               <svg className="w-4.5 h-4.5 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -191,34 +228,10 @@ export default async function Home() {
 
       {/* 3. Dedicated Consultant Section - Pale Clinical Blue Background */}
       <section className="bg-pale-clinical-blue py-20 md:py-28 border-b border-border-clinical w-full">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="max-w-7xl mx-auto px-6 md:px-8">
 
-          {/* Left: Consultant Portrait Photo (using real path and cropped styling) */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-sm aspect-[3/4] rounded-xl overflow-hidden border border-border-clinical shadow-[0_8px_30px_rgba(8,47,73,0.08)] bg-white group">
-              <Image
-                src="/images/consultant/ricardo-pacheco.jpg"
-                alt={`Mr Ricardo J Pacheco, ${CONSULTANT_TITLE} at Lincolnshire Knee Clinic`}
-                fill
-                sizes="(max-width: 1024px) 100vw, 400px"
-                className="object-cover object-top"
-              />
-              <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm border border-border-clinical p-3.5 rounded-lg text-left shadow-sm">
-                <span className="text-[10px] font-bold text-clinical-teal block uppercase tracking-widest">
-                  Lead Specialist
-                </span>
-                <span className="font-serif text-base font-bold text-deep-navy block mt-0.5">
-                  Mr Ricardo J Pacheco
-                </span>
-                <span className="text-[10px] text-text-secondary block mt-0.5 font-medium">
-                  FRCS (Tr & Orth)
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: Consultant Introduction Details */}
-          <div className="lg:col-span-7 space-y-5">
+          {/* Text only: the portrait is at the top of the page */}
+          <div className="max-w-3xl mx-auto space-y-5">
             <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block font-sans">
               Clinical Leadership
             </span>
@@ -446,8 +459,8 @@ export default async function Home() {
             Arrange Your Consultation
           </h2>
           <p className="font-sans text-base text-text-secondary leading-relaxed mb-8">
-            Arrange your consultation by calling the clinic reception at your chosen hospital, messaging us on
-            WhatsApp (administrative enquiries only), or sending an enquiry through our contact form.
+            Arrange your consultation by calling the clinic reception at your chosen hospital, asking us to call you
+            back, or messaging us on WhatsApp (administrative enquiries only).
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-left">
@@ -475,8 +488,8 @@ export default async function Home() {
             <Button href="/book-appointment" variant="teal">
               How to Book
             </Button>
-            <Button href="/contact" variant="secondary">
-              Send an Enquiry
+            <Button href="/book-appointment#call-me-back" variant="secondary">
+              Call me back
             </Button>
           </div>
         </div>

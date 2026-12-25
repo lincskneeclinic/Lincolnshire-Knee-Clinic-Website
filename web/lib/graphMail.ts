@@ -256,3 +256,39 @@ export async function sendDiagnosticsEnquiryEmail(enquiry: DiagnosticsEnquiry): 
 
   return sendBrevoMail(subject, htmlBody, recipientEmail, undefined, { email: enquiry.email, name: enquiry.name });
 }
+
+export interface CallbackRequest {
+  name: string;
+  phone: string;
+  clinic: string;
+  funding: string;
+}
+
+/**
+ * Emails a call-back request to the clinic inbox via Brevo. Brevo's terms bar
+ * sensitive data, so never add health questions to this form or email.
+ */
+export async function sendCallbackRequestEmail(request: CallbackRequest): Promise<{ success: boolean; error?: string }> {
+  const recipientEmail = process.env.CLINIC_ADMIN_EMAIL || "info@lincsknee.com";
+  const row = (label: string, value: string) =>
+    `<p style="margin: 0 0 4px 0; font-size: 12px; color: #64748b; font-weight: bold; text-transform: uppercase;">${label}</p>
+     <p style="margin: 0 0 12px 0; font-size: 15px; color: #0f172a;">${escapeHtml(value)}</p>`;
+
+  const htmlBody = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #1e293b; background-color: #f8fafc; padding: 24px; border: 1px solid #e2e8f0;">
+      <h2 style="color: #0284c7; margin-top: 0;">Lincolnshire Knee Clinic</h2>
+      <h3 style="color: #0f172a; margin-bottom: 8px;">New call-back request</h3>
+      <div style="background-color: #ffffff; padding: 16px; border-radius: 8px; border-left: 4px solid #0284c7; margin: 20px 0;">
+        ${row("Name", request.name)}
+        ${row("Phone", request.phone)}
+        ${row("Preferred clinic", request.clinic)}
+        ${row("How they are paying", request.funding)}
+      </div>
+      <p style="font-size: 12px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 12px;">
+        Sent from the "Call me back" form on the website. Please ring them; replying to this email will not reach them.
+      </p>
+    </div>
+  `;
+
+  return sendBrevoMail(`[Call-back request] ${request.name}`, htmlBody, recipientEmail);
+}
