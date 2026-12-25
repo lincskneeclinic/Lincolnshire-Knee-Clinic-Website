@@ -14,7 +14,7 @@ import "@fontsource/source-serif-4/700.css";
 import "./globals.css";
 import { LayoutShell } from "@/components/LayoutShell";
 import { SITE_URL } from "@/lib/site";
-import { clinicLocations, clinicSchema, clinicTownList } from "@/data/clinics";
+import { COVERAGE_AREA, clinicLocations, clinicSchema, clinicTownList } from "@/data/clinics";
 import { CONSULTANT_TITLE } from "@/data/consultant";
 
 // Bounds how long a static page's cached HTML (and the CDN's copy of it) can
@@ -30,7 +30,7 @@ export const revalidate = 3600;
 
 const DEFAULT_TITLE = "Lincolnshire Knee Clinic - Consultant-Led Knee Care";
 const DEFAULT_DESCRIPTION =
-  "Specialist assessment and treatment for knee pain, knee arthritis, meniscus tears, sports knee injuries, knee injections, and knee replacement concerns in Lincolnshire.";
+  `Specialist assessment and treatment for knee pain, arthritis, sports knee injuries, injections and knee replacement across ${COVERAGE_AREA}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -79,8 +79,12 @@ const organizationJsonLd = {
       url: SITE_URL,
       telephone: "07770 473437",
       medicalSpecialty: "Orthopedic",
-      description: `Consultant-led knee care with private clinics in ${clinicTownList()}.`,
-      areaServed: clinicLocations.map((c) => ({ "@type": "City", name: c.town })),
+      description: `Consultant-led knee care across ${COVERAGE_AREA}, with private clinics in ${clinicTownList()}.`,
+      areaServed: [
+        { "@type": "AdministrativeArea", name: "Lincolnshire" },
+        { "@type": "AdministrativeArea", name: "South Yorkshire" },
+        ...clinicLocations.map((c) => ({ "@type": "City", name: c.town })),
+      ],
       founder: {
         "@type": "Person",
         name: "Mr Ricardo J Pacheco",

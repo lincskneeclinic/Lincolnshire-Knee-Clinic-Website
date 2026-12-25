@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHeader } from "@/components/PageHeader";
-import { clinicLocations, ClinicLocation, clinicTownList } from "@/data/clinics";
+import { clinicLocations, ClinicLocation, COVERAGE_AREA, clinicTownList } from "@/data/clinics";
 import { ClinicInfoMapBlock } from "@/components/visuals/ClinicInfoMapBlock";
 import { Button } from "@/components/Button";
 
@@ -26,7 +26,7 @@ export default function Clinics() {
       <PageHeader
         category="Practising Privileges & Professional Affiliations"
         title="Private Practice Locations"
-        subtitle={`Mr Ricardo J Pacheco consults privately in ${clinicTownList()}. He holds practising privileges and professional affiliations at these locations, allowing patients to choose the most convenient location for their consultation.`}
+        subtitle={`Mr Ricardo J Pacheco sees private patients across ${COVERAGE_AREA}, with clinics in ${clinicTownList()}. He holds practising privileges and professional affiliations at these locations, allowing patients to choose the most convenient location for their consultation.`}
       />
 
       {/* Main Grid: Cards on the Left, Interactive Directory on the Right */}

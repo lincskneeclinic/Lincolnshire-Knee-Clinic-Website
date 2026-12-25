@@ -422,7 +422,7 @@ export const blogArticles: Record<string, ArticleContent> = {
         content: "- What do I most want to do that my knee is stopping me from doing?\n- Have I really given exercise and other treatments a fair try?\n- Is my knee getting worse, staying the same or going through a bad patch?\n- Do I understand the risks, and do I accept them?\n- Am I ready for the exercises and several months of recovery?\n- What is likely to happen if I wait six months?\n\nTake your answers to your appointment. Our guide to [preparing for your knee appointment](/education/patient-guides/prepare-for-consultation) can help.",
       },
       {
-        heading: "Talking It Through in Lincolnshire",
+        heading: "Talking It Through With Us",
         content: "Your GP or physiotherapist can advise you and refer you for NHS care. You can also see Mr Pacheco at [our clinics](/clinics) in Grimsby, Scunthorpe, Doncaster and Lincoln.\n\nAt the appointment, we ask how your knee affects you, examine it and look at your X-rays. We then go through all your options, including carrying on without surgery. Coming to see us does not mean you have to have an operation.",
       },
       {

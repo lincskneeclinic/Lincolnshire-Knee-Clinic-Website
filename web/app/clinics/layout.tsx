@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
-import { clinicTownList } from "@/data/clinics";
+import { COVERAGE_AREA, clinicTownList } from "@/data/clinics";
 
-const DESC = `Mr Ricardo J Pacheco consults privately in ${clinicTownList()}. Find your most convenient Lincolnshire Knee Clinic location.`;
+const DESC = `Mr Ricardo J Pacheco consults privately in ${clinicTownList()}. Knee clinics across ${COVERAGE_AREA}.`;
 
 export const metadata: Metadata = {
   title: "Private Practice Locations | Lincolnshire Knee Clinic",
@@ -27,8 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "Private Practice Locations | Lincolnshire Knee Clinic",
-    description:
-      "Private practice locations for Lincolnshire Knee Clinic across Lincolnshire and neighbouring regions.",
+    description: DESC,
   },
 };
 

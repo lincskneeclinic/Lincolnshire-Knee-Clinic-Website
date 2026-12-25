@@ -296,7 +296,7 @@ export function wrapNewsletterEmailTemplate(
           <td style="background-color: #f1f5f9; padding: 24px; text-align: center; border-top: 1px solid #e2e8f0;">
             <img src="${SITE_URL}/brand/lkc-logo-k-transparent.png" alt="Lincolnshire Knee Clinic" width="28" height="33" style="display: block; margin: 0 auto 10px auto; width: 28px; height: 33px;" />
             <p style="margin: 0 0 8px 0; font-size: 13px; color: #475569; font-weight: bold;">Lincolnshire Knee Clinic</p>
-            <p style="margin: 0 0 16px 0; font-size: 12px; color: #64748b; line-height: 1.5;">Consultant-led orthopaedic care and joint preservation pathways across Lincolnshire.</p>
+            <p style="margin: 0 0 16px 0; font-size: 12px; color: #64748b; line-height: 1.5;">Consultant-led orthopaedic care and joint preservation pathways across Lincolnshire and South Yorkshire.</p>
             <div style="margin: 16px 0;">
               <a href="${SITE_URL}/book-appointment" style="background-color: #14b8a6; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold; display: inline-block;">Book a Consultation</a>
             </div>
