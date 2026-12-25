@@ -14,7 +14,9 @@ export const medicoLegalFacts: Record<
   | "indemnity"
   | "medco"
   | "termsUrl"
-  | "privacyUrl",
+  | "privacyUrl"
+  | "termsApproved"
+  | "privacyApproved",
   string | null
 > = {
   /** Set to "confirmed" once he has agreed the report types and exclusions on the page. */
@@ -26,10 +28,13 @@ export const medicoLegalFacts: Record<
   training: "Completed",
   indemnity: "In place, and covers medico-legal work",
   medco: "Not registered. Where the rules require a MedCo expert, please instruct through MedCo.",
-  /** Link to the terms and conditions, e.g. "/documents/medico-legal-terms.pdf". */
-  termsUrl: null,
+  termsUrl: "/medico-legal/terms",
   /** Privacy information for claimants. */
-  privacyUrl: null,
+  privacyUrl: "/medico-legal/privacy",
+  /** Set to "approved" once Mr Pacheco has accepted the final terms. */
+  termsApproved: null,
+  /** Set to "approved" once the data protection adviser and Mr Pacheco have agreed the notice. */
+  privacyApproved: null,
 };
 
 export const medicoLegalReady = Object.values(medicoLegalFacts).every((value) => value !== null);
