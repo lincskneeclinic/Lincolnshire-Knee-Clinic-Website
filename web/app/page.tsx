@@ -128,7 +128,7 @@ export default async function Home() {
 
             {/* Mr Pacheco's photo, title and Google rating */}
             <div className="order-2 lg:col-span-5 lg:justify-self-end w-full lg:max-w-sm flex lg:block rounded-xl overflow-hidden bg-white shadow-2xl">
-              <div className="relative w-28 sm:w-40 lg:w-full shrink-0 min-h-[132px] sm:min-h-[200px] lg:h-[360px]">
+              <div className="relative w-24 sm:w-40 lg:w-full shrink-0 min-h-[112px] sm:min-h-[200px] lg:h-[360px]">
                 <Image
                   src="/images/consultant/ricardo-pacheco.jpg"
                   alt="Mr Ricardo J Pacheco"
@@ -138,20 +138,20 @@ export default async function Home() {
                   priority
                 />
               </div>
-              <div className="p-3.5 sm:p-5 self-center">
-                <p className="font-serif text-lg lg:text-xl font-bold text-deep-navy leading-snug">
+              <div className="px-3 py-2 sm:p-5 self-center">
+                <p className="font-serif !text-base sm:!text-lg lg:!text-xl font-bold text-deep-navy leading-snug">
                   Mr Ricardo J Pacheco
                 </p>
-                <p className="text-text-secondary font-medium leading-snug mt-0.5">{CONSULTANT_TITLE}</p>
+                <p className="!text-sm sm:!text-base text-text-secondary font-medium leading-snug sm:mt-0.5">{CONSULTANT_TITLE}</p>
                 {/* Google's live figures; left out if they can't be fetched */}
                 {googleReviews && (
                   <Link
                     href="/patient-reviews"
-                    className="mt-2 flex flex-wrap items-center gap-x-2 text-clinical-teal font-semibold hover:underline leading-snug"
+                    className="mt-1 sm:mt-2 flex flex-wrap items-center gap-x-1.5 sm:gap-x-2 !text-sm sm:!text-base text-clinical-teal font-semibold hover:underline leading-snug"
                   >
-                    <span className="font-bold text-deep-navy">{googleReviews.rating.toFixed(1)}</span>
+                    <span className="!text-sm sm:!text-base font-bold text-deep-navy">{googleReviews.rating.toFixed(1)}</span>
                     <StarRating rating={googleReviews.rating} />
-                    <span>
+                    <span className="!text-sm sm:!text-base">
                       {googleReviews.count} Google {googleReviews.count === 1 ? "review" : "reviews"}
                     </span>
                   </Link>
