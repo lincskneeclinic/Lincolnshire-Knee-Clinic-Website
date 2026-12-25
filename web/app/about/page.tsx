@@ -159,7 +159,7 @@ export default function MeetYourConsultant() {
 
   // Professional Memberships
   const memberships = [
-    { name: "General Medical Council (GMC)", code: "GMC", status: "Full, Specialist Register T&O (Ref: 4145976)" },
+    { name: "General Medical Council (GMC)", code: "GMC", status: "Full, Specialist Register T&O (Ref:\u00a04145976)" },
     { name: "Fellowship of the Royal College of Surgeons", code: "FRCS (Tr & Orth)", status: "RCS England (Ref: 2008)" },
     { name: "Royal College of Surgeons of Edinburgh", code: "MRCS", status: "Member (Ref: 2000)" },
     { name: "British Association for Surgery of the Knee", code: "BASK", status: "Active Member" },
@@ -513,7 +513,7 @@ export default function MeetYourConsultant() {
                     {member.name}
                   </h3>
                 </div>
-                <div className="pt-4 border-t border-border-clinical/30 mt-4 flex items-center justify-between text-xs">
+                <div className="pt-4 border-t border-border-clinical/30 mt-4 flex flex-col items-start gap-1 text-xs">
                   <span className="font-sans text-text-secondary font-semibold">Details</span>
                   <span className="font-sans text-clinical-teal font-bold">{member.status}</span>
                 </div>
