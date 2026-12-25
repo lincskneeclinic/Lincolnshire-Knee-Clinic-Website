@@ -1,4 +1,5 @@
 import React from "react";
+import { Button } from "@/components/Button";
 import type { GoogleReviewsData } from "@/lib/googleReviews";
 
 export function StarRating({ rating }: { rating: number }) {
@@ -15,10 +16,12 @@ export function GoogleReviewsBlock({
   data,
   limit = 5,
   fullText = false,
+  showAllReviewsButton = false,
 }: {
   data: GoogleReviewsData;
   limit?: number;
   fullText?: boolean;
+  showAllReviewsButton?: boolean;
 }) {
   const shown = data.reviews.slice(0, limit);
   return (
@@ -45,6 +48,14 @@ export function GoogleReviewsBlock({
               <figcaption className="mt-2 text-xs font-semibold text-text-primary">{r.author}</figcaption>
             </figure>
           ))}
+        </div>
+      )}
+
+      {showAllReviewsButton && data.allReviewsUrl && (
+        <div className="mt-6 text-center">
+          <Button href={data.allReviewsUrl} target="_blank" rel="noopener noreferrer" variant="teal">
+            {data.count === 1 ? "Read the review on Google" : `Read all ${data.count} reviews on Google`}
+          </Button>
         </div>
       )}
 

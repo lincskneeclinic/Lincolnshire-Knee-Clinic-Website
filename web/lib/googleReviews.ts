@@ -13,11 +13,30 @@ export interface GoogleReviewsData {
   rating: number;
   count: number;
   mapsUrl: string | null;
+  /** Opens the clinic's full list of reviews on Google. */
+  allReviewsUrl: string | null;
   reviews: GoogleReview[];
 }
 
 // Google's terms restrict long-term caching of Places content, so keep this short.
 const REVALIDATE_SECONDS = 60 * 60;
+
+// Google returns at most five reviews, however many the clinic has.
+const FIELDS = "rating,userRatingCount,googleMapsUri,reviews";
+const REVIEWS_LINK_FIELD = "googleMapsLinks.reviewsUri";
+
+function requestPlace(placeId: string, apiKey: string, fieldMask: string) {
+  return fetch(
+    `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=en-GB`,
+    {
+      headers: {
+        "X-Goog-Api-Key": apiKey,
+        "X-Goog-FieldMask": fieldMask,
+      },
+      next: { revalidate: REVALIDATE_SECONDS },
+    }
+  );
+}
 
 export async function getGoogleReviews(): Promise<GoogleReviewsData | null> {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY;
@@ -25,16 +44,9 @@ export async function getGoogleReviews(): Promise<GoogleReviewsData | null> {
   if (!apiKey || !placeId) return null;
 
   try {
-    const res = await fetch(
-      `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=en-GB`,
-      {
-        headers: {
-          "X-Goog-Api-Key": apiKey,
-          "X-Goog-FieldMask": "rating,userRatingCount,googleMapsUri,reviews",
-        },
-        next: { revalidate: REVALIDATE_SECONDS },
-      }
-    );
+    let res = await requestPlace(placeId, apiKey, `${FIELDS},${REVIEWS_LINK_FIELD}`);
+    // The reviews link is a preview field. If Google stops accepting it, still show the reviews.
+    if (res.status === 400) res = await requestPlace(placeId, apiKey, FIELDS);
     if (!res.ok) {
       console.error("Google Places request failed:", res.status);
       return null;
@@ -55,6 +67,7 @@ export async function getGoogleReviews(): Promise<GoogleReviewsData | null> {
       rating: data.rating,
       count: data.userRatingCount,
       mapsUrl: data.googleMapsUri || null,
+      allReviewsUrl: data.googleMapsLinks?.reviewsUri || data.googleMapsUri || null,
       reviews,
     };
   } catch (err) {
