@@ -49,20 +49,30 @@ const socialLinks = [
 export const Footer: React.FC = () => {
   const [logoError, setLogoError] = useState(false);
 
-  const linksHelp = [
-    { name: "Meet Your Consultant", href: "/about" },
-    { name: "Clinical Knowledge Hub", href: "/clinical-knowledge-hub" },
-    { name: "Patient Newsletter", href: "/newsletter" },
-    { name: "Symptoms Hub", href: "/symptoms" },
-    { name: "Conditions Hub", href: "/conditions" },
-    { name: "Treatments Hub", href: "/treatments" },
-    { name: "Recovery Hub", href: "/recovery" },
-    { name: "Injections Hub", href: "/injections" },
-    { name: "Diagnostics & Imaging", href: "/diagnostics" },
-    { name: "Clinics", href: "/clinics" },
-    { name: "Book Appointment", href: "/book-appointment" },
-    { name: "Patient Reviews", href: "/patient-reviews" },
-    { name: "Research & Publications", href: "/research" },
+  const linkGroups = [
+    {
+      heading: "Patient Resources",
+      links: [
+        { name: "Symptoms Hub", href: "/symptoms" },
+        { name: "Conditions Hub", href: "/conditions" },
+        { name: "Treatments Hub", href: "/treatments" },
+        { name: "Injections Hub", href: "/injections" },
+        { name: "Diagnostics & Imaging", href: "/diagnostics" },
+        { name: "Recovery Hub", href: "/recovery" },
+        { name: "Clinical Knowledge Hub", href: "/clinical-knowledge-hub" },
+      ],
+    },
+    {
+      heading: "The Clinic",
+      links: [
+        { name: "Book Appointment", href: "/book-appointment" },
+        { name: "Meet Your Consultant", href: "/about" },
+        { name: "Clinics", href: "/clinics" },
+        { name: "Patient Reviews", href: "/patient-reviews" },
+        { name: "Research & Publications", href: "/research" },
+        { name: "Patient Newsletter", href: "/newsletter" },
+      ],
+    },
   ];
 
   const linksLegal = [
@@ -70,77 +80,95 @@ export const Footer: React.FC = () => {
     { name: "Cookie Policy", href: "/cookie-policy" },
     { name: "Accessibility Statement", href: "/accessibility-statement" },
     { name: "Medical Disclaimer", href: "/medical-disclaimer" },
-    { name: "Patient Newsletter", href: "/newsletter" },
     { name: "Terms of Use", href: "/terms-of-use" },
     // Professional Registrations and Hospital Affiliations are intentionally
     // not linked here — both still show a draft content notice pending
     // clinical/legal review (see their page.tsx noindex metadata).
   ];
 
-  return (
-    <footer className="bg-deep-navy text-[#FAF8F5] font-sans border-t-4 border-clinical-teal-bright mt-auto shadow-inner">
-      <div className="max-w-7xl mx-auto px-6 md:px-8 py-14 md:py-18 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
+  const headingClass =
+    "font-sans !text-sm font-bold text-white uppercase tracking-normal sm:tracking-wider mb-4";
+  const linkClass =
+    "hover:text-clinical-teal-bright transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-clinical-teal-bright";
 
-        {/* Column 1: Clinic Overview & Credentials */}
-        <div className="flex flex-col gap-5">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 flex items-center justify-center overflow-hidden shrink-0">
-              {logoError ? (
-                <svg className="w-9 h-9 text-clinical-teal-bright" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M6 3v18" />
-                  <path d="M18 4l-10 8 10 8" />
-                </svg>
-              ) : (
-                <img
-                  src="/brand/lkc-logo-k-transparent.png"
-                  alt="Lincolnshire Knee Clinic"
-                  className="w-10 h-10 object-contain"
-                  onError={() => setLogoError(true)}
-                />
-              )}
-            </div>
-            <span className="font-serif text-lg font-bold tracking-tight text-white leading-tight whitespace-nowrap">
+  return (
+    <footer className="bg-deep-navy text-[#FAF8F5] font-sans border-t-4 border-clinical-teal-bright mt-auto">
+      <div className="max-w-7xl mx-auto px-6 md:px-8 pt-12 md:pt-14 pb-10 md:pb-12">
+        {/* Clinic name and social links */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-[#D7E0E5]/20">
+          <div className="flex items-center gap-3.5">
+            {logoError ? (
+              <svg className="w-9 h-12 text-clinical-teal-bright shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M6 3v18" />
+                <path d="M18 4l-10 8 10 8" />
+              </svg>
+            ) : (
+              // Trimmed copy of the logo: the original has empty space around the K,
+              // which pushes it out of line with the text beside and below it.
+              <img
+                src="/brand/lkc-logo-k-trimmed.png"
+                alt=""
+                width={447}
+                height={594}
+                className="block h-12 w-auto shrink-0"
+                onError={() => setLogoError(true)}
+              />
+            )}
+            <span className="font-serif !text-lg min-[380px]:!text-[22px] sm:!text-2xl font-bold tracking-tight text-white !leading-none whitespace-nowrap">
               Lincolnshire Knee Clinic
             </span>
           </div>
-          <p className="text-sm text-[#BFD0DA] leading-relaxed">
-            Consultant-led specialist orthopaedic service offering evidence-aware assessment and
-            treatments for knee pain, arthritis, meniscal pathology, and sports knee injuries.
-          </p>
 
-          {/* Social Icons */}
-          <div>
-            <span className="block text-xs font-bold text-clinical-teal-bright uppercase tracking-wider mb-2.5">
-              Follow Us
-            </span>
-            <div className="flex gap-2 flex-wrap">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  title={social.label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-lg bg-white/10 hover:bg-clinical-teal-bright/30 text-[#A8C0CC] hover:text-clinical-teal-bright flex items-center justify-center transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinical-teal-bright"
-                >
-                  {social.icon}
-                </a>
-              ))}
+          <div className="flex gap-2">
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                aria-label={social.label}
+                title={social.label}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-11 h-11 rounded-lg bg-white/10 hover:bg-clinical-teal-bright/30 text-[#A8C0CC] hover:text-clinical-teal-bright flex items-center justify-center transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinical-teal-bright"
+              >
+                {social.icon}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-10 grid grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1.15fr] gap-x-6 md:gap-x-10 gap-y-10">
+          {/* About and contact */}
+          <div className="col-span-2 md:col-span-1">
+            <p className="!text-base text-[#BFD0DA] leading-relaxed">
+              Consultant-led specialist orthopaedic service offering evidence-aware assessment and
+              treatments for knee pain, arthritis, meniscal pathology, and sports knee injuries.
+            </p>
+            <div className="mt-5 flex flex-col items-start gap-1">
+              <a href="tel:07770473437" className={`inline-flex items-center gap-3 min-h-11 text-white font-semibold ${linkClass}`}>
+                <svg className="w-5 h-5 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+                07770 473437
+              </a>
+              <a href="mailto:info@lincsknee.com" className={`inline-flex items-center gap-3 min-h-11 text-white font-semibold ${linkClass}`}>
+                <svg className="w-5 h-5 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+                info@lincsknee.com
+              </a>
             </div>
           </div>
 
-          <div className="border-t border-[#D7E0E5]/20 pt-4">
-            <span className="block text-xs font-bold text-clinical-teal-bright uppercase tracking-wider mb-2">
-              Clinical Registrations
-            </span>
-            <div className="text-sm text-[#BFD0DA] flex flex-col gap-1.5 font-medium">
-              <div>Lead Consultant:</div>
-              <div className="text-white font-semibold">Mr Ricardo J Pacheco</div>
-              <div className="text-white font-semibold">FRCS (Tr &amp; Orth)</div>
-              <div>GMC Ref: <span className="text-white font-semibold">4145976</span></div>
-              <div className="mt-1">Practising Privileges:</div>
-              <ul className="list-disc list-inside text-white font-semibold space-y-1 pl-1">
+          {/* Consultant and hospitals */}
+          <div className="col-span-2 md:col-span-1 lg:order-last">
+            <h4 className={headingClass}>Clinical Registrations</h4>
+            <div className="text-base text-[#BFD0DA] leading-relaxed">
+              <p className="!text-base text-white font-semibold">Mr Ricardo J Pacheco</p>
+              <p className="!text-base">FRCS (Tr &amp; Orth)</p>
+              <p className="!text-base">Lead Consultant</p>
+              <p className="!text-base">GMC Ref: 4145976</p>
+              <p className="!text-base text-white font-semibold mt-4">Practising Privileges</p>
+              <ul>
                 <li>St. Hugh&apos;s Hospital</li>
                 <li>Park Hill Hospital</li>
                 <li>Lincoln Private Hospital</li>
@@ -148,75 +176,48 @@ export const Footer: React.FC = () => {
               </ul>
             </div>
           </div>
+
+          {linkGroups.map((group) => (
+            <nav key={group.heading} aria-label={group.heading}>
+              <h4 className={headingClass}>{group.heading}</h4>
+              <ul className="flex flex-col gap-2.5 text-base text-[#BFD0DA] font-medium">
+                {group.links.map((link) => (
+                  <li key={link.href} className="leading-snug">
+                    <Link
+                      href={link.href}
+                      className={`${linkClass} ${link.name === "Book Appointment" ? "text-clinical-teal-bright font-bold" : ""}`}
+                    >
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        {/* Column 2: Patient Resources Navigation */}
-        <div>
-          <h4 className="font-sans text-sm font-bold text-white uppercase tracking-wider mb-4 border-b border-[#D7E0E5]/20 pb-2">
-            Patient Resources
-          </h4>
-          <ul className="grid grid-cols-1 gap-y-2.5 text-base text-[#BFD0DA] font-medium">
-            {linksHelp.map((link, idx) => (
-              <li key={idx}>
-                <Link
-                  href={link.href}
-                  className={`hover:text-clinical-teal-bright transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-clinical-teal-bright ${link.name === "Book Appointment" ? "text-clinical-teal-bright font-bold" : ""}`}
-                >
-                  {link.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        {/* Newsletter sign-up */}
+        <div className="mt-12 rounded-2xl bg-white/5 border border-white/10 p-5 md:p-8">
+          <NewsletterSignup variant="dark" wide />
         </div>
 
-        {/* Column 3: Contact Details */}
-        <div className="flex flex-col gap-4">
-          <h4 className="font-sans text-sm font-bold text-white uppercase tracking-wider border-b border-[#D7E0E5]/20 pb-2">
-            Clinic Contact
-          </h4>
-          <div className="text-sm text-[#BFD0DA] flex flex-col gap-3 font-medium">
-            <div className="flex items-center gap-2.5">
-              <svg className="w-4 h-4 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              <span className="text-sm text-[#F0F6F8] font-semibold">07770 473437</span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <svg className="w-4 h-4 text-clinical-teal-bright shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              <span className="text-sm text-[#F0F6F8] font-semibold">info@lincsknee.com</span>
-            </div>
-          </div>
-          <div className="text-xs text-status-error bg-status-error-bg border border-status-error/10 p-3 rounded-lg mt-1">
-            <span className="font-bold block text-status-error">Emergency Notice:</span>
-            Lincolnshire Knee Clinic does not provide emergency care. In an emergency, call 999 or go to A&amp;E. For urgent advice that is not life-threatening, use NHS 111.
-          </div>
-        </div>
-
-        {/* Column 4: Newsletter Sign-up */}
-        <div>
-          <NewsletterSignup variant="dark" />
-        </div>
+        <p className="mt-6 !text-sm leading-relaxed text-status-error bg-status-error-bg px-5 py-3 rounded-lg">
+          <strong className="!text-sm font-bold">Emergency Notice:</strong>{" "}
+          Lincolnshire Knee Clinic does not provide emergency care. In an emergency, call 999 or go to A&amp;E. For urgent advice that is not life-threatening, use NHS 111.
+        </p>
       </div>
 
       {/* Bottom bar: Legal and copyright */}
-      <div className="bg-deep-navy border-t border-[#D7E0E5]/10 py-6 text-xs text-[#D7E0E5]/60">
-        <div className="max-w-7xl mx-auto px-6 md:px-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-center lg:text-left">
-          <div>
-            <p className="text-[10px] text-[#D7E0E5]/50">&copy; {new Date().getFullYear()} Lincolnshire Knee Clinic. All rights reserved.</p>
-          </div>
-          <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-base font-medium" aria-label="Legal navigation">
-            {linksLegal.map((link, idx) => (
-              <Link
-                key={idx}
-                href={link.href}
-                className="hover:text-clinical-teal-bright transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-clinical-teal-bright"
-              >
+      <div className="border-t border-[#D7E0E5]/20">
+        <div className="max-w-7xl mx-auto px-6 md:px-8 py-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4 text-[#BFD0DA]">
+          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-base font-medium xl:order-last" aria-label="Legal navigation">
+            {linksLegal.map((link) => (
+              <Link key={link.href} href={link.href} className={linkClass}>
                 {link.name}
               </Link>
             ))}
           </nav>
+          <p className="!text-sm">&copy; {new Date().getFullYear()} Lincolnshire Knee Clinic. All rights reserved.</p>
         </div>
       </div>
     </footer>
