@@ -6,6 +6,7 @@ import { ReviewablePage, ClinicalReviewEntry } from "@/lib/clinicalReview";
 import { PortalCard, PortalEmptyState } from "@/components/portal/ui";
 import { AiContentReviewPanel } from "@/components/portal/clinical-review/AiContentReviewPanel";
 import { EditPageContentPanel } from "@/components/portal/clinical-review/EditPageContentPanel";
+import { comparableUrl, parseEvidenceEntry, splitEvidenceEntries } from "@/lib/evidenceSources";
 import { ClinicalContentReviewResult, ClinicalContentReviewFinding } from "@/lib/clinicalContentReviewAgent";
 
 export type ClinicalReviewListItem = ReviewablePage & { review: ClinicalReviewEntry };
@@ -132,9 +133,10 @@ export function ClinicalReviewTab({
 }: ClinicalReviewTabProps) {
   const selectedPage = selectedPageId ? pages.find((p) => p.pageId === selectedPageId) : null;
 
-  const evidenceLines = formEvidenceSource.split("\n").map((line) => line.trim()).filter(Boolean);
+  const evidenceLines = splitEvidenceEntries(formEvidenceSource);
+  const evidenceUrls = new Set(evidenceLines.map((line) => comparableUrl(parseEvidenceEntry(line).url || "")));
   const suggestedResults = searchResults.filter(
-    (result) => !evidenceLines.some((line) => line.endsWith(` — ${result.url}`))
+    (result) => !evidenceUrls.has(comparableUrl(result.url))
   );
 
   // ── Dismissed pages ──────────────────────────────────────────────────────

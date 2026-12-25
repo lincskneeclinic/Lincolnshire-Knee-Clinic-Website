@@ -27,6 +27,7 @@ import { PipelineTab } from "@/components/portal/pipeline/PipelineTab";
 import { formatDateSafe } from "@/lib/formatDate";
 import { RunDetailTab, cleanHeadingBugs } from "@/lib/contentPipelineFormatting";
 import { createClient } from "@/lib/supabase/client";
+import { splitEvidenceEntries } from "@/lib/evidenceSources";
 import { CONSULTANT_TITLE, professionalTitle } from "@/data/consultant";
 
 export default function BusinessDashboardPage() {
@@ -1945,7 +1946,7 @@ function BusinessDashboardPageInner() {
     // Opening a page keeps its saved date; ticking "reviewed" sets today's (see handleReviewedChange).
     setReviewFormLastReviewedDate(page.review.lastReviewedDate || formatLondonDate(new Date()));
     // Start from the saved sources: saving replaces them, so a blank box would remove them.
-    setReviewFormEvidenceSource(page.review.evidenceSource || "");
+    setReviewFormEvidenceSource(splitEvidenceEntries(page.review.evidenceSource || "").join("\n"));
     setSearchPageCursor(1);
     fetchSearchReferences(page.pageId, 1);
     setAiReviewResult(null);
@@ -2073,18 +2074,18 @@ function BusinessDashboardPageInner() {
     setReviewFormEvidenceSource((current) => (current.trim() ? `${current.trimEnd()}\n${line}` : line));
   };
 
-  const handleRemoveEvidenceLine = (line: string) => {
+  const handleRemoveEvidenceLine = (entry: string) => {
     setReviewFormEvidenceSource((current) =>
-      current
-        .split("\n")
-        .filter((existingLine) => existingLine.trim() !== line)
+      splitEvidenceEntries(current)
+        .filter((existingEntry) => existingEntry !== entry)
         .join("\n")
     );
   };
 
   const savedEvidenceSource =
     clinicalReviewPages.find((page) => page.pageId === selectedReviewPageId)?.review.evidenceSource || "";
-  const hasUnsavedEvidence = reviewFormEvidenceSource.trim() !== savedEvidenceSource.trim();
+  const hasUnsavedEvidence =
+    splitEvidenceEntries(reviewFormEvidenceSource).join("\n") !== splitEvidenceEntries(savedEvidenceSource).join("\n");
 
   const handleSaveEvidence = async () => {
     if (!selectedReviewPageId) return;
