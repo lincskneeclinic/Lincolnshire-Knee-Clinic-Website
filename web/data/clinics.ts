@@ -1,3 +1,4 @@
+import { CONSULTANT_TITLE } from "@/data/consultant";
 export interface ClinicLocation {
   id: string;
   name: string;
@@ -38,6 +39,9 @@ export interface ClinicLocation {
   /** Set only once the hospital has approved Arthrosamid injections there. */
   offersArthrosamid?: boolean;
 }
+
+/** The area the clinic covers, for use mid-sentence. The clinic's name stays "Lincolnshire Knee Clinic". */
+export const COVERAGE_AREA = "Lincolnshire and South Yorkshire";
 
 export const clinicLocations: ClinicLocation[] = [
   {
@@ -111,7 +115,8 @@ export const clinicLocations: ClinicLocation[] = [
     accessibleEntrance: "Flat accessible entry with automated doors.",
     liftInformation: "No lift required - all consulting rooms are ground level.",
     receptionContact: "01302 430235",
-    consultationNotes: "Follow signs for Outpatients Reception. Free parking is registered at reception."
+    consultationNotes: "Follow signs for Outpatients Reception. Free parking is registered at reception.",
+    pageIntro: `Mr Ricardo J Pacheco, ${CONSULTANT_TITLE}, consults privately at Park Hill Hospital on Thorne Road in Doncaster, South Yorkshire. The hospital is run by Ramsay Health Care UK and is independent of Lincolnshire Knee Clinic. Services here: Consultations, Joint Injections, Surgical Procedures, Diagnostic Referrals.`
   },
   {
     id: "lincoln-private-hospital",
@@ -159,12 +164,16 @@ export function clinicTownList(): string {
     : towns[0] ?? "";
 }
 
-/** Shared schema.org node for one location (used on /clinics and /clinics/[id]). */
+/**
+ * Shared schema.org node for one location (used on /clinics and /clinics/[id]).
+ * Named after Mr Pacheco, not the clinic: these are independent hospitals where
+ * he consults, not branches of Lincolnshire Knee Clinic.
+ */
 export function clinicSchema(clinic: ClinicLocation, siteUrl: string) {
   return {
     "@type": "MedicalClinic",
     "@id": `${siteUrl}/clinics/${clinic.id}#clinic`,
-    name: `Lincolnshire Knee Clinic at ${clinicTitle(clinic)}`,
+    name: `Mr Ricardo J Pacheco at ${clinicTitle(clinic)}`,
     url: `${siteUrl}/clinics/${clinic.id}`,
     telephone: clinic.phone,
     email: clinic.email,

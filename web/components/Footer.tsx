@@ -142,7 +142,8 @@ export const Footer: React.FC = () => {
           <div className="col-span-2 md:col-span-1">
             <p className="!text-base text-[#BFD0DA] leading-relaxed">
               Consultant-led specialist orthopaedic service offering evidence-aware assessment and
-              treatments for knee pain, arthritis, meniscal pathology, and sports knee injuries.
+              treatments for knee pain, arthritis, meniscal pathology, and sports knee injuries across
+              Lincolnshire and South Yorkshire.
             </p>
             <div className="mt-5 flex flex-col items-start gap-1">
               <a href="tel:07770473437" className={`inline-flex items-center gap-3 min-h-11 text-white font-semibold ${linkClass}`}>

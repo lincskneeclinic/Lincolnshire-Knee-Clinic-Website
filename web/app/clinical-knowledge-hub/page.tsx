@@ -442,7 +442,7 @@ export default function ClinicalKnowledgeHub() {
                 Face-to-Face Consultation
               </h3>
               <p className="text-xs md:text-sm text-text-secondary leading-relaxed font-medium">
-                Available at modern private hospital facilities across Lincolnshire and surrounding areas. Choose your preferred clinic location and contact reception directly to schedule an appointment.
+                Available at modern private hospital facilities across Lincolnshire and South Yorkshire. Choose your preferred clinic location and contact reception directly to schedule an appointment.
               </p>
             </div>
             <Link

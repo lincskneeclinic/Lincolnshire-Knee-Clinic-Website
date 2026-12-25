@@ -5,22 +5,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
-import { clinicLocations, clinicTownList } from "@/data/clinics";
+import { COVERAGE_AREA, clinicLocations, clinicTownList } from "@/data/clinics";
 import { GoogleReviewsBlock, StarRating } from "@/components/GoogleReviewsBlock";
 import { getGoogleReviews } from "@/lib/googleReviews";
 import { NewsBanner } from "@/components/NewsBanner";
 import { getHomepageNews } from "@/lib/newsBannerStore";
 import { CONSULTANT_TITLE } from "@/data/consultant";
 
+const DESCRIPTION = `Consultant-led assessment and treatment for knee pain, arthritis, sports knee injuries, injections and knee replacement across ${COVERAGE_AREA}.`;
+
 export const metadata: Metadata = {
   title: "Lincolnshire Knee Clinic | Consultant-Led Knee Care",
   alternates: { canonical: `${SITE_URL}` },
-  description:
-    "Consultant-led specialist assessment and treatment for knee pain, arthritis, sports knee injuries, injections and knee replacement across Lincolnshire.",
+  description: DESCRIPTION,
   openGraph: {
     title: "Lincolnshire Knee Clinic | Consultant-Led Knee Care",
-    description:
-      "Consultant-led specialist assessment and treatment for knee pain, arthritis, sports knee injuries, injections and knee replacement across Lincolnshire.",
+    description: DESCRIPTION,
     url: "/",
     siteName: "Lincolnshire Knee Clinic",
     type: "website",
@@ -36,8 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Lincolnshire Knee Clinic | Consultant-Led Knee Care",
-    description:
-      "Consultant-led specialist assessment and treatment for knee pain, arthritis, sports knee injuries, injections and knee replacement across Lincolnshire.",
+    description: DESCRIPTION,
     images: ["/images/knee-clinic-hero.png"],
   },
 };
@@ -70,10 +69,10 @@ export default async function Home() {
             <div className="contents lg:block lg:col-span-7">
               <div className="order-1">
                 <span className="hidden sm:block text-sm font-bold uppercase tracking-widest text-clinical-teal-bright mb-3.5 font-sans">
-                  Specialist Orthopaedic Practice
+                  Consultant-Led Orthopaedic Practice
                 </span>
                 <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold !text-white leading-tight lg:mb-6">
-                  Consultant-led knee care in Lincolnshire.
+                  Knee care across {COVERAGE_AREA}.
                 </h1>
               </div>
 
