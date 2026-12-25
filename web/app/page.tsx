@@ -186,7 +186,7 @@ export default async function Home() {
           </div>
 
           {/* Full-width athlete experience text */}
-          <p className="text-[#DFF3F5] font-medium text-base mt-5 text-center leading-relaxed">
+          <p className="text-[#DFF3F5] font-medium text-base mt-5 leading-relaxed">
             Experience treating professional and recreational athletes across football, cycling, dance, motorsport and endurance sport.
           </p>
         </div>
