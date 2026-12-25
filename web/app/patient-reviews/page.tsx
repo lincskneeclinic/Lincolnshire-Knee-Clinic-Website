@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   description: "Read verified patient reviews and experiences for Lincolnshire Knee Clinic from trusted independent review platforms.",
 };
 
+// The clinic's Google Maps listing, used if the reviews can't be fetched from Google.
+const GOOGLE_LISTING_URL = "https://maps.google.com/?cid=9521126154379825802";
+
 export default async function PatientReviewsPage() {
   const googleReviews = await getGoogleReviews();
   return (
@@ -44,7 +47,7 @@ export default async function PatientReviewsPage() {
         <ReviewPlatformCard
           platformName="Google"
           description="Read verified patient reviews and ratings left by our patients on Google."
-          platformUrl="https://g.page/r/CYqSfdXK1SGEEBM/review"
+          platformUrl={googleReviews?.allReviewsUrl ?? GOOGLE_LISTING_URL}
           rating={googleReviews ? `${googleReviews.rating.toFixed(1)} / 5` : undefined}
           reviewCount={googleReviews ? String(googleReviews.count) : undefined}
           hideFeaturedReviews={!!googleReviews && googleReviews.reviews.length > 0}
