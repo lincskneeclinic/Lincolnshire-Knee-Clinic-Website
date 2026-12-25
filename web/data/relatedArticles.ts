@@ -47,3 +47,12 @@ export const relatedArticleSlugs: Record<string, string[]> = {
   "injections/hyaluronic-acid": ["non-surgical-preservation-options"],
   "injections/prp": ["non-surgical-preservation-options"],
 };
+
+/** The main page about an article's treatment, linked near the top of that article. */
+export const articleServicePage: Record<string, { href: string; text: string; label: string }> = {
+  [ARTHROSAMID]: {
+    href: "/injections/arthrosamid",
+    text: "Thinking about this injection?",
+    label: "Arthrosamid injection: suitability, risks and where to book",
+  },
+};

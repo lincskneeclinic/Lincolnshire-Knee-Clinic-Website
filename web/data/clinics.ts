@@ -35,6 +35,8 @@ export interface ClinicLocation {
   pageIntro?: string;
   /** Set where patients book by ringing the hospital rather than through the website. */
   bookByPhone?: boolean;
+  /** Set only once the hospital has approved Arthrosamid injections there. */
+  offersArthrosamid?: boolean;
 }
 
 export const clinicLocations: ClinicLocation[] = [
@@ -60,7 +62,8 @@ export const clinicLocations: ClinicLocation[] = [
     accessibleEntrance: "Automatic main entrance doors with ramped access.",
     liftInformation: "Patient lift available to all clinical floors.",
     receptionContact: "01472 251100",
-    consultationNotes: "Please check in at main reception on arrival. Bring any relevant MRI/X-ray discs."
+    consultationNotes: "Please check in at main reception on arrival. Bring any relevant MRI/X-ray discs.",
+    offersArthrosamid: true
   },
   {
     id: "inspire-health-scunthorpe",
@@ -83,7 +86,8 @@ export const clinicLocations: ClinicLocation[] = [
     disabledAccess: "Ground floor access throughout.",
     accessibleEntrance: "Level threshold entry doors.",
     receptionContact: "01724 413333",
-    consultationNotes: "Check in at the ground floor reception lobby. Accessible toilet facilities on-site."
+    consultationNotes: "Check in at the ground floor reception lobby. Accessible toilet facilities on-site.",
+    offersArthrosamid: true
   },
   {
     id: "parkhill-hospital",

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { LincolnKneeCare } from "@/components/clinics/LincolnKneeCare";
 import { ClinicLocation } from "@/data/clinics";
 import { conditionsData } from "@/data/conditions";
 import { CONSULTANT_TITLE } from "@/data/consultant";
@@ -80,9 +81,11 @@ export function ClinicPageDetails({ clinic }: { clinic: ClinicLocation }) {
         </p>
       </section>
 
+      {clinic.id === "lincoln-private-hospital" && <LincolnKneeCare />}
+
       <section>
         <h2 className="font-serif text-2xl font-bold text-deep-navy mb-3">
-          Knee problems and treatments
+          {clinic.id === "lincoln-private-hospital" ? "Conditions and treatments" : "Knee problems and treatments"}
         </h2>
         <p className="text-base text-text-secondary leading-relaxed mb-6">
           Mr Pacheco assesses knee pain, arthritis and sports injuries. He will explain what is
@@ -99,7 +102,9 @@ export function ClinicPageDetails({ clinic }: { clinic: ClinicLocation }) {
           {offersInjections && (
             <LinkList
               heading="Knee injections"
-              links={injectionsData.map((i) => ({ href: `/injections/${i.slug}`, label: i.title }))}
+              links={injectionsData
+                .filter((i) => i.slug !== "arthrosamid" || clinic.offersArthrosamid)
+                .map((i) => ({ href: `/injections/${i.slug}`, label: i.title }))}
             />
           )}
           {offersSurgery && (
