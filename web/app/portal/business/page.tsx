@@ -2997,6 +2997,8 @@ function BusinessDashboardPageInner() {
                 pollVotes={pollResults.votes || {}}
                 pollVotesTotal={Number(pollVotesTotal) || 0}
                 clickEvents={clickEvents}
+                monthlyActions={statsData?.monthlyActions ?? null}
+                bannerTitles={statsData?.bannerTitles || {}}
                 totalClicks={totalClicks}
                 totalSignups={totalSignups}
                 reviewNeededRunsCount={reviewNeededRuns.length}

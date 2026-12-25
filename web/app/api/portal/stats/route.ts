@@ -4,6 +4,8 @@ import path from "path";
 import { isSupabaseConfigured, fetchContactsFromSupabase } from "@/lib/supabase";
 import { getStoreValue } from "@/lib/dataStore";
 import { processDueWelcomeEmails } from "@/lib/welcomeSeries";
+import { readNewsBanner } from "@/lib/newsBannerStore";
+import { readMonthlyActions } from "@/lib/siteActionsStore";
 
 const NEWSLETTER_PATH = path.join(process.cwd(), "data", "newsletter-subscribers.json");
 
@@ -58,6 +60,15 @@ export async function GET() {
     book_appointment: 0,
     whatsapp_click: 0,
   });
+
+  // null when they could not be read, so the page can say so instead of showing zeros
+  const monthlyActions = await readMonthlyActions().catch((err) => {
+    console.error("Failed to read the monthly visitor actions:", err);
+    return null;
+  });
+  const bannerTitles = await readNewsBanner()
+    .then((banner) => Object.fromEntries(banner.items.map((item) => [item.id, item.title])))
+    .catch(() => ({}));
 
   // 1. Interest Segmentation
   const interestSegmentation: Record<string, number> = {
@@ -117,6 +128,8 @@ export async function GET() {
         bookAppointmentClicks: eventCounters.book_appointment || 0,
         whatsappClicks: eventCounters.whatsapp_click || 0,
       },
+      monthlyActions,
+      bannerTitles,
       metrics: {
         pageViewsTotal: null,
         topVisitedPages: [

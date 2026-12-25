@@ -113,6 +113,7 @@ export const NewsBanner: React.FC<NewsBannerProps> = ({ items: allItems, moving,
             {items.map((item, i) => (
               <div
                 key={item.id}
+                data-news-item={item.id}
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${count}`}

@@ -1,50 +1,29 @@
 import { NextResponse } from "next/server";
-import { getStoreValue, setStoreValue } from "@/lib/dataStore";
+import { clinicLocations } from "@/data/clinics";
+import { readNewsBanner } from "@/lib/newsBannerStore";
+import { CLINIC_MOBILE, isSiteAction, type SiteAction } from "@/lib/siteActions";
+import { recordSiteAction } from "@/lib/siteActionsStore";
 
-const EVENTS_KEY = "event-counters";
-const DEFAULT_COUNTERS = { call_now: 0, book_appointment: 0, whatsapp_click: 0 };
-
-async function readEventCounters(): Promise<Record<string, number>> {
-  return getStoreValue(EVENTS_KEY, DEFAULT_COUNTERS);
-}
-
-async function writeEventCounters(counters: Record<string, number>): Promise<boolean> {
-  return setStoreValue(EVENTS_KEY, counters);
-}
-
-export async function GET() {
-  const events = await readEventCounters();
-  return NextResponse.json({ success: true, events });
+/** Only known clinics and banner items are kept, so nothing else can be stored through this public address. */
+async function knownDetail(action: SiteAction, detail: unknown): Promise<string | undefined> {
+  if (typeof detail !== "string") return undefined;
+  let known: string[] = [];
+  if (action === "call_now") known = [CLINIC_MOBILE, ...clinicLocations.map((clinic) => clinic.id)];
+  if (action === "banner_click") known = (await readNewsBanner()).items.map((item) => item.id);
+  return known.includes(detail) ? detail : undefined;
 }
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { eventType } = body;
-
-    const allowedEvents = ["call_now", "book_appointment", "whatsapp_click"];
-    if (!eventType || typeof eventType !== "string" || !allowedEvents.includes(eventType)) {
-      return NextResponse.json(
-        { success: false, message: "Invalid eventType specified." },
-        { status: 400 }
-      );
+    const { eventType, detail } = await request.json();
+    if (!isSiteAction(eventType)) {
+      return NextResponse.json({ success: false, message: "Invalid eventType specified." }, { status: 400 });
     }
 
-    const counters = await readEventCounters();
-    counters[eventType] = (counters[eventType] || 0) + 1;
-
-    await writeEventCounters(counters);
-
-    return NextResponse.json({
-      success: true,
-      message: `Event '${eventType}' recorded successfully.`,
-      count: counters[eventType],
-    });
+    await recordSiteAction(eventType, await knownDetail(eventType, detail));
+    return NextResponse.json({ success: true });
   } catch (error) {
-    console.error("Error recording click event:", error);
-    return NextResponse.json(
-      { success: false, message: "Internal server error." },
-      { status: 500 }
-    );
+    console.error("Error recording visitor action:", error);
+    return NextResponse.json({ success: false, message: "Internal server error." }, { status: 500 });
   }
 }
