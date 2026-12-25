@@ -79,7 +79,7 @@ export const PageInterestCapture: React.FC = () => {
   return (
     <div
       aria-live="polite"
-      className={`${waiting ? "hidden sm:block" : ""} fixed bottom-[calc(1.25rem+var(--cookie-bar-height,0px))] left-5 z-50 w-[calc(100vw-2.5rem)] max-w-[320px] bg-white rounded-2xl shadow-xl border border-border-clinical p-4 animate-fadeIn`}
+      className={`${waiting ? "hidden sm:block" : ""} fixed bottom-[calc(5rem+var(--cookie-bar-height,0px))] md:bottom-[calc(1.25rem+var(--cookie-bar-height,0px))] left-5 z-50 w-[calc(100vw-2.5rem)] max-w-[320px] bg-white rounded-2xl shadow-xl border border-border-clinical p-4 animate-fadeIn`}
     >
       <button
         onClick={dismiss}

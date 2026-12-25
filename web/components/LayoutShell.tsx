@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { UrgentAdviceBanner } from "@/components/UrgentAdviceBanner";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { MobileActionBar } from "@/components/MobileActionBar";
 import { ProactivePagePrompt } from "@/components/ProactivePagePrompt";
 import { PageInterestCapture } from "@/components/PageInterestCapture";
 import { ClarityAnalytics } from "@/components/ClarityAnalytics";
@@ -75,9 +76,17 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({
       {/* Global Footer */}
       <Footer />
 
-      {/* Global floating WhatsApp Business button. Left off the medico-legal
-          page, where solicitors must not send case details by WhatsApp. */}
-      {!pathname?.startsWith("/medico-legal") && <WhatsAppButton />}
+      {/* WhatsApp button on wider screens, and the Call, WhatsApp and Book bar
+          on phones. Left off the medico-legal page, where solicitors must not
+          send case details by WhatsApp. The spacer keeps the bar off the end
+          of the footer. */}
+      {!pathname?.startsWith("/medico-legal") && (
+        <>
+          <div aria-hidden="true" data-action-bar-space className="md:hidden h-[65px] bg-deep-navy" />
+          <WhatsAppButton />
+          <MobileActionBar />
+        </>
+      )}
 
       {/* Proactive "need help?" nudge on specific pages (e.g. booking) */}
       <ProactivePagePrompt />
