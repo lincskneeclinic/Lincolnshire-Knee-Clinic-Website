@@ -35,6 +35,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/research",
     "/diagnostics",
     "/newsletter",
+    // Stays out until Mr Pacheco has confirmed every fact on the page.
+    "/medico-legal",
   ];
 
   const conditionSlugs = Object.keys(conditionsData);
