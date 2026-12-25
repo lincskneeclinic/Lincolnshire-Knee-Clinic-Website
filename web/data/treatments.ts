@@ -696,85 +696,67 @@ export const treatmentsData: Record<string, TreatmentData> = {
     name: "Realignment Procedures (Osteotomy)",
     category: "surgical",
     shortDescription: "Bone-cutting procedures to correct knee alignment and shift load away from a damaged compartment, delaying or avoiding joint replacement.",
-    introduction: "Osteotomy (from the Greek for 'bone cutting') is a precision surgical procedure that corrects the mechanical axis of the leg. By carefully realigning the bones around the knee, the procedure offloads a damaged or arthritic compartment and transfers stress onto healthier cartilage. This page covers high tibial osteotomy (HTO), distal femoral osteotomy (DFO), and slope-changing osteotomy.",
-    whatIs: "An osteotomy involves making a precise angular cut through bone — either the upper tibia (shinbone) or lower femur (thighbone) — to correct the mechanical alignment of the leg. Rather than replacing the joint surface, the procedure redistributes the load across the knee so that a healthy compartment bears more of the body's weight, relieving pressure from the damaged side. The corrected position is held by a titanium plate and screws. There are three main variants used at this clinic:\n\n**High Tibial Osteotomy (HTO):** The most common type. A wedge is opened or closed in the upper tibia to correct a bow-legged (varus) deformity, shifting load away from the worn medial (inner) compartment onto the healthy lateral (outer) side. Particularly suited to active, younger patients with medial knee arthritis or post-ligament-surgery malalignment.\n\n**Distal Femoral Osteotomy (DFO):** A cut through the lower femur to correct a knock-kneed (valgus) deformity, offloading the worn lateral compartment. This is indicated when the valgus deformity originates in the femur rather than the tibia.\n\n**Slope-Changing Osteotomy:** A modification of HTO that also changes the posterior slope of the tibial plateau (the angle of the top of the tibia). Reducing tibial slope is used to protect ACL grafts or treat specific ACL graft failure patterns by reducing anterior tibial translation forces.",
+    introduction: "Osteotomy is surgery to realign the leg. It moves load off a worn or damaged part of the knee and onto healthier cartilage, which can delay or avoid a knee replacement.",
+    whatIs: "The surgeon makes a precise cut in the shin bone (tibia) or thigh bone (femur), corrects the angle of the leg, and holds it in place with a titanium plate and screws. Your own knee joint is kept. Three types are used at this clinic:\n\n**High tibial osteotomy (HTO):** The most common type. It corrects bow legs (varus) by opening or closing a wedge in the upper shin bone. This moves load from the worn inner side of the knee to the healthier outer side. It particularly suits younger, active patients who have arthritis on the inner side, or poor alignment after ligament surgery.\n\n**Distal femoral osteotomy (DFO):** Corrects knock knees (valgus) when the cause is in the thigh bone. This moves load off the worn outer side of the knee.\n\n**Slope-changing osteotomy:** A type of HTO that also reduces the backward tilt (posterior slope) of the top of the shin bone. It is used to protect an ACL graft, or when an ACL graft has failed because the slope is too steep.",
     whatItInvolves: [
-      "Comprehensive pre-operative planning using full-leg weight-bearing X-rays to measure mechanical axis deviation and calculate the precise correction angle",
-      "Spinal or general anaesthetic and surgical preparation; tourniquet applied to the thigh",
-      "For HTO: a small incision below the kneecap on the inner side of the tibia; the bone is precisely cut and the wedge is opened to the calculated angle using spreader pins under X-ray guidance",
-      "For DFO: an incision on the outer lower thigh; a closing or opening wedge cut is made in the distal femur to correct valgus deformity",
-      "For slope-changing osteotomy: the tibial cut is angled to simultaneously alter the posterior tibial slope, reducing the resting forward pull on the ACL",
-      "Rigid fixation of the corrected position with a low-profile titanium locking plate and screws",
-      "The bone gap (in opening wedge osteotomies) may be filled with bone graft or a synthetic bone substitute",
-      "Wound closure, compression dressings, and a protective knee splint or brace"
+      "Planning: full-length standing X-rays of the leg are used to measure its alignment and work out the exact correction",
+      "Spinal or general anaesthetic, with a tourniquet on the thigh",
+      "For HTO: a small cut on the inner side of the shin, below the kneecap. The bone is cut and the wedge opened under X-ray guidance. For a slope-changing osteotomy, the bone cut is angled to change the slope as well",
+      "For DFO: a cut on the outer side of the lower thigh. A wedge is opened or closed in the thigh bone",
+      "A titanium plate and screws hold the new position. If a gap has been opened, it may be filled with bone graft or a synthetic substitute",
+      "The wound is closed and dressed, and a splint or brace protects the knee"
     ],
     suitability: [
-      "Active patients under 60 (though age alone is not an absolute contraindication) with unicompartmental knee arthritis or early cartilage damage",
-      "Patients with medial compartment arthritis and a varus (bow-legged) deformity — candidates for HTO",
-      "Patients with lateral compartment arthritis and a valgus (knock-kneed) deformity — candidates for DFO",
-      "Patients with ACL graft failure or recurrent instability associated with an elevated posterior tibial slope — candidates for slope-changing osteotomy",
-      "Patients wishing to remain physically active and defer or avoid knee replacement",
-      "Patients with isolated compartment wear and healthy ligaments"
+      "Active patients, usually under 60 (age alone does not rule it out), who want to delay or avoid a knee replacement",
+      "Arthritis or early cartilage damage in one part of the knee only, with healthy ligaments",
+      "Inner-side arthritis with bow legs (HTO), or outer-side arthritis with knock knees (DFO)",
+      "ACL graft failure or repeated instability with a steep tibial slope (slope-changing osteotomy)"
     ],
     notSuitable: [
-      "Patients with severe, widespread (tricompartmental) osteoarthritis affecting all three compartments",
-      "Inflammatory arthritis (e.g. rheumatoid arthritis) causing global joint destruction",
-      "Severe joint stiffness with reduced range of movement before surgery",
-      "Patients unable to comply with the post-operative non-weight-bearing or restricted weight-bearing period",
-      "Significant bone loss or poor bone quality that would not hold the fixation plate securely",
-      "Active smokers (impairs bone healing significantly)"
+      "Severe arthritis affecting all three parts of the knee",
+      "Inflammatory arthritis, such as rheumatoid arthritis",
+      "A very stiff knee before surgery",
+      "Bone loss or poor bone quality that would not hold the plate securely",
+      "Smoking, because it seriously affects bone healing",
+      "Being unable to limit the weight put through the leg after surgery"
     ],
     alternatives: [
-      "Conservative management: physiotherapy, weight management, and unloading knee braces",
-      "Clinical joint injections (such as steroid) for pain management",
-      "Partial knee replacement (unicompartmental), if the patient is older or less active",
-      "Total knee replacement (for more advanced, multi-compartment disease)"
+      "Physiotherapy, weight management and unloading knee braces",
+      "Joint injections (such as steroid) for pain",
+      "Partial knee replacement, if you are older or less active",
+      "Total knee replacement, for more advanced arthritis in several parts of the knee"
     ],
     risks: [
-      "Under- or over-correction of the alignment — may require revision or alter the plan for future joint replacement",
-      "Non-union or delayed healing of the osteotomy site (risk increased by smoking)",
-      "Hardware irritation from the plate and screws — occasionally requires removal once healed (typically 12–18 months post-op)",
-      "Deep vein thrombosis (DVT) or pulmonary embolism — blood thinners are used to reduce this risk",
-      "Infection at the surgical site or around the metalwork",
-      "Peroneal nerve stretch injury (particularly DFO or lateral HTO), causing temporary foot weakness or numbness",
-      "Fracture propagation beyond the planned cut if bone quality is poor",
-      "Progression of arthritis in the offloaded or remaining compartments over time"
+      "Correcting the leg too much or too little, which may need further surgery or affect a future knee replacement",
+      "The bone healing slowly or not at all (more likely in smokers)",
+      "Irritation from the plate and screws, which sometimes need removing once the bone has healed",
+      "Blood clots in the leg (DVT) or lung (pulmonary embolism). Blood thinners are used to lower this risk",
+      "Infection of the wound or around the metalwork",
+      "Stretching of the peroneal nerve, causing temporary foot weakness or numbness (more likely with DFO or an HTO on the outer side)",
+      "A fracture spreading beyond the planned cut, if bone quality is poor",
+      "Arthritis getting worse over time in any part of the knee"
     ],
     recovery: [
-      "Weight-bearing is typically restricted for 6 weeks after opening-wedge osteotomy while the bone gap heals — crutches are required",
-      "Full weight-bearing usually starts at about 6 weeks, once an X-ray shows the bone is healing",
-      "Driving is typically possible at 6–8 weeks once crutch-free and safe muscle control is confirmed",
-      "Return to desk work is often possible at 6–8 weeks if crutch-independent",
-      "Return to manual work or sport takes 4–6 months; full recovery and confidence in the knee continues to improve for 12 months",
-      "The hardware plate is usually retained permanently unless symptomatic"
+      "Crutches and limited weight-bearing for about 6 weeks after an opening-wedge osteotomy, while the bone heals",
+      "Full weight-bearing from about 6 weeks, once an X-ray shows the bone is healing. The bone keeps strengthening for about 3–4 months",
+      "Driving and desk work at about 6–8 weeks, once you are off crutches. For driving, you also need safe control of the leg",
+      "Manual work or sport at 4–6 months. The knee can keep improving for 12 months"
     ],
     rehabilitation: [
-      "Immediately post-operatively: quad activation, ankle pumps, and protected range of motion exercises in the brace",
-      "Weeks 1–6: restricted weight-bearing on crutches; daily physiotherapy for swelling control, range of motion, and isometric strengthening",
-      "Weeks 6–12: full weight-bearing once healing is confirmed on X-ray; focus on gait retraining and quadriceps strengthening",
-      "Months 3–6: functional strengthening, proprioception training, and progressive return to low-impact activity",
-      "Months 6–12: gradual return to sport-specific loading and higher-impact activities as directed by the surgeon"
+      "Straight after surgery: thigh muscle exercises, ankle pumps and protected knee movement in the brace",
+      "Weeks 1–6: daily physiotherapy for swelling, movement and strength, with limited weight-bearing on crutches",
+      "Weeks 6–12: walking practice and thigh strengthening, once healing is confirmed on X-ray",
+      "Months 3–6: strength and balance work, and a gradual return to low-impact activity",
+      "Months 6–12: gradual return to sport and higher-impact activity, as your surgeon advises"
     ],
     faqs: [
       {
-        question: "What is the difference between a high tibial osteotomy and a distal femoral osteotomy?",
-        answer: "Both procedures realign the leg, but they target different bones. HTO corrects bow-leggedness (varus) originating in the tibia and is used for medial compartment arthritis. DFO corrects knock-knee (valgus) originating in the femur and is used for lateral compartment arthritis. The choice depends on where the deformity originates — determined by long-leg X-ray measurements."
-      },
-      {
         question: "Can an osteotomy delay or avoid knee replacement?",
-        answer: "Yes. In appropriately selected younger, active patients, an osteotomy can delay the need for knee replacement, often by 10 to 15 years. Published studies suggest that about 65 to 75% of patients have not needed a knee replacement 10 years after surgery. Results vary with age and the amount of arthritis. The operation preserves the native knee joint and all its ligaments, which is particularly important for patients who wish to stay physically active."
-      },
-      {
-        question: "What is a slope-changing osteotomy and when is it used?",
-        answer: "A slope-changing osteotomy modifies the backwards tilt (posterior slope) of the top of the tibia during an HTO. Reducing this slope decreases the forward pull on the ACL, and is used specifically to protect a reconstructed ACL or to address recurrent ACL graft failures related to an excessively steep tibial slope."
+        answer: "Yes. In carefully selected younger, active patients, it can delay the need for a knee replacement, often by 10 to 15 years. Published studies suggest that about 65 to 75% of patients have not needed a knee replacement 10 years after surgery. Results vary with age and the amount of arthritis."
       },
       {
         question: "Will I need the plate and screws removed?",
-        answer: "Not necessarily. Many patients retain the hardware indefinitely without any problems. However, if the plate causes local irritation or discomfort, it can be removed once the bone has fully healed — usually 12 to 18 months after surgery."
-      },
-      {
-        question: "How long does the osteotomy take to heal?",
-        answer: "Most patients can put full weight through the leg at about 6 weeks, once an X-ray shows early healing. The bone continues to strengthen for approximately 3–4 months, and activity is built up gradually over that time."
+        answer: "Not necessarily. Many patients keep them for life without any problems. If they cause irritation, they can be removed once the bone has fully healed, usually 12 to 18 months after surgery."
       }
     ],
     relatedConditions: ["knee-arthritis", "knee-instability", "cartilage-injury", "acl-injury"],
@@ -794,52 +776,51 @@ export const treatmentsData: Record<string, TreatmentData> = {
     name: "Total Knee Replacement",
     category: "surgical",
     shortDescription: "Resurfacing the entire damaged knee joint with metal and plastic implants to relieve severe pain and restore function.",
-    introduction: "Total knee replacement is a highly successful procedure for advanced, widespread joint wear. This page covers the surgery, suitability, risks, and recovery timeline.",
-    whatIs: "Total knee replacement (total knee arthroplasty) is a major surgical procedure where all three compartments of the damaged joint are resurfaced. The worn cartilage and bone ends are replaced with metal alloy components, and a durable plastic spacer is inserted between them to recreate a smooth joint. It is major surgery, and recovery requires active commitment.",
+    introduction: "Total knee replacement is a highly successful operation for advanced, widespread joint wear.",
+    whatIs: "The worn cartilage and bone ends in all three parts of the knee are replaced with metal components, with a durable plastic spacer between them to give a smooth joint. It is major surgery, and recovery takes active commitment.",
     whatItInvolves: [
-      "Preoperative preparation, spinal or general anaesthetic, and nerve blocks",
-      "Making a vertical incision down the front of the knee",
-      "Removing the worn bone ends from the femur, tibia, and sometimes the patella",
-      "Sizing and cementing the metal implants onto the bone surfaces",
-      "Inserting the polyethylene plastic spacer to facilitate smooth gliding",
-      "Closing the incision with clips or sutures, and applying compression bandaging"
+      "Before surgery: health checks, anaesthetic assessment and consent",
+      "Spinal or general anaesthetic, and nerve blocks. The operation takes about 1 to 2 hours",
+      "A cut down the front of the knee, and removal of the worn bone ends from the thigh bone, shin bone and sometimes the kneecap",
+      "Metal implants are sized and cemented in place, with a plastic spacer between them",
+      "The wound is closed with clips or stitches, and a compression bandage is applied"
     ],
     suitability: [
-      "Patients with severe, widespread tricompartmental osteoarthritis",
-      "Individuals with inflammatory arthritis (rheumatoid) causing joint destruction",
-      "Patients whose pain limits walking, stairs, sleep, and quality of life",
-      "Those who have not found sufficient relief from conservative options"
+      "Severe, widespread osteoarthritis affecting all three parts of the knee",
+      "Joint damage from inflammatory arthritis, such as rheumatoid arthritis",
+      "Pain that limits walking, stairs, sleep and quality of life",
+      "Not enough relief from non-surgical treatment"
     ],
     notSuitable: [
-      "Active knee joint infection or systemic infection",
-      "Severe medical comorbidities making major surgery unsafe",
-      "Poor quadriceps muscle function or severe neurological deficits affecting the leg"
+      "An active infection in the knee or elsewhere in the body",
+      "Other serious medical conditions that make major surgery unsafe",
+      "Very weak thigh muscles, or a severe nerve problem affecting the leg"
     ],
     alternatives: [
       "Non-surgical management (physiotherapy, bracing, injections)",
-      "Partial knee replacement (if wear is strictly localised to one compartment)"
+      "Partial knee replacement, if only one part of the knee is worn"
     ],
     risks: [
-      "Deep vein thrombosis (DVT) or pulmonary embolism",
-      "Joint infection (requires antibiotics or surgical washout/revision)",
-      "Persistent stiffness, pain, or clicking sensations in the metal implants",
-      "Instability or loosening of the implants requiring revision surgery later",
-      "Numbness on the outer side of the knee incision (very common)"
+      "Blood clots in the leg (DVT) or lung (pulmonary embolism)",
+      "Joint infection, which needs antibiotics, a surgical washout or revision surgery",
+      "Lasting stiffness, pain or clicking",
+      "Instability or loosening of the implants, which may need revision surgery later",
+      "Numbness on the outer side of the scar (very common)"
     ],
     recovery: [
-      "Early mobilisation (walking within hours of surgery) is strongly encouraged",
+      "Walking within hours of surgery is strongly encouraged",
       "Hospital stay is typically 1 to 3 days",
-      "Return to desk work in 4-6 weeks; driving in 4-6 weeks once emergency stop control is confirmed",
-      "Full recovery, swelling resolution, and maximum function continue to improve up to 12 months"
+      "Desk work and driving at about 4–6 weeks. For driving, you must be able to do an emergency stop safely",
+      "Swelling, strength and function keep improving for up to 12 months"
     ],
     rehabilitation: [
-      "Daily physiotherapy exercises are critical to achieve full bending and extension",
-      "Focus on quadriceps strengthening, balance, and gait retraining"
+      "Daily physiotherapy exercises are critical for getting full bending and straightening",
+      "The focus is on thigh strength, balance and walking well"
     ],
     faqs: [
       {
         question: "When should I consider a total knee replacement?",
-        answer: "When knee pain and stiffness severely affect your daily quality of life, sleep, and walking distance, and conservative options no longer provide sufficient relief."
+        answer: "When knee pain and stiffness severely affect your daily life, sleep and walking distance, and non-surgical options no longer give enough relief."
       },
       {
         question: "How long does a total knee replacement last?",
