@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
+import { OPEN_COOKIE_SETTINGS_EVENT } from "@/lib/cookieConsent";
 
 // Social media placeholder links.
 // Replace href="#" with real URLs when social accounts are created.
@@ -216,6 +217,13 @@ export const Footer: React.FC = () => {
                 {link.name}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS_EVENT))}
+              className={`cursor-pointer ${linkClass}`}
+            >
+              Cookie settings
+            </button>
           </nav>
           <p className="!text-sm">&copy; {new Date().getFullYear()} Lincolnshire Knee Clinic. All rights reserved.</p>
         </div>
