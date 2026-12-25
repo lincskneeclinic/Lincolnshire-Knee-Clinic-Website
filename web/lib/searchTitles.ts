@@ -15,3 +15,12 @@ export function articleSearchTitle(title: string): string {
   const full = `${title}${BRAND_SUFFIX}`;
   return full.length <= 75 ? full : title;
 }
+
+/**
+ * Search-result descriptions that name the towns, used instead of the stored
+ * metaDescription. Here for the same reason as localServiceTitle.
+ */
+export const localInjectionDescriptions: Record<string, string> = {
+  arthrosamid:
+    "Arthrosamid knee injection for arthritis: who it may suit, benefits, risks and recovery. Available with Mr Pacheco in Grimsby and Scunthorpe.",
+};

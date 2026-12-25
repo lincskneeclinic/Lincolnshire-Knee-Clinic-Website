@@ -7,6 +7,7 @@ import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { blogArticles } from "@/data/articles";
+import { articleServicePage } from "@/data/relatedArticles";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
@@ -147,6 +148,7 @@ export default async function ArticlePage({ params }: PageProps) {
     .sort((a, b) => new Date(b.datePublished).getTime() - new Date(a.datePublished).getTime())
     .slice(0, 3);
 
+  const servicePage = articleServicePage[article];
   const pageUrl = `${SITE_URL}/education/${category}/${article}`;
 
   const jsonLd = {
@@ -285,6 +287,15 @@ export default async function ArticlePage({ params }: PageProps) {
         <div className="w-full h-60 sm:h-80 md:h-[400px] relative rounded-2xl overflow-hidden mb-10 border border-border-clinical/30 bg-pale-clinical-blue/10">
           <img src={displayImage} alt={displayImageAlt} className="object-contain w-full h-full bg-white" />
         </div>
+      )}
+
+      {servicePage && (
+        <p className="bg-pale-clinical-blue border border-clinical-teal/20 rounded-xl p-5 mb-10 text-base text-text-secondary">
+          {servicePage.text}{" "}
+          <Link href={servicePage.href} className="font-bold text-clinical-teal hover:underline">
+            {servicePage.label}
+          </Link>
+        </p>
       )}
 
       {/* Main Layout Grid */}

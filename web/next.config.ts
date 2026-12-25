@@ -72,6 +72,13 @@ const nextConfig: NextConfig = {
         destination: "/education/sports-knee-injuries/running-and-knee-osteoarthritis-evidence-review",
         permanent: true,
       },
+      // Hidden template article (see HIDDEN_TEMPLATED_ARTICLE_SLUGS) that Google still
+      // shows; the injection page answers the same searches.
+      {
+        source: "/education/injections/arthrosamid-hydrogel-guide",
+        destination: "/injections/arthrosamid",
+        permanent: true,
+      },
       {
         source: "/clinician",
         destination: "/portal/clinician-intake",
