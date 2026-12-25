@@ -74,6 +74,21 @@ export default function PrivacyPolicy() {
             our clinic inbox by our email provider, Brevo, and are not saved in the website&apos;s database.
           </p>
 
+          <h3 className="font-bold text-text-primary mb-1 mt-4">Medico-Legal Enquiries</h3>
+          <p>
+            If you are a solicitor or agency and use our medico-legal enquiry form, we collect your name, firm, contact
+            details, reference and the details of the report you need. We use these to answer your enquiry. They are
+            sent to our clinic inbox by our email provider, Brevo. Please do not include the claimant&apos;s name or
+            medical details.
+          </p>
+          <p className="mt-2">
+            We also save your name, firm, email address and telephone number in a separate list of professional
+            contacts in the website&apos;s database, because we have a legitimate interest in keeping in touch with
+            firms we may work with. The list holds nothing about the case. We email you news about our medico-legal
+            services only if you ticked the box to ask for it, and you can ask us to stop, or to delete your
+            details, at any time.
+          </p>
+
           <h3 className="font-bold text-text-primary mb-1 mt-4">Booking Information</h3>
           <p>
             For face-to-face consultations, appointments are arranged directly with the local reception team at your preferred clinic location by telephone. Apart from call-back requests, no patient details, contact details, or clinical information are collected or stored through this website for face-to-face bookings.

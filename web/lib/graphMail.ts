@@ -1,3 +1,4 @@
+import { OTHER_REPORT, type MedicoLegalEnquiry } from "@/lib/medicoLegalEnquiry";
 import { ContentPipelineRun } from "./contentPipeline";
 import { sendBrevoMail } from "./brevo";
 import { SITE_URL } from "./site";
@@ -299,4 +300,54 @@ export async function sendCallbackRequestEmail(request: CallbackRequest): Promis
   `;
 
   return sendBrevoMail(`[Call-back request] ${request.name}`, htmlBody, recipientEmail);
+}
+
+/**
+ * Emails a solicitor's or agency's first enquiry to the clinic inbox via Brevo.
+ * Brevo's terms bar sensitive data, so never add claimant details, records or
+ * health questions to this form or email.
+ */
+export async function sendMedicoLegalEnquiryEmail(
+  enquiry: MedicoLegalEnquiry,
+  wantsNews: boolean
+): Promise<{ success: boolean; error?: string }> {
+  const row = (label: string, value: string) =>
+    `<p style="margin: 0 0 4px 0; font-size: 12px; color: #64748b; font-weight: bold; text-transform: uppercase;">${label}</p>
+     <p style="margin: 0 0 12px 0; font-size: 15px; color: #0f172a;">${escapeHtml(value || "Not given")}</p>`;
+  const ukDate = (date: string) =>
+    date &&
+    new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    });
+
+  const htmlBody = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #1e293b; background-color: #f8fafc; padding: 24px; border: 1px solid #e2e8f0;">
+      <h2 style="color: #0284c7; margin-top: 0;">Lincolnshire Knee Clinic</h2>
+      <h3 style="color: #0f172a; margin-bottom: 8px;">New medico-legal enquiry</h3>
+      <div style="background-color: #ffffff; padding: 16px; border-radius: 8px; border-left: 4px solid #0284c7; margin: 20px 0;">
+        ${row("Firm or agency", enquiry.firm)}
+        ${row("Name", enquiry.name)}
+        ${row("Email", enquiry.email)}
+        ${row("Phone", enquiry.phone)}
+        ${row("Their reference", enquiry.reference)}
+        ${row("Acting for", enquiry.actingFor)}
+        ${row("Type of report", enquiry.reportType === OTHER_REPORT ? `${enquiry.reportType}: ${enquiry.otherReport}` : enquiry.reportType)}
+        ${row("Report needed by", ukDate(enquiry.neededBy))}
+        ${row("Next court deadline", ukDate(enquiry.courtDeadline))}
+        ${row("Pages of records", enquiry.recordPages)}
+        ${row("Wants news about medico-legal services", wantsNews ? "Yes" : "No")}
+      </div>
+      <p style="font-size: 12px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 12px;">
+        Sent from the medico-legal page. Reply to this email to reach them. Ask for the parties' names and the records only through their secure portal or encrypted email.
+      </p>
+    </div>
+  `;
+
+  return sendBrevoMail(`[Medico-legal enquiry] ${enquiry.firm}`, htmlBody, clinicInboxes(), undefined, {
+    email: enquiry.email,
+    name: enquiry.name,
+  });
 }

@@ -14,6 +14,7 @@ import { PortalSidebar } from "@/components/portal/PortalSidebar";
 import { CommunityReportsTab, CommunityReport } from "@/components/portal/community/CommunityReportsTab";
 import { OverviewTab, NeedsAttentionItem } from "@/components/portal/overview/OverviewTab";
 import { NewsBannerTab } from "@/components/portal/news/NewsBannerTab";
+import { MedicoLegalContactsTab } from "@/components/portal/medico-legal/MedicoLegalContactsTab";
 import { SubscribersTab } from "@/components/portal/subscribers/SubscribersTab";
 import { EducationHubTab, EducationArticleSummary } from "@/components/portal/education/EducationHubTab";
 import { ClinicalReviewTab, ClinicalReviewListItem, SearchReference } from "@/components/portal/clinical-review/ClinicalReviewTab";
@@ -45,7 +46,7 @@ function BusinessDashboardPageInner() {
   const promptAction = usePrompt();
   const { theme, toggleTheme } = usePortalTheme();
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
-  const [activeTab, setActiveTab] = useState<"overview" | "newsletter" | "newsletterCreator" | "pipeline" | "clinicalReview" | "community" | "educationHub" | "socialOnly" | "newsBanner">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "newsletter" | "newsletterCreator" | "pipeline" | "clinicalReview" | "community" | "educationHub" | "socialOnly" | "newsBanner" | "medicoLegalContacts">("overview");
   const [statsData, setStatsData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [subscriberSearch, setSubscriberSearch] = useState("");
@@ -2716,6 +2717,7 @@ function BusinessDashboardPageInner() {
       label: "Engagement",
       tabs: [
         { id: "newsletter", label: "Subscribers", icon: "📧" },
+        { id: "medicoLegalContacts", label: "Medico-legal", icon: "⚖️" },
         {
           id: "community",
           label: "Community",
@@ -3014,6 +3016,9 @@ function BusinessDashboardPageInner() {
 
             {/* TAB: NEWS BANNER */}
             {activeTab === "newsBanner" && <NewsBannerTab />}
+
+            {/* TAB: MEDICO-LEGAL CONTACTS */}
+            {activeTab === "medicoLegalContacts" && <MedicoLegalContactsTab />}
 
             {/* TAB: NEWSLETTER */}
             {activeTab === "newsletter" && (

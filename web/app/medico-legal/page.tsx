@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Button } from "@/components/Button";
 import { CredentialsGlance } from "@/components/CredentialsGlance";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { MedicoLegalEnquiryForm } from "@/components/MedicoLegalEnquiryForm";
 import { CONSULTANT_TITLE } from "@/data/consultant";
 import {
   MEDICO_LEGAL_EMAIL,
@@ -318,7 +319,12 @@ export default function MedicoLegalPage() {
             ))}
           </ol>
 
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div id="enquiry" className="mt-10 mx-auto max-w-4xl scroll-mt-6 bg-white border border-border-clinical rounded-2xl px-6 py-8 md:p-12 shadow-sm">
+            <h3 className="font-serif text-2xl md:text-3xl font-bold text-deep-navy text-center mb-6">Start with a short enquiry</h3>
+            <MedicoLegalEnquiryForm emailLink={medicoLegalEnquiryLink} email={MEDICO_LEGAL_EMAIL} />
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="bg-white border border-border-clinical rounded-2xl p-6 md:p-8">
               <h3 className="text-lg font-bold text-deep-navy mb-4">What to include in the full instruction</h3>
               <ul className="space-y-3 text-base text-text-secondary">
@@ -330,22 +336,14 @@ export default function MedicoLegalPage() {
                 ))}
               </ul>
             </div>
-            <div className="bg-primary-navy text-white rounded-2xl p-6 md:p-8">
-              <h3 className="font-serif text-2xl font-bold !text-white mb-3">Start with a short enquiry</h3>
+            <div className="bg-primary-navy text-white rounded-2xl p-6 md:p-10 flex flex-col items-center justify-center text-center">
+              <h3 className="font-serif text-2xl font-bold !text-white mb-4">Sending names and records safely</h3>
               <p className="text-base text-[#DFF3F5] leading-relaxed">
-                The button opens an email with the questions already set out. You can also write to{" "}
-                <strong className="break-words">{MEDICO_LEGAL_EMAIL}</strong>.
+                Do not send names, records or medical details by ordinary email, WhatsApp or the forms on this website.
+                Once we have replied to your enquiry, please share them through your firm&apos;s secure portal or
+                encrypted email.
               </p>
-              <div className="mt-6">
-                <Button href={medicoLegalEnquiryLink} variant="secondary">
-                  Email an enquiry
-                </Button>
-              </div>
-              <p className="mt-6 rounded-xl bg-white/10 border border-white/20 p-4 text-base leading-relaxed">
-                <strong>Please protect the claimant.</strong> Do not send names, records or medical details by
-                ordinary email, WhatsApp or the other forms on this website.
-              </p>
-              <p className="mt-4 text-base text-[#DFF3F5]">
+              <p className="mt-6 text-base text-[#DFF3F5]">
                 {facts.privacyUrl ? (
                   <Link href={facts.privacyUrl} className="font-bold text-white underline">
                     How we use claimants&apos; information
