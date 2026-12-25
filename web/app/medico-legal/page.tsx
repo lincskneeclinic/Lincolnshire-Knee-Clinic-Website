@@ -16,7 +16,7 @@ import { SITE_URL } from "@/lib/site";
 
 const url = `${SITE_URL}/medico-legal`;
 const title = "Medico-Legal Knee Reports | Mr Ricardo J Pacheco";
-const description = `Independent medico-legal reports on knee injuries for solicitors, insurers and agencies, by Mr Ricardo J Pacheco, ${CONSULTANT_TITLE}.`;
+const description = `Independent medico-legal reports on knee injuries for solicitors and agencies across the UK, by Mr Ricardo J Pacheco, ${CONSULTANT_TITLE}.`;
 
 export const metadata: Metadata = {
   title,
@@ -37,8 +37,12 @@ const reportTypes = [
     text: "An opinion on standard of care, causation, or both, in knee surgery and the treatment of knee injuries.",
   },
   {
+    title: "Records-only reports",
+    text: "An opinion from the medical records and scans, or an early view on the merits of a case, without examining the claimant.",
+  },
+  {
     title: "Standard report structure",
-    text: "Every report follows the structure set by the Civil Procedure Rules, with a summary of conclusions and the statement of truth.",
+    text: "Every report follows the rules of the court concerned. In England and Wales, that is Part 35 of the Civil Procedure Rules.",
   },
 ];
 
@@ -65,7 +69,7 @@ const steps = [
   },
   {
     title: "Conflict check and quote",
-    text: "We ask you to send the parties' names by your firm's secure system. If there is no conflict, you receive a fee estimate, a date and the terms to sign.",
+    text: "We ask you to send the parties' names by your firm's secure system. If there is no conflict, you receive a fee estimate, a date and the terms to accept.",
   },
   {
     title: "Send the instruction securely",
@@ -116,7 +120,7 @@ const faqs = [
   {
     question: "Which rules do the reports follow?",
     answer:
-      "Reports for civil claims in England and Wales are written to meet Part 35 of the Civil Procedure Rules and its Practice Direction. They are addressed to the court and include the required statement of truth.",
+      "Reports for civil claims in England and Wales are written to meet Part 35 of the Civil Procedure Rules and its Practice Direction. They are addressed to the court and include the required statement of truth. Scotland and Northern Ireland have their own rules, so please tell us which court is involved.",
   },
 ];
 
@@ -170,7 +174,7 @@ export default function MedicoLegalPage() {
     serviceType: "Medico-legal expert reports",
     description,
     url,
-    areaServed: ["England", "Wales"],
+    areaServed: "United Kingdom",
     provider: { "@type": "Person", name: "Mr Ricardo J Pacheco", jobTitle: CONSULTANT_TITLE, url: `${SITE_URL}/about` },
   };
 
@@ -195,7 +199,7 @@ export default function MedicoLegalPage() {
         <div className="max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
           <div className="lg:col-span-8 text-white">
             <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal-bright block mb-3.5">
-              For solicitors, insurers and agencies
+              For solicitors and agencies
             </span>
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold !text-white leading-tight">
               Medico-legal knee reports
@@ -206,8 +210,9 @@ export default function MedicoLegalPage() {
               {CONSULTANT_TITLE}.
             </p>
             <p className="mt-4 text-base md:text-lg text-[#DFF3F5] leading-relaxed max-w-2xl">
-              From January 2027, instructions are accepted from across England and Wales. Claimants are seen at
-              hospitals and clinics in Lincolnshire and South Yorkshire.
+              From January 2027, instructions are accepted from across the UK. Claimants are usually seen in Lincolnshire and
+              South Yorkshire. Mr Pacheco can also travel to examine claimants elsewhere in the UK, subject to his
+              availability and travel fees.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Button href="#instruct" variant="teal">
@@ -246,7 +251,7 @@ export default function MedicoLegalPage() {
           <SectionHeading label="Services" title="Knee injury and negligence reports">
             {!facts.services && <ToConfirm>Suggested list, to be confirmed</ToConfirm>}
           </SectionHeading>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {reportTypes.map((report) => (
               <div key={report.title} className="bg-white border border-border-clinical rounded-2xl p-6 shadow-sm">
                 <h3 className="text-lg font-bold text-deep-navy mb-3">{report.title}</h3>
@@ -358,7 +363,7 @@ export default function MedicoLegalPage() {
       <section id="terms" className="scroll-mt-6 bg-white py-14 md:py-20 w-full">
         <div className="max-w-4xl mx-auto px-6">
           <SectionHeading label="Before you instruct" title="Terms and conditions">
-            Please read the terms before you send an instruction. We ask you to sign them before work starts. They cover:
+            Please read the terms before you send an instruction. Work starts only once you have accepted them. They cover:
           </SectionHeading>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-base text-text-secondary">
             {termsCover.map((item) => (
