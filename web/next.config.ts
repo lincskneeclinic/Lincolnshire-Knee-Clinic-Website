@@ -60,6 +60,12 @@ const nextConfig: NextConfig = {
         destination: "https://www.lincsknee.com/:path",
         permanent: true,
       },
+      // Merged into the sports injuries article (see MERGED_ARTICLE_SLUGS).
+      {
+        source: "/education/faqs/is-running-bad-for-your-knees-what-modern-joint-science-actually-says",
+        destination: "/education/sports-knee-injuries/is-running-bad-for-knees",
+        permanent: true,
+      },
       {
         source: "/clinician",
         destination: "/portal/clinician-intake",

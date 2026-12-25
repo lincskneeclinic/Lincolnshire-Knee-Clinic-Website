@@ -11,7 +11,7 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 import { articleSearchTitle } from "@/lib/searchTitles";
-import { getRemovedArticleSlugs, getArticleOverride, getArticleViewCounts, ArticleOverride, getDynamicArticles } from "@/lib/educationArticles";
+import { getRemovedArticleSlugs, getArticleOverride, getArticleViewCounts, ArticleOverride, getDynamicArticles, cleanClinicalReviewFlags } from "@/lib/educationArticles";
 import { ArticleViewCounter } from "@/components/ArticleViewCounter";
 import { ArticleFeedbackWidget } from "@/components/education/ArticleFeedbackWidget";
 import ReactMarkdown from "react-markdown";
@@ -172,7 +172,7 @@ export default async function ArticlePage({ params }: PageProps) {
           }
         },
         "datePublished": data.datePublished,
-        "dateModified": override?.updatedAt || data.datePublished,
+        "dateModified": override?.updatedAt || data.dateUpdated || data.datePublished,
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": pageUrl
@@ -192,7 +192,7 @@ export default async function ArticlePage({ params }: PageProps) {
           "name": data.author,
           "jobTitle": professionalTitle(data.author, data.authorTitle)
         },
-        "lastReviewed": override?.updatedAt || data.datePublished
+        "lastReviewed": override?.updatedAt || data.dateUpdated || data.datePublished
       },
       // data.faqs is populated for both static articles and AI-generated
       // content (publishBlogDraftToWebsite writes real FAQs from the AI
@@ -263,7 +263,7 @@ export default async function ArticlePage({ params }: PageProps) {
           </div>
           <span className="text-border-clinical/80 hidden sm:inline">&bull;</span>
           <div>
-            <span className="text-text-muted">{override ? "Updated:" : "Published:"}</span> {override?.updatedAt ? formatDateSafe(override.updatedAt) : formatDateSafe(data.datePublished)}
+            <span className="text-text-muted">{override || data.dateUpdated ? "Updated:" : "Published:"}</span> {formatDateSafe(override?.updatedAt || data.dateUpdated || data.datePublished)}
           </div>
           <span className="text-border-clinical/80 hidden sm:inline">&bull;</span>
           <div>
@@ -539,7 +539,8 @@ function UpdatedArticleBody({ override }: { override: ArticleOverride }) {
   // so strip a leading markdown image line here to avoid showing it twice — both
   // createRunFromArticle and the AI writer always place the featured image as the
   // very first line of the body.
-  const body = override.body_markdown.replace(/^!\[[^\]]*\]\([^)]*\)\s*\n*/, "");
+  // Reviewer notes are stripped here too, because some stored articles still contain them.
+  const body = cleanClinicalReviewFlags(override.body_markdown).replace(/^!\[[^\]]*\]\([^)]*\)\s*\n*/, "");
 
   return (
     <>

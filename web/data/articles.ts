@@ -8,6 +8,8 @@ export interface ArticleContent {
   description: string;
   readTime: string;
   datePublished: string;
+  // Set when a static article is substantially rewritten; shown as "Updated".
+  dateUpdated?: string;
   author: string;
   authorTitle: string;
   image: string;
@@ -747,78 +749,101 @@ export const blogArticles: Record<string, ArticleContent> = {
     category: "sports-knee-injuries",
     categoryLabel: "Sports Injuries",
     title: "Is Running Bad for Your Knees? What the Science Really Says",
-    description: "Explore the medical evidence behind running and joint wear. Discover why running might actually protect your knees, and how to stay injury-free.",
-    readTime: "13 min read",
+    description: "Is running bad for your knees? A knee surgeon explains what research says about running and arthritis, runner's knee, safe mileage and running after surgery.",
+    readTime: "8 min read",
     datePublished: "2026-07-24",
+    dateUpdated: "2026-12-25",
     author: "Mr Ricardo J Pacheco",
     authorTitle: CONSULTANT_TITLE,
     image: "/images/blog/running-knees-banner.png",
+    imageAlt: "Woman running along a mountain path at sunrise",
     takeaways: [
-      'Evidence shows that recreational running does not increase the risk of knee osteoarthritis.',
-      'Running helps stimulate and strengthen joint cartilage by promoting fluid exchange.',
-      'Elite or extremely high-volume running may increase wear, but recreational volumes are protective.',
-      'A poor running gait, sudden mileage increases, and weak hips are the primary causes of running knee pain.',
-      'Strength training and gradual progression are key to preserving your joints as a runner.',
+      "For most people, recreational running has not been shown to cause knee arthritis.",
+      "Knee cartilage gets slightly thinner straight after a run, but the change is small and appears to be temporary.",
+      "Arthritis is more common in elite long-distance runners, but no safe weekly mileage has been proven.",
+      "Previous injury or surgery, age, body weight and family history seem to matter more than how far you run.",
+      "Many people with knee arthritis can keep running if their symptoms stay settled.",
     ],
     sections: [
       {
-        heading: "Debunking the Myth: Does Running Wear Out Your Joints?",
-        content: "For decades, one of the most common warnings given to runners is that the constant pounding will wear out their knees. The assumption seems logical: the knee joint bears several times your body weight with every stride, so repetitive impact must lead to cartilage wear and osteoarthritis.\n\nHowever, modern clinical research has thoroughly debunked this myth. Large-scale epidemiological studies have tracked thousands of runners and non-runners over many years. The findings are clear: recreational runners actually have lower rates of knee osteoarthritis compared to sedentary individuals. Running is not a direct route to joint wear; in fact, the opposite is often true.",
+        heading: "Is Running Bad for Your Knees? The Short Answer",
+        content: "Is running bad for your knees? For most people who run for fitness or enjoyment, the answer appears to be no. Many runners are warned by friends or family that the pounding will wear out their joints. It sounds logical, but studies of recreational runners have not found more knee arthritis than in people who do not run.\n\nThat does not mean running never causes knee pain. Sore knees are common in runners, and some people need to change how much they run. This article explains what the research shows, where it is uncertain, and how to look after your knees.",
       },
       {
-        content: "Sedentary lifestyles pose a far greater risk to joint mobility and overall health than recreational running.",
-        isQuote: true,
-      },
-      {
-        heading: "How Running Nourishes Joint Cartilage",
-        content: "To understand why running does not destroy your cartilage, it helps to look at how joint cartilage functions. Cartilage does not have a direct blood supply. Instead, it relies on joint movement to stay healthy and nourished.\n\nWhen you run, the cyclical compression and release of the joint acts like a pump. This action pushes old joint fluid out of the cartilage and draws in fresh, nutrient-rich synovial fluid. This process is essential for maintaining the thickness, elasticity, and health of the cartilage. Painless loading from recreational running helps condition the joint surfaces, making them more resilient to stress.",
+        heading: "What Happens to Your Cartilage When You Run",
+        content: "Cartilage is the smooth layer that covers the ends of the bones in your knee. It is living tissue with no direct blood supply, so it relies on movement to bring in fluid and nutrients. It behaves a little like a wet sponge: each step squeezes some fluid out, and the fluid returns when you rest.\n\nScans taken before and after a run show this happening. A review of 24 studies found that knee cartilage lost about 3% to 5% of its thickness or volume straight after running. One measure of cartilage make-up was back to normal within about 90 minutes. The authors concluded that a single run does not appear to harm knee cartilage, although they rated the certainty of the evidence as very low.\n\nA second review of 43 studies found moderate evidence that running does not cause new areas of cartilage damage. The evidence was mixed for people who already have cartilage damage.",
         inlineImage: "/images/blog/running-gait-inline.png",
-              },
-      {
-        heading: "Cartilage Deformation and Volume Recovery Dynamics",
-        content: "In vivo magnetic resonance imaging (MRI) studies have allowed researchers to observe what happens to joint cartilage in real-time after a run. These studies reveal that knee cartilage undergoes transient deformation (a temporary compression of approximately 3% to 5% of its thickness) immediately following a 30-minute run.\n\nCrucially, this deformation is entirely physiological and temporary. In healthy individuals, the cartilage fully recovers its original volume and height within 45 to 60 minutes of rest. Rather than indicating damage, this cyclic deformation and recovery cycle is exactly what stimulates the chondrocytes (cartilage cells) to synthesise new extracellular matrix proteins, effectively conditioning the cartilage to handle future loading. For semiprofessional runners, this recovery window emphasises the importance of pacing and rest between high-intensity running blocks.",
+        inlineImageCaption: "Runner's legs in mid-stride on an athletics track",
       },
       {
-        heading: "Biomechanical Calculations: The Cumulative Load Theory",
-        content: "A common misunderstanding in sports biomechanics is focusing solely on the peak impact forces of running compared to walking. While it is true that running produces peak joint contact forces of 6 to 8 times body weight compared to just 3 times body weight for walking, this does not tell the whole story.\n\nWhen calculating the cumulative load over a set distance (for example, one mile), the total force experienced by the knee joint is remarkably similar between running and walking. This is because running involves a much longer stride length and shorter ground contact times. Therefore, a runner takes far fewer steps per mile than a walker. The shorter contact duration and reduced step count offset the higher peak forces, explaining why running does not place an excessive cumulative mechanical burden on the joint surfaces.",
+        heading: "Does Running Cause Knee Arthritis?",
+        content: "The largest review combined studies of more than 114,000 people. Hip or knee arthritis was found in:\n\n- **Recreational runners:** 3.5%\n- **People who did not run:** 10.2%\n- **Competitive runners** (professional, elite or international level): 13.3%\n\nThese figures need some care. They show a link, not a cause. People with healthy knees may simply be more likely to keep running, and previous injuries may explain some of the difference.\n\nOther research points the same way for recreational runners. In a study of 2,637 American adults, those who had run at some point in their lives were no more likely to have painful knee arthritis than those who had never run.\n\nPart of the explanation may be how the knee is loaded. Each running step puts about three times as much force through the knee as a walking step, but you take fewer, longer steps. In a small study of 14 adults, the total load over the same distance was about the same for running and walking.",
       },
       {
-        heading: "The Distinction: Recreational vs. Elite Mileage",
-        content: "While recreational running is highly beneficial, volume and intensity do play a role. Medical studies draw a clear distinction between different levels of running:\n\n- Recreational Runners: Running up to 25-30 miles per week is associated with a significantly lower rate of joint wear compared to sedentary individuals.\n- Elite or Competitive Runners: Very high mileage (such as running more than 50-60 miles per week competitively for years) or returning to run through existing joint injury can increase the risk of developing osteoarthritis.\n\nFor the vast majority of runners, their exercise volume falls well within the protective, healthy range. For semiprofessional athletes, managing this mileage boundary and balancing volume with cross-training is key to preserving joint health.",
+        heading: "How Much Running Is Too Much?",
+        content: "Nobody has proven a safe weekly limit. You may see figures such as 50 miles a week quoted online, but the research does not support one clear cut-off.\n\n- A review of nine studies found no more knee arthritis in runners than in people who ran very little, even in those running more than 30 miles (48 km) a week. Most of the studies had a high risk of bias, so this is not proof that high mileage is safe.\n- A separate review found that knee arthritis was more common in elite long-distance runners.\n- In a survey of 3,804 marathon runners, arthritis was linked to age, body weight, family history and previous hip or knee injury or surgery. It was not linked to weekly mileage or the number of marathons completed. Only one in ten of the runners invited replied.\n\nIf you have had a serious knee injury or knee surgery, it is sensible to get individual advice before you build up to long distances.",
       },
       {
-        heading: "Why Do Runners Get Knee Pain?",
-        content: "If running is not bad for your knees, why is knee pain (such as runner's knee or patellofemoral pain syndrome) so common among runners?\n\nThe pain is rarely caused by the running itself, but rather by mechanical or training errors:\n\n- Sudden Training Spikes: Increasing your weekly mileage or intensity too quickly does not give the tendons and cartilage enough time to adapt.\n- Weak Stabilising Muscles: Weakness in the hip abductors and glutes can cause the thighbone to rotate inwards, leading to abnormal kneecap tracking.\n- Improper Running Gait: Over-striding (landing with your foot too far in front of your body) acts as a brake, sending high impact forces straight up to your knee.",
+        heading: "Can You Run If You Already Have Knee Arthritis?",
+        content: "Often, yes. One study followed 1,203 people aged 50 and over with [knee osteoarthritis](/conditions/knee-arthritis) for four years. Those who chose to run did not have more new knee pain, or more worsening on X-ray, than those who did not. They had probably adjusted their running to suit their knees, so this does not mean that everyone with arthritis should start running.\n\nThe National Institute for Health and Care Excellence (NICE) describes exercise that is tailored to the person as a core treatment for osteoarthritis. That can include running, but walking, cycling, swimming and strengthening exercises count too. If running regularly makes your knee swell or ache into the next day, cut back or choose a lower-impact exercise and ask for advice.",
       },
       {
-        heading: "Practical Training Strategies for Joint Preservation",
-        content: "Semiprofessional runners can mitigate joint stress and optimise performance by implementing specific, evidence-based biomechanical adjustments:\n\n- Increase Running Cadence: Increasing your step rate by 5% to 10% (targeting 170 to 180 steps per minute) decreases stride length without slowing you down. This significantly reduces the peak impact forces at the knee joint and hip.\n- Quadriceps and Gluteal Conditioning: Incorporating heavy, slow-resistance strength training (such as squats, lunges, and single-leg presses) twice a week builds the muscle support needed to absorb joint impact.\n- Gradual Progression Rules: Adhere strictly to progressive loading principles, ensuring that weekly running volume increases by no more than 10% to allow cartilage and tendon remodelling to keep pace with mechanical stress.",
+        heading: "Why Runners Get Knee Pain",
+        content: "The most common cause is [pain around or behind the kneecap](/conditions/patellofemoral-pain), often called runner's knee. It is usually felt when running downhill, using stairs or after sitting for a long time. It does not mean that your knee is wearing out.\n\nDoing too much too soon is a common trigger. In a study of 5,205 runners, injuries were more common when a single run was more than 10% longer than the runner's longest run in the previous 30 days. The increase from one week to the next was not linked to injury, so your longest run may matter more than your weekly total.\n\nThe main treatment for runner's knee is exercise to strengthen the thigh and hip muscles, together with advice on managing your training. Taping, shoe inserts or changes to your running style help some people as well.",
       },
       {
-        content: "If you experience sharp joint pain during runs, persistent swelling, or stiffness that doesn't improve with rest, seek a specialist assessment rather than continuing to run through pain.",
+        heading: "How to Look After Your Knees When You Run",
+        content: "- **Build up gradually.** Try not to make any run more than about 10% longer than your longest run in the past month.\n- **Strengthen your thighs and hips.** Squats, step-ups, lunges and bridges are good choices.\n- **Try slightly shorter, quicker steps.** Taking 5% to 10% more steps a minute at the same speed reduces the load on the knee.\n- **Take care when changing how your foot lands.** Landing further forward can reduce the load on the kneecap, but it makes your calf and Achilles tendon work harder.\n- **Use the next day as your guide.** Mild soreness that settles within 24 hours is usually acceptable. Swelling, or pain that lasts longer, means you should do less next time.",
+      },
+      {
+        heading: "Running After Knee Surgery",
+        content: "**After ACL reconstruction,** straight-line running on flat ground usually starts at 3 to 4 months. Time alone is not enough: your knee should move fully with little or no pain or swelling, and your strength should be tested first. You can read more in our guide to [returning to sport](/treatments/returning-to-sport).\n\n**After keyhole surgery,** timing depends on what was done. A repaired meniscus needs much longer than a simple trim, so follow the plan from your surgeon and physiotherapist.\n\n**After knee replacement,** low-impact exercise such as walking, cycling and swimming is preferred. Some people do run after a partial or total knee replacement, but there is little long-term research, and repeated impact could wear or loosen the implant sooner. Please talk to your surgeon before you try it.",
+      },
+      {
+        heading: "What We Still Do Not Know",
+        content: "Most of this research compares groups of people at one point in time, so it cannot prove that running protects the knee or harms it. There are few long studies that follow runners for decades, and little is known about extreme distances such as ultramarathons. No test can tell you exactly how your own knees will respond, which is why your symptoms and history matter.",
+      },
+      {
+        content: "Stop running and arrange an assessment if your knee is swollen, locks, gives way, or stays painful despite rest. If you cannot put weight on your leg after an injury, or your knee is hot, red and swollen and you feel unwell or feverish, get urgent medical help through NHS 111 or A&E.",
         isWarning: true,
       },
     ],
     faqs: [
       {
-        question: "Can I run if I have mild knee arthritis?",
-        answer: "Yes, in many cases. If you have mild osteoarthritis, low-to-moderate volume running is often safe and can help keep the joint mobile and the surrounding muscles strong. You should consult a specialist to evaluate your joint alignment and ensure a safe training volume.",
+        question: "Can I run if I have knee arthritis?",
+        answer: "Many people can. In a four-year study of people aged 50 and over with knee osteoarthritis, those who chose to run did not have more new pain or faster worsening on X-ray. Start gently, and cut back if your knee swells or stays sore into the next day.",
       },
       {
-        question: "What is the best way to prevent runner's knee?",
-        answer: "The most effective prevention is a combination of hip and quadriceps strengthening exercises, maintaining a high stride rate (cadence) to prevent over-striding, and following a structured, gradual training plan.",
+        question: "How many miles a week is safe for my knees?",
+        answer: "No safe limit has been proven. Studies have not found a clear weekly mileage at which knee arthritis becomes more common in recreational runners, although it is more common in elite long-distance runners. How quickly you increase your longest run may matter more for avoiding injury.",
       },
       {
-        question: "Should I run on soft surfaces instead of concrete?",
-        answer: "While soft surfaces like grass or trails reduce peak impact forces slightly, the body naturally adjusts its joint stiffness to adapt to different surfaces. The key is to avoid sudden changes in running surfaces and build leg strength to handle the impact.",
+        question: "Should I stop running if my knees hurt?",
+        answer: "Not always. Mild soreness that settles within 24 hours can often be managed by running less for a while and strengthening your thighs and hips. Stop and seek an assessment if your knee is swollen, locks, gives way or stays painful.",
+      },
+      {
+        question: "Can I run after a knee replacement?",
+        answer: "Low-impact exercise such as walking, cycling and swimming is preferred, because repeated impact could wear or loosen the implant sooner. Some people do return to running, but there is little long-term research, so discuss it with your surgeon first.",
       },
     ],
     references: [
-      'Alentorn-Geli E, et al. The Association of Recreational and Competitive Running with Hip and Knee Osteoarthritis: A Systematic Review and Meta-analysis. J Orthop Sports Phys Ther. 2017;47(6):373-390.',
-      'Lo GH, et al. Is There an Association Between a History of Running and Symptomatic Knee Osteoarthritis? A Cross-Sectional Study from the Osteoarthritis Initiative. Arthritis Care Res. 2017;69(11):1621-1627.',
-      'Timmins KA, et al. Running and Knee Osteoarthritis: A Systematic Review and Meta-analysis. Am J Sports Med. 2021;49(14):3712-3720.',
-      'Miller RH, et al. Joint loading in runners: does running wear out the knee? Exercise and Sport Sciences Reviews. 2017;45(2):87-95.',
-      'Kersting UG, et al. In vivo measurement of cartilage deformation in response to mechanical loading. J Biomech. 2005;38(8):1632-1638.',
+      "Alentorn-Geli E, et al. The Association of Recreational and Competitive Running With Hip and Knee Osteoarthritis: A Systematic Review and Meta-analysis. J Orthop Sports Phys Ther. 2017;47(6):373-390. doi:10.2519/jospt.2017.7137",
+      "Coburn SL, et al. Is running good or bad for your knees? A systematic review and meta-analysis of cartilage morphology and composition changes in the tibiofemoral and patellofemoral joints. Osteoarthritis Cartilage. 2023;31(2):144-157. doi:10.1016/j.joca.2022.09.013",
+      "Khan MCM, et al. The Influence of Running on Lower Limb Cartilage: A Systematic Review and Meta-analysis. Sports Med. 2022;52(1):55-74. doi:10.1007/s40279-021-01533-7",
+      "Lo GH, et al. Is There an Association Between a History of Running and Symptomatic Knee Osteoarthritis? A Cross-Sectional Study From the Osteoarthritis Initiative. Arthritis Care Res. 2017;69(2):183-191. doi:10.1002/acr.22939",
+      "Lo GH, et al. Running does not increase symptoms or structural progression in people with knee osteoarthritis: data from the osteoarthritis initiative. Clin Rheumatol. 2018;37(9):2497-2504. doi:10.1007/s10067-018-4121-3",
+      "Miller RH, et al. Why don't most runners get knee osteoarthritis? A case for per-unit-distance loads. Med Sci Sports Exerc. 2014;46(3):572-579. doi:10.1249/MSS.0000000000000135",
+      "Burfield M, et al. The association between running volume and knee osteoarthritis prevalence: A systematic review and meta-analysis. Phys Ther Sport. 2023;61:1-10. doi:10.1016/j.ptsp.2023.02.003",
+      "Driban JB, et al. Is Participation in Certain Sports Associated With Knee Osteoarthritis? A Systematic Review. J Athl Train. 2017;52(6):497-506. doi:10.4085/1062-6050-50.2.08",
+      "Hartwell MJ, et al. Does Running Increase the Risk of Hip and Knee Arthritis? A Survey of 3804 Marathon Runners. Sports Health. 2024;16(4):622-629. doi:10.1177/19417381231190876",
+      "Schuster Brandt Frandsen J, et al. How much running is too much? Identifying high-risk running sessions in a 5200-person cohort study. Br J Sports Med. 2025;59(17):1203-1210. doi:10.1136/bjsports-2024-109380",
+      "Neal BS, et al. Best practice guide for patellofemoral pain based on synthesis of a systematic review, the patient voice and expert clinical reasoning. Br J Sports Med. 2024;58(24):1486-1495. doi:10.1136/bjsports-2024-108110",
+      "Heiderscheit BC, et al. Effects of step rate manipulation on joint mechanics during running. Med Sci Sports Exerc. 2011;43(2):296-302. doi:10.1249/MSS.0b013e3181ebedf4",
+      "Yu S, et al. Effects of running technique characteristics on the patellofemoral joint load: A systematic review and meta-analysis. Gait Posture. 2026;124:110025. doi:10.1016/j.gaitpost.2025.110025",
+      "Rambaud AJM, et al. Criteria for return to running after anterior cruciate ligament reconstruction: a scoping review. Br J Sports Med. 2018;52(22):1437-1444. doi:10.1136/bjsports-2017-098602",
+      "Faldini C, et al. Returning to running after total knee arthroplasty: a systematic review and a novel multimodal protocol. Musculoskelet Surg. 2025;109(2):145-153. doi:10.1007/s12306-025-00892-y",
+      "Al-Musawi H, et al. Does Partial Knee Replacement Allow Return to High-Demand Activities? Cureus. 2021;13(10):e18439. doi:10.7759/cureus.18439",
+      "National Institute for Health and Care Excellence (NICE). Osteoarthritis in over 16s. Quality standard QS87, statement 4: Therapeutic exercise.",
     ]
   },
 
@@ -1688,6 +1713,12 @@ export const blogArticles: Record<string, ArticleContent> = {
     ]
   }
 };
+
+// Articles merged into another one. Each has a redirect in next.config.ts, so it is
+// also left out of the listings and sitemap (see getRemovedArticleSlugs).
+export const MERGED_ARTICLE_SLUGS: string[] = [
+  "is-running-bad-for-your-knees-what-modern-joint-science-actually-says",
+];
 
 /**
  * Articles whose body is the generic template (identical takeaways, sections and
