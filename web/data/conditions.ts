@@ -356,7 +356,7 @@ export const conditionsData: Record<string, ConditionData> = {
     alternateName: "Chondral Defect of the Knee",
     shortDescription: "Focal damage to the protective articular cartilage lining the bones, leading to localised pain, clicking, or swelling.",
     introduction: "Articular cartilage damage can cause localised pain and catching. This page explains cartilage defects, assessment, and surgical vs non-surgical pathways.",
-    whatIs: "Articular cartilage is a highly specialised, low-friction tissue lining the bone ends. Cartilage injuries involve localised 'potholes' or focal damage rather than widespread wear. Since cartilage has no direct blood supply, its healing capacity is limited. Surgical options are considered only when clinically indicated. Suitability depends on defect size, depth, alignment, and symptoms. Cartilage transplant and cartilage cell transplant (autologous chondrocyte implantation, or ACI) are not offered at this clinic. NICE recommends ACI for certain patients, at specialist centres.",
+    whatIs: "Articular cartilage is a highly specialised, low-friction tissue lining the bone ends. Cartilage injuries involve localised 'potholes' or focal damage rather than widespread wear. Since cartilage has no direct blood supply, its healing capacity is limited. Surgical options are considered only when clinically indicated. Suitability depends on defect size, depth, alignment, and symptoms. Cartilage cell transplant (autologous chondrocyte implantation, or ACI) is not offered at this clinic. NICE recommends it for certain patients, at specialist centres.",
     symptoms: [
       "Localised joint pain, worse with weight-bearing or impact",
       "Intermittent joint swelling or effusion after exercise",
@@ -386,7 +386,9 @@ export const conditionsData: Record<string, ConditionData> = {
     ],
     surgeryTitle: "Joint Preservation Surgery",
     surgeryDetails: [
-      "Microfracture to stimulate fibrocartilage healing"
+      "Collagen scaffold repair (A collagen membrane is placed over the defect after small holes are made in the bone, to support the repair)",
+      "Microfracture (Small holes are made in the bone under the defect to stimulate a scar-like cartilage repair)",
+      "Cartilage plug graft (Occasionally used for small defects: a small plug of cartilage and bone is moved into the damaged area)"
     ],
     faqs: [
       {
@@ -418,6 +420,8 @@ export const conditionsData: Record<string, ConditionData> = {
     relatedConditions: ["knee-arthritis", "meniscal-tear", "acl-injury", "loose-bodies"],
     relatedTreatments: ["Physiotherapy", "Knee Injections"],
     references: [
+      { text: "NICE guidance HTG728 — Single-step scaffold insertion for repairing symptomatic chondral knee defects", url: "https://www.nice.org.uk/guidance/htg728" },
+      { text: "NICE guidance HTG463 — Mosaicplasty for symptomatic articular cartilage defects of the knee", url: "https://www.nice.org.uk/guidance/htg463" },
       { text: "NICE guidance TA477 — Autologous chondrocyte implantation for treating symptomatic articular cartilage defects of the knee", url: "https://www.nice.org.uk/guidance/ta477" },
       { text: "NICE guideline NG226 — Osteoarthritis in over 16s: diagnosis and management", url: "https://www.nice.org.uk/guidance/ng226" }
     ],
