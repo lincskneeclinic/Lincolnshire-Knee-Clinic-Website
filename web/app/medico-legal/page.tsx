@@ -407,11 +407,17 @@ export default function MedicoLegalPage() {
             Here are the main points. We send the full terms with each quote, or you can ask for them now. Work starts
             only once you have accepted them.
           </SectionHeading>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* items-start: opening one card does not stretch the one beside it */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
             {termsSummary.map((group) => (
-              <div key={group.title} className="border border-border-clinical rounded-2xl p-6 md:p-8">
-                <h3 className="text-lg font-bold text-deep-navy mb-4">{group.title}</h3>
-                <ul className="space-y-3 text-base text-text-secondary">
+              <details key={group.title} className="group border border-border-clinical rounded-2xl">
+                <summary className="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clinical-teal">
+                  <h3 className="text-lg font-bold text-deep-navy">{group.title}</h3>
+                  <span className="text-2xl leading-none text-clinical-teal group-open:rotate-45 transition-transform" aria-hidden="true">
+                    +
+                  </span>
+                </summary>
+                <ul className="space-y-3 text-base text-text-secondary px-6 pb-6">
                   {group.points.map((point) => (
                     <li key={point} className="flex gap-3">
                       <Tick />
@@ -419,7 +425,7 @@ export default function MedicoLegalPage() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </details>
             ))}
           </div>
           <p className="mt-6 text-center !text-sm text-text-secondary">
