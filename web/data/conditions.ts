@@ -354,11 +354,11 @@ export const conditionsData: Record<string, ConditionData> = {
     slug: "cartilage-injury",
     name: "Cartilage Injury",
     alternateName: "Chondral Defect of the Knee",
-    shortDescription: "Focal damage to the protective articular cartilage lining the bones, leading to localized pain, clicking, or swelling.",
-    introduction: "Articular cartilage damage can cause localized pain and catching. This page explains cartilage defects, assessment, and surgical vs non-surgical pathways.",
-    whatIs: "Articular cartilage is a highly specialized, low-friction tissue lining the bone ends. Cartilage injuries involve localized 'potholes' or focal damage rather than widespread wear. Since cartilage has no direct blood supply, its healing capacity is limited. Wording is cautious: surgical options are considered only when clinically indicated. Suitability depends on defect size, depth, alignment, and symptoms.",
+    shortDescription: "Focal damage to the protective articular cartilage lining the bones, leading to localised pain, clicking, or swelling.",
+    introduction: "Articular cartilage damage can cause localised pain and catching. This page explains cartilage defects, assessment, and surgical vs non-surgical pathways.",
+    whatIs: "Articular cartilage is a highly specialised, low-friction tissue lining the bone ends. Cartilage injuries involve localised 'potholes' or focal damage rather than widespread wear. Since cartilage has no direct blood supply, its healing capacity is limited. Surgical options are considered only when clinically indicated. Suitability depends on defect size, depth, alignment, and symptoms. Cartilage transplant and cartilage cell transplant (autologous chondrocyte implantation, or ACI) are not offered at this clinic. NICE recommends ACI for certain patients, at specialist centres.",
     symptoms: [
-      "Localized joint pain, worse with weight-bearing or impact",
+      "Localised joint pain, worse with weight-bearing or impact",
       "Intermittent joint swelling or effusion after exercise",
       "Catching, clicking, or locking sensations during knee movements",
       "Reduced range of motion or joint stiffness"
@@ -366,11 +366,11 @@ export const conditionsData: Record<string, ConditionData> = {
     causes: [
       "Acute impact trauma or falls during sporting activities",
       "Shearing forces associated with ligament or meniscal injuries",
-      "Chronic localized overloading due to joint misalignment"
+      "Chronic localised overloading due to joint misalignment"
     ],
     assessment: [
       "Discussion of injury history, symptoms, and activity levels",
-      "Physical examination checking localized joint line tenderness",
+      "Physical examination checking localised joint line tenderness",
       "Assessment of ligamentous stability and meniscal signs",
       "Review of functional limitations in daily activities"
     ],
@@ -379,20 +379,19 @@ export const conditionsData: Record<string, ConditionData> = {
       "Diagnostic arthroscopy (in select cases) for direct visual inspection and probing of the cartilage"
     ],
     treatments: [
-      "Physiotherapy to optimize joint loading and muscle support",
+      "Physiotherapy to optimise joint loading and muscle support",
       "Hyaluronic acid or PRP joint injections to reduce friction",
       "Activity modification and weight management to reduce impact",
       "Surgical joint preservation procedures for symptomatic focal defects"
     ],
     surgeryTitle: "Joint Preservation Surgery",
     surgeryDetails: [
-      "Microfracture to stimulate fibrocartilage healing",
-      "Autologous Chondrocyte Implantation (ACI) or cartilage transfer"
+      "Microfracture to stimulate fibrocartilage healing"
     ],
     faqs: [
       {
         question: "How does a cartilage defect differ from arthritis?",
-        answer: "A cartilage defect is a focal, localized area of damage. Arthritis is widespread cartilage wear across the entire joint surface."
+        answer: "A cartilage defect is a focal, localised area of damage. Arthritis is widespread cartilage wear across the entire joint surface."
       },
       {
         question: "Can articular cartilage heal on its own?",
