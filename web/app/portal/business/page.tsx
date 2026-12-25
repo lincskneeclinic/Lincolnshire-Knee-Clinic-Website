@@ -3019,6 +3019,7 @@ function BusinessDashboardPageInner() {
                 monthlyActions={statsData?.monthlyActions ?? null}
                 bannerTitles={statsData?.bannerTitles || {}}
                 articleViews={statsData?.articleViews ?? null}
+                articleReading={statsData?.articleReading ?? null}
                 contacts={subscribersList}
                 totalClicks={totalClicks}
                 reviewNeededRunsCount={reviewNeededRuns.length}

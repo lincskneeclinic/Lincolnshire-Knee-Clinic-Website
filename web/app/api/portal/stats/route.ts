@@ -7,6 +7,7 @@ import { processDueWelcomeEmails } from "@/lib/welcomeSeries";
 import { readNewsBanner } from "@/lib/newsBannerStore";
 import { readMonthlyActions } from "@/lib/siteActionsStore";
 import { getArticleViewCounts } from "@/lib/educationArticles";
+import { readReadingTotals } from "@/lib/articleReadingStore";
 import { blogArticles } from "@/data/articles";
 
 const NEWSLETTER_PATH = path.join(process.cwd(), "data", "newsletter-subscribers.json");
@@ -84,6 +85,17 @@ export async function GET() {
       return null;
     });
 
+  const articleReading = await readReadingTotals()
+    .then((articles) =>
+      Object.entries(articles)
+        .filter(([slug]) => blogArticles[slug])
+        .map(([slug, totals]) => ({ slug, title: blogArticles[slug].title, ...totals }))
+    )
+    .catch((err) => {
+      console.error("Failed to read the article reading times:", err);
+      return null;
+    });
+
   // 1. Interest Segmentation
   const interestSegmentation: Record<string, number> = {
     "Injections & Preservation": 0,
@@ -145,6 +157,7 @@ export async function GET() {
       monthlyActions,
       bannerTitles,
       articleViews,
+      articleReading,
       metrics: {
         pageViewsTotal: null,
         topVisitedPages: [

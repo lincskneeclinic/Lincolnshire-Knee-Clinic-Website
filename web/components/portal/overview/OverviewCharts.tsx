@@ -1,7 +1,8 @@
 import React from "react";
+import { MIN_READING_SECONDS, type ArticleReading } from "@/lib/articleReading";
 import { londonToday } from "@/lib/newsBanner";
 import { SITE_ACTIONS, type MonthlyActions, type SiteAction } from "@/lib/siteActions";
-import { BarList, ChartCard, ColumnChart } from "./charts";
+import { BarList, ChartCard, ColumnChart, SplitBars } from "./charts";
 import { clinicNames, monthName } from "./VisitorActionsCard";
 
 const MONTHS_SHOWN = 6;
@@ -50,6 +51,14 @@ function sourceLabel(source: string | undefined, articleTitles: Record<string, s
   return "Other";
 }
 
+const visits = ({ left, part, end }: ArticleReading) => left + part + end;
+
+function averageTime(article: ArticleReading): string {
+  const average = Math.round(article.seconds / visits(article));
+  const minutes = Math.floor(average / 60);
+  return `Average ${minutes > 0 ? `${minutes} min ` : ""}${average % 60} sec`;
+}
+
 /** Adds up repeated labels, largest first, leaving out zeros. */
 function ranked(entries: [string, number][]) {
   const totals = new Map<string, number>();
@@ -64,10 +73,11 @@ interface OverviewChartsProps {
   /** Newest first; null when the totals could not be loaded. */
   months: MonthlyActions[] | null;
   articleViews: ArticleViews[] | null;
+  articleReading: ArticleReading[] | null;
   contacts: Contact[];
 }
 
-export function OverviewCharts({ months, articleViews, contacts }: OverviewChartsProps) {
+export function OverviewCharts({ months, articleViews, articleReading, contacts }: OverviewChartsProps) {
   const thisMonth = londonToday().slice(0, 7);
   const recorded = months ?? [];
 
@@ -110,6 +120,16 @@ export function OverviewCharts({ months, articleViews, contacts }: OverviewChart
     .slice(0, ARTICLES_SHOWN)
     .map(({ title, views }) => ({ label: title, value: views }));
 
+  const readArticles = (articleReading ?? [])
+    .filter((article) => visits(article) > 0)
+    .sort((a, b) => visits(b) - visits(a))
+    .slice(0, ARTICLES_SHOWN)
+    .map((article) => ({
+      label: article.title,
+      note: averageTime(article),
+      values: [article.left, article.part, article.end],
+    }));
+
   return (
     <section aria-label="Graphs" className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <ChartCard
@@ -129,8 +149,8 @@ export function OverviewCharts({ months, articleViews, contacts }: OverviewChart
       </ChartCard>
 
       <ChartCard
-        title="Most-read articles"
-        note="Times each article has been opened since counting began, including by you and your team."
+        title="Most-opened articles"
+        note="How many times each article has been opened, counted once for each browser. Includes you and your team."
         empty={topArticles.length === 0 && (articleViews === null ? NOT_LOADED : "No article has been opened yet.")}
         className="lg:row-span-2"
       >
@@ -143,6 +163,21 @@ export function OverviewCharts({ months, articleViews, contacts }: OverviewChart
 
       <ChartCard title="Phone clicks by clinic" note={since} empty={callsByClinic.length === 0 && noActions}>
         <BarList items={callsByClinic} />
+      </ChartCard>
+
+      <ChartCard
+        title="Do people read the articles, or leave?"
+        note="Only visitors who accept analytics cookies. Time stops when the page is hidden or nothing has moved for a minute. Includes you and your team."
+        empty={
+          readArticles.length === 0 &&
+          (articleReading === null ? NOT_LOADED : "Nothing measured yet. This fills in as visitors read your articles.")
+        }
+        className="lg:col-span-2"
+      >
+        <SplitBars
+          parts={[`Left within ${MIN_READING_SECONDS} seconds`, "Read part", "Reached the end"]}
+          items={readArticles}
+        />
       </ChartCard>
 
       <ChartCard

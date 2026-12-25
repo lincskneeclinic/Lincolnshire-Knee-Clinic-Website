@@ -44,6 +44,54 @@ export function ChartCard({ title, note, empty, className = "", children }: Char
   );
 }
 
+function Legend({ labels }: { labels: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-x-4 gap-y-1 mb-4 text-sm">
+      {labels.map((label, i) => (
+        <li key={label} className="flex items-center gap-2">
+          <span aria-hidden="true" className={`w-3 h-3 rounded-sm ${SERIES_COLOURS[i]}`} />
+          {label}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export interface SplitBarItem {
+  label: string;
+  /** Short figure shown to the right of the label. */
+  note: string;
+  /** One per part, in the order of the legend. */
+  values: number[];
+}
+
+/** One full-width bar per item, split by share, with the counts written underneath. */
+export function SplitBars({ parts, items }: { parts: string[]; items: SplitBarItem[] }) {
+  return (
+    <div className="text-portal-text">
+      <Legend labels={parts} />
+      <ul className="space-y-5">
+        {items.map(({ label, note, values }) => (
+          <li key={label} className="text-sm">
+            <span className="flex flex-wrap justify-between gap-x-4 mb-1">
+              <span>{label}</span>
+              <span className="font-semibold">{note}</span>
+            </span>
+            <span aria-hidden="true" className="flex gap-0.5 h-3 rounded overflow-hidden">
+              {values.map((value, i) =>
+                value > 0 ? <span key={parts[i]} className={SERIES_COLOURS[i]} style={{ flex: `${value} 0 0` }} /> : null
+              )}
+            </span>
+            <span className="block mt-1 text-portal-text/70">
+              {values.map((value, i) => `${parts[i]}: ${value}`).join(" · ")}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** Ranked bars with the number at the end of each. */
 export function BarList({ items }: { items: { label: string; value: number }[] }) {
   const largest = Math.max(...items.map((item) => item.value), 1);
@@ -78,16 +126,7 @@ export function ColumnChart({ columns, series }: { columns: string[]; series: Ch
 
   return (
     <div className="text-portal-text">
-      {stacked && (
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 mb-4 text-sm">
-          {series.map(({ label }, s) => (
-            <li key={label} className="flex items-center gap-2">
-              <span aria-hidden="true" className={`w-3 h-3 rounded-sm ${SERIES_COLOURS[s]}`} />
-              {label}
-            </li>
-          ))}
-        </ul>
-      )}
+      {stacked && <Legend labels={series.map(({ label }) => label)} />}
 
       {/* The space on top holds the number above a column that reaches the top line */}
       <div className="flex gap-2 pt-5">
