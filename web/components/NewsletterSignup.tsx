@@ -17,6 +17,8 @@ interface NewsletterSignupProps {
   consentSource?: string;
   /** Asks only for a name and email address */
   compact?: boolean;
+  /** Uses the full page width on larger screens: text beside the form, fields side by side */
+  wide?: boolean;
 }
 
 export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
@@ -28,6 +30,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
   primaryInterest,
   consentSource,
   compact = false,
+  wide = false,
 }) => {
   // Several of these forms can be on one page, so each needs its own field ids.
   const id = useId();
@@ -106,7 +109,8 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
   }
 
   return (
-    <div className={className}>
+    <div className={`${wide ? "lg:grid lg:grid-cols-[1fr_2fr] lg:gap-x-12" : ""} ${className}`}>
+      <div>
       <p className={`text-xs font-bold uppercase tracking-widest mb-1 ${isDark ? "text-clinical-teal-bright" : "text-clinical-teal"}`}>
         Stay Informed
       </p>
@@ -116,7 +120,9 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
       <p className={`text-xs leading-relaxed mb-5 ${isDark ? "text-[#D7E0E5]/75" : "text-text-secondary"}`}>
         {subtitle}
       </p>
+      </div>
 
+      <div>
       {errorMessage && (
         <div className="mb-4 text-xs p-3 rounded-lg bg-status-error-bg text-status-error border border-status-error/20 font-medium">
           {errorMessage}
@@ -137,13 +143,14 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
           />
         </div>
 
+        <div className={wide ? `grid gap-4 ${compact ? "md:grid-cols-2" : "md:grid-cols-3"}` : "space-y-4"}>
         {/* Name (Required) */}
         <div className="flex flex-col gap-1">
           <label
             htmlFor={`${id}-contact-name`}
             className={`text-xs font-semibold ${isDark ? "text-[#BFD0DA]" : "text-text-secondary"}`}
           >
-            Full Name <span className="text-status-error">*</span>
+            Full Name <span className={wide && isDark ? "!text-xs text-[#FDA29B]" : "text-status-error"}>*</span>
           </label>
           <input
             id={`${id}-contact-name`}
@@ -167,7 +174,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
             htmlFor={`${id}-contact-email`}
             className={`text-xs font-semibold ${isDark ? "text-[#BFD0DA]" : "text-text-secondary"}`}
           >
-            Email Address <span className="text-status-error">*</span>
+            Email Address <span className={wide && isDark ? "!text-xs text-[#FDA29B]" : "text-status-error"}>*</span>
           </label>
           <input
             id={`${id}-contact-email`}
@@ -192,7 +199,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
               htmlFor={`${id}-contact-mobile`}
               className={`text-xs font-semibold ${isDark ? "text-[#BFD0DA]" : "text-text-secondary"}`}
             >
-              Mobile Number <span className={`font-normal ${isDark ? "text-[#8BA5B5]" : "text-text-muted"}`}>(optional)</span>
+              Mobile Number <span className={`font-normal ${wide ? "!text-xs" : ""} ${isDark ? "text-[#8BA5B5]" : "text-text-muted"}`}>(optional)</span>
             </label>
             <input
               id={`${id}-contact-mobile`}
@@ -210,8 +217,11 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
           </div>
         )}
 
+        </div>
+
+        <div className={wide ? "grid gap-4 md:grid-cols-3 md:items-center" : "space-y-4"}>
         {/* Consent Checkbox — MUST remain unchecked by default */}
-        <div className="flex gap-3 items-start pt-1">
+        <div className={`flex gap-3 items-start pt-1 ${wide ? "md:col-span-2" : ""}`}>
           <input
             type="checkbox"
             id={`${id}-contact-consent`}
@@ -241,6 +251,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
         >
           {loading ? "Submitting..." : submitLabel}
         </button>
+        </div>
 
         <p className={`text-xs leading-relaxed ${isDark ? "text-[#8BA5B5]" : "text-text-muted"}`}>
           We respect your privacy. You can unsubscribe at any time. Read our{" "}
@@ -263,6 +274,7 @@ export const NewsletterSignup: React.FC<NewsletterSignupProps> = ({
           — free to join, newsletter subscription optional.
         </p>
       </form>
+      </div>
     </div>
   );
 };
