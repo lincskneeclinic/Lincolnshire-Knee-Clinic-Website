@@ -170,6 +170,7 @@ export default function MedicoLegalPage() {
     serviceType: "Medico-legal expert reports",
     description,
     url,
+    areaServed: ["England", "Wales"],
     provider: { "@type": "Person", name: "Mr Ricardo J Pacheco", jobTitle: CONSULTANT_TITLE, url: `${SITE_URL}/about` },
   };
 
@@ -202,7 +203,11 @@ export default function MedicoLegalPage() {
             <div className="w-20 h-1.5 bg-clinical-teal rounded-full mt-5 mb-7" />
             <p className="text-lg md:text-xl text-[#DFF3F5] leading-relaxed max-w-2xl">
               Independent expert reports on knee injuries and knee surgery by Mr Ricardo J Pacheco,{" "}
-              {CONSULTANT_TITLE}. Accepting instructions from January 2027.
+              {CONSULTANT_TITLE}.
+            </p>
+            <p className="mt-4 text-base md:text-lg text-[#DFF3F5] leading-relaxed max-w-2xl">
+              From January 2027, instructions are accepted from across England and Wales. Claimants are seen at our
+              clinics in Lincolnshire and South Yorkshire.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
               <Button href="#instruct" variant="teal">
