@@ -67,7 +67,7 @@ export const CookieConsentBanner: React.FC = () => {
 
   // Both choices look the same on purpose: refusing must be as easy as accepting.
   const buttonClass =
-    "whitespace-nowrap min-h-[44px] lg:min-h-[40px] text-base leading-snug font-semibold px-4 rounded-lg bg-white text-deep-navy hover:bg-pale-clinical-blue transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:!outline-white cursor-pointer";
+    "whitespace-nowrap min-h-[38px] lg:min-h-[32px] !text-sm leading-snug font-medium px-3 rounded-md border border-white/45 text-white hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:!outline-white cursor-pointer";
 
   return (
     <div

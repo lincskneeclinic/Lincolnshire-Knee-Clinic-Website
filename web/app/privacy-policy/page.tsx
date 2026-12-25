@@ -111,8 +111,9 @@ export default function PrivacyPolicy() {
             your clicks and scrolling. The pages you read may suggest an interest in a health topic. We use this
             information to improve the website and to see which of our posts and pages lead to enquiries. It is not used
             to show you adverts, and we do not send Google or Microsoft your name, contact details or anything you type
-            in a form. Neither service runs in our patient community. You can change your choice at any time through
-            &quot;Cookie Settings&quot; at the foot of every page.
+            in a form. Neither service runs in our patient community. We also add your visit to our own totals of how long
+            each article is read and how many readers reach the end; these totals do not identify you. You can change
+            your choice at any time through &quot;Cookie Settings&quot; at the foot of every page.
           </p>
           <p className="mt-2">
             We also keep monthly totals of how often our forms and our phone, WhatsApp, email, booking and news links are

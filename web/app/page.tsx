@@ -5,22 +5,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
-import { clinicLocations, clinicTownList } from "@/data/clinics";
+import { COVERAGE_AREA, clinicLocations, clinicTownList } from "@/data/clinics";
 import { GoogleReviewsBlock, StarRating } from "@/components/GoogleReviewsBlock";
 import { getGoogleReviews } from "@/lib/googleReviews";
 import { NewsBanner } from "@/components/NewsBanner";
 import { getHomepageNews } from "@/lib/newsBannerStore";
 import { CONSULTANT_TITLE } from "@/data/consultant";
 
+const DESCRIPTION = `Consultant-led assessment and treatment for knee pain, arthritis, sports knee injuries, injections and knee replacement across ${COVERAGE_AREA}.`;
+
 export const metadata: Metadata = {
   title: "Lincolnshire Knee Clinic | Consultant-Led Knee Care",
   alternates: { canonical: `${SITE_URL}` },
-  description:
-    "Consultant-led specialist assessment and treatment for knee pain, arthritis, sports knee injuries, injections and knee replacement across Lincolnshire.",
+  description: DESCRIPTION,
   openGraph: {
     title: "Lincolnshire Knee Clinic | Consultant-Led Knee Care",
-    description:
-      "Consultant-led specialist assessment and treatment for knee pain, arthritis, sports knee injuries, injections and knee replacement across Lincolnshire.",
+    description: DESCRIPTION,
     url: "/",
     siteName: "Lincolnshire Knee Clinic",
     type: "website",
@@ -36,8 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Lincolnshire Knee Clinic | Consultant-Led Knee Care",
-    description:
-      "Consultant-led specialist assessment and treatment for knee pain, arthritis, sports knee injuries, injections and knee replacement across Lincolnshire.",
+    description: DESCRIPTION,
     images: ["/images/knee-clinic-hero.png"],
   },
 };
@@ -68,12 +67,12 @@ export default async function Home() {
             {/* Heading, booking buttons and clinic towns. On a phone the
                 photo card sits between the heading and the buttons. */}
             <div className="contents lg:block lg:col-span-7">
-              <div className="order-1">
+              <div className="order-1 text-center lg:text-left">
                 <span className="hidden sm:block text-sm font-bold uppercase tracking-widest text-clinical-teal-bright mb-3.5 font-sans">
-                  Specialist Orthopaedic Practice
+                  Consultant-Led Orthopaedic Practice
                 </span>
                 <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold !text-white leading-tight lg:mb-6">
-                  Consultant-led knee care in Lincolnshire.
+                  Knee care across {COVERAGE_AREA}.
                 </h1>
               </div>
 
@@ -83,7 +82,7 @@ export default async function Home() {
                   injections and knee replacement concerns.
                 </p>
 
-                <div className="flex flex-wrap gap-3 sm:gap-4">
+                <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
                   <Button href="/book-appointment" variant="teal" className="flex-auto sm:flex-none !px-2 sm:!px-6 border-white/40">
                     Book Appointment
                   </Button>
@@ -102,13 +101,13 @@ export default async function Home() {
                 )}
 
                 <div className="mt-6 lg:mt-8">
-                  <h2 className="font-sans text-base font-bold !text-white mb-2">Clinics in</h2>
+                  <h2 className="font-sans text-base font-bold !text-white text-center mb-2.5">Find your nearest clinic</h2>
                   <ul className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
                     {clinicLocations.map((clinic) => (
                       <li key={clinic.id}>
                         <Link
                           href={`/clinics/${clinic.id}`}
-                          className="flex flex-col justify-center h-full min-h-[48px] px-3 py-1.5 rounded-lg border border-white/25 bg-white/5 hover:bg-white/15 text-white transition-colors focus-visible:!outline-white"
+                          className="flex flex-col justify-center text-center h-full min-h-[48px] px-3 py-1.5 rounded-lg border border-white/25 bg-white/5 hover:bg-white/15 text-white transition-colors focus-visible:!outline-white"
                         >
                           <span className="font-semibold leading-snug">{clinic.town}</span>
                           {clinic.opensLabel && (
@@ -187,7 +186,7 @@ export default async function Home() {
           </div>
 
           {/* Full-width athlete experience text */}
-          <p className="text-[#DFF3F5]/60 font-medium text-[11px] mt-4 text-center tracking-wide">
+          <p className="text-[#DFF3F5] font-medium text-base mt-5 leading-relaxed">
             Experience treating professional and recreational athletes across football, cycling, dance, motorsport and endurance sport.
           </p>
         </div>

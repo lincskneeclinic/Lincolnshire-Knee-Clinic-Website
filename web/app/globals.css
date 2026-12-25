@@ -49,6 +49,12 @@
   --color-portal-accent-text: #00AFC8;
   /* Same problem for the pale error-toast red, which assumes a dark card. */
   --color-portal-error-text: #FCA5A5;
+  /* Graph colours, checked for colour-blind readers against each card colour.
+     Keep the order, and don't use them for text. */
+  --color-portal-chart-1: #338CED;
+  --color-portal-chart-2: #E76624;
+  --color-portal-chart-3: #00A888;
+  --color-portal-chart-4: #D28E05;
 }
 
 /* Light mode override for the business portal — reuses the site's existing
@@ -62,6 +68,10 @@
   --color-portal-border: #0B2D4D;
   --color-portal-accent-text: #0B5E7A;
   --color-portal-error-text: #B42318;
+  --color-portal-chart-1: #257DE0;
+  --color-portal-chart-2: #F47230;
+  --color-portal-chart-3: #00B894;
+  --color-portal-chart-4: #F2A600;
 }
 
 /* The staff portal is dark by default and was designed around the bright teal,

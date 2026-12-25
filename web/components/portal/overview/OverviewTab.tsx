@@ -2,6 +2,8 @@
 
 import React from "react";
 import { PortalCard, PortalEmptyState } from "@/components/portal/ui";
+import type { ArticleReading } from "@/lib/articleReading";
+import { OverviewCharts, type ArticleViews, type Contact } from "@/components/portal/overview/OverviewCharts";
 import { VisitorActionsCard } from "@/components/portal/overview/VisitorActionsCard";
 import type { MonthlyActions } from "@/lib/siteActions";
 
@@ -122,7 +124,12 @@ interface OverviewTabProps {
   monthlyActions: MonthlyActions[] | null;
   bannerTitles: Record<string, string>;
   totalClicks: number;
-  totalSignups: number;
+  /** Null when the views could not be loaded. */
+  articleViews: ArticleViews[] | null;
+  /** Null when the reading times could not be loaded. */
+  articleReading: ArticleReading[] | null;
+  /** Everyone on the contact list, including people who have not agreed to emails. */
+  contacts: Contact[];
   reviewNeededRunsCount: number;
   publishedAssetsCount: number;
   onNavigate: (tabId: string) => void;
@@ -139,12 +146,16 @@ export function OverviewTab({
   monthlyActions,
   bannerTitles,
   totalClicks,
-  totalSignups,
+  articleViews,
+  articleReading,
+  contacts,
   reviewNeededRunsCount,
   publishedAssetsCount,
   onNavigate,
   onTriggerTopic,
 }: OverviewTabProps) {
+  const subscriberCount = contacts.filter((contact) => contact.marketingConsent === true).length;
+  const notSubscribed = contacts.length - subscriberCount;
   const pendingItems = needsAttention.filter((item) => item.count > 0);
 
   return (
@@ -165,13 +176,15 @@ export function OverviewTab({
 
         <div className="bg-portal-surface border border-portal-border/10 rounded-2xl p-5 shadow-lg relative">
           <span className="text-[10px] uppercase tracking-wider text-portal-text/60 block mb-1">
-            Verified Contact Signups
+            Newsletter Subscribers
           </span>
           <div className="text-xl xl:text-2xl font-bold text-portal-text font-mono">
-            {totalSignups}
+            {subscriberCount}
           </div>
           <p className="text-[11px] text-portal-text/60 mt-2">
-            100% Consent Confirmed &amp; Timestamped
+            {notSubscribed > 0
+              ? `Agreed to emails. ${notSubscribed} more on your contact list ${notSubscribed === 1 ? "has" : "have"} not.`
+              : "Everyone on your contact list has agreed to emails"}
           </p>
         </div>
 
@@ -248,6 +261,8 @@ export function OverviewTab({
           </div>
         )}
       </PortalCard>
+
+      <OverviewCharts months={monthlyActions} articleViews={articleViews} articleReading={articleReading} contacts={contacts} />
 
       <VisitorActionsCard months={monthlyActions} bannerTitles={bannerTitles} />
 

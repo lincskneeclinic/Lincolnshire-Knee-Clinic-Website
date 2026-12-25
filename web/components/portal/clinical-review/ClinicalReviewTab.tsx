@@ -6,6 +6,7 @@ import { ReviewablePage, ClinicalReviewEntry } from "@/lib/clinicalReview";
 import { PortalCard, PortalEmptyState } from "@/components/portal/ui";
 import { AiContentReviewPanel } from "@/components/portal/clinical-review/AiContentReviewPanel";
 import { EditPageContentPanel } from "@/components/portal/clinical-review/EditPageContentPanel";
+import { comparableUrl, parseEvidenceEntry, splitEvidenceEntries } from "@/lib/evidenceSources";
 import { ClinicalContentReviewResult, ClinicalContentReviewFinding } from "@/lib/clinicalContentReviewAgent";
 
 export type ClinicalReviewListItem = ReviewablePage & { review: ClinicalReviewEntry };
@@ -33,8 +34,10 @@ interface ClinicalReviewTabProps {
 
   onRefreshSearch: () => void;
   searchLoading: boolean;
-  addedResults: SearchReference[];
-  onUndoSearchResult: (result: SearchReference) => void;
+  onRemoveEvidenceLine: (line: string) => void;
+  hasUnsavedEvidence: boolean;
+  onSaveEvidence: () => void;
+  isSavingEvidence: boolean;
   searchError: string | null;
   searchResults: SearchReference[];
   onTickSearchResult: (result: SearchReference) => void;
@@ -70,6 +73,12 @@ interface ClinicalReviewTabProps {
 const CONTENT_TYPES = ["symptoms", "conditions", "treatments", "injections"] as const;
 const LS_KEY = "lkc_dismissed_review_pages";
 
+/** Splits a "Title (site) — https://…" line for display; typed citations are shown whole. */
+function parseEvidenceLine(line: string): { title: string; source?: string } {
+  const match = line.match(/^(.+) \(([^()]+)\) — https?:\/\/\S+$/);
+  return match ? { title: match[1], source: match[2] } : { title: line };
+}
+
 export function ClinicalReviewTab({
   loading,
   pages,
@@ -90,8 +99,10 @@ export function ClinicalReviewTab({
   isSavingReview,
   onRefreshSearch,
   searchLoading,
-  addedResults,
-  onUndoSearchResult,
+  onRemoveEvidenceLine,
+  hasUnsavedEvidence,
+  onSaveEvidence,
+  isSavingEvidence,
   searchError,
   searchResults,
   onTickSearchResult,
@@ -121,6 +132,12 @@ export function ClinicalReviewTab({
   onSaveFieldContent,
 }: ClinicalReviewTabProps) {
   const selectedPage = selectedPageId ? pages.find((p) => p.pageId === selectedPageId) : null;
+
+  const evidenceLines = splitEvidenceEntries(formEvidenceSource);
+  const evidenceUrls = new Set(evidenceLines.map((line) => comparableUrl(parseEvidenceEntry(line).url || "")));
+  const suggestedResults = searchResults.filter(
+    (result) => !evidenceUrls.has(comparableUrl(result.url))
+  );
 
   // ── Dismissed pages ──────────────────────────────────────────────────────
   const [dismissedIds, setDismissedIds] = useState<Set<string>>(new Set());
@@ -240,8 +257,8 @@ export function ClinicalReviewTab({
               <div>
                 <h3 className="text-sm font-bold text-portal-text">Suggested Evidence Sources</h3>
                 <p className="text-[11px] text-portal-text/50 mt-0.5">
-                  Web search results for &quot;{selectedPage.name}&quot;. Tick any references to move them into
-                  Evidence Sources.
+                  NHS, NICE and published research about &quot;{selectedPage.name}&quot;. Tick any to add them, then press
+                  &quot;Save sources to page&quot;.
                 </p>
               </div>
               <button
@@ -253,38 +270,56 @@ export function ClinicalReviewTab({
               </button>
             </div>
 
-            {addedResults.length > 0 && (
-              <div className="space-y-2 border-b border-portal-border/10 pb-4">
+            {(evidenceLines.length > 0 || hasUnsavedEvidence) && (
+              <div className="space-y-3 border-b border-portal-border/10 pb-4">
                 <h4 className="text-[10px] font-bold uppercase tracking-wider text-portal-accent-text">
-                  Added to Evidence Sources ({addedResults.length})
+                  Evidence Sources for this page ({evidenceLines.length})
                 </h4>
-                <div className="space-y-1.5 max-h-32 overflow-y-auto pr-1">
-                  {addedResults.map((result) => (
+                <ul className="space-y-1.5 max-h-60 overflow-y-auto pr-1">
+                  {evidenceLines.map((line, idx) => {
+                    const { title, source } = parseEvidenceLine(line);
+                    return (
+                      <li
+                        key={`${idx}-${line}`}
+                        className="flex items-start justify-between gap-3 bg-portal-surface-alt/60 border border-portal-border/5 rounded-xl p-2.5"
+                      >
+                        <div className="min-w-0">
+                          {source && (
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-portal-text/60 block">
+                              {source}
+                            </span>
+                          )}
+                          <span className="text-xs font-semibold text-portal-text/90 block break-words">{title}</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => onRemoveEvidenceLine(line)}
+                          aria-label={`Remove ${title}`}
+                          className="shrink-0 text-[11px] text-portal-text/70 hover:text-amber-400 underline underline-offset-2 cursor-pointer"
+                        >
+                          Remove
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <p className={`text-[11px] ${hasUnsavedEvidence ? "text-amber-400 font-semibold" : "text-portal-text/60"}`}>
+                    {hasUnsavedEvidence
+                      ? "Not saved yet. Patients can't see these changes."
+                      : "✓ Saved. Shown under References on the page."}
+                  </p>
+                  {hasUnsavedEvidence && (
                     <button
-                      key={result.url}
                       type="button"
-                      onClick={() => onUndoSearchResult(result)}
-                      className="w-full flex items-start gap-2.5 bg-portal-surface-alt/60 border border-portal-border/5 rounded-xl p-2.5 cursor-pointer hover:border-amber-400/40 transition-colors text-left"
+                      onClick={onSaveEvidence}
+                      disabled={isSavingEvidence}
+                      className="bg-clinical-teal hover:bg-clinical-teal-hover text-white text-xs px-4 py-2 rounded-xl shadow transition-colors cursor-pointer disabled:opacity-60"
                     >
-                      <span className="w-4 h-4 rounded-sm bg-clinical-teal flex items-center justify-center mt-0.5 shrink-0">
-                        <svg viewBox="0 0 16 16" className="w-3 h-3 text-white" fill="none" stroke="currentColor" strokeWidth={2.5}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M3 8.5l3 3 7-7" />
-                        </svg>
-                      </span>
-                      <div className="min-w-0">
-                        {result.source && (
-                          <span className="text-[9px] font-bold uppercase tracking-wider text-portal-text/30 block">
-                            {result.source}
-                          </span>
-                        )}
-                        <span className="text-xs font-semibold text-portal-text/50 line-through block truncate">
-                          {result.title}
-                        </span>
-                      </div>
+                      {isSavingEvidence ? "Saving…" : "Save sources to page"}
                     </button>
-                  ))}
+                  )}
                 </div>
-                <p className="text-[10px] text-portal-text/40">Click a reference above to move it back to Suggested.</p>
               </div>
             )}
 
@@ -294,11 +329,13 @@ export function ClinicalReviewTab({
               <div className="text-center text-xs py-10 space-y-2">
                 <p className="text-amber-400">{searchError}</p>
               </div>
-            ) : searchResults.length === 0 ? (
-              <div className="text-center text-portal-text/50 text-xs py-10">No results found.</div>
+            ) : suggestedResults.length === 0 ? (
+              <div className="text-center text-portal-text/50 text-xs py-10">
+                {searchResults.length > 0 ? "All of these suggestions have been added." : "No relevant results on this search. Try Refresh Search."}
+              </div>
             ) : (
               <div className="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
-                {searchResults.map((result) => (
+                {suggestedResults.map((result) => (
                   <label
                     key={result.url}
                     className="flex items-start gap-2.5 bg-portal-surface-alt border border-portal-border/5 rounded-xl p-3 cursor-pointer hover:border-clinical-teal/40 transition-colors"

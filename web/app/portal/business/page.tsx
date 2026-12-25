@@ -28,6 +28,7 @@ import { PipelineTab } from "@/components/portal/pipeline/PipelineTab";
 import { formatDateSafe } from "@/lib/formatDate";
 import { RunDetailTab, cleanHeadingBugs } from "@/lib/contentPipelineFormatting";
 import { createClient } from "@/lib/supabase/client";
+import { splitEvidenceEntries } from "@/lib/evidenceSources";
 import { CONSULTANT_TITLE, professionalTitle } from "@/data/consultant";
 
 export default function BusinessDashboardPage() {
@@ -209,7 +210,7 @@ function BusinessDashboardPageInner() {
 
   // Suggested Evidence Sources (web search panel) state
   const [searchResults, setSearchResults] = useState<SearchReference[]>([]);
-  const [addedResults, setAddedResults] = useState<SearchReference[]>([]);
+  const [isSavingEvidence, setIsSavingEvidence] = useState(false);
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [searchPageCursor, setSearchPageCursor] = useState(1);
@@ -1945,10 +1946,8 @@ function BusinessDashboardPageInner() {
 
     // Opening a page keeps its saved date; ticking "reviewed" sets today's (see handleReviewedChange).
     setReviewFormLastReviewedDate(page.review.lastReviewedDate || formatLondonDate(new Date()));
-    // Evidence Sources starts blank — it's populated only by ticking references
-    // from the search panel, not pre-filled from any previously-saved draft text.
-    setReviewFormEvidenceSource("");
-    setAddedResults([]);
+    // Start from the saved sources: saving replaces them, so a blank box would remove them.
+    setReviewFormEvidenceSource(splitEvidenceEntries(page.review.evidenceSource || "").join("\n"));
     setSearchPageCursor(1);
     fetchSearchReferences(page.pageId, 1);
     setAiReviewResult(null);
@@ -2048,10 +2047,7 @@ function BusinessDashboardPageInner() {
       });
       const data = await res.json();
       if (data.success) {
-        // Don't re-show a result that's already been added, in case a refreshed
-        // page of search results happens to overlap with an earlier one.
-        const addedUrls = new Set(addedResults.map((r) => r.url));
-        setSearchResults((data.results || []).filter((r: SearchReference) => !addedUrls.has(r.url)));
+        setSearchResults(data.results || []);
       } else {
         setSearchResults([]);
         setSearchError(data.error || "Failed to fetch search results.");
@@ -2071,32 +2067,56 @@ function BusinessDashboardPageInner() {
     fetchSearchReferences(selectedReviewPageId, nextCursor);
   };
 
-  // Ticking a reference moves it from "Suggested" into "Added to Evidence
-  // Sources" and appends its line into the Evidence Sources field. Any number
-  // of references can be added — there's no cap.
+  // The evidence box holds one source per line and is the only record of what has been
+  // added, so ticking and removing just edit its lines. Nothing reaches the public
+  // page until it is saved.
   const handleTickSearchResult = (result: SearchReference) => {
-    setReviewFormEvidenceSource((current) => {
-      const line = buildReferenceLine(result);
-      return current ? `${current}\n${line}` : line;
-    });
-    setSearchResults((prev) => prev.filter((r) => r.url !== result.url));
-    setAddedResults((prev) => [...prev, result]);
+    const line = buildReferenceLine(result);
+    setReviewFormEvidenceSource((current) => (current.trim() ? `${current.trimEnd()}\n${line}` : line));
   };
 
-  // Moves a reference back from "Added" to "Suggested" and removes its line
-  // from Evidence Sources — undoes an accidental tick. If the textarea was
-  // hand-edited afterwards the exact line may no longer match and won't be
-  // removed automatically, but the reference still reappears in Suggested.
-  const handleUndoSearchResult = (result: SearchReference) => {
-    const line = buildReferenceLine(result);
+  const handleRemoveEvidenceLine = (entry: string) => {
     setReviewFormEvidenceSource((current) =>
-      current
-        .split("\n")
-        .filter((existingLine) => existingLine !== line)
+      splitEvidenceEntries(current)
+        .filter((existingEntry) => existingEntry !== entry)
         .join("\n")
     );
-    setAddedResults((prev) => prev.filter((r) => r.url !== result.url));
-    setSearchResults((prev) => [result, ...prev]);
+  };
+
+  const savedEvidenceSource =
+    clinicalReviewPages.find((page) => page.pageId === selectedReviewPageId)?.review.evidenceSource || "";
+  const hasUnsavedEvidence =
+    splitEvidenceEntries(reviewFormEvidenceSource).join("\n") !== splitEvidenceEntries(savedEvidenceSource).join("\n");
+
+  const handleSaveEvidence = async () => {
+    if (!selectedReviewPageId) return;
+    const pageId = selectedReviewPageId;
+    setIsSavingEvidence(true);
+    try {
+      const res = await fetch("/api/portal/clinical-review", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pageId, evidenceSource: reviewFormEvidenceSource }),
+      });
+      const data = await res.json();
+      if (!data.success) {
+        toast.error(data.error || "Failed to save evidence sources.");
+        return;
+      }
+      setClinicalReviewPages((prev) =>
+        prev.map((page) =>
+          page.pageId === pageId
+            ? { ...page, review: { ...page.review, evidenceSource: data.evidenceSource } }
+            : page
+        )
+      );
+      toast.success("Evidence sources saved — now live on the page.");
+    } catch (err) {
+      console.error("Failed to save evidence sources:", err);
+      toast.error("Failed to save evidence sources. Please check your connection and try again.");
+    } finally {
+      setIsSavingEvidence(false);
+    }
   };
 
   const handleSaveReview = async () => {
@@ -3001,8 +3021,10 @@ function BusinessDashboardPageInner() {
                 clickEvents={clickEvents}
                 monthlyActions={statsData?.monthlyActions ?? null}
                 bannerTitles={statsData?.bannerTitles || {}}
+                articleViews={statsData?.articleViews ?? null}
+                articleReading={statsData?.articleReading ?? null}
+                contacts={subscribersList}
                 totalClicks={totalClicks}
-                totalSignups={totalSignups}
                 reviewNeededRunsCount={reviewNeededRuns.length}
                 publishedAssetsCount={pipelineRuns.filter((r) => r.status === "published").length}
                 onNavigate={handleNavTabClick}
@@ -3094,8 +3116,10 @@ function BusinessDashboardPageInner() {
                 isSavingReview={isSavingReview}
                 onRefreshSearch={handleRefreshSearch}
                 searchLoading={searchLoading}
-                addedResults={addedResults}
-                onUndoSearchResult={handleUndoSearchResult}
+                onRemoveEvidenceLine={handleRemoveEvidenceLine}
+                hasUnsavedEvidence={hasUnsavedEvidence}
+                onSaveEvidence={handleSaveEvidence}
+                isSavingEvidence={isSavingEvidence}
                 searchError={searchError}
                 searchResults={searchResults}
                 onTickSearchResult={handleTickSearchResult}

@@ -6,6 +6,9 @@ import { getStoreValue } from "@/lib/dataStore";
 import { processDueWelcomeEmails } from "@/lib/welcomeSeries";
 import { readNewsBanner } from "@/lib/newsBannerStore";
 import { readMonthlyActions } from "@/lib/siteActionsStore";
+import { getArticleViewCounts } from "@/lib/educationArticles";
+import { readReadingTotals } from "@/lib/articleReadingStore";
+import { blogArticles } from "@/data/articles";
 
 const NEWSLETTER_PATH = path.join(process.cwd(), "data", "newsletter-subscribers.json");
 
@@ -70,6 +73,29 @@ export async function GET() {
     .then((banner) => Object.fromEntries(banner.items.map((item) => [item.id, item.title])))
     .catch(() => ({}));
 
+  const articleViews = await getArticleViewCounts()
+    .then((counts) =>
+      Object.entries(counts)
+        .filter(([slug]) => blogArticles[slug])
+        .map(([slug, views]) => ({ slug, title: blogArticles[slug].title, views }))
+        .sort((a, b) => b.views - a.views)
+    )
+    .catch((err) => {
+      console.error("Failed to read the article views:", err);
+      return null;
+    });
+
+  const articleReading = await readReadingTotals()
+    .then((articles) =>
+      Object.entries(articles)
+        .filter(([slug]) => blogArticles[slug])
+        .map(([slug, totals]) => ({ slug, title: blogArticles[slug].title, ...totals }))
+    )
+    .catch((err) => {
+      console.error("Failed to read the article reading times:", err);
+      return null;
+    });
+
   // 1. Interest Segmentation
   const interestSegmentation: Record<string, number> = {
     "Injections & Preservation": 0,
@@ -130,6 +156,8 @@ export async function GET() {
       },
       monthlyActions,
       bannerTitles,
+      articleViews,
+      articleReading,
       metrics: {
         pageViewsTotal: null,
         topVisitedPages: [

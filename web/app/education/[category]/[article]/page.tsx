@@ -14,6 +14,7 @@ import { SITE_URL } from "@/lib/site";
 import { articleSearchTitle } from "@/lib/searchTitles";
 import { getRemovedArticleSlugs, getArticleOverride, getArticleViewCounts, ArticleOverride, getDynamicArticles, cleanClinicalReviewFlags } from "@/lib/educationArticles";
 import { ArticleViewCounter } from "@/components/ArticleViewCounter";
+import { ArticleReadingTracker } from "@/components/education/ArticleReadingTracker";
 import { ArticleFeedbackWidget } from "@/components/education/ArticleFeedbackWidget";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -222,6 +223,7 @@ export default async function ArticlePage({ params }: PageProps) {
   return (
     <div className="max-w-4xl mx-auto px-4 md:px-8 py-10 md:py-16 font-sans">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <ArticleReadingTracker slug={article} />
 
       {/* Breadcrumbs */}
       <Breadcrumbs
@@ -306,7 +308,7 @@ export default async function ArticlePage({ params }: PageProps) {
         ) : (
         <>
         {/* Article Body */}
-        <article className="prose max-w-none text-text-secondary text-sm md:text-base leading-relaxed space-y-6">
+        <article data-article-body className="prose max-w-none text-text-secondary text-sm md:text-base leading-relaxed space-y-6">
 
           {/* Key Takeaways */}
           <div className="bg-pale-clinical-blue/30 border-l-4 border-clinical-teal p-6 rounded-r-xl my-6">
@@ -555,7 +557,7 @@ function UpdatedArticleBody({ override }: { override: ArticleOverride }) {
 
   return (
     <>
-      <article className="prose max-w-none text-text-secondary text-sm md:text-base leading-relaxed space-y-6">
+      <article data-article-body className="prose max-w-none text-text-secondary text-sm md:text-base leading-relaxed space-y-6">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{

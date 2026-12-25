@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import {
   getAllReviewablePages,
   getReviewRegistry,
+  saveEvidenceSource,
   upsertReviewEntry,
   ClinicalReviewEntry,
 } from "@/lib/clinicalReview";
@@ -57,5 +58,32 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Clinical review save error:", error);
     return NextResponse.json({ success: false, error: "Failed to save review status." }, { status: 500 });
+  }
+}
+
+/** Saves the evidence sources shown under References, without changing the page's sign-off. */
+export async function PATCH(request: Request) {
+  try {
+    const { pageId, evidenceSource } = await request.json();
+
+    const matchingPage = getAllReviewablePages().find((page) => page.pageId === pageId);
+    if (!matchingPage) {
+      return NextResponse.json({ success: false, error: "Unknown pageId" }, { status: 400 });
+    }
+    if (typeof evidenceSource !== "string") {
+      return NextResponse.json({ success: false, error: "evidenceSource is required" }, { status: 400 });
+    }
+
+    const trimmed = evidenceSource.trim();
+    const saved = await saveEvidenceSource(matchingPage.pageId, trimmed);
+    if (!saved) {
+      return NextResponse.json({ success: false, error: "Failed to save evidence sources" }, { status: 500 });
+    }
+
+    revalidatePath(matchingPage.url);
+    return NextResponse.json({ success: true, evidenceSource: trimmed });
+  } catch (error) {
+    console.error("Evidence sources save error:", error);
+    return NextResponse.json({ success: false, error: "Failed to save evidence sources." }, { status: 500 });
   }
 }

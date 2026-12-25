@@ -1,51 +1,11 @@
 import React from "react";
-
-interface StaticReference {
-  text: string;
-  url?: string;
-}
+import { parseEvidenceSource, withoutRepeats, type EvidenceReference } from "@/lib/evidenceSources";
 
 interface ReferencesListProps {
-  staticReferences?: (string | StaticReference)[];
+  staticReferences?: (string | EvidenceReference)[];
   evidenceSource?: string;
   defaultReferences?: string[];
   title?: string;
-}
-
-/**
- * Typed citations leave out "www.", but some NHS sites do not answer without
- * it. The NCBI hosts (pubmed, pmc) are the exception: they have no "www." form.
- */
-function toPageUrl(address: string): string {
-  const needsWww = !address.startsWith("www.") && !/^[^/]*ncbi\.nlm\.nih\.gov\//.test(address);
-  return `https://${needsWww ? "www." : ""}${address}`;
-}
-
-/**
- * Parses the portal's free-text evidence source, one entry per line. An entry
- * is either "Title — https://…" (added from the portal's reference search) or
- * a typed citation such as "NHS — Arthroscopy, nhs.uk/arthroscopy/; Other
- * Trust — Leaflet, trust.nhs.uk". Typed citations are split on ";" and linked
- * only when they end in the address of a specific page. A bare domain stays as
- * plain text, so citation wording is never used as a link address.
- */
-function parseEvidenceSource(evidenceSource: string): StaticReference[] {
-  return evidenceSource
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .flatMap((line): StaticReference[] => {
-      const titled = line.match(/^(.+) — (https?:\/\/\S+)$/);
-      if (titled) return [{ text: titled[1].trim(), url: titled[2] }];
-
-      return line
-        .split(/;\s+/)
-        .filter(Boolean)
-        .map((citation) => {
-          const page = citation.match(/^(.+), ((?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s]*[^\s.])\.?$/i);
-          return page ? { text: page[1], url: toPageUrl(page[2]) } : { text: citation };
-        });
-    });
 }
 
 export const ReferencesList: React.FC<ReferencesListProps> = ({
@@ -79,7 +39,7 @@ export const ReferencesList: React.FC<ReferencesListProps> = ({
   const parsedEvidence = evidenceSource ? parseEvidenceSource(evidenceSource) : [];
 
   // Convert staticReferences into normalized { text, url } objects
-  const normalizedStatic: StaticReference[] = [];
+  const normalizedStatic: EvidenceReference[] = [];
   if (staticReferences && staticReferences.length > 0) {
     staticReferences.forEach((ref) => {
       if (typeof ref === "string") {
@@ -90,7 +50,9 @@ export const ReferencesList: React.FC<ReferencesListProps> = ({
     });
   }
 
-  const hasReferences = normalizedStatic.length > 0 || parsedEvidence.length > 0;
+  // The page's own references come first, so a saved source that repeats one is left out.
+  const references = withoutRepeats([...normalizedStatic, ...parsedEvidence]);
+  const hasReferences = references.length > 0;
 
   if (!hasReferences && defaultReferences.length === 0) {
     return null;
@@ -102,24 +64,8 @@ export const ReferencesList: React.FC<ReferencesListProps> = ({
         {title}
       </span>
       <ol className="list-decimal pl-5 space-y-1.5 font-medium">
-        {normalizedStatic.map((ref, idx) => (
-          <li key={`static-${idx}`}>
-            {ref.url ? (
-              <a
-                href={ref.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-clinical-teal hover:underline"
-              >
-                {ref.text}
-              </a>
-            ) : (
-              <>{renderClickableText(ref.text)}</>
-            )}
-          </li>
-        ))}
-        {parsedEvidence.map((ref, idx) => (
-          <li key={`evidence-${idx}`}>
+        {references.map((ref, idx) => (
+          <li key={`reference-${idx}`}>
             {ref.url ? (
               <a
                 href={ref.url}
