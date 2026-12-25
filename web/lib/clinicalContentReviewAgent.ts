@@ -5,6 +5,7 @@ import { symptomsData } from "@/data/symptoms";
 import { conditionsData } from "@/data/conditions";
 import { treatmentsData } from "@/data/treatments";
 import { injectionsData } from "@/data/injections";
+import { CONSULTANT_TITLE } from "@/data/consultant";
 import { SITE_URL } from "@/lib/site";
 
 export interface ClinicalContentReviewFinding {
@@ -152,8 +153,8 @@ function buildEditableFieldsList(contentType: ContentType): string {
  * Sends a reviewable page's own content to Gemini for an advisory clinical-
  * accuracy review, alongside the existing "Suggested Evidence Sources" web
  * search — this reviews what's already written, rather than finding new
- * references. Purely advisory: the human reviewer (a Consultant Orthopaedic
- * Surgeon) always makes the final call, and every proposed fix requires an
+ * references. Purely advisory: the human reviewer (the consultant
+ * surgeon) always makes the final call, and every proposed fix requires an
  * explicit Approve click before it goes live.
  */
 export async function reviewPageContent(page: ReviewablePage): Promise<ClinicalContentReviewResult> {
@@ -173,7 +174,7 @@ export async function reviewPageContent(page: ReviewablePage): Promise<ClinicalC
   const genAI = new GoogleGenerativeAI(apiKey);
   const model = genAI.getGenerativeModel({
     model: "gemini-flash-latest",
-    systemInstruction: `You are a clinical content reviewer supporting a Consultant Trauma & Orthopaedic Surgeon at Lincolnshire Knee Clinic. You are reviewing a page of patient-facing knee-health education content BEFORE a human clinician signs off on it.
+    systemInstruction: `You are a clinical content reviewer supporting a ${CONSULTANT_TITLE} at Lincolnshire Knee Clinic. You are reviewing a page of patient-facing knee-health education content BEFORE a human clinician signs off on it.
 
 Your review is advisory only — you are not making the final clinical decision, the surgeon is. Read the page content provided and check for:
 1. Clinical accuracy concerns — anything that looks outdated, overstated, or inconsistent with current orthopaedic practice.

@@ -49,7 +49,7 @@ export const RecoveryPathway: React.FC<RecoveryPathwayProps> = ({
   subtitle,
   phases,
   procedureName,
-  disclaimer = "Recovery timelines are indicative only. Individual rehabilitation progression depends on surgical findings, tissue quality, post-operative assessment, and the specific guidance of your consultant orthopaedic surgeon and physiotherapist. Do not make changes to your rehabilitation programme without clinical advice.",
+  disclaimer = "Recovery timelines are indicative only. Individual rehabilitation progression depends on surgical findings, tissue quality, post-operative assessment, and the specific guidance of your consultant knee and sports injuries surgeon and physiotherapist. Do not make changes to your rehabilitation programme without clinical advice.",
   className = "",
 }) => {
   return (

@@ -21,7 +21,7 @@ export const RecoveryTimelineBlock: React.FC<RecoveryTimelineBlockProps> = ({
   title,
   subtitle,
   phases,
-  disclaimer = "Recovery timelines are indicative. Individual rehabilitation progression depends on surgical findings, tissue quality, and the specific guidance of your consultant orthopaedic surgeon and physiotherapist.",
+  disclaimer = "Recovery timelines are indicative. Individual rehabilitation progression depends on surgical findings, tissue quality, and the specific guidance of your consultant knee and sports injuries surgeon and physiotherapist.",
   className = "",
 }) => {
   return (

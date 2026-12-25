@@ -174,7 +174,7 @@ export default async function InjectionsHub() {
           <div>• Non-injection alternatives (like physiotherapy or surgery)</div>
         </div>
         <p className="text-sm text-text-secondary font-semibold leading-relaxed border-t border-border-clinical/20 pt-4 mt-4">
-          Only a face-to-face clinical assessment and consultation with our specialist orthopaedic surgeon can determine if an injection is appropriate for your knee condition. We do not recommend or prioritise any single injection treatment over another.
+          Only a face-to-face clinical assessment and consultation with our consultant knee and sports injuries surgeon can determine if an injection is appropriate for your knee condition. We do not recommend or prioritise any single injection treatment over another.
         </p>
       </section>
 

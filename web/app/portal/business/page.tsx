@@ -26,7 +26,7 @@ import { PipelineTab } from "@/components/portal/pipeline/PipelineTab";
 import { formatDateSafe } from "@/lib/formatDate";
 import { RunDetailTab, cleanHeadingBugs } from "@/lib/contentPipelineFormatting";
 import { createClient } from "@/lib/supabase/client";
-import { CONSULTANT_TITLE } from "@/data/consultant";
+import { CONSULTANT_TITLE, professionalTitle } from "@/data/consultant";
 
 export default function BusinessDashboardPage() {
   return (
@@ -1937,8 +1937,9 @@ function BusinessDashboardPageInner() {
   const handleSelectReviewPage = (page: ClinicalReviewListItem) => {
     setSelectedReviewPageId(page.pageId);
     setReviewFormReviewed(page.review.reviewed);
-    setReviewFormReviewerName(page.review.reviewerName || "Mr Ricardo J Pacheco (GMC 4145976)");
-    setReviewFormReviewerTitle(page.review.reviewerTitle || CONSULTANT_TITLE);
+    const reviewerName = page.review.reviewerName || "Mr Ricardo J Pacheco (GMC 4145976)";
+    setReviewFormReviewerName(reviewerName);
+    setReviewFormReviewerTitle(professionalTitle(reviewerName, page.review.reviewerTitle) || CONSULTANT_TITLE);
 
     // Opening a page keeps its saved date; ticking "reviewed" sets today's (see handleReviewedChange).
     setReviewFormLastReviewedDate(page.review.lastReviewedDate || formatLondonDate(new Date()));
