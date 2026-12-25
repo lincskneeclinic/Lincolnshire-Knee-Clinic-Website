@@ -72,7 +72,7 @@ export default async function Home() {
                   Consultant-Led Orthopaedic Practice
                 </span>
                 <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold !text-white leading-tight lg:mb-6">
-                  Knee care across {COVERAGE_AREA}.
+                  Knee care across {COVERAGE_AREA}
                 </h1>
               </div>
 

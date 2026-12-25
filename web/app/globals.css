@@ -307,3 +307,10 @@ body {
 [data-portal-theme="light"] .portal-date-field {
   color-scheme: light;
 }
+
+/* Phones: keep the focused field or link clear of the Call, WhatsApp and Book bar */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 5rem;
+  }
+}

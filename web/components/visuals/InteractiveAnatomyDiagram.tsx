@@ -224,7 +224,7 @@ export const InteractiveAnatomyDiagram: React.FC<InteractiveAnatomyDiagramProps>
       </div>
 
       {/* Category Filter Tabs with 44px tap target height */}
-      <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Anatomy category selector">
+      <div className="flex flex-wrap gap-1.5 pb-3 md:pb-0" role="tablist" aria-label="Anatomy category selector">
         {categories.map((cat) => (
           <button
             key={cat.id}
