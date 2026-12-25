@@ -72,6 +72,13 @@ const nextConfig: NextConfig = {
         destination: "/education/sports-knee-injuries/running-and-knee-osteoarthritis-evidence-review",
         permanent: true,
       },
+      // Printed on the review cards and in their QR code, so never remove it.
+      // Temporary on purpose: browsers don't cache it, so the Google link can change without a reprint.
+      {
+        source: "/review",
+        destination: "https://g.page/r/CYqSfdXK1SGEEBM/review",
+        permanent: false,
+      },
       // Replaced by the corrected article (see MERGED_ARTICLE_SLUGS).
       {
         source: "/education/knee-arthritis/arthrosamid-hydrogel-a-long-acting-knee-cushion-injection-for-osteoarthritis-pain",
