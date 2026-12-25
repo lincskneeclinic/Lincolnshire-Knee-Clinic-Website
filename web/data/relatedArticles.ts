@@ -4,8 +4,7 @@
  * changing a link never cancels a clinical sign-off. Articles that have been
  * removed or hidden are skipped at render (see components/RelatedReading.tsx).
  */
-const ARTHROSAMID =
-  "arthrosamid-hydrogel-a-long-acting-knee-cushion-injection-for-osteoarthritis-pain";
+const ARTHROSAMID = "arthrosamid-injection-for-knee-arthritis";
 const ARTHRITIS = [
   "best-exercises-for-knee-arthritis",
   "non-surgical-preservation-options",
