@@ -72,6 +72,12 @@ const nextConfig: NextConfig = {
         destination: "/education/sports-knee-injuries/running-and-knee-osteoarthritis-evidence-review",
         permanent: true,
       },
+      // Replaced by the corrected article (see MERGED_ARTICLE_SLUGS).
+      {
+        source: "/education/knee-arthritis/arthrosamid-hydrogel-a-long-acting-knee-cushion-injection-for-osteoarthritis-pain",
+        destination: "/education/knee-arthritis/arthrosamid-injection-for-knee-arthritis",
+        permanent: true,
+      },
       // Hidden template article (see HIDDEN_TEMPLATED_ARTICLE_SLUGS) that Google still
       // shows; the injection page answers the same searches.
       {
