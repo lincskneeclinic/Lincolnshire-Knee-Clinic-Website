@@ -5,10 +5,10 @@ import { CLINIC_MOBILE, SITE_ACTIONS, type MonthlyActions, type SiteAction } fro
 
 const MONTHS_SHOWN = 6;
 
-const monthName = (month: string) =>
+export const monthName = (month: string) =>
   new Date(`${month}-01T12:00:00Z`).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
 
-const clinicNames: Record<string, string> = {
+export const clinicNames: Record<string, string> = {
   [CLINIC_MOBILE]: "Clinic mobile",
   ...Object.fromEntries(clinicLocations.map((clinic) => [clinic.id, clinic.town])),
 };
