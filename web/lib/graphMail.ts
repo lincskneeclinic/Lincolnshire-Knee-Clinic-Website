@@ -309,7 +309,8 @@ export async function sendCallbackRequestEmail(request: CallbackRequest): Promis
  */
 export async function sendMedicoLegalEnquiryEmail(
   enquiry: MedicoLegalEnquiry,
-  wantsNews: boolean
+  wantsNews: boolean,
+  termsOnly = false
 ): Promise<{ success: boolean; error?: string }> {
   const row = (label: string, value: string) =>
     `<p style="margin: 0 0 4px 0; font-size: 12px; color: #64748b; font-weight: bold; text-transform: uppercase;">${label}</p>
@@ -323,30 +324,33 @@ export async function sendMedicoLegalEnquiryEmail(
       timeZone: "UTC",
     });
 
-  const htmlBody = `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #1e293b; background-color: #f8fafc; padding: 24px; border: 1px solid #e2e8f0;">
-      <h2 style="color: #0284c7; margin-top: 0;">Lincolnshire Knee Clinic</h2>
-      <h3 style="color: #0f172a; margin-bottom: 8px;">New medico-legal enquiry</h3>
-      <div style="background-color: #ffffff; padding: 16px; border-radius: 8px; border-left: 4px solid #0284c7; margin: 20px 0;">
-        ${row("Firm or agency", enquiry.firm)}
-        ${row("Name", enquiry.name)}
-        ${row("Email", enquiry.email)}
-        ${row("Phone", enquiry.phone)}
+  const caseRows = `
         ${row("Their reference", enquiry.reference)}
         ${row("Acting for", enquiry.actingFor)}
         ${row("Type of report", enquiry.reportType === OTHER_REPORT ? `${enquiry.reportType}: ${enquiry.otherReport}` : enquiry.reportType)}
         ${row("Report needed by", ukDate(enquiry.neededBy))}
         ${row("Next court deadline", ukDate(enquiry.courtDeadline))}
-        ${row("Pages of records", enquiry.recordPages)}
+        ${row("Pages of records", enquiry.recordPages)}`;
+
+  const htmlBody = `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #1e293b; background-color: #f8fafc; padding: 24px; border: 1px solid #e2e8f0;">
+      <h2 style="color: #0284c7; margin-top: 0;">Lincolnshire Knee Clinic</h2>
+      <h3 style="color: #0f172a; margin-bottom: 8px;">${termsOnly ? "Request for your terms and conditions" : "New medico-legal enquiry"}</h3>
+      <div style="background-color: #ffffff; padding: 16px; border-radius: 8px; border-left: 4px solid #0284c7; margin: 20px 0;">
+        ${row("Firm or agency", enquiry.firm)}
+        ${row("Name", enquiry.name)}
+        ${row("Email", enquiry.email)}
+        ${row("Phone", enquiry.phone)}
+        ${termsOnly ? "" : caseRows}
         ${row("Wants news about medico-legal services", wantsNews ? "Yes" : "No")}
       </div>
       <p style="font-size: 12px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 12px;">
-        Sent from the medico-legal page. Reply to this email to reach them. Ask for the parties' names and the records only through their secure portal or encrypted email.
+        Sent from the medico-legal page. ${termsOnly ? "Reply to this email with your terms attached." : "Reply to this email to reach them."} Ask for the parties' names and the records only through their secure portal or encrypted email.
       </p>
     </div>
   `;
 
-  return sendBrevoMail(`[Medico-legal enquiry] ${enquiry.firm}`, htmlBody, clinicInboxes(), undefined, {
+  return sendBrevoMail(`[Medico-legal ${termsOnly ? "terms request" : "enquiry"}] ${enquiry.firm}`, htmlBody, clinicInboxes(), undefined, {
     email: enquiry.email,
     name: enquiry.name,
   });

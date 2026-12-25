@@ -67,12 +67,14 @@ const isRealDate = (value: string) => {
 };
 
 /** Returns what is wrong, in words for the person filling the form in, or null when it can be sent. */
-export function enquiryProblem(enquiry: MedicoLegalEnquiry): string | null {
+/** A request for the terms only asks who they are, nothing about a case. */
+export function enquiryProblem(enquiry: MedicoLegalEnquiry, termsOnly = false): string | null {
   if (!enquiry.firm) return "Please enter your firm or agency.";
   if (!enquiry.name) return "Please enter your name.";
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(enquiry.email)) return "Please enter a full email address.";
   if (enquiry.phone && !/^[+\d][\d\s().+-]{8,}( ?(ext|x)\.? ?\d+)?$/i.test(enquiry.phone))
     return "Please check the phone number, or leave it blank.";
+  if (termsOnly) return null;
   if (!enquiryActingFor.includes(enquiry.actingFor)) return "Please choose who you are acting for.";
   if (!enquiryReportTypes.includes(enquiry.reportType)) return "Please choose the type of report.";
   if (enquiry.reportType === OTHER_REPORT && !enquiry.otherReport) return "Please type the report you need.";

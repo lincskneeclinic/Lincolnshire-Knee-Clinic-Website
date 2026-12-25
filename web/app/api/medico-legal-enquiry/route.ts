@@ -30,14 +30,15 @@ export async function POST(request: Request) {
       (Object.keys(emptyEnquiry) as (keyof MedicoLegalEnquiry)[]).map((key) => [key, clean(body[key], enquiryMaxLength[key])])
     ) as unknown as MedicoLegalEnquiry;
 
-    const problem = enquiryProblem(enquiry);
+    const termsOnly = body.termsOnly === true;
+    const problem = enquiryProblem(enquiry, termsOnly);
     if (problem) return fail(problem, 400);
 
     const ip = (request.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
     if (tooMany(ip)) return fail("Too many requests. Please try again shortly, or email us instead.", 429);
 
     const wantsNews = body.wantsNews === true;
-    const result = await sendMedicoLegalEnquiryEmail(enquiry, wantsNews);
+    const result = await sendMedicoLegalEnquiryEmail(enquiry, wantsNews, termsOnly);
     if (!result.success) {
       console.error("Medico-legal enquiry email failed:", result.error);
       return fail("We couldn't send your enquiry just now. Please email us instead.", 502);
