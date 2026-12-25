@@ -60,24 +60,24 @@ export const MobileActionBar: React.FC = () => {
       <div
         id="action-bar-clinics"
         hidden={!open}
-        className="absolute bottom-full inset-x-3 mb-2 max-h-[70dvh] overflow-y-auto bg-white border border-border-clinical rounded-xl shadow-xl p-3"
+        className="absolute bottom-full inset-x-3 mb-2 max-h-[70dvh] overflow-y-auto bg-white border border-border-clinical rounded-xl shadow-xl p-2"
       >
-        <p className="px-2 pb-2 font-sans font-bold text-deep-navy">Call your nearest clinic to book</p>
-        <ul className="space-y-2">
+        <p className="px-2 pb-1 !text-sm leading-tight font-sans font-bold text-deep-navy">Call your nearest clinic to book</p>
+        <ul className="space-y-1">
           {clinicLocations.map((clinic) => (
             <li key={clinic.id}>
               <a
                 href={`tel:${clinic.phone.replace(/\s/g, "")}`}
-                className="flex items-center justify-between gap-3 min-h-[52px] px-3 py-1.5 rounded-lg bg-soft-blue text-deep-navy"
+                className="flex items-center justify-between gap-3 min-h-[44px] px-3 py-1 rounded-lg bg-soft-blue text-deep-navy"
               >
-                <span className="leading-snug">
-                  <span className="block font-bold">{clinic.town}</span>
-                  <span className="block !text-sm text-text-secondary">{clinic.name}</span>
+                <span className="leading-tight">
+                  <span className="block !text-[15px] leading-tight font-bold">{clinic.town}</span>
+                  <span className="block !text-xs leading-tight text-text-secondary">{clinic.name}</span>
                   {clinic.clinicDays && (
-                    <span className="block !text-sm text-text-secondary">{clinic.clinicDays}</span>
+                    <span className="block !text-xs leading-tight text-text-secondary">{clinic.clinicDays}</span>
                   )}
                 </span>
-                <span className="font-bold text-clinical-teal whitespace-nowrap">{clinic.phone}</span>
+                <span className="!text-[15px] font-bold text-clinical-teal whitespace-nowrap">{clinic.phone}</span>
               </a>
             </li>
           ))}
