@@ -69,7 +69,7 @@ const steps = [
   },
   {
     title: "Conflict check and quote",
-    text: "We ask you to send the parties' names by your firm's secure system. If there is no conflict, you receive a fee estimate, a date and the terms to accept.",
+    text: "We ask you to send the parties' names by your firm's secure system. If there is no conflict, you receive a quote with the fee schedule, a date and the terms to accept.",
   },
   {
     title: "Send the instruction securely",
@@ -93,7 +93,7 @@ const instructionChecklist = [
 ];
 
 const termsCover = [
-  "Fees, estimates and the time to report",
+  "Quotes, fees and the time to report",
   "When payment is due, and who pays",
   "Missed appointments and late cancellation",
   "Conferences, court attendance and travel",
@@ -210,7 +210,7 @@ export default function MedicoLegalPage() {
               {CONSULTANT_TITLE}.
             </p>
             <p className="mt-4 text-base md:text-lg text-[#DFF3F5] leading-relaxed max-w-2xl">
-              From January 2027, instructions are accepted from across the UK. Claimants are usually seen in Lincolnshire and
+              From 1 February 2027, instructions are accepted from across the UK. Claimants are usually seen in Lincolnshire and
               South Yorkshire. Mr Pacheco can also travel to examine claimants elsewhere in the UK, subject to his
               availability and travel fees.
             </p>
