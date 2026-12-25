@@ -1087,6 +1087,103 @@ export const blogArticles: Record<string, ArticleContent> = {
     ]
   },
 
+  "arthrosamid-injection-for-knee-arthritis": {
+    id: "arthrosamid-injection-for-knee-arthritis",
+    slug: "arthrosamid-injection-for-knee-arthritis",
+    category: "knee-arthritis",
+    categoryLabel: "Knee Arthritis",
+    contentType: "blog",
+    title: "Arthrosamid Injection for Knee Arthritis: What to Expect",
+    description: "Arthrosamid injection for knee arthritis: how it works, how long relief may last, how it compares with hyaluronic acid, the risks and who it may suit.",
+    readTime: "6 min read",
+    datePublished: "2026-08-05",
+    dateUpdated: "2026-12-25",
+    author: "Mr Ricardo J Pacheco",
+    authorTitle: CONSULTANT_TITLE,
+    image: "/images/blog/arthrosamid-hydrogel-guide.png",
+    imageAlt: "Knee injection being given with an ultrasound probe guiding the needle",
+    takeaways: [
+      "Arthrosamid is a single gel injection for the symptoms of knee arthritis. It does not cure arthritis or regrow cartilage.",
+      "Many people in studies had less pain a year later, but not everyone did.",
+      "When it helps, relief may last around 3 to 5 years.",
+      "The one randomised trial found no significant difference between Arthrosamid and hyaluronic acid over a year.",
+      "The gel is permanent, so it is important to weigh up the benefits, risks and alternatives first.",
+    ],
+    sections: [
+      {
+        heading: "What Is an Arthrosamid Injection for Knee Arthritis?",
+        content: "An Arthrosamid injection is a treatment for the pain and stiffness of knee arthritis (osteoarthritis). It is a soft gel made of 97.5% water and 2.5% polyacrylamide, a material the body does not break down.\n\nIt is given once, into the knee joint. It is usually considered when exercise, weight management and pain relief have not helped enough.",
+      },
+      {
+        heading: "How Does Arthrosamid Work?",
+        content: "The gel settles into the synovium, the soft inner lining of the knee, and becomes part of it. The aim is to cushion the joint and make it less stiff.\n\nResearchers do not yet know exactly how this eases pain. Arthrosamid does not repair worn cartilage, and it has not been shown to stop arthritis getting worse.",
+      },
+      {
+        heading: "How Well Does It Work?",
+        content: "A 2026 review brought together seven groups of patients, just over 1,000 people in total. On average, pain scores improved by about 15 points out of 100 after a year. Stiffness and everyday movement improved too.\n\nThere are two important limits:\n\n- **Most of these studies had no comparison group.** Some of the improvement may have happened anyway, or come from having any injection at all.\n- **It does not help everyone.** In two of the studies, about 6 in 10 people were counted as having responded to treatment after a year.\n\nOne UK study found that people with less advanced arthritis tended to do better.",
+      },
+      {
+        heading: "How Long Does Arthrosamid Last?",
+        content: "The gel itself is permanent. When the injection helps, relief may last around 3 to 5 years.\n\nTwo studies followed people for five years after a single injection, and those who stayed in the studies still had less pain on average. However, only about half of the people first treated were still being followed at five years, and there was no comparison group by then. We cannot promise how long relief will last for you.",
+      },
+      {
+        heading: "Is Arthrosamid Better Than Hyaluronic Acid?",
+        content: "This has not been shown. The one randomised trial compared the two in 239 people. Both groups improved, and there was no significant difference in pain, stiffness or movement after a year.\n\nWhen the 2026 review combined three studies, pain was slightly better with Arthrosamid at a year. Two of those studies were not randomised, and the authors concluded that Arthrosamid has not been proven better than other knee injections.\n\nThere are differences to weigh up:\n\n- **Hyaluronic acid** is absorbed by the body over time.\n- **Arthrosamid** stays in the knee permanently and is a single treatment.\n- **Side effects**, mostly temporary pain and swelling, were more common with Arthrosamid in the trial: about 29 in 100 people, compared with 8 in 100.\n\nYou can read more about [hyaluronic acid](/injections/hyaluronic-acid), [steroid](/injections/corticosteroid) and [PRP](/injections/prp) injections.",
+      },
+      {
+        heading: "What Are the Risks?",
+        content: "Mild to moderate pain or swelling is common in the first weeks, and can sometimes last for months. A Baker's cyst, a fluid swelling behind the knee, can also form or get bigger.\n\nInfection is uncommon but serious. In one UK study of 314 knees, two needed an operation to wash out a deep infection.\n\nBecause the gel is permanent, it cannot simply be taken out again. Removing it would need surgery. Tell any doctor or dentist treating you in future that you have had Arthrosamid, and keep your implant card safe.",
+      },
+      {
+        heading: "Who May It Suit, and Who Should Not Have It?",
+        content: "It may be an option if an X-ray or scan has confirmed knee arthritis, and exercise, weight management and pain relief have not helped enough.\n\nIt is not suitable if you have:\n\n- An infected or very inflamed knee, or a skin problem or infection near the injection site\n- A knee replacement or metalwork in that knee\n- Had a knee arthroscopy (keyhole surgery) in the last 6 months\n- Had a different permanent gel in that knee before\n- Had a recent hyaluronic acid injection that has not yet been absorbed\n- Haemophilia or blood-thinning treatment that is not well controlled\n\nSafety has not been established if you are pregnant or breastfeeding, under 18, or have a BMI of 35 or more. Please also tell us about diabetes, immune system problems and any allergies.",
+      },
+      {
+        heading: "What Happens on the Day and Afterwards?",
+        content: "The injection is not given at your first visit. You have an assessment first. If Arthrosamid suits you, it is ordered for you and you come back for the injection, usually 5 to 7 days later.\n\nOn the day, you take preventive antibiotics by mouth 1 to 2 hours before the injection. The knee is cleaned and numbed with local anaesthetic. The gel is then injected, usually with ultrasound to guide the needle.\n\nYou go home the same day. Please arrange for someone to drive you.\n\nShort, comfortable walks are fine. Avoid strenuous activity, such as tennis, jogging or long walks, for the first few weeks. Improvement is usually gradual, over several weeks.",
+      },
+      {
+        heading: "Is It Right for You?",
+        content: "The best way to find out is an assessment, where you can talk through all your options, including doing nothing for now. See [who Arthrosamid may suit and where to book](/injections/arthrosamid), or read about [simple non-surgical treatments for knee pain](/education/knee-arthritis/non-surgical-preservation-options).",
+      },
+      {
+        content: "After any knee injection, get medical help the same day if your knee becomes hot, red, more swollen or much more painful, or if you have a fever or feel unwell. These can be signs of a joint infection. If you cannot reach us, call NHS 111 or go to A&E.",
+        isWarning: true,
+      },
+    ],
+    faqs: [
+      {
+        question: "Is Arthrosamid a cure for knee arthritis?",
+        answer: "No. It may ease pain and stiffness, but it does not regrow cartilage or cure arthritis.",
+      },
+      {
+        question: "Does Arthrosamid work better than hyaluronic acid?",
+        answer: "This has not been proven. The one randomised trial found no significant difference between them over a year. Arthrosamid is permanent, while hyaluronic acid is absorbed by the body.",
+      },
+      {
+        question: "Will Arthrosamid delay a knee replacement?",
+        answer: "We don't know. Some people feel well enough to put off surgery, but no study has proven that Arthrosamid delays or prevents a knee replacement. In one UK study, about 1 in 5 knees in people aged 50 or over had a replacement within two years.",
+      },
+      {
+        question: "Can the injection be repeated?",
+        answer: "It is designed as a single injection. Repeat injections have not been tested in clinical studies, so they are not routinely offered.",
+      },
+      {
+        question: "Can I drive home afterwards?",
+        answer: "Please arrange for someone else to drive you. Your knee may feel numb, full or stiff for a while.",
+      },
+    ],
+    references: [
+      "Arthrosamid instructions for use. Contura International, October 2025. https://contura.com/wp-content/uploads/2025/11/05_8252680_NY_Arthrosamid-10117-001-_72x215_okt2025_forside.pdf",
+      "Bliddal H, Beier J, Hartkopp A, Conaghan PG, Henriksen M. Polyacrylamide gel versus hyaluronic acid for the treatment of knee osteoarthritis: a randomised controlled study. Clin Exp Rheumatol. 2024;42(9):1729-1735. doi:10.55563/clinexprheumatol/i3fqee",
+      "Bouchard MD, Gilbert J, Ade-Conde M, et al. Clinical outcomes and safety of intra-articular 2.5% polyacrylamide hydrogel for knee osteoarthritis: a systematic review and meta-analysis. J Exp Orthop. 2026;13(4):e70991. doi:10.1002/jeo2.70991",
+      "Bliddal H, Beier J, Hartkopp A, Conaghan PG, Henriksen M. Sustained symptom relief and safety over five years following a single intra-articular injection of 2.5% polyacrylamide hydrogel in patients with knee osteoarthritis. Clin Exp Rheumatol. 2026;44(7):1410-1417. doi:10.55563/clinexprheumatol/bsper8",
+      "Bliddal H, Hartkopp A, Beier J, Conaghan PG, Henriksen M. A prospective, open-label, clinical investigation of a single intra-articular polyacrylamide hydrogel injection in participants with knee osteoarthritis: a 5-year extension study. J Orthop Surg Res. 2025;21(1):43. doi:10.1186/s13018-025-06526-0",
+      "Gao HCK, Akhtar M, Creedon C, et al. Polyacrylamide hydrogel injections in knee osteoarthritis: a PROMs-based 24 month cohort study. J Clin Orthop Trauma. 2025;69:103136. doi:10.1016/j.jcot.2025.103136",
+      "Farhan-Alanie MM, Brown S, Wright K, Snow M. Efficacy of novel polyacrylamide hydrogel injection for osteoarthritis. Knee. 2026;62:104492. doi:10.1016/j.knee.2026.104492",
+    ],
+  },
+
   "arthrosamid-hydrogel-guide": {
     id: "arthrosamid-hydrogel-guide",
     slug: "arthrosamid-hydrogel-guide",
@@ -1831,6 +1928,7 @@ export const blogArticles: Record<string, ArticleContent> = {
 export const MERGED_ARTICLE_SLUGS: string[] = [
   "is-running-bad-for-your-knees-what-modern-joint-science-actually-says",
   "is-running-bad-for-your-knees-what-modern-joint-science-actually-says-technical",
+  "arthrosamid-hydrogel-a-long-acting-knee-cushion-injection-for-osteoarthritis-pain",
 ];
 
 /**

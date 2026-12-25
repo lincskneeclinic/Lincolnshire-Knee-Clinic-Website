@@ -17,7 +17,8 @@ import Image from "next/image";
 import { InjectionExplanationBlock } from "@/components/visuals/InjectionExplanationBlock";
 import { getVisualAsset } from "@/data/visualsInventory";
 import { SITE_URL } from "@/lib/site";
-import { localServiceTitle } from "@/lib/searchTitles";
+import { localInjectionDescriptions, localServiceTitle } from "@/lib/searchTitles";
+import { ArthrosamidBooking } from "@/components/injections/ArthrosamidBooking";
 import { RelatedReading } from "@/components/RelatedReading";
 
 interface InjectionPageProps {
@@ -30,16 +31,17 @@ export function getInjectionMetadata(slug: string): Metadata {
   
   const siteUrl = SITE_URL;
   const title = localServiceTitle(injection.metaTitle);
+  const description = localInjectionDescriptions[slug] ?? injection.metaDescription;
   
   return {
     title,
-    description: injection.metaDescription,
+    description,
     alternates: {
       canonical: `${siteUrl}/injections/${slug}`,
     },
     openGraph: {
       title,
-      description: injection.metaDescription,
+      description,
       url: `${siteUrl}/injections/${slug}`,
       type: "website",
       images: [
@@ -53,7 +55,7 @@ export function getInjectionMetadata(slug: string): Metadata {
     },
     twitter: {
       title,
-      description: injection.metaDescription,
+      description,
       card: "summary_large_image",
     },
   };
@@ -73,6 +75,7 @@ export const InjectionPage = async ({ slug }: InjectionPageProps) => {
     { label: "Benefits & Risks", id: "benefits-risks" },
     { label: "Procedure", id: "procedure" },
     { label: "Aftercare", id: "aftercare" },
+    ...(slug === "arthrosamid" ? [{ label: "Where to Book", id: "where-to-book" }] : []),
     { label: "Frequently Asked Questions", id: "faqs" },
     { label: "Related Resources", id: "related-resources" },
     { label: "References", id: "references" },
@@ -411,6 +414,8 @@ export const InjectionPage = async ({ slug }: InjectionPageProps) => {
                 : "Remember to rest the joint for the first 48 hours and avoid unaccustomed heavy loads."}
             </p>
           </section>
+
+          {slug === "arthrosamid" && <ArthrosamidBooking />}
 
           {/* Section 10: Frequently Asked Questions */}
           <section id="faqs" className="scroll-mt-8 space-y-6">
