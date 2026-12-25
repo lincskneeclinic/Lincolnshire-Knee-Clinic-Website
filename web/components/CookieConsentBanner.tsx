@@ -67,7 +67,7 @@ export const CookieConsentBanner: React.FC = () => {
 
   // Both choices look the same on purpose: refusing must be as easy as accepting.
   const buttonClass =
-    "whitespace-nowrap min-h-[36px] lg:min-h-[32px] !text-sm leading-snug font-medium px-3 rounded-md border border-white/45 text-white hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:!outline-white cursor-pointer";
+    "whitespace-nowrap min-h-[32px] !text-sm leading-snug font-medium px-3 rounded-md border border-white/45 text-white hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:!outline-white cursor-pointer";
 
   return (
     <div
@@ -75,19 +75,20 @@ export const CookieConsentBanner: React.FC = () => {
       role="region"
       tabIndex={-1}
       aria-label="Cookie consent banner"
-      className="fixed bottom-0 left-0 right-0 z-50 bg-deep-navy border-t border-white/20 text-white px-4 md:px-8 py-2 shadow-2xl font-sans focus:outline-none"
+      className="fixed bottom-0 left-0 right-0 z-50 bg-deep-navy border-t border-white/20 text-white px-4 md:px-8 py-1.5 lg:py-2 shadow-2xl font-sans focus:outline-none"
     >
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-x-6 gap-y-2">
-        <p className="!text-[13px] md:!text-sm text-[#D7E0E5] leading-snug">
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-x-6 gap-y-1.5">
+        <p className="!text-xs md:!text-sm text-[#D7E0E5] leading-snug">
           {currentChoice && (
-            <strong className="!text-[13px] md:!text-sm text-white font-semibold">
+            <strong className="!text-xs md:!text-sm text-white font-semibold">
               {currentChoice === "accepted"
                 ? "You have accepted analytics cookies. "
                 : "You have chosen essential cookies only. "}
             </strong>
           )}
-          May we use Google Analytics and Microsoft Clarity cookies to see how visitors use this website?{" "}
-          <Link href="/privacy-policy" className="!text-[13px] md:!text-sm text-white underline font-semibold whitespace-nowrap">
+          <span className="!text-xs md:hidden">Allow Google Analytics and Microsoft Clarity cookies to measure visits?</span>
+          <span className="hidden md:inline !text-sm">May we use Google Analytics and Microsoft Clarity cookies to see how visitors use this website?</span>{" "}
+          <Link href="/privacy-policy" className="!text-xs md:!text-sm text-white underline font-semibold whitespace-nowrap">
             Privacy Policy
           </Link>
         </p>

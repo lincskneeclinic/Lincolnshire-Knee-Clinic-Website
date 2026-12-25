@@ -49,6 +49,14 @@ export const MobileActionBar: React.FC = () => {
       aria-label="Call, message or book"
       className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-border-clinical shadow-[0_-4px_18px_rgba(8,47,73,0.12)]"
     >
+      {/* Dims the page, so the list does not look squeezed against what is behind it */}
+      {open && (
+        <div
+          aria-hidden="true"
+          onClick={() => setOpenOn(null)}
+          className="fixed inset-x-0 top-0 bottom-[65px] bg-deep-navy/50"
+        />
+      )}
       <div
         id="action-bar-clinics"
         hidden={!open}
