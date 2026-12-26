@@ -97,6 +97,39 @@ export function PostTools({
     });
   };
 
+  const feed = platform === "instagram" || platform === "facebook" || platform === "linkedin" ? platform : null;
+
+  // One picture for Instagram, Facebook and LinkedIn. Only the picture changes, so edited captions stay.
+  const shareWithOthers = async () => {
+    if (!feed) return;
+    const content = post[feed];
+    let pictureUrl = content?.imageUrl;
+    if (!pictureUrl) return;
+    const made = post.pictureSources?.[`${feed}:made`] === pictureUrl;
+    // Saved clinic designs are recognised by their file name too, for example after "Download Image" and "Change Image".
+    const designed = made || /-clinic[-_]/.test(pictureUrl);
+    let photoUrl = made ? post.pictureSources?.[feed] : undefined;
+    setProgress("Adding the picture…");
+    try {
+      if (!designed) {
+        photoUrl = pictureUrl;
+        const canvas = await renderClinicPicture({ kind: "cover", title: content.pictureTitle || post.topic, text: content.pictureText, photoUrl });
+        pictureUrl = await uploadCanvas(canvas, `clinic-${feed}`);
+      }
+      const sources: Record<string, string> = {};
+      for (const key of ["instagram", "facebook", "linkedin"] as const) {
+        if (post[key]?.imageUrl !== pictureUrl) await save({ platform: key, imageUrl: pictureUrl });
+        if (photoUrl) Object.assign(sources, { [key]: photoUrl, [`${key}:made`]: pictureUrl });
+      }
+      if (photoUrl) await save({ action: "pictureSources", pictureSources: sources });
+      toast.success("Instagram, Facebook and LinkedIn now use this picture.");
+    } catch (err: any) {
+      toast.error(err?.message || "The picture could not be added to the other posts.");
+    } finally {
+      setProgress(null);
+    }
+  };
+
   // The slides that need a photo: all but the closing summary.
   const photoSlides = slides.filter((s) => s.imagePromptSuggestion !== CLOSING_SLIDE);
   const setSlidePhotos = (photos: Record<number, string>) =>
@@ -177,6 +210,11 @@ export function PostTools({
       {!post.archived && !isReel && !isCarousel && (
         <button onClick={openSingle} className="text-xs font-semibold text-portal-accent-text underline cursor-pointer">
           Make clinic picture
+        </button>
+      )}
+      {!post.archived && feed && post[feed]?.imageUrl && (
+        <button onClick={shareWithOthers} disabled={!!progress} className="block text-xs font-semibold text-portal-accent-text underline cursor-pointer disabled:opacity-50">
+          {progress || "Use this picture on all three posts"}
         </button>
       )}
       {!post.archived && isCarousel && photoSlides.length > 0 && (
