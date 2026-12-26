@@ -3263,6 +3263,7 @@ function BusinessDashboardPageInner() {
                 onAttachSocialImage={handleAttachSocialImage}
                 onGenerateSocialImage={handleGenerateSocialImage}
                 onAttachSocialVideo={handleAttachSocialVideo}
+                onPostSaved={(post) => setSocialOnlyPosts((prev) => prev.map((p) => (p.id === post.id ? post : p)))}
                 onDeleteSocialOnlyPost={handleDeleteSocialOnlyPost}
                 onArchiveSocialOnlyPost={handleArchiveSocialOnlyPost}
                 onUnarchiveSocialOnlyPost={handleUnarchiveSocialOnlyPost}
@@ -3285,8 +3286,8 @@ function BusinessDashboardPageInner() {
 
             {/* CONFIRM REMOVE/RESTORE ARTICLE MODAL */}
             {articlePendingRemoval && (
-              <div className="fixed inset-0 z-50 bg-portal-bg/80 backdrop-blur-sm flex items-center justify-center p-4">
-                <div className="bg-portal-surface border border-portal-border/10 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+              <div className="fixed inset-x-0 top-0 h-[100dvh] z-50 bg-portal-bg/80 backdrop-blur-sm flex items-center justify-center p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+                <div className="bg-portal-surface border border-portal-border/10 rounded-2xl max-w-md w-full max-h-full overflow-y-auto p-6 shadow-2xl space-y-4">
                   <h3 className="text-sm font-bold text-portal-text">
                     {articlePendingRemoval.removed ? "Restore this article?" : "Remove this article?"}
                   </h3>

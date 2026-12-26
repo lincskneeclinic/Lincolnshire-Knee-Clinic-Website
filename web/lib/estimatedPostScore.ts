@@ -1,83 +1,95 @@
+import { checkCaption } from "./socialRules";
+
+export interface ScoreReason {
+  text: string;
+  ok: boolean;
+}
+
 export interface EstimatedPostScore {
   /**
-   * 0-100, a lightweight heuristic guess based only on the text itself —
-   * length, hashtags, CTA/question presence, capitalization. Not derived
-   * from any real engagement data. Always available (no post needs to be
-   * live or linked), unlike the real, Graph-API-grounded score in
-   * socialPerformanceAgent.ts.
+   * 0-100, a checklist against the clinic's own rules, worked out from the words
+   * only. It is not a prediction of reach: the real, Graph-API-grounded score is
+   * in socialPerformanceAgent.ts.
    */
   score: number;
-  tips: string[];
+  /** Clinic rules broken or claims that need checking. These cap the score. */
+  warnings: string[];
+  reasons: ScoreReason[];
 }
 
 type Platform = "instagram" | "facebook" | "linkedin";
 type PostType = "post" | "story" | "carousel" | "reel";
 
-const LENGTH_BANDS: Record<PostType, { min: number; idealMin: number; idealMax: number; max: number }> = {
-  post: { min: 40, idealMin: 80, idealMax: 300, max: 600 },
-  story: { min: 10, idealMin: 20, idealMax: 120, max: 200 },
-  carousel: { min: 20, idealMin: 60, idealMax: 400, max: 800 },
-  reel: { min: 20, idealMin: 60, idealMax: 500, max: 1500 },
+const HASHTAGS: Record<Platform, { min: number; max: number; label: string }> = {
+  instagram: { min: 3, max: 5, label: "3 to 5" },
+  facebook: { min: 1, max: 3, label: "1 to 3" },
+  linkedin: { min: 2, max: 3, label: "about 3" },
 };
 
-const CTA_PATTERN =
-  /\b(book|call|schedule|visit|click the link|link in bio|dm us|message us|comment below|tag a friend|share this|swipe up|learn more|find out|get in touch)\b/i;
+const DISCLAIMER = /general information only\.?\s*(it )?does not replace (individual )?medical advice\.?/i;
+const NEXT_STEP = /\?|\b(save (this|it)|send (this|it|them)|share this|tell us|comment|book|message us|whatsapp|link in bio|visit|get in touch|swipe)\b/i;
 
-export function estimatePostScore(params: { text: string; platform: Platform; postType: PostType }): EstimatedPostScore {
+export function estimatePostScore(params: {
+  text: string;
+  platform: Platform;
+  postType: PostType;
+  /** Other words to check for claims, such as carousel slides. */
+  otherText?: string;
+}): EstimatedPostScore {
+  const { platform, postType } = params;
   const text = (params.text || "").trim();
-  const tips: string[] = [];
+  if (!text) return { score: 0, warnings: [], reasons: [{ ok: false, text: "Add some words to get an estimate." }] };
 
-  if (!text) {
-    return { score: 0, tips: ["Add caption text to get an estimated score."] };
-  }
+  const reasons: ScoreReason[] = [];
+  let earned = 0;
+  let possible = 0;
+  const mark = (points: number, max: number, good: string, bad: string) => {
+    earned += points;
+    possible += max;
+    reasons.push({ ok: points === max, text: points === max ? good : bad });
+  };
 
-  let score = 50;
-  const band = LENGTH_BANDS[params.postType];
-  const len = text.length;
+  // The disclaimer and hashtags don't count towards length.
+  const body = text.replace(DISCLAIMER, "").replace(/#[\p{L}\p{N}_]+/gu, "").trim();
+  const words = body.split(/\s+/).filter(Boolean).length;
+  const [min, max] =
+    postType === "story" ? [3, 15] : postType === "reel" ? [20, 150] : platform === "linkedin" ? [40, 120] : [20, platform === "facebook" ? 70 : 80];
+  mark(
+    words < min ? 10 : words <= max ? 25 : words <= max * 1.4 ? 15 : 5,
+    25,
+    `Good length (${words} words).`,
+    words < min ? `Short (${words} words). Aim for at least ${min}.` : `Long (${words} words). Aim for ${max} or fewer.`
+  );
 
-  if (len < band.min) {
-    score -= 15;
-    tips.push("Caption is quite short — add a bit more detail.");
-  } else if (len > band.max) {
-    score -= 10;
-    tips.push("Caption may be too long for this format — consider trimming.");
-  } else if (len >= band.idealMin && len <= band.idealMax) {
-    score += 15;
-  } else {
-    score += 5;
-  }
+  const firstLine = body.split("\n")[0];
+  mark(firstLine.length <= 100 ? 10 : 4, 10, "Short opening line.", "The first line is long. It gets cut off in the feed.");
 
-  if (CTA_PATTERN.test(text) || text.includes("?")) {
-    score += 15;
-  } else {
-    tips.push("Add a clear call-to-action or question to invite engagement.");
-  }
+  mark(NEXT_STEP.test(body) ? 20 : 0, 20, "Gives the reader something to do (question, save, send or book).", "Add a question, “save this” or “send this to someone”.");
 
-  const hashtagCount = (text.match(/#\w+/g) || []).length;
-  if (params.platform === "instagram") {
-    if (hashtagCount === 0) {
-      tips.push("Add a few relevant hashtags (3-5) to improve discoverability.");
-    } else if (hashtagCount >= 3 && hashtagCount <= 5) {
-      score += 10;
-    } else if (hashtagCount > 5) {
-      score -= 10;
-      tips.push("Instagram allows at most 5 hashtags per post — remove the extra ones.");
-    }
-  } else {
-    if (hashtagCount > 5) {
-      score -= 5;
-      tips.push("Hashtags are less effective on this platform — keep to a few or none.");
+  if (postType === "post" || postType === "carousel") {
+    const tags = (text.match(/(^|\s)#[\p{L}\p{N}_]+/gu) || []).length;
+    const range = HASHTAGS[platform];
+    mark(tags >= range.min && tags <= range.max ? 20 : tags === 0 ? 0 : 8, 20, `Hashtags: ${tags}.`, `Hashtags: ${tags}. Use ${range.label}.`);
+    if (platform !== "linkedin") {
+      mark(DISCLAIMER.test(text) ? 10 : 0, 10, "Has the general information line.", "If this gives advice, add “General information only. It does not replace individual medical advice.”");
     }
   }
 
-  const letters = text.replace(/[^a-zA-Z]/g, "");
-  const upperRatio = letters.length > 0 ? (letters.match(/[A-Z]/g) || []).length / letters.length : 0;
-  if (letters.length > 20 && upperRatio > 0.5) {
-    score -= 10;
-    tips.push("Avoid writing in all caps — it can read as shouting.");
-  }
+  const sentences = body.split(/[.!?]+\s|\n+/).filter((s) => s.trim());
+  const average = words / Math.max(1, sentences.length);
+  mark(average <= 20 ? 15 : 6, 15, "Short, easy sentences.", "Sentences are long. Split them up.");
 
-  score = Math.max(0, Math.min(100, Math.round(score)));
+  const all = `${text}\n${params.otherText || ""}`;
+  const warnings = [
+    // Unproven claims, robotic surgery, long dashes and prescription-only medicines. Hashtags are scored above.
+    ...checkCaption(platform, all)
+      .map((i) => i.text)
+      .filter((t) => !/hashtags/i.test(t)),
+    ...(/\bcall\b[^.\n]{0,20}07770/i.test(all) ? ["Asks people to call. Ask them to send a WhatsApp message."] : []),
+    ...(/lincolnshirekneeclinic\.co/i.test(all) ? ["Wrong website address. Use www.lincsknee.com."] : []),
+  ];
 
-  return { score, tips: tips.slice(0, 4) };
+  let score = Math.round((earned / possible) * 100) - warnings.length * 15;
+  if (warnings.length) score = Math.min(score, 50);
+  return { score: Math.max(0, score), warnings, reasons };
 }

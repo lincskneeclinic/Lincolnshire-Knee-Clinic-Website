@@ -9,6 +9,8 @@ import { PlatformCard } from "@/components/portal/social/PlatformCard";
 import { ConnectedAccountsCard } from "@/components/portal/social/ConnectedAccountsCard";
 import { downloadImageFile } from "@/lib/downloadImageFile";
 import { formatDateSafe } from "@/lib/formatDate";
+import { BufferCalendar, useBufferQueue } from "@/components/portal/social/BufferPanel";
+import { attachInClinicDesign, PostTools } from "@/components/portal/social/PostTools";
 
 type PlatformKey = "instagram" | "facebook" | "linkedin" | "instagramStory" | "instagramCarousel" | "instagramReel";
 type SocialOnlySubTab = "feed" | "story" | "carousel" | "reel" | "brandkit";
@@ -30,6 +32,7 @@ interface SocialPostsTabProps {
   onGenerateSocialImage: (postId: string, platform: PlatformKey, prompt: string, slideIndex?: number) => void;
   onAttachSocialVideo: (postId: string, url: string, source: "upload" | "ai-broll") => void;
   onDeleteSocialOnlyPost: (postId: string) => void;
+  onPostSaved: (post: SocialOnlyPost) => void;
   onArchiveSocialOnlyPost: (postId: string) => void;
   onUnarchiveSocialOnlyPost: (postId: string) => void;
   onGoToLinkedArticle: (pipelineRunId: string) => void;
@@ -74,6 +77,7 @@ export function SocialPostsTab({
   onGenerateSocialImage,
   onAttachSocialVideo,
   onDeleteSocialOnlyPost,
+  onPostSaved,
   onArchiveSocialOnlyPost,
   onUnarchiveSocialOnlyPost,
   onGoToLinkedArticle,
@@ -92,6 +96,25 @@ export function SocialPostsTab({
   batchProgress,
 }: SocialPostsTabProps) {
   const toast = useToast();
+  const queue = useBufferQueue();
+  // Saves made by the picture and Buffer tools come back as a whole post.
+  const onPostChanged = (updated: SocialOnlyPost) => {
+    onSelectPost(updated);
+    onPostSaved(updated);
+  };
+  const designPhoto = async (platform: "instagram" | "facebook" | "linkedin" | "instagramStory", url: string) => {
+    if (!selectedPost) return;
+    try {
+      await attachInClinicDesign(selectedPost, platform, url, onPostChanged);
+      toast.success("Picture made in the clinic design. Check it before approving.");
+    } catch (err: any) {
+      toast.error(err?.message || "The clinic design could not be made. The plain photo is attached.");
+    }
+  };
+  const tools = (platform: PlatformKey) =>
+    selectedPost && (
+      <PostTools key={`${selectedPost.id}-${platform}`} post={selectedPost} platform={platform} queue={queue} onPostChanged={onPostChanged} />
+    );
   const batchTopicCount = batchTopics.split("\n").map((t) => t.trim()).filter(Boolean).length;
 
   return (
@@ -102,8 +125,7 @@ export function SocialPostsTab({
             <h3 className="text-sm font-bold text-portal-text uppercase tracking-wider">Social Media Posts</h3>
             <p className="text-xs text-portal-text/60 mt-1">
               Generate Instagram, Facebook &amp; LinkedIn posts from a topic — no blog article needed. Edit,
-              regenerate, attach or generate an image, then approve and post manually using the download + copy
-              steps on each card.
+              regenerate, make the picture in the clinic design, approve, then schedule it to Buffer under each card.
             </p>
           </div>
           {!selectedPost && (
@@ -128,6 +150,7 @@ export function SocialPostsTab({
           )}
         </div>
 
+        {!selectedPost && <BufferCalendar queue={queue} />}
         {!selectedPost && <ConnectedAccountsCard />}
 
         {selectedPost ? (
@@ -213,52 +236,62 @@ export function SocialPostsTab({
 
               {activeSubTab === "feed" && (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 animate-fadeIn">
-                  <PlatformCard
-                    platformKey="instagram"
-                    platformLabel="Instagram Post"
-                    icon={<FaInstagram className="w-4 h-4 text-[#E1306C]" />}
-                    color=""
-                    borderColor=""
-                    caption={selectedPost.instagram.caption}
-                    status={selectedPost.instagram.status}
-                    isPublished={!!selectedPost.archived}
-                    attachedImageUrl={selectedPost.instagram.imageUrl}
-                    onApprove={() => onApproveSocialCaption(selectedPost.id, "instagram")}
-                    onSaveEdit={(newCaption) => onSaveSocialCaption(selectedPost.id, "instagram", newCaption)}
-                    onRequestRevision={() => onRequestSocialRevision(selectedPost.id, "instagram")}
-                    onCopy={() => onCopySocialOnly(selectedPost.instagram.caption, "social-only-ig")}
-                    isCopied={copiedKey === "social-only-ig"}
-                    onAttachImage={(url) => onAttachSocialImage(selectedPost.id, "instagram", url)}
-                    imagePromptSuggestion={selectedPost.instagram.imagePromptSuggestion}
-                    onGenerateImage={(prompt) => onGenerateSocialImage(selectedPost.id, "instagram", prompt)}
-                    isGeneratingImage={generatingImageKey === `${selectedPost.id}-instagram`}
-                    showManualUploadGuide
-                    sourceType="social_only"
-                    sourceId={selectedPost.id}
-                  />
-                  <PlatformCard
-                    platformKey="facebook"
-                    platformLabel="Facebook Post"
-                    icon={<FaFacebook className="w-4 h-4 text-[#1877F2]" />}
-                    color=""
-                    borderColor=""
-                    caption={selectedPost.facebook.caption}
-                    status={selectedPost.facebook.status}
-                    isPublished={!!selectedPost.archived}
-                    attachedImageUrl={selectedPost.facebook.imageUrl}
-                    onApprove={() => onApproveSocialCaption(selectedPost.id, "facebook")}
-                    onSaveEdit={(newCaption) => onSaveSocialCaption(selectedPost.id, "facebook", newCaption)}
-                    onRequestRevision={() => onRequestSocialRevision(selectedPost.id, "facebook")}
-                    onCopy={() => onCopySocialOnly(selectedPost.facebook.caption, "social-only-fb")}
-                    isCopied={copiedKey === "social-only-fb"}
-                    onAttachImage={(url) => onAttachSocialImage(selectedPost.id, "facebook", url)}
-                    imagePromptSuggestion={selectedPost.facebook.imagePromptSuggestion}
-                    onGenerateImage={(prompt) => onGenerateSocialImage(selectedPost.id, "facebook", prompt)}
-                    isGeneratingImage={generatingImageKey === `${selectedPost.id}-facebook`}
-                    showManualUploadGuide
-                    sourceType="social_only"
-                    sourceId={selectedPost.id}
-                  />
+                  <div>
+                    <PlatformCard
+                      platformKey="instagram"
+                      platformLabel="Instagram Post"
+                      icon={<FaInstagram className="w-4 h-4 text-[#E1306C]" />}
+                      color=""
+                      borderColor=""
+                      caption={selectedPost.instagram.caption}
+                      status={selectedPost.instagram.status}
+                      isPublished={!!selectedPost.archived}
+                      attachedImageUrl={selectedPost.instagram.imageUrl}
+                      onApprove={() => onApproveSocialCaption(selectedPost.id, "instagram")}
+                      onSaveEdit={(newCaption) => onSaveSocialCaption(selectedPost.id, "instagram", newCaption)}
+                      onRequestRevision={() => onRequestSocialRevision(selectedPost.id, "instagram")}
+                      onCopy={() => onCopySocialOnly(selectedPost.instagram.caption, "social-only-ig")}
+                      isCopied={copiedKey === "social-only-ig"}
+                      onAttachImage={(url) => onAttachSocialImage(selectedPost.id, "instagram", url)}
+                      imagePromptSuggestion={selectedPost.instagram.imagePromptSuggestion}
+                      onGenerateImage={(prompt) => onGenerateSocialImage(selectedPost.id, "instagram", prompt)}
+                      clinicDesign
+                      onGeneratedImage={(url) => designPhoto("instagram", url)}
+                      isGeneratingImage={generatingImageKey === `${selectedPost.id}-instagram`}
+                      showManualUploadGuide={queue.state !== "ready"}
+                      sourceType="social_only"
+                      sourceId={selectedPost.id}
+                    />
+                    {tools("instagram")}
+                  </div>
+                  <div>
+                    <PlatformCard
+                      platformKey="facebook"
+                      platformLabel="Facebook Post"
+                      icon={<FaFacebook className="w-4 h-4 text-[#1877F2]" />}
+                      color=""
+                      borderColor=""
+                      caption={selectedPost.facebook.caption}
+                      status={selectedPost.facebook.status}
+                      isPublished={!!selectedPost.archived}
+                      attachedImageUrl={selectedPost.facebook.imageUrl}
+                      onApprove={() => onApproveSocialCaption(selectedPost.id, "facebook")}
+                      onSaveEdit={(newCaption) => onSaveSocialCaption(selectedPost.id, "facebook", newCaption)}
+                      onRequestRevision={() => onRequestSocialRevision(selectedPost.id, "facebook")}
+                      onCopy={() => onCopySocialOnly(selectedPost.facebook.caption, "social-only-fb")}
+                      isCopied={copiedKey === "social-only-fb"}
+                      onAttachImage={(url) => onAttachSocialImage(selectedPost.id, "facebook", url)}
+                      imagePromptSuggestion={selectedPost.facebook.imagePromptSuggestion}
+                      onGenerateImage={(prompt) => onGenerateSocialImage(selectedPost.id, "facebook", prompt)}
+                      clinicDesign
+                      onGeneratedImage={(url) => designPhoto("facebook", url)}
+                      isGeneratingImage={generatingImageKey === `${selectedPost.id}-facebook`}
+                      showManualUploadGuide={queue.state !== "ready"}
+                      sourceType="social_only"
+                      sourceId={selectedPost.id}
+                    />
+                    {tools("facebook")}
+                  </div>
                   <div className="space-y-2">
                     <PlatformCard
                       platformKey="linkedin"
@@ -278,9 +311,12 @@ export function SocialPostsTab({
                       onAttachImage={(url) => onAttachSocialImage(selectedPost.id, "linkedin", url)}
                       imagePromptSuggestion={selectedPost.linkedin.imagePromptSuggestion}
                       onGenerateImage={(prompt) => onGenerateSocialImage(selectedPost.id, "linkedin", prompt)}
+                      clinicDesign
+                      onGeneratedImage={(url) => designPhoto("linkedin", url)}
                       isGeneratingImage={generatingImageKey === `${selectedPost.id}-linkedin`}
-                      showManualUploadGuide
+                      showManualUploadGuide={queue.state !== "ready"}
                     />
+                    {tools("linkedin")}
                     {selectedPost.linkedArticle?.status === "published" && selectedPost.linkedArticle.technicalUrl && (
                       <div className="text-[10px] bg-portal-surface-alt border border-portal-border/10 rounded-lg px-3 py-2 flex items-center justify-between gap-2">
                         <span className="text-portal-text/70">
@@ -300,104 +336,116 @@ export function SocialPostsTab({
 
               {activeSubTab === "story" && (
                 <div className="max-w-md mx-auto animate-fadeIn">
-                  <PlatformCard
-                    platformKey="instagramStory"
-                    platformLabel="Instagram Story"
-                    icon={<FaInstagram className="w-4 h-4 text-[#E1306C]" />}
-                    color=""
-                    borderColor=""
-                    caption={selectedPost.instagramStory?.caption || `Check out our latest update about "${selectedPost.topic}"!`}
-                    status={selectedPost.instagramStory?.status || "pending"}
-                    isPublished={!!selectedPost.archived}
-                    attachedImageUrl={selectedPost.instagramStory?.imageUrl}
-                    onApprove={() => onApproveSocialCaption(selectedPost.id, "instagramStory")}
-                    onSaveEdit={(newCaption) => onSaveSocialCaption(selectedPost.id, "instagramStory", newCaption)}
-                    onRequestRevision={() => onRequestSocialRevision(selectedPost.id, "instagramStory")}
-                    onCopy={() => onCopySocialOnly(selectedPost.instagramStory?.caption || "", "social-only-story")}
-                    isCopied={copiedKey === "social-only-story"}
-                    onAttachImage={(url) => onAttachSocialImage(selectedPost.id, "instagramStory", url)}
-                    imagePromptSuggestion={
-                      selectedPost.instagramStory?.imagePromptSuggestion ||
-                      `A premium vertical 9:16 background image for "${selectedPost.topic}"`
-                    }
-                    onGenerateImage={(prompt) => onGenerateSocialImage(selectedPost.id, "instagramStory", prompt)}
-                    isGeneratingImage={generatingImageKey === `${selectedPost.id}-instagramStory`}
-                    showManualUploadGuide
-                    sourceType="social_only"
-                    sourceId={selectedPost.id}
-                  />
+                  <div>
+                    <PlatformCard
+                      platformKey="instagramStory"
+                      platformLabel="Instagram Story"
+                      icon={<FaInstagram className="w-4 h-4 text-[#E1306C]" />}
+                      color=""
+                      borderColor=""
+                      caption={selectedPost.instagramStory?.caption || `Check out our latest update about "${selectedPost.topic}"!`}
+                      status={selectedPost.instagramStory?.status || "pending"}
+                      isPublished={!!selectedPost.archived}
+                      attachedImageUrl={selectedPost.instagramStory?.imageUrl}
+                      onApprove={() => onApproveSocialCaption(selectedPost.id, "instagramStory")}
+                      onSaveEdit={(newCaption) => onSaveSocialCaption(selectedPost.id, "instagramStory", newCaption)}
+                      onRequestRevision={() => onRequestSocialRevision(selectedPost.id, "instagramStory")}
+                      onCopy={() => onCopySocialOnly(selectedPost.instagramStory?.caption || "", "social-only-story")}
+                      isCopied={copiedKey === "social-only-story"}
+                      onAttachImage={(url) => onAttachSocialImage(selectedPost.id, "instagramStory", url)}
+                      imagePromptSuggestion={
+                        selectedPost.instagramStory?.imagePromptSuggestion ||
+                        `A premium vertical 9:16 background image for "${selectedPost.topic}"`
+                      }
+                      onGenerateImage={(prompt) => onGenerateSocialImage(selectedPost.id, "instagramStory", prompt)}
+                      clinicDesign
+                      onGeneratedImage={(url) => designPhoto("instagramStory", url)}
+                      isGeneratingImage={generatingImageKey === `${selectedPost.id}-instagramStory`}
+                      showManualUploadGuide={queue.state !== "ready"}
+                      sourceType="social_only"
+                      sourceId={selectedPost.id}
+                    />
+                    {tools("instagramStory")}
+                  </div>
                 </div>
               )}
 
               {activeSubTab === "carousel" && (
                 <div className="max-w-xl mx-auto animate-fadeIn">
-                  <PlatformCard
-                    platformKey="instagramCarousel"
-                    platformLabel="Instagram Carousel"
-                    icon={<FaInstagram className="w-4 h-4 text-[#E1306C]" />}
-                    color=""
-                    borderColor=""
-                    caption={selectedPost.instagramCarousel?.caption || ""}
-                    status={selectedPost.instagramCarousel?.status || "pending"}
-                    isPublished={!!selectedPost.archived}
-                    onApprove={() => onApproveSocialCaption(selectedPost.id, "instagramCarousel")}
-                    onSaveEdit={(newCaption) => onSaveSocialCaption(selectedPost.id, "instagramCarousel", newCaption)}
-                    onRequestRevision={() => onRequestSocialRevision(selectedPost.id, "instagramCarousel")}
-                    onCopy={() => {
-                      const carousel = selectedPost.instagramCarousel;
-                      const textToCopy = carousel?.slides
-                        ? carousel.slides.map((s) => `Slide ${s.slideNumber}: ${s.text}`).join("\n\n")
-                        : carousel?.caption || "";
-                      onCopySocialOnly(textToCopy, "social-only-carousel");
-                    }}
-                    isCopied={copiedKey === "social-only-carousel"}
-                    slides={selectedPost.instagramCarousel?.slides}
-                    onAttachImage={(url, slideIndex) => {
-                      const slides = [...(selectedPost.instagramCarousel?.slides || [])];
-                      if (slideIndex !== undefined && slides[slideIndex]) {
-                        slides[slideIndex] = { ...slides[slideIndex], imageUrl: url };
+                  <div>
+                    <PlatformCard
+                      platformKey="instagramCarousel"
+                      platformLabel="Instagram Carousel"
+                      icon={<FaInstagram className="w-4 h-4 text-[#E1306C]" />}
+                      color=""
+                      borderColor=""
+                      caption={selectedPost.instagramCarousel?.caption || ""}
+                      status={selectedPost.instagramCarousel?.status || "pending"}
+                      isPublished={!!selectedPost.archived}
+                      onApprove={() => onApproveSocialCaption(selectedPost.id, "instagramCarousel")}
+                      onSaveEdit={(newCaption) => onSaveSocialCaption(selectedPost.id, "instagramCarousel", newCaption)}
+                      onRequestRevision={() => onRequestSocialRevision(selectedPost.id, "instagramCarousel")}
+                      onCopy={() => {
+                        const carousel = selectedPost.instagramCarousel;
+                        const textToCopy = carousel?.slides
+                          ? carousel.slides.map((s) => `Slide ${s.slideNumber}: ${s.text}`).join("\n\n")
+                          : carousel?.caption || "";
+                        onCopySocialOnly(textToCopy, "social-only-carousel");
+                      }}
+                      isCopied={copiedKey === "social-only-carousel"}
+                      slides={selectedPost.instagramCarousel?.slides}
+                      onAttachImage={(url, slideIndex) => {
+                        const slides = [...(selectedPost.instagramCarousel?.slides || [])];
+                        if (slideIndex !== undefined && slides[slideIndex]) {
+                          slides[slideIndex] = { ...slides[slideIndex], imageUrl: url };
+                        }
+                        onSaveSocialCaption(selectedPost.id, "instagramCarousel", {
+                          slides: slides,
+                          caption: selectedPost.instagramCarousel?.caption || "",
+                        });
+                      }}
+                      clinicDesign
+                      onGenerateImage={(prompt, slideIndex) =>
+                        onGenerateSocialImage(selectedPost.id, "instagramCarousel", prompt, slideIndex)
                       }
-                      onSaveSocialCaption(selectedPost.id, "instagramCarousel", {
-                        slides: slides,
-                        caption: selectedPost.instagramCarousel?.caption || "",
-                      });
-                    }}
-                    onGenerateImage={(prompt, slideIndex) =>
-                      onGenerateSocialImage(selectedPost.id, "instagramCarousel", prompt, slideIndex)
-                    }
-                    isGeneratingImage={generatingImageKey === `${selectedPost.id}-instagramCarousel`}
-                    showManualUploadGuide
-                    sourceType="social_only"
-                    sourceId={selectedPost.id}
-                  />
+                      isGeneratingImage={generatingImageKey === `${selectedPost.id}-instagramCarousel`}
+                      showManualUploadGuide={queue.state !== "ready"}
+                      sourceType="social_only"
+                      sourceId={selectedPost.id}
+                    />
+                    {tools("instagramCarousel")}
+                  </div>
                 </div>
               )}
 
               {activeSubTab === "reel" && (
                 <div className="max-w-xl mx-auto animate-fadeIn">
-                  <PlatformCard
-                    platformKey="instagramReel"
-                    platformLabel="Instagram Reel Script"
-                    icon={<FaInstagram className="w-4 h-4 text-[#E1306C]" />}
-                    color=""
-                    borderColor=""
-                    caption={selectedPost.instagramReel?.caption || ""}
-                    status={selectedPost.instagramReel?.status || "pending"}
-                    isPublished={!!selectedPost.archived}
-                    onApprove={() => onApproveSocialCaption(selectedPost.id, "instagramReel")}
-                    onSaveEdit={(newScript) => onSaveSocialCaption(selectedPost.id, "instagramReel", { script: newScript } as any)}
-                    onRequestRevision={() => onRequestSocialRevision(selectedPost.id, "instagramReel")}
-                    onCopy={() => onCopySocialOnly(selectedPost.instagramReel?.script || "", "social-only-reel")}
-                    isCopied={copiedKey === "social-only-reel"}
-                    script={selectedPost.instagramReel?.script}
-                    topic={selectedPost.topic}
-                    attachedVideoUrl={selectedPost.instagramReel?.videoUrl}
-                    videoSource={selectedPost.instagramReel?.videoSource}
-                    onAttachVideo={(url, source) => onAttachSocialVideo(selectedPost.id, url, source)}
-                    showManualUploadGuide
-                    sourceType="social_only"
-                    sourceId={selectedPost.id}
-                  />
+                  <div>
+                    <PlatformCard
+                      platformKey="instagramReel"
+                      platformLabel="Instagram Reel Script"
+                      icon={<FaInstagram className="w-4 h-4 text-[#E1306C]" />}
+                      color=""
+                      borderColor=""
+                      caption={selectedPost.instagramReel?.caption || ""}
+                      status={selectedPost.instagramReel?.status || "pending"}
+                      isPublished={!!selectedPost.archived}
+                      onApprove={() => onApproveSocialCaption(selectedPost.id, "instagramReel")}
+                      onSaveEdit={(newScript) => onSaveSocialCaption(selectedPost.id, "instagramReel", { script: newScript } as any)}
+                      onRequestRevision={() => onRequestSocialRevision(selectedPost.id, "instagramReel")}
+                      onCopy={() => onCopySocialOnly(selectedPost.instagramReel?.script || "", "social-only-reel")}
+                      isCopied={copiedKey === "social-only-reel"}
+                      script={selectedPost.instagramReel?.script}
+                      topic={selectedPost.topic}
+                      attachedVideoUrl={selectedPost.instagramReel?.videoUrl}
+                      videoSource={selectedPost.instagramReel?.videoSource}
+                      onAttachVideo={(url, source) => onAttachSocialVideo(selectedPost.id, url, source)}
+                      showManualUploadGuide={queue.state !== "ready"}
+                      sourceType="social_only"
+                      sourceId={selectedPost.id}
+                    />
+                    {tools("instagramReel")}
+                  </div>
                 </div>
               )}
 
