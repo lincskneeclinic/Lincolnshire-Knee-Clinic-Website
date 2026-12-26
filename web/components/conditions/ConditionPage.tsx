@@ -8,7 +8,6 @@ import { ClinicalMetadataBlock } from "@/components/ClinicalMetadataBlock";
 import { ReferencesList } from "@/components/ReferencesList";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Button } from "@/components/Button";
-import { UrgentAdviceBanner } from "@/components/UrgentAdviceBanner";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { conditionsData } from "@/data/conditions";
@@ -518,9 +517,6 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
             </ul>
             </PhoneFold>
           </section>
-
-          {/* 11. Urgent advice */}
-          <UrgentAdviceBanner className="rounded-xl border" showDetails={true} />
 
           {/* 12. Assessment and diagnosis */}
           <section id="assessment" className="scroll-mt-8 space-y-4">
