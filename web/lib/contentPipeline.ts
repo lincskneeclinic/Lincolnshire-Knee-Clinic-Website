@@ -7,6 +7,7 @@ import { performResearchProcess, ResearchBrief } from "./researchAgent";
 export type { ResearchBrief } from "./researchAgent";
 import { writeBlogDraft, writeTechnicalArticleDraft } from "./blogWriterAgent";
 import { linkRunToArticle, getArticleSlugForRun, setArticleOverride, publishBlogDraftToWebsite, cleanClinicalReviewFlags } from "./educationArticles";
+import { openReviewNotes } from "./reviewNotes";
 import { writeSocialCaptions, rewriteSocialCaption, rewriteCarouselSlides } from "./socialWriterAgent";
 import { syncLinkedSocialOnlyPosts } from "./socialOnlyPosts";
 import { syncPollTopicsIntoDynamicTopics } from "./pollTopicsSync";
@@ -772,6 +773,26 @@ export async function submitPipelineReview(
 
   if (!run) {
     throw new Error(`Run ${runId} not found`);
+  }
+
+  // An article cannot be approved or published while the writer's notes are still in it.
+  // Checked before anything is changed or logged.
+  if (payload.stage === "blog" && ["approved", "edited", "publish_blog"].includes(payload.decision)) {
+    const draft = run.blog_drafts?.[0];
+    const edited = payload.decision === "approved" ? undefined : payload.editedContent;
+    const open = [
+      ...openReviewNotes(edited ? edited.body_markdown || edited.body : draft?.body_markdown || draft?.body),
+      ...openReviewNotes(
+        edited
+          ? edited.article_body_markdown || edited.article_body
+          : draft?.article_body_markdown || draft?.article_body
+      ),
+    ];
+    if (open.length > 0) {
+      throw new Error(
+        `This article still has ${open.length} ${open.length === 1 ? "note" : "notes"} to check. Press Edit and deal with each one in both versions, then try again.`
+      );
+    }
   }
 
   const now = new Date().toISOString();

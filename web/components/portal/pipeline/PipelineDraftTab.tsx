@@ -5,6 +5,7 @@ import { ContentPipelineRun } from "@/lib/contentPipeline";
 import { ARTICLE_CATEGORIES } from "@/lib/articleCategories";
 import { FormattedContent } from "@/components/portal/pipeline/FormattedContent";
 import { CONSULTANT_TITLE } from "@/data/consultant";
+import { openReviewNotes, removeReviewNote, wordingWarnings } from "@/lib/reviewNotes";
 
 type MarkdownInsertType = "bold" | "italic" | "underline" | "h1" | "h2" | "h3" | "bullet";
 
@@ -129,9 +130,52 @@ export function PipelineDraftTab({
   const fallbackReferences = isArticle 
     ? (dbDraft.article_references || dbDraft.references || []) 
     : (dbDraft.references || []);
-  const flags = isArticle
-    ? (dbDraft.article_flags || [])
-    : (dbDraft.flags || []);
+  // Read from the text that would be published, so a dealt-with note drops off the list.
+  const flags = openReviewNotes(draftBody);
+  const otherVersionNotes = openReviewNotes(isArticle ? editBody : editArticleBody).length;
+  const otherVersionName = isArticle ? "layman blog" : "technical article";
+  const warnings = [
+    ...wordingWarnings({ title: editTitle, excerpt: editExcerpt, body: editBody, faqs: dbDraft.faqs }).map(
+      (w) => ({ ...w, where: "Layman blog" })
+    ),
+    ...wordingWarnings({
+      title: editArticleTitle,
+      excerpt: editArticleExcerpt,
+      body: editArticleBody,
+      faqs: dbDraft.article_faqs,
+    }).map((w) => ({ ...w, where: "Technical article" })),
+  ];
+
+  const removeNote = (note: string) => {
+    onTextareaChange(removeReviewNote(draftBody, note));
+  };
+
+  const checksPanel = (otherVersionNotes > 0 || warnings.length > 0) && (
+    <div className="bg-portal-surface-alt border border-amber-500/50 p-4 rounded-xl shadow-md space-y-2 text-xs text-portal-text/80">
+      {otherVersionNotes > 0 && (
+        <p>
+          The {otherVersionName} also has {otherVersionNotes} {otherVersionNotes === 1 ? "note" : "notes"} to check.
+        </p>
+      )}
+      {warnings.length > 0 && (
+        <>
+          <p className="uppercase tracking-wider text-amber-400/90">Wording to look at</p>
+          <ul className="list-disc pl-5 space-y-1.5">
+            {warnings.map((w) => (
+              <li key={`${w.where} ${w.problem}`}>
+                {w.where}: {w.problem}
+                <span className="block text-portal-text/60">&ldquo;{w.sentence}&rdquo;</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[10px] text-portal-text/50">
+            This is a short list of known overstatements, not a full fact check. To change an FAQ, use &ldquo;Ask for
+            changes&rdquo;.
+          </p>
+        </>
+      )}
+    </div>
+  );
   const faqs: Array<{ question: string; answer: string }> = isArticle
     ? (dbDraft.article_faqs || [])
     : (dbDraft.faqs || []);
@@ -165,6 +209,7 @@ export function PipelineDraftTab({
 
       {isEditMode ? (
         <div className="space-y-4 bg-portal-surface-alt p-5 rounded-xl border border-clinical-teal/30 animate-fadeIn">
+          {checksPanel}
           {flags && flags.length > 0 && (
             <div className="bg-portal-surface/60 border border-amber-500/50 text-amber-200/90 p-4 rounded-xl shadow-md space-y-2.5">
               <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-amber-400/90 font-normal">
@@ -174,7 +219,7 @@ export function PipelineDraftTab({
                 {flags.map((flag: any, idx: number) => (
                   <li key={idx} className="text-xs text-portal-text/80 font-normal space-y-1">
                     <p>{flag}</p>
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                       <button
                         type="button"
                         onClick={() => onResolveFlagWithAI(flag)}
@@ -182,6 +227,15 @@ export function PipelineDraftTab({
                         className="text-[10px] text-portal-accent-text hover:underline cursor-pointer font-semibold disabled:opacity-50 disabled:no-underline"
                       >
                         {resolvingFlagText === flag ? "Resolving…" : "✨ Use AI's Judgement"}
+                      </button>
+                      <span className="text-portal-text/20">|</span>
+                      <button
+                        type="button"
+                        onClick={() => removeNote(flag)}
+                        disabled={resolvingFlagText === flag}
+                        className="text-[10px] text-portal-accent-text hover:underline cursor-pointer font-semibold disabled:opacity-50 disabled:no-underline"
+                      >
+                        Checked, remove note
                       </button>
                       <span className="text-portal-text/20">|</span>
                       <button
@@ -197,8 +251,8 @@ export function PipelineDraftTab({
                 ))}
               </ul>
               <p className="text-[10px] text-portal-text/50 pt-1.5 border-t border-amber-500/20">
-                Either option replaces just this flag with finished text — the rest of the document is untouched.
-                Nothing is saved until you click "Save &amp; Approve Edited Draft" below.
+                The article cannot be approved or published until every note is dealt with. The first and last options
+                change only the note; &ldquo;Checked, remove note&rdquo; leaves your text as it is.
               </p>
             </div>
           )}
@@ -429,6 +483,7 @@ export function PipelineDraftTab({
         </div>
       ) : (
         <>
+          {checksPanel}
           {flags && flags.length > 0 && (
             <div className="bg-portal-surface-alt border border-amber-500/50 text-amber-200/90 p-4 rounded-xl shadow-md space-y-2">
               <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-amber-400/90 font-normal">
@@ -440,9 +495,8 @@ export function PipelineDraftTab({
                 ))}
               </ul>
               <p className="text-[10px] text-portal-text/50 pt-1 border-t border-amber-500/20">
-                To act on one of these without rewriting the whole piece: in the editor below, highlight the exact
-                sentence or paragraph it's about, click "✨ Revise Selection", and paste in the flag's wording (or
-                your own instruction) as the fix.
+                The article cannot be approved or published until these are dealt with. Press &ldquo;Edit&rdquo; to
+                answer or remove each one.
               </p>
             </div>
           )}

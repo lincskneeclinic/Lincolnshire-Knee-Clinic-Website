@@ -12,9 +12,9 @@ export function StatusBadge({ status, isContinueEditing }: { status: string; isC
   };
 
   const labels: Record<string, string> = {
-    awaiting_blog_approval: "Awaiting Blog Review",
-    awaiting_social_approval: "Awaiting Social Review",
-    published: "Published Live",
+    awaiting_blog_approval: "Article to check",
+    awaiting_social_approval: "Posts to check",
+    published: "Published",
     researching: "Researching",
     writing_blog: "Writing Blog",
     writing_social: "Writing Social Captions",
