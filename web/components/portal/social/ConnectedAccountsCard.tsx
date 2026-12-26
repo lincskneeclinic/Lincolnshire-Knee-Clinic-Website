@@ -33,14 +33,15 @@ export function ConnectedAccountsCard() {
   const instagram = accounts.find((a) => a.platform === "instagram");
 
   return (
-    <div className="bg-portal-surface-alt border border-portal-border/10 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div className="flex items-center gap-4">
+    <div className="bg-portal-surface-alt border border-portal-border/10 rounded-xl p-3.5 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+      {/* One under the other on phones, in a row where there is room. */}
+      <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
         <span className="text-[10px] font-bold uppercase tracking-wider text-portal-text/50">Meta connection:</span>
         <span className={`text-[11px] font-semibold ${facebook ? "text-portal-accent-text" : "text-portal-text/40"}`}>
-          {facebook ? `✓ Facebook — ${facebook.account_name}` : "Facebook not connected"}
+          {facebook ? `✓ Facebook: ${facebook.account_name}` : "Facebook not connected"}
         </span>
         <span className={`text-[11px] font-semibold ${instagram ? "text-portal-accent-text" : "text-portal-text/40"}`}>
-          {instagram ? `✓ Instagram — ${instagram.account_name}` : "Instagram not connected"}
+          {instagram ? `✓ Instagram: ${instagram.account_name}` : "Instagram not connected"}
         </span>
       </div>
       <a
