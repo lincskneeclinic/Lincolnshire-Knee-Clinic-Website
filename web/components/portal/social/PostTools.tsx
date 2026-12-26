@@ -297,8 +297,12 @@ export function PostTools({
         <ClinicPictureModal
           draft={draft}
           onClose={() => setDraft(null)}
-          onUse={async (pictureUrl, photoUrl) => {
-            await save({ platform: draft.key, imageUrl: pictureUrl });
+          onUse={async (pictureUrl, photoUrl, words) => {
+            // The words on the picture are kept, so they are checked with the rest of the post.
+            const wordsToKeep = ["instagram", "facebook", "linkedin"].includes(draft.key)
+              ? { pictureTitle: words.title, pictureText: words.text || "" }
+              : {};
+            await save({ platform: draft.key, imageUrl: pictureUrl, ...wordsToKeep });
             if (photoUrl) {
               await save({ action: "pictureSources", pictureSources: { [draft.key]: photoUrl, [`${draft.key}:made`]: pictureUrl } });
             }

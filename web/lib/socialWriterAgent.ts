@@ -1,6 +1,6 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { generateContentWithRetry } from "./geminiRetry";
-import { tidyCaption, CLOSING_SLIDE } from "./socialRules";
+import { tidyCaption, unprovenClaims, CLOSING_SLIDE } from "./socialRules";
 
 const apiKey = process.env.GEMINI_API_KEY;
 
@@ -290,10 +290,44 @@ function getModel() {
   });
 }
 
+// The writer reads its own draft again and rewrites anything it can't stand behind.
+// Time-limited, because the web host cuts long requests off: if it runs out, the
+// draft is kept and the approval check still applies.
+async function checkClaims(
+  model: ReturnType<typeof getModel>,
+  draft: string,
+  startedAt: number,
+  marker: string
+): Promise<string> {
+  const timeLeft = 50_000 - (Date.now() - startedAt);
+  if (timeLeft < 8_000) return draft;
+  const found = unprovenClaims(draft);
+  const prompt = `Check this draft for health claims before a surgeon sees it. A claim is unsupported if it is not well established in national guidance or systematic reviews, including any explanation of how something works in the body.
+${found.length ? `An automatic check already found: ${found.join(" ")}\n` : ""}
+If nothing is unsupported, reply with exactly OK. Otherwise reply with the whole draft again, in exactly the same format with the same markers, changing only the unsupported sentences: remove them, or say plainly that research has not shown it.
+
+Draft:
+"""
+${draft}
+"""`;
+  try {
+    const result = await Promise.race([
+      model.generateContent(prompt),
+      new Promise<never>((_, reject) => setTimeout(() => reject(new Error("claim check timed out")), timeLeft)),
+    ]);
+    const checked = (result.response.text() || "").replace(/^\s*"""\s*|\s*"""\s*$/g, "").trim();
+    return checked.includes(marker) ? checked : draft;
+  } catch (error) {
+    console.error("Claim check did not finish:", error);
+    return draft;
+  }
+}
+
 export async function writeSocialCaptions(topic: string): Promise<SocialCaptionsBundle> {
+  const startedAt = Date.now();
   const model = getModel();
   const result = await generateContentWithRetry(model, buildGenerationPrompt(topic));
-  const output = result.response.text() || "";
+  const output = await checkClaims(model, result.response.text() || "", startedAt, "LINKEDIN_CAPTION:");
 
   const picture = {
     pictureTitle: tidyCaption(extractSection(output, "PICTURE_HEADLINE:", "PICTURE_SUBLINE:")),
@@ -359,6 +393,7 @@ export async function rewriteSocialCaption(
   previousCaption: string,
   revisionNotes?: string
 ): Promise<SocialCaptionResult> {
+  const startedAt = Date.now();
   const model = getModel();
   const platformLabel = platform === "instagram"
     ? "Instagram"
@@ -396,7 +431,7 @@ PICTURE_SUBLINE:
 <one short sentence under the headline, under 16 words. It must claim nothing the caption does not.>`;
 
   const result = await generateContentWithRetry(model, prompt);
-  const output = result.response.text() || "";
+  const output = await checkClaims(model, result.response.text() || "", startedAt, "CAPTION:");
 
   const caption = extractSection(output, "CAPTION:", "IMAGE:");
   const image = extractSection(output, "IMAGE:", "PICTURE_HEADLINE:");
@@ -419,6 +454,7 @@ export async function rewriteCarouselSlides(
   previousSlides: CarouselSlide[],
   revisionNotes?: string
 ): Promise<{ caption: string; imagePromptSuggestion: string; slides: CarouselSlide[] }> {
+  const startedAt = Date.now();
   const model = getModel();
   const previousText = previousSlides
     .map((s) => `Slide ${s.slideNumber} Visual: ${s.imagePromptSuggestion}\nSlide ${s.slideNumber} Text: ${s.text}\nSlide ${s.slideNumber} Body: ${s.body || ""}`)
@@ -449,7 +485,7 @@ Closing Title: <heading>
 Closing Text: <what to do next>`;
 
   const result = await generateContentWithRetry(model, prompt);
-  const output = result.response.text() || "";
+  const output = await checkClaims(model, result.response.text() || "", startedAt, "Slide 1 Text:");
   const slides = parseCarouselSlides(output);
 
   if (slides.length === 0) {

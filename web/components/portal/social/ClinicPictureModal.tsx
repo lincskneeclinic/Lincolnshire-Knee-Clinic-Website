@@ -31,7 +31,7 @@ export function ClinicPictureModal({
 }: {
   draft: PictureDraft;
   onClose: () => void;
-  onUse: (pictureUrl: string, photoUrl: string | undefined) => Promise<void>;
+  onUse: (pictureUrl: string, photoUrl: string | undefined, words: { title: string; text?: string }) => Promise<void>;
 }) {
   const toast = useToast();
   const [input, setInput] = useState<PictureDraft>(draft);
@@ -79,7 +79,7 @@ export function ClinicPictureModal({
     setBusy(true);
     try {
       const url = await uploadCanvas(canvasRef.current, `clinic-${input.kind}`);
-      await onUse(url, input.photoUrl);
+      await onUse(url, input.photoUrl, { title: input.title, text: input.text });
       onClose();
     } catch (err: any) {
       toast.error(err?.message || "The picture could not be saved.");

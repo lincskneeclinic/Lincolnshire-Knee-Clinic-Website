@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import { bufferConfigured, listQueue, schedulePost, SCHEDULED_LIMIT } from "@/lib/buffer";
 import { getSocialOnlyPost, updateSocialOnlyPost } from "@/lib/socialOnlyPosts";
-import { checkCaption, type BufferService, type SocialPlatformKey } from "@/lib/socialRules";
+import { checkCaption, claimProblems, postWords, type BufferService, type SocialPlatformKey } from "@/lib/socialRules";
 import { SITE_URL } from "@/lib/site";
 
 export const maxDuration = 60;
@@ -82,6 +82,9 @@ export async function POST(request: Request) {
       imageUrls = [single.imageUrl];
       if (platform === "instagramStory") type = "story";
     }
+
+    const problems = claimProblems(postWords(platform, content));
+    if (problems.length) return fail(`Edit the words before scheduling. ${problems.join(" ")}`);
 
     const blocked = checkCaption(platform === "instagramCarousel" && service === "facebook" ? "facebook" : platform, caption).find((i) => i.blocks);
     if (blocked) return fail(blocked.text);

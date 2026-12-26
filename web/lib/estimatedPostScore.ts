@@ -29,14 +29,6 @@ const HASHTAGS: Record<Platform, { min: number; max: number; label: string }> = 
 const DISCLAIMER = /general information only\.?\s*(it )?does not replace (individual )?medical advice\.?/i;
 const NEXT_STEP = /\?|\b(save (this|it)|send (this|it|them)|share this|tell us|comment|book|message us|whatsapp|link in bio|visit|get in touch|swipe)\b/i;
 
-// A few phrases that state more than the evidence does. This cannot check facts in general.
-const UNPROVEN: Array<[RegExp, string]> = [
-  [/barometric|air pressure|atmospheric pressure/i, "Blames air pressure for pain. Research has not shown this."],
-  [/(joint|synovial) fluid[^.]{0,40}(thick|viscous)|thicken(s|ed)?[^.]{0,20}(joint|synovial) fluid/i, "Says joint fluid thickens. This is not proven."],
-  [/not imagining (it|things)/i, "Tells the reader their belief is right. Check the evidence says so."],
-  [/\b(cures?|guarantee[ds]?|painless|pain[- ]free|100%|completely safe|no risk)\b/i, "Promises a result (cure, guarantee or pain free)."],
-];
-
 export function estimatePostScore(params: {
   text: string;
   platform: Platform;
@@ -89,8 +81,7 @@ export function estimatePostScore(params: {
 
   const all = `${text}\n${params.otherText || ""}`;
   const warnings = [
-    ...UNPROVEN.filter(([pattern]) => pattern.test(all)).map(([, message]) => message),
-    // Robotic surgery, long dashes and prescription-only medicines. Hashtags are scored above.
+    // Unproven claims, robotic surgery, long dashes and prescription-only medicines. Hashtags are scored above.
     ...checkCaption(platform, all)
       .map((i) => i.text)
       .filter((t) => !/hashtags/i.test(t)),

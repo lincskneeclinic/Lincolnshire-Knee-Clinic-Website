@@ -7,6 +7,8 @@ import {
   BufferService,
   SocialPlatformKey,
   checkCaption,
+  claimProblems,
+  postWords,
   formatLondon,
   isoToLondonInput,
   londonToIso,
@@ -167,7 +169,8 @@ export function ScheduleBox({
             ? null
             : "Add a picture.";
   const full = inService.length >= queue.limit ? `Buffer's free plan is full for ${name} (${queue.limit} waiting).` : null;
-  const stop = needs || full || issues.find((i) => i.blocks)?.text || null;
+  const problems = claimProblems(postWords(platform, content));
+  const stop = (problems.length ? `Edit the words before scheduling. ${problems.join(" ")}` : null) || needs || full || issues.find((i) => i.blocks)?.text || null;
 
   const schedule = async () => {
     setBusy(true);

@@ -30,13 +30,45 @@ export function tidyCaption(text: string): string {
 
 const PRESCRIPTION_ONLY = /\b(botox|arthrosamid|depo-?medrone|kenalog|triamcinolone|methylprednisolone|codeine|tramadol|naproxen 500|celecoxib|etoricoxib|wegovy|ozempic|mounjaro)\b/i;
 
+// Known statements that go further than the evidence. This is a short list, not a fact check.
+const UNPROVEN: Array<[RegExp, string]> = [
+  [/barometric|air pressure|atmospheric pressure/i, "Blames air pressure for pain. Research has not shown this."],
+  [/(joint|synovial) fluid[^.]{0,40}(thick|viscous)|thicken(s|ed)?[^.]{0,20}(joint|synovial) fluid/i, "Says joint fluid thickens. This is not proven."],
+  [/not imagining (it|things)/i, "Tells the reader their belief is right without evidence."],
+  [/\b(cures?|guarantee[ds]?|painless|pain[- ]free|100%|completely safe|no risk)\b/i, "Promises a result (cure, guarantee, pain free or no risk)."],
+];
+// A sentence that denies the claim is fine, such as "Research has not shown that air pressure causes pain".
+const DENIED =
+  /(research|evidence|stud(y|ies))[^.]{0,30}\b(not|no)\b|\bno (good |clear |strong )?(evidence|proof|link)\b|\bnot (been )?(shown|proven|established)\b|\bmyth\b|\b(no|not|cannot|can't|never)\b[^.]{0,20}\b(cure|guarantee|painless|pain[- ]free)/i;
+
+export function unprovenClaims(text: string): string[] {
+  const sentences = text.split(/(?<=[.!?])\s+|\n+/).filter((s) => !DENIED.test(s));
+  return UNPROVEN.filter(([pattern]) => sentences.some((s) => pattern.test(s))).map(([, message]) => message);
+}
+
+/** Problems that stop a post being approved or scheduled until its words are edited. */
+export function claimProblems(words: Array<string | undefined>): string[] {
+  const all = words.filter(Boolean).join("\n");
+  return [...(/robot/i.test(all) ? ["Mentions robotic surgery, which the clinic does not offer yet."] : []), ...unprovenClaims(all)];
+}
+
+/** Every word a reader would see for one format of a saved post. */
+export function postWords(platform: SocialPlatformKey, content: any): Array<string | undefined> {
+  if (!content) return [];
+  return [
+    content.caption,
+    content.script,
+    ...(content.slides || []).flatMap((s: { text?: string; body?: string }) => [s.text, s.body]),
+    // Words drawn on the picture, when it is a clinic design.
+    ...(isClinicDesign(content.imageUrl) ? [content.pictureTitle, content.pictureText] : []),
+  ];
+}
+
 export function checkCaption(platform: SocialPlatformKey, caption: string): CaptionIssue[] {
   const issues: CaptionIssue[] = [];
   const hashtags = (caption.match(/(^|\s)#[\p{L}\p{N}_]+/gu) || []).length;
 
-  if (/robot/i.test(caption)) {
-    issues.push({ text: "Mentions robotic surgery, which the clinic does not offer yet.", blocks: true });
-  }
+  for (const text of claimProblems([caption])) issues.push({ text, blocks: true });
   if (/[—]/.test(caption)) {
     issues.push({ text: "Has a long dash. Use a comma or a full stop.", blocks: false });
   }
