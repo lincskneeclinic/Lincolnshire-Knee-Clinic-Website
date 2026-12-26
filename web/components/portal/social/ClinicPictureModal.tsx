@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { PortalModal } from "@/components/portal/ui";
 import { useToast } from "@/components/portal/DashboardFeedback";
 import { PhotoSuggestions } from "./PhotoSuggestions";
-import { renderClinicPicture, uploadCanvas, uploadPhoto, TemplateInput, TemplateKind } from "./clinicTemplate";
+import { renderClinicPicture, uploadCanvas, uploadPhoto, LogoCorner, TemplateInput, TemplateKind } from "./clinicTemplate";
 
 export interface PictureDraft extends TemplateInput {
   /** What the photo should show, and the post's subject, for suggestions. */
@@ -155,6 +155,14 @@ export function ClinicPictureModal({
             </div>
           </>
         )}
+        <label className="block text-[10px] text-portal-text/60">
+          Logo position
+          <select value={input.logoCorner || "auto"} onChange={(e) => set({ logoCorner: e.target.value as LogoCorner })} className={field}>
+            <option value="auto">Automatic (top left if it reads well)</option>
+            <option value="left">Top left</option>
+            <option value="right">Top right</option>
+          </select>
+        </label>
         {preview ? (
           <img src={preview} alt="Preview of the clinic picture" className="mx-auto max-h-[46vh] rounded-lg border border-portal-border/20" />
         ) : (

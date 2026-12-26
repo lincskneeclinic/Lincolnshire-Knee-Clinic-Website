@@ -7,7 +7,7 @@ import { useToast } from "@/components/portal/DashboardFeedback";
 import { ClinicPictureModal, PictureDraft } from "./ClinicPictureModal";
 import { firstPhotos, PhotoSuggestions } from "./PhotoSuggestions";
 import { Queue, ScheduleBox } from "./BufferPanel";
-import { renderClinicPicture, uploadCanvas } from "./clinicTemplate";
+import { renderClinicPicture, uploadCanvas, LogoCorner } from "./clinicTemplate";
 
 type Slide = NonNullable<SocialOnlyPost["instagramCarousel"]>["slides"][number];
 
@@ -58,6 +58,7 @@ export function PostTools({
   const toast = useToast();
   const [draft, setDraft] = useState<PictureDraft | null>(null);
   const [progress, setProgress] = useState<string | null>(null);
+  const [slideCorner, setSlideCorner] = useState<LogoCorner>("auto");
   const isCarousel = platform === "instagramCarousel";
   const isReel = platform === "instagramReel";
   const slides = post.instagramCarousel?.slides || [];
@@ -182,8 +183,8 @@ export function PostTools({
         sources[`slide-${i}`] = photoUrl;
         const canvas = await renderClinicPicture(
           i === 0
-            ? { kind: "cover", title: slide.text, text: slide.body || "Swipe to read.", photoUrl, page: `1 of ${total}` }
-            : { kind: "point", title: slide.text, text: slide.body, number: i, photoUrl, page: `${i + 1} of ${total}` }
+            ? { kind: "cover", title: slide.text, text: slide.body || "Swipe to read.", photoUrl, page: `1 of ${total}`, logoCorner: slideCorner }
+            : { kind: "point", title: slide.text, text: slide.body, number: i, photoUrl, page: `${i + 1} of ${total}`, logoCorner: slideCorner }
         );
         const imageUrl = await uploadCanvas(canvas, `clinic-slide-${i + 1}`);
         sources[`slide-${i}:made`] = imageUrl;
@@ -201,6 +202,7 @@ export function PostTools({
         title: last.title,
         text: recap ? `${recap}\n\n${last.body}` : last.body,
         page: `${total} of ${total}`,
+        logoCorner: slideCorner,
       });
       made.push({
         slideNumber: total,
@@ -269,6 +271,16 @@ export function PostTools({
             );
           })}
         </div>
+      )}
+      {!post.archived && isCarousel && slides.length > 0 && (
+        <label className="block text-[10px] text-portal-text/60">
+          Logo position on the slides
+          <select value={slideCorner} onChange={(e) => setSlideCorner(e.target.value as LogoCorner)} className="mt-1 w-full bg-portal-surface border border-portal-border/20 text-portal-text text-[11px] rounded-lg px-2 py-1.5">
+            <option value="auto">Automatic (top left if it reads well)</option>
+            <option value="left">Top left</option>
+            <option value="right">Top right</option>
+          </select>
+        </label>
       )}
       {!post.archived && isCarousel && slides.length > 0 && (
         <button onClick={makeSlides} disabled={!!progress} className="text-xs font-semibold text-portal-accent-text underline cursor-pointer disabled:opacity-50">

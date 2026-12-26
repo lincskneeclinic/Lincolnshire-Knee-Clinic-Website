@@ -1,8 +1,14 @@
 // Draws the clinic's social post design on a canvas: photo on top fading into
-// dark blue, serif headline, teal accents, and the see-through logo straight on
-// the blue (never in a white box, never over the photo).
+// dark blue, serif headline, teal accents, and the see-through logo with the
+// clinic name in a top corner (never in a white box).
+//
+// Logo rules: top left by default. Top right only when the top left is much
+// busier or brighter than the top right (usually a face or the main subject), or
+// when staff choose it. A soft dark fade in that corner keeps it readable on any
+// photo. It cannot recognise faces or knees, so every picture still needs a look.
 
 export type TemplateKind = "cover" | "point" | "closing" | "story";
+export type LogoCorner = "auto" | "left" | "right";
 
 export interface TemplateInput {
   kind: TemplateKind;
@@ -15,6 +21,7 @@ export interface TemplateInput {
   /** Which part of the photo to keep, 0 (left or top) to 100 (right or bottom). */
   focusX?: number;
   focusY?: number;
+  logoCorner?: LogoCorner;
 }
 
 const NAVY = "#07304a";
@@ -103,14 +110,67 @@ function fit(build: (scale: number) => Block[], maxHeight: number): Block[] {
   throw new Error("There are too many words for this picture. Shorten the text.");
 }
 
-function drawBrand(ctx: CanvasRenderingContext2D, logo: HTMLImageElement, top: number) {
-  const height = 112;
-  const width = (logo.naturalWidth / logo.naturalHeight) * height;
-  ctx.drawImage(logo, 72, top, width, height);
-  ctx.font = `700 40px ${SANS}`;
+const BRAND_HEIGHT = 84;
+const BRAND_MARGIN = 52;
+
+/** How much is going on in an area: fine detail, plus brightness that white text would fight with. */
+function busyness(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number): number {
+  const { data } = ctx.getImageData(x, y, width, height);
+  let detail = 0;
+  let light = 0;
+  let count = 0;
+  const luma = (i: number) => 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+  for (let row = 0; row < height - 4; row += 4) {
+    for (let col = 0; col < width - 4; col += 4) {
+      const i = (row * width + col) * 4;
+      const here = luma(i);
+      detail += Math.abs(here - luma(i + 16)) + Math.abs(here - luma(i + width * 16));
+      light += here;
+      count++;
+    }
+  }
+  return detail / count + (light / count) * 0.08;
+}
+
+function drawBrand(ctx: CanvasRenderingContext2D, logo: HTMLImageElement, top: number, choice: LogoCorner = "auto") {
+  const logoWidth = (logo.naturalWidth / logo.naturalHeight) * BRAND_HEIGHT;
+  ctx.font = `700 34px ${SANS}`;
+  const name = "Lincolnshire Knee Clinic";
+  const width = Math.ceil(logoWidth + 20 + ctx.measureText(name).width);
+  const rightX = WIDTH - BRAND_MARGIN - width;
+
+  let right = choice === "right";
+  if (choice === "auto") {
+    const leftBusy = busyness(ctx, BRAND_MARGIN, top, width, BRAND_HEIGHT);
+    const rightBusy = busyness(ctx, rightX, top, width, BRAND_HEIGHT);
+    // Stays on the left unless the right is clearly calmer.
+    right = leftBusy > 12 && rightBusy < leftBusy * 0.6;
+  }
+  const x = right ? rightX : BRAND_MARGIN;
+
+  // A soft fade spreading in from that corner (from the side on stories), so the
+  // words read on any photo without looking like a box or a badge.
+  ctx.save();
+  ctx.translate(right ? WIDTH : 0, top > 200 ? top + BRAND_HEIGHT / 2 : 0);
+  ctx.scale(1, 0.36);
+  const radius = width * 1.75;
+  const fade = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+  fade.addColorStop(0, "rgba(7,48,74,0.88)");
+  fade.addColorStop(0.45, "rgba(7,48,74,0.66)");
+  fade.addColorStop(1, "rgba(7,48,74,0)");
+  ctx.fillStyle = fade;
+  ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+  ctx.restore();
+
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.55)";
+  ctx.shadowBlur = 10;
+  ctx.drawImage(logo, x, top, logoWidth, BRAND_HEIGHT);
   ctx.fillStyle = "#ffffff";
   ctx.textBaseline = "middle";
-  ctx.fillText("Lincolnshire Knee Clinic", 72 + width + 26, top + height / 2);
+  ctx.textAlign = "left";
+  ctx.fillText(name, x + logoWidth + 20, top + BRAND_HEIGHT / 2);
+  ctx.restore();
 }
 
 export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCanvasElement> {
@@ -138,8 +198,8 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
 
   if (input.kind === "cover" || isStory) {
     // Words sit on the blue below the photo. On stories they stay above the
-    // reply bar, with the logo just underneath them.
-    const textBottom = isStory ? 1330 : 1118;
+    // reply bar.
+    const textBottom = isStory ? 1380 : input.page ? 1190 : 1270;
     const blocks = fit(
       (s) => [serif(input.title, (isStory ? 92 : 100) * s, 0), ...(input.text ? [sans(input.text, 46 * s, SOFT, 26 * s)] : [])],
       isStory ? 520 : 470
@@ -153,7 +213,8 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
     ctx.fillStyle = fade;
     ctx.fillRect(0, photoHeight * 0.62, WIDTH, photoHeight * 0.38 + 1);
     drawBlocks(ctx, blocks, 72, textTop);
-    drawBrand(ctx, logo, isStory ? 1380 : height - 64 - 112);
+    // Instagram covers the very top of a story with the account name.
+    drawBrand(ctx, logo, isStory ? 270 : BRAND_MARGIN, input.logoCorner);
   } else if (input.kind === "point") {
     drawPhoto(ctx, photo!, 750, input.focusX, input.focusY);
     ctx.fillStyle = NAVY;
@@ -173,10 +234,10 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
     }
     const blocks = fit(
       (s) => [serif(input.title, 76 * s, 0), ...(input.text ? [sans(input.text, 48 * s, SOFT, 26 * s)] : [])],
-      1150 - 838
+      1220 - 838
     );
     drawBlocks(ctx, blocks, 72, 838);
-    drawBrand(ctx, logo, height - 64 - 112);
+    drawBrand(ctx, logo, BRAND_MARGIN, input.logoCorner);
   } else {
     const blocks = fit(
       (s) => [
@@ -185,10 +246,10 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
         sans("www.lincsknee.com/book-appointment", 40 * s, LIGHT_TEAL, 40 * s, 700),
         sans("General information only. It does not replace individual medical advice.", 30 * s, "#bcd7de", 48 * s),
       ],
-      1140 - 120
+      1220 - 210
     );
-    drawBlocks(ctx, blocks, 72, 120);
-    drawBrand(ctx, logo, height - 64 - 112);
+    drawBlocks(ctx, blocks, 72, 210);
+    drawBrand(ctx, logo, BRAND_MARGIN, input.logoCorner);
   }
 
   if (input.page) {
