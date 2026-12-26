@@ -790,7 +790,7 @@ export async function submitPipelineReview(
     ];
     if (open.length > 0) {
       throw new Error(
-        `This article still has ${open.length} ${open.length === 1 ? "note" : "notes"} to check. Press Edit and deal with each one in both versions, then try again.`
+        `This article still has ${open.length} ${open.length === 1 ? "note" : "notes"} to check. Deal with each one in both versions, then try again.`
       );
     }
   }
