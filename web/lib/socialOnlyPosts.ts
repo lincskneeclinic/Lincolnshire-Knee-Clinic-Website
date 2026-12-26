@@ -13,6 +13,8 @@ export interface SocialOnlyPlatformPost {
   script?: string;
   pictureTitle?: string;
   pictureText?: string;
+  /** The text was changed after the picture was made. */
+  pictureStale?: boolean;
 }
 
 export interface SocialOnlyPost {

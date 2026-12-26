@@ -18,6 +18,9 @@ export interface CaptionIssue {
 }
 
 /** Marks the summary slide at the end of a carousel, which has no photo. */
+/** Pictures drawn in the clinic design are recognised by their file name. */
+export const isClinicDesign = (url?: string | null) => !!url && /-clinic[-_]/.test(url);
+
 export const CLOSING_SLIDE = "Closing summary";
 
 /** No long dashes in clinic copy. */

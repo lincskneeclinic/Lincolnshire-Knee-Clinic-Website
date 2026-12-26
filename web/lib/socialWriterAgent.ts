@@ -56,7 +56,7 @@ The clinic surgeon's rules for every post (these win over anything above):
 - Never name prescription-only medicines or injections in a post.
 - Never describe a real patient or invent a review or testimonial.
 - If these subjects come up, say only: after a total knee replacement, driving at about 4 to 6 weeks; after a partial knee replacement, about 3 to 4 weeks. Always add that the patient should check with their surgeon and insurer.
-- Facebook uses about 2 hashtags.
+- Hashtags: Instagram 3 to 5, Facebook 1 to 3, LinkedIn about 3 professional ones. Choose them for each platform. Do not copy one set across all three.
 - LinkedIn is written for GPs, physiotherapists and other professionals, in a different tone from Facebook and Instagram. Never promise a link in the first comment.
 - Hashtags use towns and counties, not parkrun or other organisations' names.
 - Photos described for posts must look natural and real, not staged or like a model, with people of the right age for the topic (older people for knee replacement).
@@ -387,19 +387,28 @@ CAPTION:
 <the revised caption/text/script>
 
 IMAGE:
-<one-sentence image/visual description>`;
+<one-sentence image/visual description>
+
+PICTURE_HEADLINE:
+<the headline written on the picture, under 9 words, matching the new caption>
+
+PICTURE_SUBLINE:
+<one short sentence under the headline, under 16 words. It must claim nothing the caption does not.>`;
 
   const result = await generateContentWithRetry(model, prompt);
   const output = result.response.text() || "";
 
   const caption = extractSection(output, "CAPTION:", "IMAGE:");
-  const image = extractSection(output, "IMAGE:", null);
+  const image = extractSection(output, "IMAGE:", "PICTURE_HEADLINE:");
+  const pictureTitle = tidyCaption(extractSection(output, "PICTURE_HEADLINE:", "PICTURE_SUBLINE:"));
+  const pictureText = tidyCaption(extractSection(output, "PICTURE_SUBLINE:", null));
 
   if (!caption) {
     throw new Error("The AI response could not be parsed. Please try again.");
   }
 
   return {
+    ...(pictureTitle ? { pictureTitle, pictureText } : {}),
     caption: ensureCallToAction(caption, platform),
     imagePromptSuggestion: image || `A representative visual description for "${topic}"`
   };

@@ -5,6 +5,7 @@ import { useToast, usePrompt } from "@/components/portal/DashboardFeedback";
 import GenerateImageModal from "@/components/portal/GenerateImageModal";
 import { downloadImageFile } from "@/lib/downloadImageFile";
 import { estimatePostScore } from "@/lib/estimatedPostScore";
+import { isClinicDesign } from "@/lib/socialRules";
 
 function escapeHtml(text: string): string {
   const div = document.createElement("div");
@@ -448,10 +449,16 @@ function RepositionableImage({
     setZoom(1);
   }, [src]);
 
+  // The controls stay out of the way until asked for. A finished clinic design
+  // is never cropped: that would cut its words and logo.
+  const [adjusting, setAdjusting] = useState(false);
+  const locked = disabled || isClinicDesign(src);
+  const active = !locked && adjusting;
+
   const hasChanged = zoom !== 1 || position.x !== 50 || position.y !== 50;
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (disabled) return;
+    if (!active) return;
     (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
     draggingRef.current = { startX: e.clientX, startY: e.clientY, startPos: position };
   };
@@ -513,7 +520,7 @@ function RepositionableImage({
   return (
     <div
       ref={containerRef}
-      className={`${containerClassName} ${disabled ? "" : "cursor-grab active:cursor-grabbing touch-none"}`}
+      className={`${containerClassName} ${active ? "cursor-grab active:cursor-grabbing touch-none" : ""}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -529,7 +536,7 @@ function RepositionableImage({
           transform: zoom !== 1 ? `scale(${zoom})` : undefined,
         }}
       />
-      {!disabled && (
+      {active && (
         <div className="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between gap-1.5 bg-portal-bg/90 backdrop-blur px-1.5 py-1 rounded-md border border-portal-border/10">
           <div className="flex items-center gap-1">
             <button
@@ -591,10 +598,18 @@ function RepositionableImage({
           )}
         </div>
       )}
-      {!disabled && !hasChanged && (
-        <div className="absolute top-1.5 right-1.5 bg-portal-bg/80 backdrop-blur text-[8px] text-portal-text/60 px-1.5 py-0.5 rounded pointer-events-none">
-          Drag to reposition
-        </div>
+      {!locked && (!adjusting || !hasChanged) && (
+        <button
+          type="button"
+          onPointerDown={stopForButton}
+          onClick={(e) => {
+            e.stopPropagation();
+            setAdjusting(!adjusting);
+          }}
+          className="absolute top-1.5 right-1.5 z-10 bg-portal-bg/80 backdrop-blur text-[10px] text-portal-text/80 px-2 py-1 rounded cursor-pointer"
+        >
+          {adjusting ? "Done" : "Move or zoom"}
+        </button>
       )}
     </div>
   );
@@ -797,12 +812,16 @@ export function PlatformCard({
               onCropped={(url) => onAttachImage?.(url)}
               disabled={isPublished || !attachedImageUrl}
             />
+            {!isClinicDesign(attachedImageUrl) && (
+            <>
             <div className="absolute inset-0 bg-black/40 pointer-events-none" />
             <div className="absolute bottom-6 left-2 right-2 bg-black/70 backdrop-blur-md border border-portal-border/10 p-2.5 rounded-lg text-center shadow-lg">
               <p className="text-[10px] font-sans text-portal-text/90 font-medium leading-relaxed">
                 {caption || "New update from Lincolnshire Knee Clinic"}
               </p>
             </div>
+            </>
+            )}
             <div className="absolute top-2 left-2 bg-portal-surface/95 backdrop-blur text-[9px] text-portal-accent-text font-mono px-2 py-0.5 rounded border border-portal-border/10">
               📱 Story Preview
             </div>

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import type { SocialOnlyPost } from "@/lib/socialOnlyPosts";
-import { BufferService, CLOSING_SLIDE, SocialPlatformKey } from "@/lib/socialRules";
+import { BufferService, CLOSING_SLIDE, isClinicDesign, SocialPlatformKey } from "@/lib/socialRules";
 import { useToast } from "@/components/portal/DashboardFeedback";
 import { ClinicPictureModal, PictureDraft } from "./ClinicPictureModal";
 import { firstPhotos, PhotoSuggestions } from "./PhotoSuggestions";
@@ -107,7 +107,7 @@ export function PostTools({
     if (!pictureUrl) return;
     const made = post.pictureSources?.[`${feed}:made`] === pictureUrl;
     // Saved clinic designs are recognised by their file name too, for example after "Download Image" and "Change Image".
-    const designed = made || /-clinic[-_]/.test(pictureUrl);
+    const designed = made || isClinicDesign(pictureUrl);
     let photoUrl = made ? post.pictureSources?.[feed] : undefined;
     setProgress("Adding the picture…");
     try {
@@ -125,6 +125,21 @@ export function PostTools({
       toast.success("Instagram, Facebook and LinkedIn now use this picture.");
     } catch (err: any) {
       toast.error(err?.message || "The picture could not be added to the other posts.");
+    } finally {
+      setProgress(null);
+    }
+  };
+
+  const single = platform === "instagramCarousel" || platform === "instagramReel" ? null : platform;
+  const updateWords = async () => {
+    const photo = single && post.pictureSources?.[single];
+    if (!single || !photo) return;
+    setProgress("Making the picture…");
+    try {
+      await attachInClinicDesign(post, single, photo, onPostChanged);
+      toast.success("Picture made again. Check the words on it.");
+    } catch (err: any) {
+      toast.error(err?.message || "The picture could not be made.");
     } finally {
       setProgress(null);
     }
@@ -211,6 +226,16 @@ export function PostTools({
         <button onClick={openSingle} className="text-xs font-semibold text-portal-accent-text underline cursor-pointer">
           Make clinic picture
         </button>
+      )}
+      {!post.archived && single && post[single]?.pictureStale && isClinicDesign(post[single]?.imageUrl) && (
+        <p className="text-[11px] text-amber-300">
+          The text has changed since this picture was made. Check the words on the picture.{" "}
+          {post.pictureSources?.[`${single}:made`] === post[single]?.imageUrl && (
+            <button onClick={updateWords} disabled={!!progress} className="underline font-semibold cursor-pointer disabled:opacity-50">
+              {progress || "Make the picture again"}
+            </button>
+          )}
+        </p>
       )}
       {!post.archived && feed && post[feed]?.imageUrl && (
         <button onClick={shareWithOthers} disabled={!!progress} className="block text-xs font-semibold text-portal-accent-text underline cursor-pointer disabled:opacity-50">

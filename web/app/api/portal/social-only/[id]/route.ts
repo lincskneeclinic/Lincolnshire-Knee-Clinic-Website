@@ -155,6 +155,9 @@ export async function PATCH(
           ...post[p],
           caption: rewritten.caption,
           imagePromptSuggestion: rewritten.imagePromptSuggestion,
+          ...(rewritten.pictureTitle ? { pictureTitle: rewritten.pictureTitle, pictureText: rewritten.pictureText } : {}),
+          // The picture still carries the old words until it is made again.
+          pictureStale: !!post[p]?.imageUrl,
           status: "pending",
         },
       }));
@@ -167,6 +170,10 @@ export async function PATCH(
         ...post[p],
         caption: body.caption !== undefined ? body.caption : post[p]?.caption || "",
         imageUrl: body.imageUrl !== undefined ? body.imageUrl : post[p]?.imageUrl,
+        pictureStale:
+          body.imageUrl !== undefined
+            ? false
+            : post[p]?.pictureStale || (body.caption !== undefined && body.caption !== post[p]?.caption && !!post[p]?.imageUrl),
         status: body.status !== undefined ? body.status : post[p]?.status || "pending",
       };
       return next;
