@@ -8,3 +8,8 @@ export interface TopicIdea {
   why: string;
   sources: { title: string; url: string; site: string; date: string }[];
 }
+
+/** A topic ticked to go into a newsletter. */
+export type TickedTopic = Pick<TopicIdea, "topic" | "why" | "sources">;
+
+export const MAX_TICKED = 4;
