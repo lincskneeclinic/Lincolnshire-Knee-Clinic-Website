@@ -81,6 +81,9 @@ export async function unsubscribeContactInBrevo(email: string): Promise<boolean>
       }),
     });
 
+    // Nobody to stop: Brevo has never held this address
+    if (res.status === 404) return true;
+
     if (!res.ok) {
       const errorBody = await res.text();
       console.error("Brevo unsubscribe error:", res.status, errorBody);

@@ -335,3 +335,17 @@ body {
     display: none;
   }
 }
+
+/* Staff area: the small print was 9 to 12px. Raised in one place, so new screens follow too. */
+[data-portal-theme] :is(.text-\[9px\], .text-\[10px\]) {
+  font-size: 12px;
+}
+[data-portal-theme] .text-\[11px\] {
+  font-size: 13px;
+}
+[data-portal-theme] .text-xs {
+  font-size: 14px;
+}
+[data-portal-theme] .text-\[13px\] {
+  font-size: 15px;
+}

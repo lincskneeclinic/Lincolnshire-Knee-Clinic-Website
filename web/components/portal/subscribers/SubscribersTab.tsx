@@ -10,6 +10,7 @@ export interface Subscriber {
   email?: string;
   primaryInterest?: string;
   consentGivenAt?: string;
+  marketingConsent?: boolean;
 }
 
 interface SubscribersTabProps {
@@ -19,6 +20,8 @@ interface SubscribersTabProps {
   hasAnySubscribers: boolean;
   filteredSubscribers: Subscriber[];
   onExportCsv: () => void;
+  stoppingEmail: string | null;
+  onStopEmails: (subscriber: Subscriber) => void;
 }
 
 export function SubscribersTab({
@@ -28,13 +31,15 @@ export function SubscribersTab({
   hasAnySubscribers,
   filteredSubscribers,
   onExportCsv,
+  stoppingEmail,
+  onStopEmails,
 }: SubscribersTabProps) {
   return (
     <div className="space-y-8">
       <PortalCard className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-portal-text">Verified Subscriber Directory</h2>
+            <h2 className="text-base font-bold text-portal-text">Subscribers</h2>
             <p className="text-xs text-portal-text/60">Total signups: {totalSignups}</p>
           </div>
           <div className="flex items-center gap-2">
@@ -76,6 +81,9 @@ export function SubscribersTab({
                   <th className="px-4 py-2.5 text-left font-bold text-portal-text/70 uppercase tracking-wider text-[10px]">
                     Consent Date
                   </th>
+                  <th className="px-4 py-2.5 text-left font-bold text-portal-text/70 uppercase tracking-wider text-[10px]">
+                    Emails
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-portal-border/5">
@@ -86,6 +94,20 @@ export function SubscribersTab({
                     <td className="px-4 py-2.5 text-portal-text/70 whitespace-nowrap">{s.primaryInterest || "—"}</td>
                     <td className="px-4 py-2.5 text-portal-text/50 font-mono whitespace-nowrap">
                       {s.consentGivenAt ? formatDateSafe(s.consentGivenAt) : "—"}
+                    </td>
+                    <td className="px-4 py-2.5 whitespace-nowrap">
+                      {s.marketingConsent === true && s.email ? (
+                        <button
+                          type="button"
+                          onClick={() => onStopEmails(s)}
+                          disabled={stoppingEmail !== null}
+                          className="text-xs text-portal-accent-text underline cursor-pointer disabled:opacity-40"
+                        >
+                          {stoppingEmail === s.email ? "Removing..." : "Remove"}
+                        </button>
+                      ) : (
+                        <span className="text-portal-text/50">Not receiving</span>
+                      )}
                     </td>
                   </tr>
                 ))}

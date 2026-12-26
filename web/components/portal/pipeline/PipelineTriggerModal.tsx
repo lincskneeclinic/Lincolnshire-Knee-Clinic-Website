@@ -35,7 +35,7 @@ export function PipelineTriggerModal({
       title={
         <>
           <span>✨</span>
-          <span>Start New Content Automation Run</span>
+          <span>New article</span>
         </>
       }
     >
@@ -51,8 +51,8 @@ export function PipelineTriggerModal({
             className="w-full bg-portal-surface-alt border border-portal-border/20 text-portal-text rounded-xl p-3 text-xs focus:border-clinical-teal focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
           />
           <p className="text-[11px] text-portal-text/60 mt-1.5">
-            If left blank, the pipeline will automatically select the highest-trending patient question from
-            contact enquiries.
+            If left blank, the most common patient question from contact enquiries
+            is chosen for you.
           </p>
         </div>
 
@@ -61,7 +61,7 @@ export function PipelineTriggerModal({
             <div className="flex justify-between items-center text-xs">
               <span className="text-portal-accent-text flex items-center gap-2 truncate pr-2">
                 <span className="inline-block w-2 h-2 rounded-full bg-clinical-teal animate-ping shrink-0" />
-                <span className="truncate">{triggerStep || "Initializing pipeline..."}</span>
+                <span className="truncate">{triggerStep || "Starting..."}</span>
               </span>
               <span className="text-portal-text/80 font-mono shrink-0">{triggerProgress}%</span>
             </div>
@@ -72,8 +72,8 @@ export function PipelineTriggerModal({
               />
             </div>
             <p className="text-[11px] text-portal-text/60 italic text-center">
-              Please wait while our AI clinical agents analyze medical literature and synthesize your draft — or
-              close this window and it'll keep generating in the background; check the run list shortly.
+              Please wait while the research is read and your draft is written — or
+              close this window and it'll keep generating in the background; check the list shortly.
             </p>
           </div>
         )}
@@ -97,7 +97,7 @@ export function PipelineTriggerModal({
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
             )}
-            {isTriggering ? "Initiating Pipeline..." : "Launch Automation Run"}
+            {isTriggering ? "Starting..." : "Write the draft"}
           </button>
         </div>
       </form>

@@ -222,7 +222,7 @@ export function ClinicalReviewTab({
     <div className="space-y-8">
       <PortalCard className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-lg font-bold text-portal-text">Clinical Review Status</h2>
+          <h2 className="text-lg font-bold text-portal-text">Page sign-off</h2>
           <p className="text-xs text-portal-text/60 mt-1">
             Manage the &quot;Clinically Reviewed&quot; status shown on symptom, condition, treatment and injection pages.
           </p>

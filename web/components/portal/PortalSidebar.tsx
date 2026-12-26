@@ -174,7 +174,7 @@ export function PortalSidebar({ navGroups, activeTab, onNavTabClick, mobileOpen,
               <div className="w-8 h-8 bg-portal-surface-alt border border-clinical-teal/30 rounded-lg flex items-center justify-center shrink-0">
                 <img src="/brand/lkc-logo-k-transparent.png" alt="Lincolnshire Knee Clinic" className="w-5 h-5 object-contain" />
               </div>
-              <span className="text-xs font-bold text-portal-text truncate">Practice Intelligence</span>
+              <span className="text-xs font-bold text-portal-text truncate">Staff area</span>
             </div>
           )}
           <button
@@ -203,7 +203,7 @@ export function PortalSidebar({ navGroups, activeTab, onNavTabClick, mobileOpen,
                 <div className="w-8 h-8 bg-portal-surface-alt border border-clinical-teal/30 rounded-lg flex items-center justify-center shrink-0">
                   <img src="/brand/lkc-logo-k-transparent.png" alt="Lincolnshire Knee Clinic" className="w-5 h-5 object-contain" />
                 </div>
-                <span className="text-xs font-bold text-portal-text truncate">Practice Intelligence</span>
+                <span className="text-xs font-bold text-portal-text truncate">Staff area</span>
               </div>
               <button
                 type="button"

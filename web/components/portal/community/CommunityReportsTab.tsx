@@ -27,7 +27,7 @@ export function CommunityReportsTab({ reports, loading, error, onAction }: Commu
   return (
     <div className="space-y-8">
       <PortalCard>
-        <h2 className="text-lg font-bold text-portal-text">Community Reports</h2>
+        <h2 className="text-lg font-bold text-portal-text">Forum reports</h2>
         <p className="text-xs text-portal-text/60 mt-1">
           Member-flagged posts and replies from the patient Community. Hiding a post or reply removes it from view
           for other members immediately; the author still sees it, labelled as hidden.

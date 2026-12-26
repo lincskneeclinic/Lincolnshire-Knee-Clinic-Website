@@ -1,33 +1,5 @@
 import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
-import { isSupabaseConfigured, unsubscribeContactInSupabase } from "@/lib/supabase";
-import { isBrevoConfigured, unsubscribeContactInBrevo } from "@/lib/brevo";
-
-const NEWSLETTER_DB_PATH = path.join(process.cwd(), "data", "newsletter-subscribers.json");
-
-function readSubscribers(): any[] {
-  try {
-    if (!fs.existsSync(NEWSLETTER_DB_PATH)) return [];
-    const content = fs.readFileSync(NEWSLETTER_DB_PATH, "utf8");
-    return JSON.parse(content || "[]");
-  } catch (error) {
-    return [];
-  }
-}
-
-function writeSubscribers(subscribers: any[]): boolean {
-  try {
-    const dir = path.dirname(NEWSLETTER_DB_PATH);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
-    fs.writeFileSync(NEWSLETTER_DB_PATH, JSON.stringify(subscribers, null, 2), "utf8");
-    return true;
-  } catch (error) {
-    return false;
-  }
-}
+import { stopEmails } from "@/lib/stopEmails";
 
 export async function POST(request: Request) {
   try {
@@ -50,27 +22,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 1. Unsubscribe in Supabase if configured
-    let unsubscribedInSupabase = false;
-    if (isSupabaseConfigured()) {
-      unsubscribedInSupabase = await unsubscribeContactInSupabase(cleanEmail);
-    }
-
-    // 2. Unsubscribe in Brevo if configured
-    let unsubscribedInBrevo = false;
-    if (isBrevoConfigured()) {
-      unsubscribedInBrevo = await unsubscribeContactInBrevo(cleanEmail);
-    }
-
-    // 3. Fallback/Local File unsubscribe
-    const localSubscribers = readSubscribers();
-    const existingIndex = localSubscribers.findIndex(
-      (sub: any) => sub.email && sub.email.toLowerCase() === cleanEmail
-    );
-    if (existingIndex >= 0) {
-      localSubscribers[existingIndex].marketingConsent = false;
-      writeSubscribers(localSubscribers);
-    }
+    const { supabase: unsubscribedInSupabase, brevo: unsubscribedInBrevo } = await stopEmails(cleanEmail);
 
     return NextResponse.json({
       success: true,
