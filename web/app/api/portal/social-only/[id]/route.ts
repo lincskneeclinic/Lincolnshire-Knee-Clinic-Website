@@ -48,6 +48,17 @@ export async function PATCH(
       return NextResponse.json({ success: true, post: updated });
     }
 
+    if (body.action === "pictureSources") {
+      const updated = await updateSocialOnlyPost(id, (post) => ({
+        ...post,
+        pictureSources: { ...post.pictureSources, ...body.pictureSources },
+      }));
+      if (!updated) {
+        return NextResponse.json({ success: false, error: "Post not found." }, { status: 404 });
+      }
+      return NextResponse.json({ success: true, post: updated });
+    }
+
     const platform: Platform | undefined = body.platform;
 
     if (!platform || !["instagram", "facebook", "linkedin", "instagramStory", "instagramCarousel", "instagramReel"].includes(platform)) {
@@ -69,7 +80,7 @@ export async function PATCH(
         const updated = await updateSocialOnlyPost(id, (post) => ({
           ...post,
           instagramCarousel: {
-            caption: rewritten.caption,
+            caption: post.instagramCarousel?.caption || rewritten.caption,
             imagePromptSuggestion: rewritten.imagePromptSuggestion,
             slides: rewritten.slides,
             status: "pending",

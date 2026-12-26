@@ -45,6 +45,10 @@ export interface SocialOnlyPost {
    * — set by createSocialOnlyPost, filled in by syncLinkedSocialOnlyPosts
    * once the article clears clinical review and goes live.
    */
+  /** What has been sent to Buffer, keyed "format:channel". */
+  buffer?: Record<string, { postId: string; dueAt: string }>;
+  /** The plain photo behind each clinic picture, so the design can be redone. */
+  pictureSources?: Record<string, string>;
   linkedArticle?: {
     pipelineRunId: string;
     status: "pending_review" | "published";

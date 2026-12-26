@@ -3193,6 +3193,7 @@ function BusinessDashboardPageInner() {
                 onAttachSocialImage={handleAttachSocialImage}
                 onGenerateSocialImage={handleGenerateSocialImage}
                 onAttachSocialVideo={handleAttachSocialVideo}
+                onPostSaved={(post) => setSocialOnlyPosts((prev) => prev.map((p) => (p.id === post.id ? post : p)))}
                 onDeleteSocialOnlyPost={handleDeleteSocialOnlyPost}
                 onArchiveSocialOnlyPost={handleArchiveSocialOnlyPost}
                 onUnarchiveSocialOnlyPost={handleUnarchiveSocialOnlyPost}

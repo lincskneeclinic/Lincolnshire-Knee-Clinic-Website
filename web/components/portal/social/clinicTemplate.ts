@@ -1,0 +1,220 @@
+// Draws the clinic's social post design on a canvas: photo on top fading into
+// dark blue, serif headline, teal accents, and the see-through logo straight on
+// the blue (never in a white box, never over the photo).
+
+export type TemplateKind = "cover" | "point" | "closing" | "story";
+
+export interface TemplateInput {
+  kind: TemplateKind;
+  title: string;
+  text?: string;
+  /** Shown bottom right, for example "2 of 7". */
+  page?: string;
+  number?: number;
+  photoUrl?: string;
+  /** Which part of the photo to keep, 0 (left or top) to 100 (right or bottom). */
+  focusX?: number;
+  focusY?: number;
+}
+
+const NAVY = "#07304a";
+const TEAL = "#2bb5a8";
+const LIGHT_TEAL = "#7fe0d6";
+const SOFT = "#e3f1f2";
+const SERIF = '"Source Serif 4", Georgia, serif';
+const SANS = "Inter, system-ui, sans-serif";
+const LOGO_URL = "/brand/lkc-logo-k-transparent.png";
+const WIDTH = 1080;
+
+function loadImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("The photo could not be loaded."));
+    img.src = src;
+  });
+}
+
+function drawPhoto(ctx: CanvasRenderingContext2D, img: HTMLImageElement, height: number, focusX = 50, focusY = 50) {
+  const scale = Math.max(WIDTH / img.naturalWidth, height / img.naturalHeight);
+  const sw = WIDTH / scale;
+  const sh = height / scale;
+  const sx = (img.naturalWidth - sw) * (focusX / 100);
+  const sy = (img.naturalHeight - sh) * (focusY / 100);
+  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, WIDTH, height);
+}
+
+/** Wraps text to the width, keeping any line breaks already in it. */
+function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+  const lines: string[] = [];
+  for (const paragraph of text.split("\n")) {
+    let line = "";
+    for (const word of paragraph.split(/\s+/).filter(Boolean)) {
+      const next = line ? `${line} ${word}` : word;
+      if (line && ctx.measureText(next).width > maxWidth) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = next;
+      }
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+
+interface Block {
+  lines: string[];
+  font: string;
+  color: string;
+  lineHeight: number;
+  gap: number;
+}
+
+function block(ctx: CanvasRenderingContext2D, text: string, weight: number, size: number, family: string, color: string, leading: number, gap: number, width: number): Block {
+  const font = `${weight} ${size}px ${family}`;
+  ctx.font = font;
+  return { lines: wrap(ctx, text, width), font, color, lineHeight: size * leading, gap };
+}
+
+const heightOf = (blocks: Block[]) => blocks.reduce((sum, b) => sum + b.gap + b.lines.length * b.lineHeight, 0);
+
+function drawBlocks(ctx: CanvasRenderingContext2D, blocks: Block[], x: number, top: number) {
+  let y = top;
+  ctx.textBaseline = "middle";
+  for (const b of blocks) {
+    y += b.gap;
+    ctx.font = b.font;
+    ctx.fillStyle = b.color;
+    for (const line of b.lines) {
+      ctx.fillText(line, x, y + b.lineHeight / 2);
+      y += b.lineHeight;
+    }
+  }
+}
+
+/** Builds the blocks at full size, then shrinks the type until they fit. */
+function fit(build: (scale: number) => Block[], maxHeight: number): Block[] {
+  for (let scale = 1; scale > 0.55; scale -= 0.05) {
+    const blocks = build(scale);
+    if (heightOf(blocks) <= maxHeight) return blocks;
+  }
+  throw new Error("There are too many words for this picture. Shorten the text.");
+}
+
+function drawBrand(ctx: CanvasRenderingContext2D, logo: HTMLImageElement, top: number) {
+  const height = 112;
+  const width = (logo.naturalWidth / logo.naturalHeight) * height;
+  ctx.drawImage(logo, 72, top, width, height);
+  ctx.font = `700 40px ${SANS}`;
+  ctx.fillStyle = "#ffffff";
+  ctx.textBaseline = "middle";
+  ctx.fillText("Lincolnshire Knee Clinic", 72 + width + 26, top + height / 2);
+}
+
+export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCanvasElement> {
+  await Promise.all(
+    [`700 88px ${SERIF}`, `400 40px ${SANS}`, `600 30px ${SANS}`, `700 40px ${SANS}`].map((f) => document.fonts.load(f))
+  );
+  const logo = await loadImage(LOGO_URL);
+  const photo = input.photoUrl && input.kind !== "closing" ? await loadImage(input.photoUrl) : null;
+  if (!photo && input.kind !== "closing") throw new Error("Choose a photo first.");
+
+  const isStory = input.kind === "story";
+  const height = isStory ? 1920 : 1350;
+  const canvas = document.createElement("canvas");
+  canvas.width = WIDTH;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("This browser cannot draw pictures.");
+  ctx.fillStyle = NAVY;
+  ctx.fillRect(0, 0, WIDTH, height);
+
+  const textWidth = WIDTH - 72 - 64;
+  const serif = (text: string, size: number, gap: number) => block(ctx, text, 700, size, SERIF, "#ffffff", 1.07, gap, textWidth);
+  const sans = (text: string, size: number, color: string, gap: number, weight = 400) =>
+    block(ctx, text, weight, size, SANS, color, 1.4, gap, textWidth);
+
+  if (input.kind === "cover" || isStory) {
+    // Words sit on the blue below the photo. On stories they stay above the
+    // reply bar, with the logo just underneath them.
+    const textBottom = isStory ? 1330 : 1118;
+    const blocks = fit(
+      (s) => [serif(input.title, 88 * s, 0), ...(input.text ? [sans(input.text, 40 * s, SOFT, 26 * s)] : [])],
+      isStory ? 520 : 470
+    );
+    const textTop = textBottom - heightOf(blocks);
+    const photoHeight = Math.round(textTop + 50);
+    drawPhoto(ctx, photo!, photoHeight, input.focusX, input.focusY);
+    const fade = ctx.createLinearGradient(0, photoHeight * 0.62, 0, photoHeight);
+    fade.addColorStop(0, "rgba(7,48,74,0)");
+    fade.addColorStop(0.97, NAVY);
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, photoHeight * 0.62, WIDTH, photoHeight * 0.38 + 1);
+    drawBlocks(ctx, blocks, 72, textTop);
+    drawBrand(ctx, logo, isStory ? 1380 : height - 64 - 112);
+  } else if (input.kind === "point") {
+    drawPhoto(ctx, photo!, 750, input.focusX, input.focusY);
+    ctx.fillStyle = NAVY;
+    ctx.fillRect(0, 740, WIDTH, height - 740);
+    ctx.fillStyle = TEAL;
+    ctx.fillRect(0, 740, WIDTH, 10);
+    if (input.number !== undefined) {
+      ctx.beginPath();
+      ctx.arc(72 + 56, 744, 56, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = `700 64px ${SERIF}`;
+      ctx.fillStyle = NAVY;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(input.number), 72 + 56, 748);
+      ctx.textAlign = "left";
+    }
+    const blocks = fit(
+      (s) => [serif(input.title, 74 * s, 0), ...(input.text ? [sans(input.text, 42 * s, SOFT, 20 * s)] : [])],
+      1150 - 838
+    );
+    drawBlocks(ctx, blocks, 72, 838);
+    drawBrand(ctx, logo, height - 64 - 112);
+  } else {
+    const blocks = fit(
+      (s) => [
+        serif(input.title, 84 * s, 0),
+        ...(input.text ? [sans(input.text, 42 * s, SOFT, 44 * s)] : []),
+        sans("www.lincsknee.com/book-appointment", 40 * s, LIGHT_TEAL, 40 * s, 700),
+        sans("General information only. It does not replace individual medical advice.", 30 * s, "#bcd7de", 48 * s),
+      ],
+      1140 - 120
+    );
+    drawBlocks(ctx, blocks, 72, 120);
+    drawBrand(ctx, logo, height - 64 - 112);
+  }
+
+  if (input.page) {
+    ctx.font = `600 30px ${SANS}`;
+    ctx.fillStyle = "#a9d8d6";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText(input.page, WIDTH - 72, height - 102);
+    ctx.textAlign = "left";
+  }
+  return canvas;
+}
+
+/** Saves a drawn picture to the website's storage and returns its address. */
+export async function uploadCanvas(canvas: HTMLCanvasElement, name: string): Promise<string> {
+  const blob = await new Promise<Blob>((resolve, reject) =>
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("The picture could not be saved."))), "image/jpeg", 0.92)
+  );
+  return uploadPhoto(new File([blob], `${name}.jpg`, { type: "image/jpeg" }));
+}
+
+export async function uploadPhoto(file: File): Promise<string> {
+  const form = new FormData();
+  form.append("file", file);
+  const res = await fetch("/api/portal/content-pipeline/upload", { method: "POST", body: form });
+  const data = await res.json();
+  if (!data.success || !data.url) throw new Error(data.error || "Upload failed.");
+  return data.url;
+}

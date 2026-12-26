@@ -1,0 +1,157 @@
+"use client";
+
+import React, { useState } from "react";
+import type { SocialOnlyPost } from "@/lib/socialOnlyPosts";
+import { BufferService, SocialPlatformKey } from "@/lib/socialRules";
+import { useToast } from "@/components/portal/DashboardFeedback";
+import { ClinicPictureModal, PictureDraft } from "./ClinicPictureModal";
+import { Queue, ScheduleBox } from "./BufferPanel";
+import { renderClinicPicture, uploadCanvas } from "./clinicTemplate";
+
+type Slide = NonNullable<SocialOnlyPost["instagramCarousel"]>["slides"][number];
+
+/** The clinic picture button and the Buffer controls shown under each post. */
+export function PostTools({
+  post,
+  platform,
+  queue,
+  onPostChanged,
+}: {
+  post: SocialOnlyPost;
+  platform: SocialPlatformKey;
+  queue: Queue;
+  onPostChanged: (post: SocialOnlyPost) => void;
+}) {
+  const toast = useToast();
+  const [draft, setDraft] = useState<PictureDraft | null>(null);
+  const [progress, setProgress] = useState<string | null>(null);
+  const isCarousel = platform === "instagramCarousel";
+  const isReel = platform === "instagramReel";
+  const slides = post.instagramCarousel?.slides || [];
+  const services: BufferService[] =
+    isCarousel || isReel ? ["instagram", "facebook"] : [platform === "instagramStory" ? "instagram" : (platform as BufferService)];
+
+  const save = async (body: Record<string, unknown>) => {
+    const res = await fetch(`/api/portal/social-only/${post.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || "Failed to save.");
+    onPostChanged(data.post);
+  };
+
+  // The plain photo to design with. A picture attached since the last design is a
+  // new photo; otherwise go back to the photo the design was made from.
+  const photoFor = (key: string, current?: string) => {
+    const made = post.pictureSources?.[`${key}:made`];
+    return current && current !== made ? current : post.pictureSources?.[key] || current;
+  };
+
+  const openSingle = () => {
+    if (isCarousel || isReel) return;
+    const content = post[platform];
+    const story = platform === "instagramStory";
+    setDraft({
+      key: platform,
+      kind: story ? "story" : "cover",
+      title: story ? content?.caption || post.topic : post.topic,
+      photoUrl: photoFor(platform, content?.imageUrl),
+    });
+  };
+
+  // Cover, numbered points and a closing summary, all from the slide texts.
+  const makeSlides = async () => {
+    const content = slides.filter((s) => s.imagePromptSuggestion !== "Closing summary");
+    const missing = content.findIndex((s, i) => !photoFor(`slide-${i}`, s.imageUrl));
+    if (missing >= 0) {
+      toast.error(`Add a photo to slide ${missing + 1} first, then make the slides.`);
+      return;
+    }
+    const total = content.length + 1;
+    const made: Slide[] = [];
+    const sources: Record<string, string> = {};
+    try {
+      for (const [i, slide] of content.entries()) {
+        setProgress(`Making slide ${i + 1} of ${total}…`);
+        const photoUrl = photoFor(`slide-${i}`, slide.imageUrl)!;
+        sources[`slide-${i}`] = photoUrl;
+        const canvas = await renderClinicPicture(
+          i === 0
+            ? { kind: "cover", title: slide.text, text: "Swipe to read.", photoUrl, page: `1 of ${total}` }
+            : { kind: "point", title: slide.text, number: i, photoUrl, page: `${i + 1} of ${total}` }
+        );
+        const imageUrl = await uploadCanvas(canvas, `clinic-slide-${i + 1}`);
+        sources[`slide-${i}:made`] = imageUrl;
+        made.push({ ...slide, imageUrl });
+      }
+      setProgress(`Making slide ${total} of ${total}…`);
+      const closing = await renderClinicPicture({
+        kind: "closing",
+        title: "Save this for later",
+        text: "Know someone who would find this useful? Send them this post.",
+        page: `${total} of ${total}`,
+      });
+      made.push({
+        slideNumber: total,
+        text: "Save this for later",
+        imagePromptSuggestion: "Closing summary",
+        imageUrl: await uploadCanvas(closing, `clinic-slide-${total}`),
+      });
+      await save({ platform, slides: made });
+      await save({ action: "pictureSources", pictureSources: sources });
+      toast.success("Slides made. Look through them before approving.");
+    } catch (err: any) {
+      toast.error(err?.message || "The slides could not be made.");
+    } finally {
+      setProgress(null);
+    }
+  };
+
+
+  return (
+    <div className="mt-2 bg-portal-surface-alt border border-portal-border/10 rounded-xl p-3 space-y-2 text-left">
+      {!post.archived && !isReel && !isCarousel && (
+        <button onClick={openSingle} className="text-xs font-semibold text-portal-accent-text underline cursor-pointer">
+          Make clinic picture
+        </button>
+      )}
+      {!post.archived && isCarousel && slides.length > 0 && (
+        <button onClick={makeSlides} disabled={!!progress} className="text-xs font-semibold text-portal-accent-text underline cursor-pointer disabled:opacity-50">
+          {progress || "Make all slides in the clinic design"}
+        </button>
+      )}
+      {!post.archived && (isCarousel || isReel) && (
+        <label className="block text-[10px] text-portal-text/60">
+          Caption that goes with it
+          <textarea
+            key={(isReel ? post.instagramReel?.caption : post.instagramCarousel?.caption) || ""}
+            defaultValue={(isReel ? post.instagramReel?.caption : post.instagramCarousel?.caption) || ""}
+            rows={4}
+            onBlur={(e) => {
+              const current = (isReel ? post.instagramReel?.caption : post.instagramCarousel?.caption) || "";
+              if (e.target.value !== current) save({ platform, caption: e.target.value }).catch((err) => toast.error(err.message));
+            }}
+            className="mt-1 w-full bg-portal-surface border border-portal-border/20 text-portal-text text-[11px] rounded-lg px-2 py-1.5"
+          />
+        </label>
+      )}
+      {services.map((service) => (
+        <ScheduleBox key={service} post={post} platform={platform} service={service} queue={queue} onScheduled={onPostChanged} />
+      ))}
+      {draft && (
+        <ClinicPictureModal
+          draft={draft}
+          onClose={() => setDraft(null)}
+          onUse={async (pictureUrl, photoUrl) => {
+            await save({ platform: draft.key, imageUrl: pictureUrl });
+            if (photoUrl) {
+              await save({ action: "pictureSources", pictureSources: { [draft.key]: photoUrl, [`${draft.key}:made`]: pictureUrl } });
+            }
+          }}
+        />
+      )}
+    </div>
+  );
+}

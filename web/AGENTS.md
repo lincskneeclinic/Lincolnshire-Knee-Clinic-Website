@@ -13,7 +13,7 @@ The single source of truth is `SYSTEM_INSTRUCTION` in `web/lib/socialWriterAgent
 Current per-platform tactics baked into that prompt (keep these current as platform algorithms evolve — verify against up-to-date guidance, don't assume this list stays true forever):
 - Instagram: hook-first opening, save/share-oriented structure (checklists, before/after, step-by-step), 3-5 hashtags (Instagram's hard limit is 5 per post) mixing broad + local + long-tail search phrasing.
 - Facebook: no raw outbound links in the post body (suppresses reach), comment/share-inviting closing question, light hashtag use.
-- LinkedIn: no outbound link in the main body (link goes in first comment instead), professional keyword phrasing referring clinicians would search, discussion-prompting close.
+- LinkedIn: no outbound link in the main body (never promise a first comment, which the clinic's Buffer plan cannot add), professional keyword phrasing referring clinicians would search, discussion-prompting close.
 
 The lightweight always-available heuristic scorer (`web/lib/estimatedPostScore.ts`) and the real Meta-Graph-API-grounded post-performance score (`web/lib/socialPerformanceAgent.ts`, `web/lib/metaPostMetrics.ts`) both complement this — they score/critique after generation, they don't replace optimizing the generation prompt itself.
 
