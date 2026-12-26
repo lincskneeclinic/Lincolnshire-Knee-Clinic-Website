@@ -622,7 +622,7 @@ export function SocialPostsTab({
               <p className="text-[11px] text-portal-text/60 mt-1.5">
                 Generates an Instagram, Facebook, and LinkedIn post — each written for that platform's tone, length,
                 and hashtag conventions — plus a companion blog article on the same topic, sent for clinical review
-                in the Write articles tab, so there's somewhere real to send anyone who wants more than the caption.
+                in the Articles and posts tab, so there's somewhere real to send anyone who wants more than the caption.
               </p>
             </div>
           ) : (

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useLayoutEffect } from "react";
 import { ContentPipelineRun, ContentPipelineReview } from "@/lib/contentPipeline";
+import { openReviewNotes, wordingWarnings } from "@/lib/reviewNotes";
 import { MIN_BLOG_BODY_LENGTH } from "@/lib/contentPipelineConstants";
 import { ARTICLE_CATEGORIES } from "@/lib/articleCategories";
 import { SocialOnlyPost } from "@/lib/socialOnlyPosts";
@@ -330,13 +331,42 @@ function BusinessDashboardPageInner() {
     setIsEditMode(false);
   };
 
+  // Stops approval or publishing while the writer's notes are unanswered, and asks
+  // before letting through wording that the claim check picked up.
+  const passesArticleChecks = async (anywayLabel: string) => {
+    const open = openReviewNotes(editBody).length + openReviewNotes(editArticleBody).length;
+    if (open > 0) {
+      toast.error(
+        `${open} ${open === 1 ? "note is" : "notes are"} still to be checked. Press Edit and deal with each one in both versions first.`
+      );
+      return false;
+    }
+    const draft: any = selectedRun?.blog_drafts?.[0] || {};
+    const warnings = [
+      ...wordingWarnings({ title: editTitle, excerpt: editExcerpt, body: editBody, faqs: draft.faqs }),
+      ...wordingWarnings({
+        title: editArticleTitle,
+        excerpt: editArticleExcerpt,
+        body: editArticleBody,
+        faqs: draft.article_faqs,
+      }),
+    ];
+    if (warnings.length === 0) return true;
+    return confirmAction(
+      `The wording check picked up ${warnings.length} ${warnings.length === 1 ? "point" : "points"}, listed above the article. Carry on only if you are happy with the wording.`,
+      { confirmLabel: anywayLabel }
+    );
+  };
+
   // Approve Draft: if the user has local edits that haven't been saved yet, warn them.
   const handleApproveDraft = async () => {
+    if (!(await passesArticleChecks("Approve anyway"))) return;
     const serverDraft = selectedRun?.blog_drafts?.[0];
     const hasLocalEdits =
       editTitle !== (serverDraft?.title || "") ||
       editExcerpt !== (serverDraft?.excerpt || "") ||
-      editBody !== (serverDraft?.body_markdown || serverDraft?.body || "");
+      editBody !== (serverDraft?.body_markdown || serverDraft?.body || "") ||
+      editArticleBody !== (serverDraft?.article_body_markdown || serverDraft?.article_body || "");
     if (hasLocalEdits) {
       if (editBody.trim().length < MIN_BLOG_BODY_LENGTH) {
         toast.error(
@@ -362,6 +392,7 @@ function BusinessDashboardPageInner() {
 
   // Publish Blog Only: publish the blog draft to the website directly.
   const handlePublishBlogOnly = async () => {
+    if (!(await passesArticleChecks("Publish anyway"))) return;
     const serverDraft = selectedRun?.blog_drafts?.[0];
     const hasLocalEdits =
       editTitle !== (serverDraft?.title || "") ||
@@ -2793,7 +2824,7 @@ function BusinessDashboardPageInner() {
       icon: "📱",
     },
     {
-      label: "Write articles",
+      label: "Articles and posts",
       description: "Drafts waiting for your approval",
       count: reviewNeededRuns.length,
       tabId: "pipeline",
@@ -2827,7 +2858,7 @@ function BusinessDashboardPageInner() {
       tabs: [
         {
           id: "pipeline",
-          label: "Write articles",
+          label: "Articles and posts",
           icon: "📝",
           badge: reviewNeededRuns.length > 0 ? reviewNeededRuns.length : null,
         },
@@ -3294,9 +3325,7 @@ function BusinessDashboardPageInner() {
             {/* TAB: CONTENT PIPELINE */}
             {activeTab === "pipeline" && (
               <PipelineTab
-                reviewNeededCount={reviewNeededRuns.length}
                 visibleReviewNeededRuns={visibleReviewNeededRuns}
-                otherCount={otherRuns.length}
                 visibleOtherRuns={visibleOtherRuns}
                 search={pipelineSearch}
                 onSearchChange={setPipelineSearch}
