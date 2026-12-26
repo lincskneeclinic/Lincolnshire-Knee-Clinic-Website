@@ -6,6 +6,7 @@ import { formatLondonDateTime } from "@/lib/londonTime";
 import { DraftKeyCard } from "./DraftKeyCard";
 import { NewsletterTextEditor } from "./NewsletterTextEditor";
 import { SendNewsletterModal } from "./SendNewsletterModal";
+import { TrendingTopicsCard } from "./TrendingTopicsCard";
 
 const SUGGESTED_TOPICS = [
   "PRP Injections vs Cortisone for Knee Osteoarthritis",
@@ -150,6 +151,7 @@ export function NewsletterCreatorTab({
             <div className="space-y-3">
               <label className="block text-xs font-semibold text-portal-text/80">Newsletter Topic / Clinical Question</label>
               <textarea
+                id="newsletter-topic"
                 rows={3}
                 value={newTopic}
                 onChange={(e) => onNewTopicChange(e.target.value)}
@@ -188,6 +190,14 @@ export function NewsletterCreatorTab({
               )}
             </button>
           </PortalCard>
+
+          {/* Topics from today's news, research and patient questions */}
+          <TrendingTopicsCard
+            onChoose={(topic) => {
+              onNewTopicChange(topic);
+              document.getElementById("newsletter-topic")?.scrollIntoView({ behavior: "smooth", block: "center" });
+            }}
+          />
 
           {/* Suggested Patient Topics */}
           <PortalCard padding="md" className="space-y-3">

@@ -45,7 +45,7 @@ const QUESTION_SEARCHES = ["knee pain", "knee replacement"];
 // The clinic does not offer robotic surgery, and the banner must not suggest that it does.
 const NOT_OFFERED = /\brobot/i;
 
-async function serper(endpoint: "news" | "search", body: Record<string, unknown>): Promise<Record<string, unknown> | null> {
+export async function serper(endpoint: "news" | "search", body: Record<string, unknown>): Promise<Record<string, unknown> | null> {
   try {
     const res = await fetch(`https://google.serper.dev/${endpoint}`, {
       method: "POST",
