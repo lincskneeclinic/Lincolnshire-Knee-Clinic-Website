@@ -17,6 +17,9 @@ export interface CaptionIssue {
   blocks: boolean;
 }
 
+/** Marks the summary slide at the end of a carousel, which has no photo. */
+export const CLOSING_SLIDE = "Closing summary";
+
 /** No long dashes in clinic copy. */
 export function tidyCaption(text: string): string {
   return text.replace(/[ \t]*—[ \t]*/g, ", ").replace(/ – /g, ", ");

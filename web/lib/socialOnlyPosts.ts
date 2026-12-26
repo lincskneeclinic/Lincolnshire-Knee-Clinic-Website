@@ -11,6 +11,8 @@ export interface SocialOnlyPlatformPost {
   imageUrl?: string;
   status: "pending" | "approved";
   script?: string;
+  pictureTitle?: string;
+  pictureText?: string;
 }
 
 export interface SocialOnlyPost {
@@ -23,7 +25,7 @@ export interface SocialOnlyPost {
   instagramCarousel?: {
     caption: string;
     imagePromptSuggestion: string;
-    slides: Array<{ slideNumber: number; text: string; imagePromptSuggestion: string; imageUrl?: string }>;
+    slides: Array<{ slideNumber: number; text: string; body?: string; imagePromptSuggestion: string; imageUrl?: string }>;
     status: "pending" | "approved";
   };
   instagramReel?: {
@@ -78,9 +80,9 @@ export async function getSocialOnlyPost(id: string): Promise<SocialOnlyPost | nu
 export async function createSocialOnlyPost(
   topic: string,
   captions: {
-    instagram: { caption: string; imagePromptSuggestion?: string };
-    facebook: { caption: string; imagePromptSuggestion?: string };
-    linkedin: { caption: string; imagePromptSuggestion?: string };
+    instagram: { caption: string; imagePromptSuggestion?: string; pictureTitle?: string; pictureText?: string };
+    facebook: { caption: string; imagePromptSuggestion?: string; pictureTitle?: string; pictureText?: string };
+    linkedin: { caption: string; imagePromptSuggestion?: string; pictureTitle?: string; pictureText?: string };
     instagramStory?: { caption: string; imagePromptSuggestion?: string };
     instagramCarousel?: { caption: string; imagePromptSuggestion: string; slides?: any[] };
     instagramReel?: { caption: string; imagePromptSuggestion: string; script?: string };

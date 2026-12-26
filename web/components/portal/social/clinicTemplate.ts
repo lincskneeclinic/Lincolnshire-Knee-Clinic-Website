@@ -141,7 +141,7 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
     // reply bar, with the logo just underneath them.
     const textBottom = isStory ? 1330 : 1118;
     const blocks = fit(
-      (s) => [serif(input.title, 88 * s, 0), ...(input.text ? [sans(input.text, 40 * s, SOFT, 26 * s)] : [])],
+      (s) => [serif(input.title, (isStory ? 92 : 100) * s, 0), ...(input.text ? [sans(input.text, 46 * s, SOFT, 26 * s)] : [])],
       isStory ? 520 : 470
     );
     const textTop = textBottom - heightOf(blocks);
@@ -172,7 +172,7 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
       ctx.textAlign = "left";
     }
     const blocks = fit(
-      (s) => [serif(input.title, 74 * s, 0), ...(input.text ? [sans(input.text, 42 * s, SOFT, 20 * s)] : [])],
+      (s) => [serif(input.title, 76 * s, 0), ...(input.text ? [sans(input.text, 48 * s, SOFT, 26 * s)] : [])],
       1150 - 838
     );
     drawBlocks(ctx, blocks, 72, 838);
@@ -181,7 +181,7 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
     const blocks = fit(
       (s) => [
         serif(input.title, 84 * s, 0),
-        ...(input.text ? [sans(input.text, 42 * s, SOFT, 44 * s)] : []),
+        ...(input.text ? [sans(input.text, 46 * s, SOFT, 44 * s)] : []),
         sans("www.lincsknee.com/book-appointment", 40 * s, LIGHT_TEAL, 40 * s, 700),
         sans("General information only. It does not replace individual medical advice.", 30 * s, "#bcd7de", 48 * s),
       ],

@@ -1,12 +1,13 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { generateContentWithRetry } from "./geminiRetry";
-import { tidyCaption } from "./socialRules";
+import { tidyCaption, CLOSING_SLIDE } from "./socialRules";
 
 const apiKey = process.env.GEMINI_API_KEY;
 
 export interface CarouselSlide {
   slideNumber: number;
   text: string;
+  body?: string;
   imagePromptSuggestion: string;
   imageUrl?: string;
 }
@@ -16,6 +17,9 @@ export interface SocialCaptionResult {
   imagePromptSuggestion: string;
   slides?: CarouselSlide[];
   script?: string;
+  /** The words written on the picture. */
+  pictureTitle?: string;
+  pictureText?: string;
 }
 
 export interface SocialCaptionsBundle {
@@ -37,7 +41,7 @@ INSTAGRAM: Open with a scroll-stopping, high-impact hook in the very first line 
 
 INSTAGRAM_STORY: Generate a very short, high-impact text overlay script (maximum 15 words) suitable to be put directly on a vertical 9:16 story background image. Keep it punchy and call-to-action driven. Suggest a vertical 9:16 image prompt description.
 
-INSTAGRAM_CAROUSEL: Design a step-by-step educational slideshow of 3 to 5 slides. For each slide, define: Slide Number, Slide Text Overlay (under 15 words, big bold text), and a Slide Image Description that visually depicts that specific slide's point (see the image-description rule below) — never a repeated generic clinic photo across slides. Carousels are Instagram's strongest save/share format — frame the overall deck so slide 1 promises a clear payoff ("5 signs...", "3 steps to...") that earns a swipe-through.
+INSTAGRAM_CAROUSEL: Design a step-by-step educational slideshow: a cover slide, then 3 to 5 point slides, then a closing summary. A different photo for every slide. For each slide, define: Slide Number, Slide Text Overlay (a heading under 8 words), a Body (one or two short sentences, 10 to 25 words, that actually explain the point), and a Slide Image Description that visually depicts that specific slide's point (see the image-description rule below) — never a repeated generic clinic photo across slides. Carousels are Instagram's strongest save/share format — frame the overall deck so slide 1 promises a clear payoff ("5 signs...", "3 steps to...") that earns a swipe-through.
 
 INSTAGRAM_REEL: Design a short, 30-second conversational video script. Include: (1) A scroll-stopping video intro hook in the first 1-2 seconds (Reels are ranked heavily on watch-through rate, so losing the viewer early is the single biggest reach killer), (2) 3 short, punchy talking points, (3) Visual B-roll action cues for the camera, and (4) Voiceover narration text.
 
@@ -57,6 +61,47 @@ The clinic surgeon's rules for every post (these win over anything above):
 - Hashtags use towns and counties, not parkrun or other organisations' names.
 - Photos described for posts must look natural and real, not staged or like a model, with people of the right age for the topic (older people for knee replacement).
 
+The standard to match. These posts were approved by the surgeon. Write like them: plain, calm, useful, specific, no emoji, no sales language. A question to the reader, "save this" or "send it to someone" is enough as the closing line; only mention booking when the post is about booking. Patient posts that give advice end with "General information only. It does not replace individual medical advice." before the hashtags. (This replaces the earlier instructions about emoji, hooks and WhatsApp calls to action.)
+
+Approved Instagram post:
+"Hurt your knee? Most knee pain settles with simple care at home, but some signs should not wait.
+
+Swipe to see the 5 signs, and what to do about each one.
+
+If you cannot put weight on your knee, it is badly swollen, it locks or gives way, or it is hot and red with a high temperature, contact NHS 111 now.
+
+Save this post for the next time someone in your family or team gets hurt.
+
+#KneeInjury #KneePain #SportsInjury #Lincolnshire"
+
+Approved Facebook post:
+"\"Will exercise make my arthritis worse?\" It is a very common worry.
+
+National guidance from NICE recommends exercise for everyone with osteoarthritis, matched to what they need. Strengthening the muscles around the knee and general fitness both count.
+
+Your knee may feel more uncomfortable when you start. That does not mean you are doing damage. Doing it regularly is what brings the benefit, and it grows the longer you keep going.
+
+Not sure where to begin? A physiotherapist can help you choose the right exercises.
+
+What kind of exercise does your knee like best? Tell us below.
+
+#KneeArthritis #Osteoarthritis"
+
+Approved LinkedIn post (note the numbered clinical points written for a colleague):
+"A knee that swells within hours of a twist deserves an early specialist opinion.
+
+Four points in the history and examination help most:
+
+1. How fast did it swell? Swelling within hours suggests bleeding into the joint. Swelling the next day points more towards the meniscus or cartilage.
+
+2. Was there a pop? It is a classic feature of an anterior cruciate ligament injury.
+
+(...)
+
+What slows these patients down where you work?
+
+#KneeInjury #ACL #PrimaryCare"
+
 Clinic Contact Details & Rules:
 Always use these exact contact details for the clinic if a call-to-action or contact info is generated:
 - Website: www.lincsknee.com (Never use other domains like lincolnshirekneeclinic.co.uk)
@@ -72,6 +117,12 @@ function buildGenerationPrompt(topic: string): string {
   return `Topic: "${topic}"
 
 Write all six social formats now, in EXACTLY this format (including the literal markers on their own lines):
+
+PICTURE_HEADLINE:
+<the headline written on the picture, under 9 words>
+
+PICTURE_SUBLINE:
+<one short sentence under the headline, under 16 words>
 
 INSTAGRAM_CAPTION:
 <the Instagram post caption including hashtags>
@@ -89,16 +140,18 @@ INSTAGRAM_CAROUSEL_CAPTION:
 <the caption that goes with the carousel, including 3 to 5 hashtags>
 
 INSTAGRAM_CAROUSEL_SLIDES:
-Slide 1 Visual: <visual description for slide 1>
-Slide 1 Text: <text overlay for slide 1>
-Slide 2 Visual: <visual description for slide 2>
-Slide 2 Text: <text overlay for slide 2>
-Slide 3 Visual: <visual description for slide 3>
-Slide 3 Text: <text overlay for slide 3>
-Slide 4 Visual: <visual description for slide 4>
-Slide 4 Text: <text overlay for slide 4>
-Slide 5 Visual: <visual description for slide 5>
-Slide 5 Text: <text overlay for slide 5>
+Slide 1 Visual: <photo for slide 1>
+Slide 1 Text: <heading for slide 1>
+Slide 1 Body: <one line under the cover title>
+Slide 2 Visual: <photo for slide 2>
+Slide 2 Text: <heading for slide 2>
+Slide 2 Body: <the explanation>
+Slide 3 Visual: <photo for slide 3>
+Slide 3 Text: <heading for slide 3>
+Slide 3 Body: <the explanation>
+(continue in the same way, up to 6 slides)
+Closing Title: <heading for the last slide>
+Closing Text: <one or two sentences saying what to do next>
 
 INSTAGRAM_REEL_CAPTION:
 <the caption that goes with the Reel, including 3 to 5 hashtags>
@@ -132,36 +185,38 @@ function extractSection(output: string, startMarker: string, endMarker: string |
 
 function parseCarouselSlides(rawText: string): CarouselSlide[] {
   const slides: CarouselSlide[] = [];
-  const lines = rawText.split("\n");
-  let currentVisual = "";
+  let visual = "";
+  let closingTitle = "";
+  let closingBody = "";
 
-  for (const line of lines) {
+  for (const line of rawText.split("\n")) {
     const trimmed = line.trim();
-    if (!trimmed) continue;
-
-    const visualMatch = trimmed.match(/^Slide\s*(\d+)\s*Visual:\s*(.*)$/i);
-    const textMatch = trimmed.match(/^Slide\s*(\d+)\s*Text:\s*(.*)$/i);
-
-    if (visualMatch) {
-      currentVisual = visualMatch[2].trim();
-    } else if (textMatch) {
-      const num = parseInt(textMatch[1], 10);
-      const text = tidyCaption(textMatch[2].trim());
-      slides.push({
-        slideNumber: num,
-        text,
-        imagePromptSuggestion: currentVisual || `Visual slide guide for Slide ${num}`,
-      });
-      currentVisual = "";
+    const match = trimmed.match(/^(?:Slide\s*(\d+)\s*(Visual|Text|Body)|Closing\s*(Title|Text)):\s*(.*)$/i);
+    if (!match) continue;
+    const [, num, part, closing, value] = match;
+    const text = tidyCaption(value.trim());
+    if (closing) {
+      if (closing.toLowerCase() === "title") closingTitle = text;
+      else closingBody = text;
+    } else if (part.toLowerCase() === "visual") {
+      visual = text;
+    } else if (part.toLowerCase() === "text") {
+      slides.push({ slideNumber: Number(num), text, imagePromptSuggestion: visual || `Visual slide guide for Slide ${num}` });
+      visual = "";
+    } else if (slides.length) {
+      slides[slides.length - 1].body = text;
     }
   }
 
   // Fallback if formatting was slightly off
   if (slides.length === 0 && rawText.length > 10) {
+    slides.push({ slideNumber: 1, text: rawText, imagePromptSuggestion: "Visual slide guide" });
+  } else if (closingTitle || closingBody) {
     slides.push({
-      slideNumber: 1,
-      text: rawText,
-      imagePromptSuggestion: "Visual slide guide",
+      slideNumber: slides.length + 1,
+      text: closingTitle || "Save this for later",
+      body: closingBody,
+      imagePromptSuggestion: CLOSING_SLIDE,
     });
   }
 
@@ -178,7 +233,7 @@ const CTA_KEYWORDS = [
   "book", "whatsapp", "message us", "message our", "dm us", "dm our",
   "link in bio", "save this", "save it", "visit our website", "visit www",
   "get in touch", "contact us", "swipe up", "comment below", "send us a",
-  "reach out", "call us",
+  "reach out", "call us", "tell us", "share this", "send it", "send them", "send this", "?",
 ];
 
 function hasCallToAction(text: string): boolean {
@@ -187,11 +242,11 @@ function hasCallToAction(text: string): boolean {
 }
 
 const DEFAULT_CTA: Record<string, string> = {
-  instagram: "📲 Send us a WhatsApp message on 07770473437 to book a consultation.",
-  instagramStory: "📲 Message us to book a consultation!",
-  instagramCarousel: "📲 Send us a WhatsApp message on 07770473437 to book a consultation.",
-  instagramReel: "📲 Send us a WhatsApp message on 07770473437 to book a consultation.",
-  facebook: "💬 Send us a message to find out more, or book a consultation via WhatsApp on 07770473437.",
+  instagram: "Send us a WhatsApp message on 07770473437 to book a consultation.",
+  instagramStory: "Message us to book a consultation!",
+  instagramCarousel: "Send us a WhatsApp message on 07770473437 to book a consultation.",
+  instagramReel: "Send us a WhatsApp message on 07770473437 to book a consultation.",
+  facebook: "Send us a message to find out more, or book a consultation via WhatsApp on 07770473437.",
   linkedin: "Interested in referring a patient or learning more? Send us a message, or visit our website.",
 };
 
@@ -229,6 +284,10 @@ export async function writeSocialCaptions(topic: string): Promise<SocialCaptions
   const result = await generateContentWithRetry(model, buildGenerationPrompt(topic));
   const output = result.response.text() || "";
 
+  const picture = {
+    pictureTitle: tidyCaption(extractSection(output, "PICTURE_HEADLINE:", "PICTURE_SUBLINE:")),
+    pictureText: tidyCaption(extractSection(output, "PICTURE_SUBLINE:", "INSTAGRAM_CAPTION:")),
+  };
   const instagramCaption = extractSection(output, "INSTAGRAM_CAPTION:", "INSTAGRAM_IMAGE:");
   const instagramImage = extractSection(output, "INSTAGRAM_IMAGE:", "INSTAGRAM_STORY_CAPTION:");
   const instagramStoryCaption = extractSection(output, "INSTAGRAM_STORY_CAPTION:", "INSTAGRAM_STORY_IMAGE:");
@@ -250,14 +309,17 @@ export async function writeSocialCaptions(topic: string): Promise<SocialCaptions
 
   return {
     instagram: {
+      ...picture,
       caption: ensureCallToAction(instagramCaption, "instagram"),
       imagePromptSuggestion: instagramImage || `A representative image for "${topic}"`
     },
     facebook: {
+      ...picture,
       caption: ensureCallToAction(facebookCaption, "facebook"),
       imagePromptSuggestion: facebookImage || `A representative image for "${topic}"`
     },
     linkedin: {
+      ...picture,
       caption: ensureCallToAction(linkedinCaption, "linkedin"),
       imagePromptSuggestion: linkedinImage || `A representative image for "${topic}"`
     },
@@ -339,7 +401,7 @@ export async function rewriteCarouselSlides(
 ): Promise<{ caption: string; imagePromptSuggestion: string; slides: CarouselSlide[] }> {
   const model = getModel();
   const previousText = previousSlides
-    .map((s) => `Slide ${s.slideNumber} Visual: ${s.imagePromptSuggestion}\nSlide ${s.slideNumber} Text: ${s.text}`)
+    .map((s) => `Slide ${s.slideNumber} Visual: ${s.imagePromptSuggestion}\nSlide ${s.slideNumber} Text: ${s.text}\nSlide ${s.slideNumber} Body: ${s.body || ""}`)
     .join("\n");
 
   const prompt = `Topic: "${topic}"
@@ -353,13 +415,18 @@ ${revisionNotes ? `The reviewer's feedback for the rewrite: "${revisionNotes}"` 
 
 Write a revised 3 to 5 slide Instagram Carousel now, following the INSTAGRAM_CAROUSEL rules and the image description rule from your system instructions, in EXACTLY this format (including the literal markers on their own lines):
 
-Slide 1 Visual: <visual description for slide 1>
-Slide 1 Text: <text overlay for slide 1>
-Slide 2 Visual: <visual description for slide 2>
-Slide 2 Text: <text overlay for slide 2>
-Slide 3 Visual: <visual description for slide 3>
-Slide 3 Text: <text overlay for slide 3>
-(continue up to Slide 5 if needed)`;
+Slide 1 Visual: <photo>
+Slide 1 Text: <heading>
+Slide 1 Body: <explanation>
+Slide 2 Visual: <photo>
+Slide 2 Text: <heading>
+Slide 2 Body: <explanation>
+Slide 3 Visual: <photo>
+Slide 3 Text: <heading>
+Slide 3 Body: <explanation>
+(continue up to 6 slides)
+Closing Title: <heading>
+Closing Text: <what to do next>`;
 
   const result = await generateContentWithRetry(model, prompt);
   const output = result.response.text() || "";

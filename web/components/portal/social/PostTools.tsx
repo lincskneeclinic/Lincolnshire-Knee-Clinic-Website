@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import type { SocialOnlyPost } from "@/lib/socialOnlyPosts";
-import { BufferService, SocialPlatformKey } from "@/lib/socialRules";
+import { BufferService, CLOSING_SLIDE, SocialPlatformKey } from "@/lib/socialRules";
 import { useToast } from "@/components/portal/DashboardFeedback";
 import { ClinicPictureModal, PictureDraft } from "./ClinicPictureModal";
 import { Queue, ScheduleBox } from "./BufferPanel";
@@ -56,14 +56,15 @@ export function PostTools({
     setDraft({
       key: platform,
       kind: story ? "story" : "cover",
-      title: story ? content?.caption || post.topic : post.topic,
+      title: story ? content?.caption || post.topic : content?.pictureTitle || post.topic,
+      text: story ? undefined : content?.pictureText,
       photoUrl: photoFor(platform, content?.imageUrl),
     });
   };
 
   // Cover, numbered points and a closing summary, all from the slide texts.
   const makeSlides = async () => {
-    const content = slides.filter((s) => s.imagePromptSuggestion !== "Closing summary");
+    const content = slides.filter((s) => s.imagePromptSuggestion !== CLOSING_SLIDE);
     const missing = content.findIndex((s, i) => !photoFor(`slide-${i}`, s.imageUrl));
     if (missing >= 0) {
       toast.error(`Add a photo to slide ${missing + 1} first, then make the slides.`);
@@ -79,24 +80,31 @@ export function PostTools({
         sources[`slide-${i}`] = photoUrl;
         const canvas = await renderClinicPicture(
           i === 0
-            ? { kind: "cover", title: slide.text, text: "Swipe to read.", photoUrl, page: `1 of ${total}` }
-            : { kind: "point", title: slide.text, number: i, photoUrl, page: `${i + 1} of ${total}` }
+            ? { kind: "cover", title: slide.text, text: slide.body || "Swipe to read.", photoUrl, page: `1 of ${total}` }
+            : { kind: "point", title: slide.text, text: slide.body, number: i, photoUrl, page: `${i + 1} of ${total}` }
         );
         const imageUrl = await uploadCanvas(canvas, `clinic-slide-${i + 1}`);
         sources[`slide-${i}:made`] = imageUrl;
         made.push({ ...slide, imageUrl });
       }
       setProgress(`Making slide ${total} of ${total}…`);
+      const written = slides.find((s) => s.imagePromptSuggestion === CLOSING_SLIDE);
+      const last = {
+        title: written?.text || "Save this for later",
+        body: written?.body || "Know someone who would find this useful? Send them this post.",
+      };
+      const recap = content.slice(1).map((s, i) => `${i + 1}. ${s.text}`).join("\n");
       const closing = await renderClinicPicture({
         kind: "closing",
-        title: "Save this for later",
-        text: "Know someone who would find this useful? Send them this post.",
+        title: last.title,
+        text: recap ? `${recap}\n\n${last.body}` : last.body,
         page: `${total} of ${total}`,
       });
       made.push({
         slideNumber: total,
-        text: "Save this for later",
-        imagePromptSuggestion: "Closing summary",
+        text: last.title,
+        body: last.body,
+        imagePromptSuggestion: CLOSING_SLIDE,
         imageUrl: await uploadCanvas(closing, `clinic-slide-${total}`),
       });
       await save({ platform, slides: made });
