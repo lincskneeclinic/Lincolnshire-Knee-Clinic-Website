@@ -15,5 +15,5 @@ export function getRenderableImageUrl(suggestedImages?: any[]): string | null {
 
 export function cleanHeadingBugs(text: string): string {
   if (!text) return "";
-  return text.replace(/^(\s*)(#+)\s*(#+)\s*/gm, "$1$2 ");
+  return text.replace(/^([ \t]*)(#+)[ \t]+#+[ \t]+/gm, "$1$2 ");
 }

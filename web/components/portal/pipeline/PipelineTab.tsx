@@ -3,6 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { ContentPipelineRun, ContentPipelineReview } from "@/lib/contentPipeline";
+import type { ReviewItem } from "@/lib/reviewNotes";
+import type { NoteOption } from "@/lib/blogWriterAgent";
 import { RunDetailTab } from "@/lib/contentPipelineFormatting";
 import { PortalCard } from "@/components/portal/ui";
 import { StatusBadge } from "@/components/portal/pipeline/StatusBadge";
@@ -79,9 +81,8 @@ interface PipelineTabProps {
   insertMarkdown: (type: "bold" | "italic" | "underline" | "h1" | "h2" | "h3" | "bullet") => void;
   onReviseSelection: () => void;
   isRevisingSelection: boolean;
-  onResolveFlagWithAI: (flagText: string) => void;
-  onResolveFlagWithOwnWording: (flagText: string) => void;
-  resolvingFlagText: string | null;
+  onSuggestForNote: (item: ReviewItem) => Promise<NoteOption[]>;
+  onApplyNoteChoice: (item: ReviewItem, wording: string, rewrite: boolean) => Promise<void>;
   history: string[];
   historyIndex: number;
   onUndo: () => void;
@@ -179,9 +180,8 @@ export function PipelineTab({
   insertMarkdown,
   onReviseSelection,
   isRevisingSelection,
-  onResolveFlagWithAI,
-  onResolveFlagWithOwnWording,
-  resolvingFlagText,
+  onSuggestForNote,
+  onApplyNoteChoice,
   history,
   historyIndex,
   onUndo,
@@ -465,9 +465,8 @@ export function PipelineTab({
                   insertMarkdown={insertMarkdown}
                   onReviseSelection={onReviseSelection}
                   isRevisingSelection={isRevisingSelection}
-                  onResolveFlagWithAI={onResolveFlagWithAI}
-                  onResolveFlagWithOwnWording={onResolveFlagWithOwnWording}
-                  resolvingFlagText={resolvingFlagText}
+                  onSuggestForNote={onSuggestForNote}
+                  onApplyNoteChoice={onApplyNoteChoice}
                   history={history}
                   historyIndex={historyIndex}
                   onUndo={onUndo}
