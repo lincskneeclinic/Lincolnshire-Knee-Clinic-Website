@@ -200,3 +200,11 @@ export async function processDueWelcomeEmails(): Promise<void> {
     await setStoreValue(QUEUE_KEY, remaining);
   }
 }
+
+/** Drops the follow-up welcome emails still waiting for someone who has unsubscribed. */
+export async function cancelWelcomeSeries(email: string): Promise<void> {
+  const cleanEmail = email.trim().toLowerCase();
+  const queue = await getStoreValue<WelcomeSeriesEntry[]>(QUEUE_KEY, []);
+  const remaining = queue.filter((entry) => entry.email.trim().toLowerCase() !== cleanEmail);
+  if (remaining.length !== queue.length) await setStoreValue(QUEUE_KEY, remaining);
+}

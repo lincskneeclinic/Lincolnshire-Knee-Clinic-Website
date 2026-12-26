@@ -240,23 +240,20 @@ export function PipelineTab({
       <PortalCard padding="lg" className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-lg font-bold text-portal-text">Content Automation Pipeline</h2>
-            <span className="bg-portal-surface-alt text-portal-accent-text border border-clinical-teal/30 text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full">
-              Clinical Review Portal
-            </span>
+            <h2 className="text-lg font-bold text-portal-text">Write articles</h2>
           </div>
           <p className="text-xs text-portal-text/60 mt-1">
-            Review, edit, and approve AI-generated blog posts and multi-platform social captions.
+            Check, edit and publish the articles and social posts drafted for you.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {selectedRun && (
             <button
               onClick={onBackToList}
               className="bg-portal-surface-alt hover:bg-portal-text/5 text-portal-text/80 border border-portal-border/20 text-xs px-3.5 py-2 rounded-xl transition-colors cursor-pointer"
             >
-              ← Back to List
+              ← Back to list
             </button>
           )}
           <button
@@ -271,7 +268,7 @@ export function PipelineTab({
             className="bg-clinical-teal hover:bg-clinical-teal-hover text-white text-xs px-4 py-2 rounded-xl shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
           >
             <span>✨</span>
-            <span>Start New Run</span>
+            <span>New article</span>
           </button>
         </div>
       </PortalCard>
@@ -283,7 +280,6 @@ export function PipelineTab({
           <div className="bg-portal-surface border border-portal-border/10 rounded-2xl p-6 shadow-xl space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div className="flex items-center gap-3">
-                <span className="text-xs font-mono text-portal-text/60">{selectedRun.run_id}</span>
                 <StatusBadge status={selectedRun.status} isContinueEditing={isBlogEditInProgress(selectedRun)} />
               </div>
               <span className="text-xs text-portal-text/60 font-mono">
@@ -321,26 +317,26 @@ export function PipelineTab({
                           disabled={isSubmittingReview}
                           className="bg-[#059669] hover:bg-[#047857] text-white text-xs px-4 py-2 rounded-xl shadow transition-colors cursor-pointer disabled:opacity-60"
                         >
-                          Approve & Publish Blog
+                          Publish article
                         </button>
                         <button
                           onClick={onApproveDraft}
                           disabled={isSubmittingReview}
-                          className="bg-clinical-teal hover:bg-clinical-teal-hover text-white text-xs px-4 py-2 rounded-xl shadow transition-colors cursor-pointer disabled:opacity-60"
+                          className="text-portal-text/70 hover:text-portal-text underline underline-offset-4 text-xs px-2 py-2 cursor-pointer disabled:opacity-50"
                         >
-                          Approve Draft (Internal)
+                          Approve without publishing
                         </button>
                         <button
                           onClick={onStartEdit}
-                          className="border border-clinical-teal/40 hover:border-clinical-teal text-portal-accent-text hover:bg-clinical-teal/10 text-xs px-4 py-2 rounded-xl shadow transition-colors cursor-pointer"
+                          className="text-portal-text/70 hover:text-portal-text underline underline-offset-4 text-xs px-2 py-2 cursor-pointer disabled:opacity-50"
                         >
-                          Edit Draft
+                          Edit
                         </button>
                         <button
                           onClick={onOpenBlogRevision}
-                          className="border border-portal-border/20 hover:border-portal-border/40 text-portal-text/80 hover:bg-portal-text/5 text-xs px-4 py-2 rounded-xl shadow transition-colors cursor-pointer"
+                          className="text-portal-text/70 hover:text-portal-text underline underline-offset-4 text-xs px-2 py-2 cursor-pointer disabled:opacity-50"
                         >
-                          Request Revision
+                          Ask for changes
                         </button>
                       </>
                     )}
@@ -356,28 +352,32 @@ export function PipelineTab({
                           disabled={isSubmittingReview}
                           className="bg-[#059669] hover:bg-[#047857] text-white text-xs px-4 py-2 rounded-xl shadow transition-colors cursor-pointer disabled:opacity-60"
                         >
-                          Publish Blog to Website
+                          Publish article
                         </button>
                       )}
                       <button
                         onClick={onApproveAllSocial}
                         disabled={isSubmittingReview}
-                        className="bg-clinical-teal hover:bg-clinical-teal-hover text-white text-xs px-4 py-2 rounded-xl shadow transition-colors cursor-pointer disabled:opacity-60"
+                        className={`text-xs px-4 py-2 rounded-xl cursor-pointer disabled:opacity-60 ${
+                          selectedRun.published_urls?.blog_url
+                            ? "bg-clinical-teal hover:bg-clinical-teal-hover text-white shadow"
+                            : "border border-clinical-teal/40 text-portal-accent-text hover:bg-clinical-teal/10"
+                        }`}
                       >
-                        Approve All Platforms
+                        Approve all posts
                       </button>
                       <button
                         onClick={onOpenSocialRevision}
-                        className="border border-portal-border/20 hover:border-portal-border/40 text-portal-text/80 hover:bg-portal-text/5 text-xs px-4 py-2 rounded-xl shadow transition-colors cursor-pointer"
+                        className="text-portal-text/70 hover:text-portal-text underline underline-offset-4 text-xs px-2 py-2 cursor-pointer disabled:opacity-50"
                       >
-                        Request Revision
+                        Ask for changes
                       </button>
                       <button
                         onClick={onRevertToBlog}
                         disabled={isSubmittingReview}
-                        className="border border-amber-500/40 hover:border-amber-500 text-amber-300 hover:bg-amber-500/10 text-xs px-4 py-2 rounded-xl shadow transition-colors cursor-pointer disabled:opacity-50 font-sans"
+                        className="text-portal-text/70 hover:text-portal-text underline underline-offset-4 text-xs px-2 py-2 cursor-pointer disabled:opacity-50"
                       >
-                        ↩ Revert to Blog Review
+                        Back to the article
                       </button>
                     </div>
 
@@ -556,7 +556,7 @@ export function PipelineTab({
                   disabled={isSubmittingReview}
                   className="border border-portal-border/20 hover:border-portal-border/40 text-portal-text hover:bg-portal-text/5 text-xs px-4 py-2 rounded-xl shadow transition-colors cursor-pointer disabled:opacity-50 font-sans"
                 >
-                  ↩ Revert to Blog Review
+                  Back to the article
                 </button>
               </div>
 

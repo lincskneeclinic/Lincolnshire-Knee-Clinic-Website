@@ -115,7 +115,6 @@ interface ClickEvents {
 }
 
 interface OverviewTabProps {
-  analyticsConnected: boolean;
   needsAttention: NeedsAttentionItem[];
   /** False while the counts are still being fetched. */
   todoLoaded: boolean;
@@ -132,14 +131,12 @@ interface OverviewTabProps {
   articleReading: ArticleReading[] | null;
   /** Everyone on the contact list, including people who have not agreed to emails. */
   contacts: Contact[];
-  reviewNeededRunsCount: number;
   publishedAssetsCount: number;
   onNavigate: (tabId: string) => void;
   onTriggerTopic: (label: string) => void;
 }
 
 export function OverviewTab({
-  analyticsConnected,
   needsAttention,
   todoLoaded,
   trendingTopics,
@@ -152,7 +149,6 @@ export function OverviewTab({
   articleViews,
   articleReading,
   contacts,
-  reviewNeededRunsCount,
   publishedAssetsCount,
   onNavigate,
   onTriggerTopic,
@@ -196,10 +192,10 @@ export function OverviewTab({
       </PortalCard>
 
       {/* KPI Summary Cards — Overview-only (used to render on every tab) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-portal-surface border border-portal-border/10 rounded-2xl p-5 shadow-lg relative">
           <span className="text-[10px] uppercase tracking-wider text-portal-text/60 block mb-1">
-            Tracked Click Events
+            Calls, bookings and WhatsApp
           </span>
           <div className="text-xl xl:text-2xl font-bold text-portal-text font-mono">
             {totalClicks}
@@ -225,77 +221,22 @@ export function OverviewTab({
 
         <div className="bg-portal-surface border border-portal-border/10 rounded-2xl p-5 shadow-lg relative">
           <span className="text-[10px] uppercase tracking-wider text-portal-text/60 block mb-1">
-            Content Runs Needing Action
-          </span>
-          <div className="text-xl xl:text-2xl font-bold text-portal-text font-mono">
-            {reviewNeededRunsCount}
-          </div>
-          <p className="text-[11px] text-portal-text/60 mt-2">
-            Blog &amp; Social drafts awaiting approval
-          </p>
-        </div>
-
-        <div className="bg-portal-surface border border-portal-border/10 rounded-2xl p-5 shadow-lg relative">
-          <span className="text-[10px] uppercase tracking-wider text-portal-text/60 block mb-1">
-            Published Content Assets
+            Published
           </span>
           <div className="text-xl xl:text-2xl font-bold text-portal-text font-mono">
             {publishedAssetsCount}
           </div>
           <p className="text-[11px] text-portal-text/60 mt-2">
-            Live articles &amp; social packages
+            Articles and social posts that are live
           </p>
         </div>
       </div>
-
-      <PortalCard className="space-y-4">
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <div className="flex items-center gap-2">
-            <span className="bg-portal-surface-alt border border-clinical-teal/30 text-portal-accent-text text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
-              ✓ Click Events Active
-            </span>
-            <span className="bg-portal-surface-alt border border-clinical-teal/30 text-portal-accent-text text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
-              {analyticsConnected ? "✓ Microsoft Clarity Connected" : "Clarity Script Ready"}
-            </span>
-          </div>
-        </div>
-        <h2 className="text-lg font-serif font-bold text-portal-text">Live Practice Telemetry &amp; Content Insights</h2>
-        <p className="text-xs text-portal-text/70 max-w-3xl leading-relaxed">
-          This dashboard surfaces real enquiry topics from incoming contact messages, votes from patient content
-          polls, signup growth from validated opt-in consents, and real click event counters for call and booking
-          links. All data remains strictly aggregate and non-identifying.
-        </p>
-      </PortalCard>
-
 
       <OverviewCharts months={monthlyActions} articleViews={articleViews} articleReading={articleReading} contacts={contacts} />
 
       <VisitorActionsCard months={monthlyActions} bannerTitles={bannerTitles} />
 
       <SitePromptsToggleCard />
-
-      <PortalCard className="space-y-4">
-        <div className="border-b border-portal-border/10 pb-3">
-          <h3 className="text-xs font-bold text-portal-text uppercase tracking-wider">Call &amp; Appointment Click Events</h3>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-5 bg-portal-surface-alt border border-portal-border/5 rounded-xl space-y-2 text-center">
-            <span className="text-2xl">📞</span>
-            <h4 className="font-bold text-portal-text text-xs">&ldquo;Call Clinic Reception&rdquo; Clicks</h4>
-            <div className="font-mono text-xl font-bold text-portal-accent-text pt-1">{clickEvents.callNowClicks}</div>
-          </div>
-          <div className="p-5 bg-portal-surface-alt border border-portal-border/5 rounded-xl space-y-2 text-center">
-            <span className="text-2xl">📅</span>
-            <h4 className="font-bold text-portal-text text-xs">&ldquo;Book Appointment&rdquo; Clicks</h4>
-            <div className="font-mono text-xl font-bold text-portal-accent-text pt-1">{clickEvents.bookAppointmentClicks}</div>
-          </div>
-          <div className="p-5 bg-portal-surface-alt border border-portal-border/5 rounded-xl space-y-2 text-center">
-            <span className="text-2xl">💬</span>
-            <h4 className="font-bold text-portal-text text-xs">WhatsApp Help Clicks</h4>
-            <div className="font-mono text-xl font-bold text-portal-accent-text pt-1">{clickEvents.whatsappClicks}</div>
-          </div>
-        </div>
-      </PortalCard>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <PortalCard className="space-y-4">
@@ -320,7 +261,7 @@ export function OverviewTab({
                       onClick={() => onTriggerTopic(t.label)}
                       className="bg-portal-surface-alt hover:bg-portal-text/5 text-portal-accent-text border border-clinical-teal/40 text-[11px] px-2.5 py-1 rounded-xl transition-colors cursor-pointer shrink-0"
                     >
-                      🚀 Trigger Content Run
+                      Write an article
                     </button>
                   </div>
                   {t.latestQueries && t.latestQueries[0] && (

@@ -122,7 +122,7 @@ export function EducationHubTab({
     <PortalCard className="space-y-4">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-portal-border/10 pb-3">
         <div>
-          <h3 className="text-sm font-bold text-portal-text uppercase tracking-wider">Education Hub Articles</h3>
+          <h3 className="text-sm font-bold text-portal-text uppercase tracking-wider">Published articles</h3>
           <p className="text-xs text-portal-text/60 mt-1">
             Remove an article if it's outdated or the underlying evidence has changed — it disappears from the live
             site within a few minutes, no code deploy needed. Restoring it is just as instant. Use Edit to revise

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useLayoutEffect } from "react";
-import Link from "next/link";
 import { ContentPipelineRun, ContentPipelineReview } from "@/lib/contentPipeline";
 import { MIN_BLOG_BODY_LENGTH } from "@/lib/contentPipelineConstants";
 import { ARTICLE_CATEGORIES } from "@/lib/articleCategories";
@@ -11,6 +10,7 @@ import { formatLondonDate, formatLondonDateTime } from "@/lib/londonTime";
 import { DashboardFeedbackProvider, useToast, useConfirm, usePrompt } from "@/components/portal/DashboardFeedback";
 import { PortalThemeProvider, usePortalTheme } from "@/components/portal/PortalThemeProvider";
 import { PortalSidebar } from "@/components/portal/PortalSidebar";
+import { AccountMenu } from "@/components/portal/AccountMenu";
 import { CommunityReportsTab, CommunityReport } from "@/components/portal/community/CommunityReportsTab";
 import { OverviewTab, NeedsAttentionItem } from "@/components/portal/overview/OverviewTab";
 import { EnquiriesTab } from "@/components/portal/enquiries/EnquiriesTab";
@@ -217,16 +217,15 @@ function BusinessDashboardPageInner() {
   const [searchError, setSearchError] = useState<string | null>(null);
   const [searchPageCursor, setSearchPageCursor] = useState(1);
 
-  // Picks up ?tab=&metaConnect=&metaConnectDetail= after the Meta OAuth
-  // callback redirects back here, then strips them so a refresh doesn't
-  // re-show the toast or re-navigate.
+  // ?tab= keeps the open tab through a refresh, and is where the Meta sign-in
+  // returns to. The Meta result is stripped so it is not announced twice.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const tab = params.get("tab");
     const metaConnect = params.get("metaConnect");
     if (!tab && !metaConnect) return;
 
-    const validTabs = ["overview", "enquiries", "newsletter", "newsletterCreator", "pipeline", "clinicalReview", "community", "educationHub", "socialOnly"] as const;
+    const validTabs = ["overview", "enquiries", "newsletter", "newsletterCreator", "pipeline", "clinicalReview", "community", "educationHub", "socialOnly", "newsBanner", "medicoLegalContacts"] as const;
     if (tab && (validTabs as readonly string[]).includes(tab)) {
       setActiveTab(tab as (typeof validTabs)[number]);
     }
@@ -237,12 +236,24 @@ function BusinessDashboardPageInner() {
     }
 
     const url = new URL(window.location.href);
-    url.searchParams.delete("tab");
     url.searchParams.delete("metaConnect");
     url.searchParams.delete("metaConnectDetail");
     window.history.replaceState({}, "", url.toString());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const tabSaved = React.useRef(false);
+  useEffect(() => {
+    // Not on the first run: that would overwrite the tab being read above
+    if (!tabSaved.current) {
+      tabSaved.current = true;
+      return;
+    }
+    const url = new URL(window.location.href);
+    if (activeTab === "overview") url.searchParams.delete("tab");
+    else url.searchParams.set("tab", activeTab);
+    window.history.replaceState(window.history.state, "", url.toString());
+  }, [activeTab]);
 
   // Initialize/reset history stack when entering Edit mode
   useEffect(() => {
@@ -339,6 +350,13 @@ function BusinessDashboardPageInner() {
       );
       if (!proceed) return;
       handleReviewSubmission("blog", "edited");
+    } else {
+      const proceed = await confirmAction(
+        "Approve this article without publishing it, and move on to its social posts?",
+        { confirmLabel: "Approve" }
+      );
+      if (!proceed) return;
+      handleReviewSubmission("blog", "approved");
     }
   };
 
@@ -2653,14 +2671,51 @@ function BusinessDashboardPageInner() {
       )
     : subscribersList;
 
+  const [stoppingEmail, setStoppingEmail] = useState<string | null>(null);
+  const handleStopSubscriberEmails = async (subscriber: { email?: string; name?: string }) => {
+    const email = subscriber.email;
+    if (!email) return;
+    const proceed = await confirmAction(
+      `Stop all emails to ${subscriber.name || email}? Their record is kept, and they can sign up again.`,
+      { confirmLabel: "Stop emails", danger: true }
+    );
+    if (!proceed) return;
+    setStoppingEmail(email);
+    try {
+      const res = await fetch("/api/portal/settings/subscribers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error();
+      const same = (s: any) => s.email?.toLowerCase() === email.toLowerCase();
+      setStatsData((current: any) => ({
+        ...current,
+        newsletter: {
+          ...current.newsletter,
+          subscribersList: current.newsletter.subscribersList.map((s: any) => (same(s) ? { ...s, marketingConsent: false } : s)),
+        },
+      }));
+      fetchNewsletterEditions();
+      if (data.brevoUpdated) toast.success("Removed. No more emails will be sent to them.");
+      else toast.error("Removed from the website's list, but Brevo could not be updated. Please also block them in Brevo.");
+    } catch {
+      toast.error("That did not save. Please try again.");
+    } finally {
+      setStoppingEmail(null);
+    }
+  };
+
   const handleExportSubscribersCsv = () => {
-    const header = ["Name", "Email", "Primary Interest", "Consent Source", "Consent Date"];
+    const header = ["Name", "Email", "Primary Interest", "Consent Source", "Consent Date", "Receiving Emails"];
     const rows = filteredSubscribers.map((s) => [
       s.name || "",
       s.email || "",
       s.primaryInterest || "",
       s.consentSource || "",
       s.consentGivenAt ? formatDateSafe(s.consentGivenAt) : "",
+      s.marketingConsent === true ? "Yes" : "No",
     ]);
     const csv = [header, ...rows]
       .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
@@ -2738,21 +2793,21 @@ function BusinessDashboardPageInner() {
       icon: "📱",
     },
     {
-      label: "Content Pipeline",
-      description: "Runs awaiting draft or social review",
+      label: "Write articles",
+      description: "Drafts waiting for your approval",
       count: reviewNeededRuns.length,
       tabId: "pipeline",
       icon: "📝",
     },
     {
-      label: "Clinical Review",
-      description: "Pages needing a reviewer sign-off",
+      label: "Page sign-off",
+      description: "Pages waiting for your sign-off",
       count: reviewNeededPages.length,
       tabId: "clinicalReview",
       icon: "🩺",
     },
     {
-      label: "Community Reports",
+      label: "Forum reports",
       description: "Flagged posts or replies awaiting action",
       count: openCommunityReportsCount,
       tabId: "community",
@@ -2772,7 +2827,7 @@ function BusinessDashboardPageInner() {
       tabs: [
         {
           id: "pipeline",
-          label: "Pipeline",
+          label: "Write articles",
           icon: "📝",
           badge: reviewNeededRuns.length > 0 ? reviewNeededRuns.length : null,
         },
@@ -2784,7 +2839,7 @@ function BusinessDashboardPageInner() {
         },
         {
           id: "educationHub",
-          label: "Education Hub",
+          label: "Published articles",
           icon: "📚",
           badge: null,
         },
@@ -2804,7 +2859,7 @@ function BusinessDashboardPageInner() {
         { id: "medicoLegalContacts", label: "Medico-legal", icon: "⚖️" },
         {
           id: "community",
-          label: "Community",
+          label: "Forum reports",
           icon: "💬",
           badge: openCommunityReportsCount > 0 ? openCommunityReportsCount : null,
         },
@@ -2815,7 +2870,7 @@ function BusinessDashboardPageInner() {
       tabs: [
         {
           id: "clinicalReview",
-          label: "Review",
+          label: "Page sign-off",
           icon: "🩺",
           badge: reviewNeededPages.length > 0 ? reviewNeededPages.length : null,
         },
@@ -2896,118 +2951,30 @@ function BusinessDashboardPageInner() {
       {/* Top Header */}
       <header className="bg-portal-surface border-b border-portal-border/10 sticky top-0 z-30 shadow-lg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-3.5">
-          {/* Mobile Header (below md) */}
-          <div className="flex md:hidden flex-col gap-2.5">
-            <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => setIsMobileNavOpen(true)}
-                aria-label="Open navigation"
-                className="w-10 h-10 bg-portal-surface-alt border border-portal-border/10 rounded-xl flex items-center justify-center shrink-0 text-portal-text cursor-pointer"
-              >
-                ☰
-              </button>
-              <div className="w-10 h-10 bg-portal-surface-alt border border-clinical-teal/30 rounded-xl flex items-center justify-center shrink-0">
-                <img src="/brand/lkc-logo-k-transparent.png" alt="Lincolnshire Knee Clinic" className="w-7 h-7 object-contain" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center flex-wrap gap-1.5">
-                  <h1 className="font-serif text-base font-bold text-portal-text tracking-tight leading-tight">
-                    Lincolnshire Knee Clinic
-                  </h1>
-                  <span className="bg-portal-surface-alt border border-clinical-teal/30 text-portal-accent-text text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0">
-                    Practice Intelligence
-                  </span>
-                </div>
-                <p className="text-xs text-portal-text/60 leading-snug mt-0.5">
-                  Visitor Engagement, Event Telemetry &amp; Content Automation Pipeline
-                </p>
-              </div>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setIsMobileNavOpen(true)}
+              aria-label="Open navigation"
+              className="md:hidden w-10 h-10 bg-portal-surface-alt border border-portal-border/10 rounded-xl flex items-center justify-center shrink-0 text-portal-text cursor-pointer"
+            >
+              ☰
+            </button>
+            <div className="hidden sm:flex w-10 h-10 bg-portal-surface-alt border border-clinical-teal/30 rounded-xl items-center justify-center shrink-0">
+              <img src="/brand/lkc-logo-k-transparent.png" alt="" className="w-7 h-7 object-contain" />
             </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <Link
-                href="/"
-                className="bg-portal-surface-alt hover:bg-portal-text/5 border border-clinical-teal/30 text-portal-accent-text text-[11px] py-1.5 px-2 rounded-lg transition-colors inline-flex items-center justify-center gap-1"
-              >
-                ← Return to Website
-              </Link>
-              <button
-                type="button"
-                onClick={() => setIsAdminPasswordOpen((value) => !value)}
-                className="bg-portal-surface-alt hover:bg-portal-text/5 border border-portal-border/10 text-portal-text/70 text-[11px] py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1 cursor-pointer"
-              >
-                Change Password
-              </button>
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="bg-portal-surface-alt hover:bg-portal-text/5 border border-portal-border/10 text-portal-text/70 text-[11px] py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1 cursor-pointer"
-              >
-                {theme === "dark" ? "🌙 Dark" : "☀️ Light"}
-              </button>
-              <button
-                type="button"
-                onClick={handleAdminLogout}
-                className="bg-portal-surface-alt hover:bg-portal-text/5 border border-portal-border/10 text-portal-text/70 text-[11px] py-1.5 px-2 rounded-lg inline-flex items-center justify-center gap-1 cursor-pointer"
-              >
-                Sign Out
-              </button>
+            <div className="min-w-0 flex-1">
+              <h1 className="font-serif text-base sm:text-lg font-bold text-portal-text tracking-tight leading-tight">
+                Lincolnshire Knee Clinic
+              </h1>
+              <p className="text-xs text-portal-text/60 leading-snug">Staff area</p>
             </div>
-          </div>
-
-          {/* Desktop/Tablet Header (md and up) — unchanged */}
-          <div className="hidden md:flex md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-portal-surface-alt border border-clinical-teal/30 rounded-xl flex items-center justify-center shrink-0">
-                <img src="/brand/lkc-logo-k-transparent.png" alt="Lincolnshire Knee Clinic" className="w-7 h-7 object-contain" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h1 className="font-serif text-base sm:text-lg font-bold text-portal-text tracking-tight">
-                    Lincolnshire Knee Clinic
-                  </h1>
-                  <span className="bg-portal-surface-alt border border-clinical-teal/30 text-portal-accent-text text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
-                    Practice Intelligence
-                  </span>
-                </div>
-                <p className="text-xs text-portal-text/60">
-                  Visitor Engagement, Event Telemetry &amp; Content Automation Pipeline
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-                title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-                className="bg-portal-surface-alt hover:bg-portal-text/5 border border-portal-border/10 text-portal-text/70 text-xs py-1.5 px-3 rounded-xl inline-flex items-center gap-1 cursor-pointer"
-              >
-                {theme === "dark" ? "🌙" : "☀️"}
-              </button>
-              <Link
-                href="/"
-                className="bg-portal-surface-alt hover:bg-portal-text/5 border border-clinical-teal/30 text-portal-accent-text text-xs py-1.5 px-3.5 rounded-xl transition-colors inline-flex items-center gap-1.5"
-              >
-                ← Return to Website
-              </Link>
-              <button
-                type="button"
-                onClick={() => setIsAdminPasswordOpen((value) => !value)}
-                className="bg-portal-surface-alt hover:bg-portal-text/5 border border-portal-border/10 text-portal-text/70 text-xs py-1.5 px-3 rounded-xl inline-flex items-center gap-1 cursor-pointer"
-              >
-                Change Password
-              </button>
-              <button
-                type="button"
-                onClick={handleAdminLogout}
-                className="bg-portal-surface-alt hover:bg-portal-text/5 border border-portal-border/10 text-portal-text/70 text-xs py-1.5 px-3 rounded-xl inline-flex items-center gap-1 cursor-pointer"
-              >
-                Sign Out
-              </button>
-            </div>
+            <AccountMenu
+              theme={theme}
+              onToggleTheme={toggleTheme}
+              onChangePassword={() => setIsAdminPasswordOpen((value) => !value)}
+              onSignOut={handleAdminLogout}
+            />
           </div>
 
           {isAdminPasswordOpen && (
@@ -3077,7 +3044,6 @@ function BusinessDashboardPageInner() {
             {/* TAB: OVERVIEW */}
             {activeTab === "overview" && (
               <OverviewTab
-                analyticsConnected={!!statsData?.analyticsConnected}
                 needsAttention={needsAttentionItems}
                 todoLoaded={todoLoaded}
                 trendingTopics={trendingTopics}
@@ -3090,7 +3056,6 @@ function BusinessDashboardPageInner() {
                 articleReading={statsData?.articleReading ?? null}
                 contacts={subscribersList}
                 totalClicks={totalClicks}
-                reviewNeededRunsCount={reviewNeededRuns.length}
                 publishedAssetsCount={pipelineRuns.filter((r) => r.status === "published").length}
                 onNavigate={handleNavTabClick}
                 onTriggerTopic={(label) => {
@@ -3121,6 +3086,8 @@ function BusinessDashboardPageInner() {
                 hasAnySubscribers={subscribersList.length > 0}
                 filteredSubscribers={filteredSubscribers}
                 onExportCsv={handleExportSubscribersCsv}
+                stoppingEmail={stoppingEmail}
+                onStopEmails={handleStopSubscriberEmails}
               />
             )}
 
