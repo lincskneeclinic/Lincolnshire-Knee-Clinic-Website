@@ -5,6 +5,7 @@ import type { SocialOnlyPost } from "@/lib/socialOnlyPosts";
 import { BufferService, CLOSING_SLIDE, SocialPlatformKey } from "@/lib/socialRules";
 import { useToast } from "@/components/portal/DashboardFeedback";
 import { ClinicPictureModal, PictureDraft } from "./ClinicPictureModal";
+import { firstPhotos, PhotoSuggestions } from "./PhotoSuggestions";
 import { Queue, ScheduleBox } from "./BufferPanel";
 import { renderClinicPicture, uploadCanvas } from "./clinicTemplate";
 
@@ -55,11 +56,32 @@ export function PostTools({
     const story = platform === "instagramStory";
     setDraft({
       key: platform,
+      wanted: content?.imagePromptSuggestion || post.topic,
+      topic: post.topic,
       kind: story ? "story" : "cover",
       title: story ? content?.caption || post.topic : content?.pictureTitle || post.topic,
       text: story ? undefined : content?.pictureText,
       photoUrl: photoFor(platform, content?.imageUrl),
     });
+  };
+
+  // The slides that need a photo: all but the closing summary.
+  const photoSlides = slides.filter((s) => s.imagePromptSuggestion !== CLOSING_SLIDE);
+  const setSlidePhotos = (photos: Record<number, string>) =>
+    save({ platform, slides: slides.map((s, i) => (photos[i] ? { ...s, imageUrl: photos[i] } : s)) });
+
+  const fillSlides = async () => {
+    const empty = photoSlides.map((s, i) => ({ s, i })).filter(({ s, i }) => !photoFor(`slide-${i}`, s.imageUrl));
+    setProgress("Finding photos…");
+    try {
+      const urls = await firstPhotos(empty.map(({ s }) => s.imagePromptSuggestion || s.text), post.topic);
+      await setSlidePhotos(Object.fromEntries(empty.map(({ i }, n) => [i, urls[n]])));
+      toast.success("Photos added. Check each one, and change any that don't fit.");
+    } catch (err: any) {
+      toast.error(err?.message || "Photos could not be added.");
+    } finally {
+      setProgress(null);
+    }
   };
 
   // Cover, numbered points and a closing summary, all from the slide texts.
@@ -124,6 +146,34 @@ export function PostTools({
         <button onClick={openSingle} className="text-xs font-semibold text-portal-accent-text underline cursor-pointer">
           Make clinic picture
         </button>
+      )}
+      {!post.archived && isCarousel && photoSlides.length > 0 && (
+        <div className="space-y-2 border-b border-portal-border/10 pb-2">
+          <p className="text-[11px] font-bold text-portal-text">Photos for the slides</p>
+          {photoSlides.some((s, i) => !photoFor(`slide-${i}`, s.imageUrl)) && (
+            <button onClick={fillSlides} disabled={!!progress} className="text-xs font-semibold text-portal-accent-text underline cursor-pointer disabled:opacity-50">
+              Add a suggested photo to every empty slide
+            </button>
+          )}
+          {photoSlides.map((s, i) => {
+            const photo = photoFor(`slide-${i}`, s.imageUrl);
+            return (
+              <div key={i} className="flex gap-2 items-start">
+                {photo ? (
+                  <img src={photo} alt="" className="w-10 h-10 rounded object-cover shrink-0" />
+                ) : (
+                  <span className="w-10 h-10 rounded bg-portal-surface shrink-0" />
+                )}
+                <div className="flex-1 min-w-0">
+                  <p className="text-[11px] text-portal-text truncate">
+                    {i + 1}. {s.text}
+                  </p>
+                  <PhotoSuggestions description={s.imagePromptSuggestion || s.text} topic={post.topic} onChosen={(url) => setSlidePhotos({ [i]: url })} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
       )}
       {!post.archived && isCarousel && slides.length > 0 && (
         <button onClick={makeSlides} disabled={!!progress} className="text-xs font-semibold text-portal-accent-text underline cursor-pointer disabled:opacity-50">

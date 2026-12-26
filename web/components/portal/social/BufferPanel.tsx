@@ -153,7 +153,12 @@ export function ScheduleBox({
       : platform === "instagramCarousel"
         ? post.instagramCarousel!.slides.some((s) => !s.imageUrl)
           ? "Every slide needs a picture."
-          : null
+          : post.instagramCarousel!.slides.some((s, i) => {
+                const made = post.pictureSources?.[`slide-${i}:made`];
+                return made && made !== s.imageUrl;
+              })
+            ? "A photo has changed. Make all slides again first."
+            : null
         : platform === "instagramReel"
           ? post.instagramReel!.videoUrl
             ? null

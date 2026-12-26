@@ -3,9 +3,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import { PortalModal } from "@/components/portal/ui";
 import { useToast } from "@/components/portal/DashboardFeedback";
+import { PhotoSuggestions } from "./PhotoSuggestions";
 import { renderClinicPicture, uploadCanvas, uploadPhoto, TemplateInput, TemplateKind } from "./clinicTemplate";
 
 export interface PictureDraft extends TemplateInput {
+  /** What the photo should show, and the post's subject, for suggestions. */
+  wanted: string;
+  topic: string;
   /** Where to remember the plain photo, so the design can be redone later. */
   key: string;
 }
@@ -119,6 +123,7 @@ export function ClinicPictureModal({
                 className="block w-full text-[10px] text-portal-text/70 mt-1"
               />
             </label>
+            <PhotoSuggestions description={input.wanted} topic={input.topic} onChosen={(photoUrl) => set({ photoUrl })} />
             <div className="grid grid-cols-2 gap-3">
               <label className="block text-[10px] text-portal-text/60">
                 Move photo left or right
