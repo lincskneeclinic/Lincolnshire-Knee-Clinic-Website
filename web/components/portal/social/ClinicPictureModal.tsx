@@ -89,7 +89,26 @@ export function ClinicPictureModal({
   };
 
   return (
-    <PortalModal isOpen onClose={() => !busy && onClose()} title={<span>Clinic picture</span>}>
+    <PortalModal
+      isOpen
+      onClose={() => !busy && onClose()}
+      title={<span>Clinic picture</span>}
+      footer={
+        <>
+          <button type="button" onClick={onClose} disabled={busy} className="text-xs text-portal-text/70 px-3 py-2 cursor-pointer disabled:opacity-50">
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={use}
+            disabled={busy || !preview}
+            className="bg-clinical-teal hover:bg-clinical-teal-hover text-white text-xs px-4 py-2 rounded-xl cursor-pointer disabled:opacity-50"
+          >
+            {busy ? "Saving…" : "Use this picture"}
+          </button>
+        </>
+      }
+    >
       <div className="space-y-3 text-left">
         {input.kind !== "story" && (
           <label className="block text-[10px] text-portal-text/60">
@@ -109,7 +128,7 @@ export function ClinicPictureModal({
         </label>
         <label className="block text-[10px] text-portal-text/60">
           Smaller text (optional)
-          <textarea value={input.text || ""} onChange={(e) => set({ text: e.target.value })} rows={2} className={field} />
+          <textarea value={input.text || ""} onChange={(e) => set({ text: e.target.value })} rows={4} className={field} />
         </label>
         {input.kind !== "closing" && (
           <>
@@ -141,19 +160,6 @@ export function ClinicPictureModal({
         ) : (
           <p className="text-xs text-portal-text/60 text-center py-6">{problem || "Drawing…"}</p>
         )}
-        <div className="flex justify-end gap-2">
-          <button type="button" onClick={onClose} disabled={busy} className="text-xs text-portal-text/70 px-3 py-2 cursor-pointer disabled:opacity-50">
-            Cancel
-          </button>
-          <button
-            type="button"
-            onClick={use}
-            disabled={busy || !preview}
-            className="bg-clinical-teal hover:bg-clinical-teal-hover text-white text-xs px-4 py-2 rounded-xl cursor-pointer disabled:opacity-50"
-          >
-            {busy ? "Saving…" : "Use this picture"}
-          </button>
-        </div>
       </div>
     </PortalModal>
   );
