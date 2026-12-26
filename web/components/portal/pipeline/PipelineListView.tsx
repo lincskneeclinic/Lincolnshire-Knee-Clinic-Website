@@ -132,8 +132,8 @@ export function PipelineListView({
                 onClick={() => onSelectRun(run.run_id)}
                 className="p-4 bg-portal-surface-alt border border-portal-border/10 hover:border-portal-border/20 rounded-xl transition-all space-y-2 cursor-pointer"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <h4 className="text-xs text-portal-text/90 font-semibold line-clamp-2">{run.topic}</h4>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="min-w-[12rem] flex-1 text-xs text-portal-text/90 font-semibold line-clamp-2">{run.topic}</h4>
                   <StatusBadge status={run.status} isContinueEditing={isBlogEditInProgress(run)} />
                 </div>
                 <div className="flex justify-between items-center">

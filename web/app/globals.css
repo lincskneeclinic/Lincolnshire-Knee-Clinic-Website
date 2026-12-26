@@ -349,3 +349,14 @@ body {
 [data-portal-theme] .text-\[13px\] {
   font-size: 15px;
 }
+
+/* Staff area: status bubbles stay on one line, with the words in the middle. */
+[data-portal-theme] span.rounded-full:not(.hidden) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1.4;
+}
