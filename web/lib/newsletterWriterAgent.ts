@@ -34,7 +34,8 @@ Guidelines:
    - SIGN-OFF: ${signOffInstructions()}
    - DISCLAIMER: A brief note that the newsletter is for educational purposes and doesn't replace formal medical advice.
    - REFERENCES: Last, a section headed "### Sources" listing the clinical studies and guidelines (with PMIDs/journals) so patients know it is fully evidence-based.
-4. Formatting: Write in markdown. Do NOT use H1 (#) or H2 (##) headers. Only use H3 (###) headers for main sections to ensure compatibility with email template formatting. Use bold text for key takeaways. Keep paragraphs around 3-4 sentences.`,
+4. Formatting: Write in markdown. Do NOT use H1 (#) or H2 (##) headers. Only use H3 (###) headers for main sections to ensure compatibility with email template formatting. Use bold text for key takeaways. Keep paragraphs around 3-4 sentences.
+5. The clinic does not offer robotic-assisted surgery. You may report research about it, but never say or suggest that this clinic offers it.`,
   });
 
   let userPrompt = `Please write an evidence-based patient newsletter with this as the main story: "${topic}".\n\n`;
