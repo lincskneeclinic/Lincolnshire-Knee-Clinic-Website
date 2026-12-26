@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect, useCallback, useLayoutEffect } from "react";
 import { ContentPipelineRun, ContentPipelineReview } from "@/lib/contentPipeline";
-import { openReviewNotes, wordingWarnings } from "@/lib/reviewNotes";
+import { openReviewNotes, resolveReviewItem, wordingWarnings, type ReviewItem } from "@/lib/reviewNotes";
+import type { NoteOption } from "@/lib/blogWriterAgent";
 import { MIN_BLOG_BODY_LENGTH } from "@/lib/contentPipelineConstants";
 import { ARTICLE_CATEGORIES } from "@/lib/articleCategories";
 import { SocialOnlyPost } from "@/lib/socialOnlyPosts";
@@ -337,7 +338,7 @@ function BusinessDashboardPageInner() {
     const open = openReviewNotes(editBody).length + openReviewNotes(editArticleBody).length;
     if (open > 0) {
       toast.error(
-        `${open} ${open === 1 ? "note is" : "notes are"} still to be checked. Press Edit and deal with each one in both versions first.`
+        `${open} ${open === 1 ? "note is" : "notes are"} still to be checked. Deal with each one in both versions first.`
       );
       return false;
     }
@@ -744,70 +745,55 @@ function BusinessDashboardPageInner() {
     }
   };
 
-  // Resolves a "[NEEDS CLINICAL REVIEW]" flag directly: flags are extracted
-  // from the body via regex, so flagText is always a literal substring —
-  // locate it, replace it with the AI's resolution, and stop. useOwnWording
-  // prompts for the reviewer's decision first; the AI still writes it up as
-  // proper prose rather than inserting the raw note verbatim.
-  const [resolvingFlagText, setResolvingFlagText] = useState<string | null>(null);
-  const applyFlagResolution = async (flagText: string, reviewerDecision?: string) => {
-    if (!selectedRun) return;
-    const isArticle = activeDraftSubTab === "technical";
-    const currentBody = isArticle ? editArticleBody : editBody;
-    const flagIndex = currentBody.indexOf(flagText);
-    if (flagIndex === -1) {
-      toast.error("Couldn't find that flag in the current draft text — it may already have been edited or resolved.");
-      return;
-    }
-
-    setResolvingFlagText(flagText);
-    try {
-      const precedingContext = currentBody.slice(Math.max(0, flagIndex - 600), flagIndex);
-      const res = await fetch(
-        `/api/portal/content-pipeline/runs/${encodeURIComponent(selectedRun.run_id)}/resolve-flag`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ isArticle, flagText, precedingContext, reviewerDecision }),
-        }
-      );
-      const data = await res.json();
-      if (!data.success || !data.resolvedText) {
-        throw new Error(data.error || "Failed to resolve the flag.");
-      }
-
-      const newText =
-        currentBody.slice(0, flagIndex) + data.resolvedText + currentBody.slice(flagIndex + flagText.length);
-
-      if (isArticle) {
-        setEditArticleBody(newText);
-      } else {
-        setEditBody(newText);
-        pushHistory(newText);
-      }
-
-      toast.success("Flag resolved — review the change, then Approve/Save when ready.");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to resolve the flag.");
-    } finally {
-      setResolvingFlagText(null);
-    }
-  };
-
-  const handleResolveFlagWithAI = (flagText: string) => {
-    applyFlagResolution(flagText);
-  };
-
-  const handleResolveFlagWithOwnWording = async (flagText: string) => {
-    const decision = await promptAction(
-      "What's your decision or wording for this? I'll turn it into well-written, properly formatted text that fits the surrounding paragraph.",
+  // Wordings to choose from for one of the writer's review notes.
+  const handleSuggestForNote = async (item: ReviewItem): Promise<NoteOption[]> => {
+    if (!selectedRun) return [];
+    const res = await fetch(
+      `/api/portal/content-pipeline/runs/${encodeURIComponent(selectedRun.run_id)}/resolve-flag`,
       {
-        multiline: true,
-        placeholder: "e.g. Yes, include the 10-year National Joint Registry revision rates for partial vs total knee replacement...",
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          isArticle: activeDraftSubTab === "technical",
+          note: item.note,
+          paragraph: item.paragraph,
+        }),
       }
     );
-    if (!decision || !decision.trim()) return;
-    await applyFlagResolution(flagText, decision.trim());
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || "Could not suggest wording.");
+    return data.options;
+  };
+
+  // Puts the chosen wording in place of a note. Outside the editor it is saved at once.
+  const handleApplyNoteChoice = async (item: ReviewItem, wording: string, rewrite: boolean) => {
+    const isArticle = activeDraftSubTab === "technical";
+    const newBody = resolveReviewItem(isArticle ? editArticleBody : editBody, item, wording, rewrite);
+    if (isArticle) {
+      setEditArticleBody(newBody);
+    } else {
+      setEditBody(newBody);
+      pushHistory(newBody);
+    }
+    if (isEditMode) {
+      toast.success("Done. Press Save Progress to keep it.");
+      return;
+    }
+    const body = isArticle ? editBody : newBody;
+    const articleBody = isArticle ? newBody : editArticleBody;
+    await handleReviewSubmission("blog", "save_progress", {
+      title: editTitle,
+      excerpt: editExcerpt,
+      body_markdown: body,
+      body,
+      suggestedImages: editSuggestedImages,
+      category: editCategory,
+      article_title: editArticleTitle,
+      article_excerpt: editArticleExcerpt,
+      article_body_markdown: articleBody,
+      article_body: articleBody,
+      article_suggested_images: editArticleSuggestedImages,
+    });
   };
 
   const handleAttachPlaceholderImage = (placeholderId: string, label: string, url: string, isFeatured?: boolean) => {
@@ -3407,9 +3393,8 @@ function BusinessDashboardPageInner() {
                 insertMarkdown={insertMarkdown}
                 onReviseSelection={handleReviseSelection}
                 isRevisingSelection={isRevisingSelection}
-                onResolveFlagWithAI={handleResolveFlagWithAI}
-                onResolveFlagWithOwnWording={handleResolveFlagWithOwnWording}
-                resolvingFlagText={resolvingFlagText}
+                onSuggestForNote={handleSuggestForNote}
+                onApplyNoteChoice={handleApplyNoteChoice}
                 history={history}
                 historyIndex={historyIndex}
                 onUndo={handleUndo}
