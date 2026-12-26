@@ -10,7 +10,7 @@ import { ConnectedAccountsCard } from "@/components/portal/social/ConnectedAccou
 import { downloadImageFile } from "@/lib/downloadImageFile";
 import { formatDateSafe } from "@/lib/formatDate";
 import { BufferCalendar, useBufferQueue } from "@/components/portal/social/BufferPanel";
-import { PostTools } from "@/components/portal/social/PostTools";
+import { attachInClinicDesign, PostTools } from "@/components/portal/social/PostTools";
 
 type PlatformKey = "instagram" | "facebook" | "linkedin" | "instagramStory" | "instagramCarousel" | "instagramReel";
 type SocialOnlySubTab = "feed" | "story" | "carousel" | "reel" | "brandkit";
@@ -101,6 +101,15 @@ export function SocialPostsTab({
   const onPostChanged = (updated: SocialOnlyPost) => {
     onSelectPost(updated);
     onPostSaved(updated);
+  };
+  const designPhoto = async (platform: "instagram" | "facebook" | "linkedin" | "instagramStory", url: string) => {
+    if (!selectedPost) return;
+    try {
+      await attachInClinicDesign(selectedPost, platform, url, onPostChanged);
+      toast.success("Picture made in the clinic design. Check it before approving.");
+    } catch (err: any) {
+      toast.error(err?.message || "The clinic design could not be made. The plain photo is attached.");
+    }
   };
   const tools = (platform: PlatformKey) =>
     selectedPost && (
@@ -246,6 +255,8 @@ export function SocialPostsTab({
                       onAttachImage={(url) => onAttachSocialImage(selectedPost.id, "instagram", url)}
                       imagePromptSuggestion={selectedPost.instagram.imagePromptSuggestion}
                       onGenerateImage={(prompt) => onGenerateSocialImage(selectedPost.id, "instagram", prompt)}
+                      clinicDesign
+                      onGeneratedImage={(url) => designPhoto("instagram", url)}
                       isGeneratingImage={generatingImageKey === `${selectedPost.id}-instagram`}
                       showManualUploadGuide={queue.state !== "ready"}
                       sourceType="social_only"
@@ -272,6 +283,8 @@ export function SocialPostsTab({
                       onAttachImage={(url) => onAttachSocialImage(selectedPost.id, "facebook", url)}
                       imagePromptSuggestion={selectedPost.facebook.imagePromptSuggestion}
                       onGenerateImage={(prompt) => onGenerateSocialImage(selectedPost.id, "facebook", prompt)}
+                      clinicDesign
+                      onGeneratedImage={(url) => designPhoto("facebook", url)}
                       isGeneratingImage={generatingImageKey === `${selectedPost.id}-facebook`}
                       showManualUploadGuide={queue.state !== "ready"}
                       sourceType="social_only"
@@ -298,6 +311,8 @@ export function SocialPostsTab({
                       onAttachImage={(url) => onAttachSocialImage(selectedPost.id, "linkedin", url)}
                       imagePromptSuggestion={selectedPost.linkedin.imagePromptSuggestion}
                       onGenerateImage={(prompt) => onGenerateSocialImage(selectedPost.id, "linkedin", prompt)}
+                      clinicDesign
+                      onGeneratedImage={(url) => designPhoto("linkedin", url)}
                       isGeneratingImage={generatingImageKey === `${selectedPost.id}-linkedin`}
                       showManualUploadGuide={queue.state !== "ready"}
                     />
@@ -343,6 +358,8 @@ export function SocialPostsTab({
                         `A premium vertical 9:16 background image for "${selectedPost.topic}"`
                       }
                       onGenerateImage={(prompt) => onGenerateSocialImage(selectedPost.id, "instagramStory", prompt)}
+                      clinicDesign
+                      onGeneratedImage={(url) => designPhoto("instagramStory", url)}
                       isGeneratingImage={generatingImageKey === `${selectedPost.id}-instagramStory`}
                       showManualUploadGuide={queue.state !== "ready"}
                       sourceType="social_only"
@@ -387,6 +404,7 @@ export function SocialPostsTab({
                           caption: selectedPost.instagramCarousel?.caption || "",
                         });
                       }}
+                      clinicDesign
                       onGenerateImage={(prompt, slideIndex) =>
                         onGenerateSocialImage(selectedPost.id, "instagramCarousel", prompt, slideIndex)
                       }

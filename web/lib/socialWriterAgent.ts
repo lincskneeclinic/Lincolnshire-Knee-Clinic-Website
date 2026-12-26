@@ -120,6 +120,8 @@ Important: Do NOT write "Call 07770473437" or ask patients to call. Instead, spe
 
 Do not invent medical claims. Do not use fake statistics. Keep the clinic's tone empathetic and professional throughout.
 
+Every photo description must show a person's knee clearly in the picture (being held, exercised, walked on or looked after), not hidden under a blanket.
+
 Image description rule (applies to standard posts, stories, and every carousel slide): suggest a short, concrete description of a single representative image (for an AI image generator or manual photo selection). The image MUST depict the SPECIFIC subject the post is actually about — not a generic clinic photo. First identify exactly what the caption discusses (a symptom, a time of day, a body position, a piece of equipment, an activity, an anatomical structure, a recovery stage, etc.), then describe an image of that exact thing. For example: a post about nighttime pain or trouble sleeping after surgery should describe a patient in bed adjusting a pillow beneath an elevated knee at night — NOT a desk with an anatomical model. A post about icing should describe an ice pack being applied to a knee — NOT a consultation room. A post about a specific exercise should describe a patient performing that exact exercise. Only fall back to a generic clinic scene (consultant consultation, clinical room with navy/teal branding, anatomical model, rehab exercise under physiotherapist supervision, surgical diagram) when the topic genuinely has no specific visual subject of its own (e.g. a practice announcement).`;
 
 function buildGenerationPrompt(topic: string): string {

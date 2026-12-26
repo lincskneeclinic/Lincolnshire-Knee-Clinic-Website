@@ -52,9 +52,11 @@ interface Props {
   contextHints: GenerateImageContextHints;
   contentType?: GenerateImageContentType;
   onGenerated: (result: GeneratedImageResult) => void;
+  /** The picture goes into the clinic design afterwards: no logo on the photo, and the knee in view. */
+  forClinicDesign?: boolean;
 }
 
-export default function GenerateImageModal({ isOpen, onClose, contextHints, contentType = "blog", onGenerated }: Props) {
+export default function GenerateImageModal({ isOpen, onClose, contextHints, contentType = "blog", onGenerated, forClinicDesign }: Props) {
   const [isLoadingPrompt, setIsLoadingPrompt] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -89,7 +91,11 @@ export default function GenerateImageModal({ isOpen, onClose, contextHints, cont
           setCategory(data.category);
           setCategoryLabel(data.categoryLabel);
           setSubjectTitle(data.subjectTitle);
-          setPrompt(data.prompt);
+          setPrompt(
+            forClinicDesign && data.style === "photo"
+              ? `${data.prompt} A person's knee must be clearly visible and be the focus of what they are doing, in the middle of the frame and not covered by a blanket or cut off.`
+              : data.prompt
+          );
           setNegativePrompt(data.negativePrompt);
           setFilename(data.proposedFilename);
           setAltText(data.proposedAltText);
@@ -114,7 +120,7 @@ export default function GenerateImageModal({ isOpen, onClose, contextHints, cont
     setFormat(defaultFormat);
     // Logo watermark makes sense on social content (branding, anti-repost);
     // less useful on blog images that already live on the clinic's own site.
-    setAddLogo(contentType !== "blog");
+    setAddLogo(contentType !== "blog" && !forClinicDesign);
     fetchPrompt(defaultFormat);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);

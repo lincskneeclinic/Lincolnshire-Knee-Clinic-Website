@@ -620,6 +620,8 @@ export function PlatformCard({
   onAttachImage,
   imagePromptSuggestion,
   onGenerateImage,
+  clinicDesign,
+  onGeneratedImage,
   isGeneratingImage,
   showManualUploadGuide,
   slides,
@@ -650,6 +652,10 @@ export function PlatformCard({
   onAttachImage?: (url: string, slideIndex?: number) => void;
   imagePromptSuggestion?: string;
   onGenerateImage?: (prompt: string, slideIndex?: number) => void;
+  /** Generated photos on this card are made to go into the clinic design. */
+  clinicDesign?: boolean;
+  /** Takes a generated photo instead of onAttachImage, to put the design on it. */
+  onGeneratedImage?: (url: string) => void;
   isGeneratingImage?: boolean;
   showManualUploadGuide?: boolean;
   slides?: Array<{ slideNumber: number; text: string; imagePromptSuggestion: string; imageUrl?: string }>;
@@ -1391,8 +1397,10 @@ export function PlatformCard({
           // run) — "Detected Context" should never show nothing at all.
           topic: topic || undefined,
         }}
+        forClinicDesign={clinicDesign && !isReel}
         onGenerated={(result) => {
-          onAttachImage?.(result.url, isCarousel ? activeSlide : undefined);
+          if (onGeneratedImage) onGeneratedImage(result.url);
+          else onAttachImage?.(result.url, isCarousel ? activeSlide : undefined);
           setIsGenerateModalOpen(false);
         }}
       />

@@ -11,6 +11,38 @@ import { renderClinicPicture, uploadCanvas } from "./clinicTemplate";
 
 type Slide = NonNullable<SocialOnlyPost["instagramCarousel"]>["slides"][number];
 
+/** Saves a generated photo on the post, then replaces it with the clinic design made from it. */
+export async function attachInClinicDesign(
+  post: SocialOnlyPost,
+  platform: "instagram" | "facebook" | "linkedin" | "instagramStory",
+  photoUrl: string,
+  onPostChanged: (post: SocialOnlyPost) => void
+) {
+  const save = async (body: Record<string, unknown>) => {
+    const res = await fetch(`/api/portal/social-only/${post.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || "Failed to save.");
+    onPostChanged(data.post);
+  };
+  // The plain photo is saved first, so it is kept if the design cannot be drawn.
+  await save({ platform, imageUrl: photoUrl });
+  const story = platform === "instagramStory";
+  const content = post[platform];
+  const canvas = await renderClinicPicture({
+    kind: story ? "story" : "cover",
+    title: story ? content?.caption || post.topic : post[platform as "instagram"].pictureTitle || post.topic,
+    text: story ? undefined : post[platform as "instagram"].pictureText,
+    photoUrl,
+  });
+  const pictureUrl = await uploadCanvas(canvas, `clinic-${platform}`);
+  await save({ platform, imageUrl: pictureUrl });
+  await save({ action: "pictureSources", pictureSources: { [platform]: photoUrl, [`${platform}:made`]: pictureUrl } });
+}
+
 /** The clinic picture button and the Buffer controls shown under each post. */
 export function PostTools({
   post,

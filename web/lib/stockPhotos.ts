@@ -55,7 +55,7 @@ export async function photoSearchWords(description: string, topic: string): Prom
     const model = new GoogleGenerativeAI(process.env.GEMINI_API_KEY).getGenerativeModel({ model: "gemini-3.5-flash" });
     const result = await generateContentWithRetry(
       model,
-      `Write a 3 to 6 word stock photo search for this social post picture. The photo must look natural and real, not staged or like a model. The person's age must fit the subject (say "senior" or "older" for arthritis and joint replacement). Reply with the search words only.\n\nPost topic: ${topic}\nPicture wanted: ${description}`
+      `Write a 3 to 6 word stock photo search for this social post picture. The photo must look natural and real, not staged or like a model. The person's age must fit the subject (say "senior" or "older" for arthritis and joint replacement). Where it suits the subject, the knee should be in view, so include "knee". Reply with the search words only.\n\nPost topic: ${topic}\nPicture wanted: ${description}`
     );
     const words = (result.response.text() || "").replace(/["'\n.]/g, " ").trim();
     return words && words.length < 80 ? words : fallback;
