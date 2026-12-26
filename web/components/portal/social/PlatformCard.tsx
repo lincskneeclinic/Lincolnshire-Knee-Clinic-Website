@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useToast, usePrompt } from "@/components/portal/DashboardFeedback";
 import GenerateImageModal from "@/components/portal/GenerateImageModal";
 import { downloadImageFile } from "@/lib/downloadImageFile";
-import { estimatePostScore } from "@/lib/estimatedPostScore";
+import { estimatePostScore, EstimatedPostScore } from "@/lib/estimatedPostScore";
 import { isClinicDesign } from "@/lib/socialRules";
 
 function escapeHtml(text: string): string {
@@ -22,7 +22,7 @@ function openSocialPreview(
   data: {
     caption?: string;
     imageUrl?: string;
-    slides?: Array<{ slideNumber: number; text: string; imageUrl?: string }>;
+    slides?: Array<{ slideNumber: number; text: string; body?: string; imageUrl?: string }>;
     script?: string;
   }
 ) {
@@ -130,28 +130,42 @@ function scoreColor(score: number): string {
  * score below which needs an approved + linked + Meta-connected post.
  */
 function EstimatedScoreBadge({
-  score,
-  tips,
+  estimate,
   delta,
   live,
 }: {
-  score: number;
-  tips: string[];
+  estimate: EstimatedPostScore;
   delta?: { before: number; after: number } | null;
   live?: boolean;
 }) {
-  const tooltip = tips.length > 0 ? tips.join(" ") : "Estimated from the caption text only — length, hashtags, CTA presence.";
+  const { score, warnings, reasons } = estimate;
   return (
-    <div className="flex items-center gap-2 flex-wrap" title={tooltip}>
-      <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${scoreColor(score)}`}>
-        {live ? "Live estimate" : "Estimated"} {score}/100
-      </span>
-      {delta && delta.before !== delta.after && (
-        <span className="text-[9px] text-portal-text/50">
-          {delta.before} → {delta.after} ({delta.after > delta.before ? "+" : ""}
-          {delta.after - delta.before})
+    <div className="space-y-1">
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${scoreColor(score)}`}>
+          {live ? "Live estimate" : "Estimated"} {score}/100
         </span>
-      )}
+        {delta && delta.before !== delta.after && (
+          <span className="text-[9px] text-portal-text/50">
+            {delta.before} → {delta.after} ({delta.after > delta.before ? "+" : ""}
+            {delta.after - delta.before})
+          </span>
+        )}
+      </div>
+      {warnings.map((warning) => (
+        <p key={warning} className="text-[11px] text-amber-300">⚠ {warning}</p>
+      ))}
+      <details key={live ? "live" : "saved"} open={live}>
+        <summary className="text-[10px] text-portal-accent-text cursor-pointer">Why this score</summary>
+        <ul className="mt-1 space-y-0.5 text-[10px] text-portal-text/70">
+          {reasons.map((reason) => (
+            <li key={reason.text} className="!text-[11px] !leading-snug">
+              {reason.ok ? "✓" : "✗"} {reason.text}
+            </li>
+          ))}
+          <li className="!text-[11px] !leading-snug text-portal-text/50">A guide to your own rules, not a prediction of reach. It cannot check medical facts.</li>
+        </ul>
+      </details>
     </div>
   );
 }
@@ -673,7 +687,7 @@ export function PlatformCard({
   onGeneratedImage?: (url: string) => void;
   isGeneratingImage?: boolean;
   showManualUploadGuide?: boolean;
-  slides?: Array<{ slideNumber: number; text: string; imagePromptSuggestion: string; imageUrl?: string }>;
+  slides?: Array<{ slideNumber: number; text: string; body?: string; imagePromptSuggestion: string; imageUrl?: string }>;
   script?: string;
   topic?: string;
   attachedVideoUrl?: string;
@@ -693,13 +707,10 @@ export function PlatformCard({
 
   const scorePlatform: "instagram" | "facebook" | "linkedin" = platformKey === "facebook" ? "facebook" : platformKey === "linkedin" ? "linkedin" : "instagram";
   const scorePostType: "post" | "story" | "carousel" | "reel" = isStory ? "story" : isCarousel ? "carousel" : isReel ? "reel" : "post";
-  const committedScoreText = isCarousel
-    ? (slides && slides.length > 0 ? slides.map((s) => s.text).join(" ") : caption)
-    : isReel
-    ? script || caption
-    : caption;
-  const estimated = estimatePostScore({ text: committedScoreText, platform: scorePlatform, postType: scorePostType });
-  const liveEstimated = estimatePostScore({ text: editedText, platform: scorePlatform, postType: scorePostType });
+  const committedScoreText = isReel ? script || caption : caption;
+  const otherText = isCarousel ? (slides || []).map((s) => `${s.text}. ${s.body || ""}`).join("\n") : undefined;
+  const estimated = estimatePostScore({ text: committedScoreText, platform: scorePlatform, postType: scorePostType, otherText });
+  const liveEstimated = estimatePostScore({ text: editedText, platform: scorePlatform, postType: scorePostType, otherText });
 
   const prevScoreTextRef = useRef(committedScoreText);
   const [scoreDelta, setScoreDelta] = useState<{ before: number; after: number } | null>(null);
@@ -798,7 +809,7 @@ export function PlatformCard({
           </span>
         </div>
 
-        <EstimatedScoreBadge score={estimated.score} tips={estimated.tips} delta={scoreDelta} />
+        {!isCardEditing && <EstimatedScoreBadge estimate={estimated} delta={scoreDelta} />}
 
         {/* Custom Formats Renders */}
         {isStory && (
@@ -1274,7 +1285,7 @@ export function PlatformCard({
               rows={isStory ? 3 : 6}
               className="w-full bg-portal-surface border border-portal-border/20 text-portal-text text-xs rounded-lg p-2.5 focus:border-clinical-teal focus:outline-none font-sans leading-relaxed"
             />
-            <EstimatedScoreBadge score={liveEstimated.score} tips={liveEstimated.tips} live />
+            <EstimatedScoreBadge estimate={liveEstimated} live />
             <div className="flex justify-end gap-1.5">
               {!isPublished && (
                 <button
