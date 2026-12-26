@@ -83,6 +83,16 @@
   --color-clinical-teal-hover: #0891B2;
 }
 
+/* iPhones zoom the page in when a field with text under 16px is tapped, and the
+   zoomed popup or edit box ends up cut off. Staff area fields are 16px on touch
+   screens; pinch zoom is left as it is. */
+@media (pointer: coarse) {
+  .portal-palette :is(input, textarea, select),
+  [data-portal-theme] :is(input, textarea, select) {
+    font-size: max(16px, 1em) !important;
+  }
+}
+
 /* Base resets & styles */
 :root {
   --background: #ffffff;
