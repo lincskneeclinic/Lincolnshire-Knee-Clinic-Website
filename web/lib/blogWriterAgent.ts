@@ -1,8 +1,24 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { ResearchBrief } from "./contentPipeline";
 import { generateContentWithRetry } from "./geminiRetry";
+import { unprovenClaims } from "./socialRules";
 
 const apiKey = process.env.GEMINI_API_KEY;
+
+const EVIDENCE_RULE = `
+
+Evidence rule (wins over anything above, including length and detail): state something as fact only if it is well established in national guidance or systematic reviews. Never present a plausible mechanism or a popular belief as fact, such as air pressure or thicker joint fluid causing knee pain. Where research is mixed or finds no link, say so plainly. Never cite a study or a figure you were not given.`;
+
+/** Puts a review note after any paragraph with a known unproven claim. */
+function flagUnproven(body: string): string {
+  return body
+    .split("\n\n")
+    .map((paragraph) => {
+      const found = unprovenClaims(paragraph);
+      return found.length ? `${paragraph}\n[NEEDS CLINICAL REVIEW] ${found.join(" ")}` : paragraph;
+    })
+    .join("\n\n");
+}
 
 // Parses a "FAQS:\nQ: ...\nA: ...\nQ: ...\nA: ..." block (placed before BODY: in
 // the requested output format so the greedy BODY regex doesn't swallow it) into
@@ -56,7 +72,7 @@ Guidelines:
 9. Revision Mode: If previous draft details and reviewer feedback are supplied, focus on revising the previous draft to address the requested changes specifically — keep what wasn't flagged as a problem, don't rewrite from scratch. Ensure that you preserve the existing featured image and inline image placeholder markers that were not requested to be changed.
 10. SEO Keyword Targeting: Before writing, identify the single primary search phrase a patient would actually type for this topic (e.g. "PRP injections for knee osteoarthritis", not a clinical label like "platelet-rich plasma therapy"). Use it near the front of the TITLE, naturally within the first 100 words of the body, and naturally in at least 2 of the H2 section headers. Identify 3-5 closely related secondary phrases (synonyms, related symptoms/procedures a patient might also search) and weave them in naturally across the body where they fit the content — never force a phrase in where it reads unnaturally, and never repeat the primary phrase so often it reads as keyword-stuffed.
 11. SEO Excerpt: The EXCERPT (used as the page's meta description) must be 140-160 characters, include the primary search phrase naturally, and be written to earn a click from a search results page (state the concrete benefit/answer, not just the topic).
-12. FAQs: Write 3 to 5 genuinely common patient questions about this specific topic (the kind patients actually ask in clinic or type into search engines — often long-tail, conversational phrasing distinct from the primary keyword), each with a concise, plain-language answer (2-4 sentences). These power an FAQ rich-result in search, so questions must be specific to this topic, not generic ("What is knee pain?"), and answers must be self-contained and accurate to the research brief — never invent a claim here that isn't supported elsewhere in the brief/body.`
+12. FAQs: Write 3 to 5 genuinely common patient questions about this specific topic (the kind patients actually ask in clinic or type into search engines — often long-tail, conversational phrasing distinct from the primary keyword), each with a concise, plain-language answer (2-4 sentences). These power an FAQ rich-result in search, so questions must be specific to this topic, not generic ("What is knee pain?"), and answers must be self-contained and accurate to the research brief — never invent a claim here that isn't supported elsewhere in the brief/body.${EVIDENCE_RULE}`
   });
 
   let userPrompt = research
@@ -138,6 +154,7 @@ BODY:
     let body = bodyMatch ? bodyMatch[1].trim() : output.trim();
 
     // Extract flags from the body
+    body = flagUnproven(body);
     const flagRegex = /\[NEEDS CLINICAL REVIEW\].*/gi;
     const flags = body.match(flagRegex) || [];
 
@@ -234,7 +251,7 @@ Guidelines:
 8. Revision Mode: If previous draft details and reviewer feedback are supplied, focus on revising the previous draft to address the requested changes specifically. Ensure that you preserve the existing featured image and inline image placeholder markers.
 9. SEO Keyword Targeting: Before writing, identify the primary clinical search phrase a GP, physiotherapist, or informed patient would actually search for this topic (e.g. "PRP vs hyaluronic acid knee osteoarthritis evidence" rather than a vague topic label). Use it near the front of the TITLE, naturally within the first 100 words, and naturally in at least 2 of the H2 section headers — never force it in where it breaks academic tone or reads as stuffed.
 10. SEO Excerpt: The EXCERPT (used as the page's meta description) must be 140-160 characters, include the primary search phrase naturally, and state the concrete clinical question the article answers.
-11. FAQs: Write 3 to 5 genuinely common clinical questions a GP, physiotherapist, or informed patient would ask about this specific topic, each with a concise, clinically precise answer (2-4 sentences) grounded in the research brief. These power an FAQ rich-result in search, so keep them specific to this topic and never invent a claim here that isn't supported elsewhere in the brief/body.`
+11. FAQs: Write 3 to 5 genuinely common clinical questions a GP, physiotherapist, or informed patient would ask about this specific topic, each with a concise, clinically precise answer (2-4 sentences) grounded in the research brief. These power an FAQ rich-result in search, so keep them specific to this topic and never invent a claim here that isn't supported elsewhere in the brief/body.${EVIDENCE_RULE}`
   });
 
   let userPrompt = research
@@ -314,6 +331,7 @@ BODY:
     const title = titleMatch ? titleMatch[1].trim() : `${topic} (Clinical Depth)`;
     let body = bodyMatch ? bodyMatch[1].trim() : output.trim();
 
+    body = flagUnproven(body);
     const flagRegex = /\[NEEDS CLINICAL REVIEW\].*/gi;
     const flags = body.match(flagRegex) || [];
 

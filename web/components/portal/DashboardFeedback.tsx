@@ -115,8 +115,8 @@ export function DashboardFeedbackProvider({ children }: { children: React.ReactN
 
       {/* Confirm modal */}
       {confirmState && (
-        <div className="fixed inset-0 z-[110] bg-portal-bg/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-portal-surface border border-portal-border/10 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-5">
+        <div className="fixed inset-x-0 top-0 h-[100dvh] z-[110] bg-portal-bg/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-portal-surface border border-portal-border/10 rounded-2xl max-w-sm w-full max-h-full overflow-y-auto p-6 shadow-2xl space-y-5">
             <p className="text-sm text-portal-text leading-relaxed">{confirmState.message}</p>
             <div className="flex justify-end gap-2">
               <button
@@ -148,8 +148,8 @@ export function DashboardFeedbackProvider({ children }: { children: React.ReactN
 
       {/* Prompt modal */}
       {promptState && (
-        <div className="fixed inset-0 z-[110] bg-portal-bg/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-portal-surface border border-portal-border/10 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-x-0 top-0 h-[100dvh] z-[110] bg-portal-bg/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-portal-surface border border-portal-border/10 rounded-2xl max-w-md w-full max-h-full overflow-y-auto p-6 shadow-2xl space-y-4">
             <p className="text-sm text-portal-text leading-relaxed">{promptState.message}</p>
             {promptState.multiline ? (
               <textarea

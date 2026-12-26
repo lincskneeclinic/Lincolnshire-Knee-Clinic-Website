@@ -4,7 +4,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { useToast, usePrompt } from "@/components/portal/DashboardFeedback";
 import GenerateImageModal from "@/components/portal/GenerateImageModal";
 import { downloadImageFile } from "@/lib/downloadImageFile";
-import { estimatePostScore } from "@/lib/estimatedPostScore";
+import { estimatePostScore, EstimatedPostScore } from "@/lib/estimatedPostScore";
+import { isClinicDesign } from "@/lib/socialRules";
 
 function escapeHtml(text: string): string {
   const div = document.createElement("div");
@@ -21,7 +22,7 @@ function openSocialPreview(
   data: {
     caption?: string;
     imageUrl?: string;
-    slides?: Array<{ slideNumber: number; text: string; imageUrl?: string }>;
+    slides?: Array<{ slideNumber: number; text: string; body?: string; imageUrl?: string }>;
     script?: string;
   }
 ) {
@@ -129,28 +130,42 @@ function scoreColor(score: number): string {
  * score below which needs an approved + linked + Meta-connected post.
  */
 function EstimatedScoreBadge({
-  score,
-  tips,
+  estimate,
   delta,
   live,
 }: {
-  score: number;
-  tips: string[];
+  estimate: EstimatedPostScore;
   delta?: { before: number; after: number } | null;
   live?: boolean;
 }) {
-  const tooltip = tips.length > 0 ? tips.join(" ") : "Estimated from the caption text only — length, hashtags, CTA presence.";
+  const { score, warnings, reasons } = estimate;
   return (
-    <div className="flex items-center gap-2 flex-wrap" title={tooltip}>
-      <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${scoreColor(score)}`}>
-        {live ? "Live estimate" : "Estimated"} {score}/100
-      </span>
-      {delta && delta.before !== delta.after && (
-        <span className="text-[9px] text-portal-text/50">
-          {delta.before} → {delta.after} ({delta.after > delta.before ? "+" : ""}
-          {delta.after - delta.before})
+    <div className="space-y-1">
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full border ${scoreColor(score)}`}>
+          {live ? "Live estimate" : "Estimated"} {score}/100
         </span>
-      )}
+        {delta && delta.before !== delta.after && (
+          <span className="text-[9px] text-portal-text/50">
+            {delta.before} → {delta.after} ({delta.after > delta.before ? "+" : ""}
+            {delta.after - delta.before})
+          </span>
+        )}
+      </div>
+      {warnings.map((warning) => (
+        <p key={warning} className="text-[11px] text-amber-300">⚠ {warning}</p>
+      ))}
+      <details key={live ? "live" : "saved"} open={live}>
+        <summary className="text-[10px] text-portal-accent-text cursor-pointer">Why this score</summary>
+        <ul className="mt-1 space-y-0.5 text-[10px] text-portal-text/70">
+          {reasons.map((reason) => (
+            <li key={reason.text} className="!text-[11px] !leading-snug">
+              {reason.ok ? "✓" : "✗"} {reason.text}
+            </li>
+          ))}
+          <li className="!text-[11px] !leading-snug text-portal-text/50">A guide to your own rules, not a prediction of reach. It cannot check medical facts.</li>
+        </ul>
+      </details>
     </div>
   );
 }
@@ -448,10 +463,16 @@ function RepositionableImage({
     setZoom(1);
   }, [src]);
 
+  // The controls stay out of the way until asked for. A finished clinic design
+  // is never cropped: that would cut its words and logo.
+  const [adjusting, setAdjusting] = useState(false);
+  const locked = disabled || isClinicDesign(src);
+  const active = !locked && adjusting;
+
   const hasChanged = zoom !== 1 || position.x !== 50 || position.y !== 50;
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (disabled) return;
+    if (!active) return;
     (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
     draggingRef.current = { startX: e.clientX, startY: e.clientY, startPos: position };
   };
@@ -513,7 +534,7 @@ function RepositionableImage({
   return (
     <div
       ref={containerRef}
-      className={`${containerClassName} ${disabled ? "" : "cursor-grab active:cursor-grabbing touch-none"}`}
+      className={`${containerClassName} ${active ? "cursor-grab active:cursor-grabbing touch-none" : ""}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
@@ -529,7 +550,7 @@ function RepositionableImage({
           transform: zoom !== 1 ? `scale(${zoom})` : undefined,
         }}
       />
-      {!disabled && (
+      {active && (
         <div className="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between gap-1.5 bg-portal-bg/90 backdrop-blur px-1.5 py-1 rounded-md border border-portal-border/10">
           <div className="flex items-center gap-1">
             <button
@@ -591,10 +612,18 @@ function RepositionableImage({
           )}
         </div>
       )}
-      {!disabled && !hasChanged && (
-        <div className="absolute top-1.5 right-1.5 bg-portal-bg/80 backdrop-blur text-[8px] text-portal-text/60 px-1.5 py-0.5 rounded pointer-events-none">
-          Drag to reposition
-        </div>
+      {!locked && (!adjusting || !hasChanged) && (
+        <button
+          type="button"
+          onPointerDown={stopForButton}
+          onClick={(e) => {
+            e.stopPropagation();
+            setAdjusting(!adjusting);
+          }}
+          className="absolute top-1.5 right-1.5 z-10 bg-portal-bg/80 backdrop-blur text-[10px] text-portal-text/80 px-2 py-1 rounded cursor-pointer"
+        >
+          {adjusting ? "Done" : "Move or zoom"}
+        </button>
       )}
     </div>
   );
@@ -620,6 +649,8 @@ export function PlatformCard({
   onAttachImage,
   imagePromptSuggestion,
   onGenerateImage,
+  clinicDesign,
+  onGeneratedImage,
   isGeneratingImage,
   showManualUploadGuide,
   slides,
@@ -650,9 +681,13 @@ export function PlatformCard({
   onAttachImage?: (url: string, slideIndex?: number) => void;
   imagePromptSuggestion?: string;
   onGenerateImage?: (prompt: string, slideIndex?: number) => void;
+  /** Generated photos on this card are made to go into the clinic design. */
+  clinicDesign?: boolean;
+  /** Takes a generated photo instead of onAttachImage, to put the design on it. */
+  onGeneratedImage?: (url: string) => void;
   isGeneratingImage?: boolean;
   showManualUploadGuide?: boolean;
-  slides?: Array<{ slideNumber: number; text: string; imagePromptSuggestion: string; imageUrl?: string }>;
+  slides?: Array<{ slideNumber: number; text: string; body?: string; imagePromptSuggestion: string; imageUrl?: string }>;
   script?: string;
   topic?: string;
   attachedVideoUrl?: string;
@@ -672,13 +707,10 @@ export function PlatformCard({
 
   const scorePlatform: "instagram" | "facebook" | "linkedin" = platformKey === "facebook" ? "facebook" : platformKey === "linkedin" ? "linkedin" : "instagram";
   const scorePostType: "post" | "story" | "carousel" | "reel" = isStory ? "story" : isCarousel ? "carousel" : isReel ? "reel" : "post";
-  const committedScoreText = isCarousel
-    ? (slides && slides.length > 0 ? slides.map((s) => s.text).join(" ") : caption)
-    : isReel
-    ? script || caption
-    : caption;
-  const estimated = estimatePostScore({ text: committedScoreText, platform: scorePlatform, postType: scorePostType });
-  const liveEstimated = estimatePostScore({ text: editedText, platform: scorePlatform, postType: scorePostType });
+  const committedScoreText = isReel ? script || caption : caption;
+  const otherText = isCarousel ? (slides || []).map((s) => `${s.text}. ${s.body || ""}`).join("\n") : undefined;
+  const estimated = estimatePostScore({ text: committedScoreText, platform: scorePlatform, postType: scorePostType, otherText });
+  const liveEstimated = estimatePostScore({ text: editedText, platform: scorePlatform, postType: scorePostType, otherText });
 
   const prevScoreTextRef = useRef(committedScoreText);
   const [scoreDelta, setScoreDelta] = useState<{ before: number; after: number } | null>(null);
@@ -777,7 +809,7 @@ export function PlatformCard({
           </span>
         </div>
 
-        <EstimatedScoreBadge score={estimated.score} tips={estimated.tips} delta={scoreDelta} />
+        {!isCardEditing && <EstimatedScoreBadge estimate={estimated} delta={scoreDelta} />}
 
         {/* Custom Formats Renders */}
         {isStory && (
@@ -791,12 +823,16 @@ export function PlatformCard({
               onCropped={(url) => onAttachImage?.(url)}
               disabled={isPublished || !attachedImageUrl}
             />
+            {!isClinicDesign(attachedImageUrl) && (
+            <>
             <div className="absolute inset-0 bg-black/40 pointer-events-none" />
             <div className="absolute bottom-6 left-2 right-2 bg-black/70 backdrop-blur-md border border-portal-border/10 p-2.5 rounded-lg text-center shadow-lg">
               <p className="text-[10px] font-sans text-portal-text/90 font-medium leading-relaxed">
                 {caption || "New update from Lincolnshire Knee Clinic"}
               </p>
             </div>
+            </>
+            )}
             <div className="absolute top-2 left-2 bg-portal-surface/95 backdrop-blur text-[9px] text-portal-accent-text font-mono px-2 py-0.5 rounded border border-portal-border/10">
               📱 Story Preview
             </div>
@@ -1249,7 +1285,7 @@ export function PlatformCard({
               rows={isStory ? 3 : 6}
               className="w-full bg-portal-surface border border-portal-border/20 text-portal-text text-xs rounded-lg p-2.5 focus:border-clinical-teal focus:outline-none font-sans leading-relaxed"
             />
-            <EstimatedScoreBadge score={liveEstimated.score} tips={liveEstimated.tips} live />
+            <EstimatedScoreBadge estimate={liveEstimated} live />
             <div className="flex justify-end gap-1.5">
               {!isPublished && (
                 <button
@@ -1391,8 +1427,10 @@ export function PlatformCard({
           // run) — "Detected Context" should never show nothing at all.
           topic: topic || undefined,
         }}
+        forClinicDesign={clinicDesign && !isReel}
         onGenerated={(result) => {
-          onAttachImage?.(result.url, isCarousel ? activeSlide : undefined);
+          if (onGeneratedImage) onGeneratedImage(result.url);
+          else onAttachImage?.(result.url, isCarousel ? activeSlide : undefined);
           setIsGenerateModalOpen(false);
         }}
       />

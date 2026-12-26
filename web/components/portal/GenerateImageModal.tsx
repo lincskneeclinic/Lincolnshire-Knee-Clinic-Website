@@ -52,9 +52,11 @@ interface Props {
   contextHints: GenerateImageContextHints;
   contentType?: GenerateImageContentType;
   onGenerated: (result: GeneratedImageResult) => void;
+  /** The picture goes into the clinic design afterwards: no logo on the photo, and the knee in view. */
+  forClinicDesign?: boolean;
 }
 
-export default function GenerateImageModal({ isOpen, onClose, contextHints, contentType = "blog", onGenerated }: Props) {
+export default function GenerateImageModal({ isOpen, onClose, contextHints, contentType = "blog", onGenerated, forClinicDesign }: Props) {
   const [isLoadingPrompt, setIsLoadingPrompt] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
 
@@ -89,7 +91,11 @@ export default function GenerateImageModal({ isOpen, onClose, contextHints, cont
           setCategory(data.category);
           setCategoryLabel(data.categoryLabel);
           setSubjectTitle(data.subjectTitle);
-          setPrompt(data.prompt);
+          setPrompt(
+            forClinicDesign && data.style === "photo"
+              ? `${data.prompt} A person's knee must be clearly visible and be the focus of what they are doing, in the middle of the frame and not covered by a blanket or cut off.`
+              : data.prompt
+          );
           setNegativePrompt(data.negativePrompt);
           setFilename(data.proposedFilename);
           setAltText(data.proposedAltText);
@@ -114,7 +120,7 @@ export default function GenerateImageModal({ isOpen, onClose, contextHints, cont
     setFormat(defaultFormat);
     // Logo watermark makes sense on social content (branding, anti-repost);
     // less useful on blog images that already live on the clinic's own site.
-    setAddLogo(contentType !== "blog");
+    setAddLogo(contentType !== "blog" && !forClinicDesign);
     fetchPrompt(defaultFormat);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
@@ -176,8 +182,8 @@ export default function GenerateImageModal({ isOpen, onClose, contextHints, cont
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-portal-bg/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-portal-surface border border-portal-border/10 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto custom-scrollbar">
+    <div className="fixed inset-x-0 top-0 h-[100dvh] z-50 bg-portal-bg/80 backdrop-blur-sm flex items-center justify-center p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="bg-portal-surface border border-portal-border/10 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-5 max-h-full overflow-y-auto custom-scrollbar">
         <div className="flex justify-between items-center border-b border-portal-border/10 pb-3">
           <h3 className="text-sm font-bold text-portal-text flex items-center gap-2">
             <span>🖼️</span>
@@ -341,7 +347,7 @@ export default function GenerateImageModal({ isOpen, onClose, contextHints, cont
               </div>
             )}
 
-            <div className="flex justify-end gap-3 pt-2 border-t border-portal-border/10">
+            <div className="sticky -bottom-6 -mb-6 bg-portal-surface flex justify-end gap-3 py-3 border-t border-portal-border/10">
               <button
                 type="button"
                 onClick={onClose}

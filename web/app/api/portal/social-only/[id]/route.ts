@@ -7,6 +7,7 @@ import {
   unarchiveSocialOnlyPost,
   SocialOnlyPost,
 } from "@/lib/socialOnlyPosts";
+import { claimProblems, postWords } from "@/lib/socialRules";
 import { rewriteSocialCaption, rewriteCarouselSlides } from "@/lib/socialWriterAgent";
 
 export const maxDuration = 60;
@@ -48,6 +49,17 @@ export async function PATCH(
       return NextResponse.json({ success: true, post: updated });
     }
 
+    if (body.action === "pictureSources") {
+      const updated = await updateSocialOnlyPost(id, (post) => ({
+        ...post,
+        pictureSources: { ...post.pictureSources, ...body.pictureSources },
+      }));
+      if (!updated) {
+        return NextResponse.json({ success: false, error: "Post not found." }, { status: 404 });
+      }
+      return NextResponse.json({ success: true, post: updated });
+    }
+
     const platform: Platform | undefined = body.platform;
 
     if (!platform || !["instagram", "facebook", "linkedin", "instagramStory", "instagramCarousel", "instagramReel"].includes(platform)) {
@@ -57,6 +69,26 @@ export async function PATCH(
     const existing = await getSocialOnlyPost(id);
     if (!existing) {
       return NextResponse.json({ success: false, error: "Post not found." }, { status: 404 });
+    }
+
+    // A post with a flagged claim can't be approved. If new words came with the
+    // approval they are still saved, as pending, so nothing typed is lost.
+    if (body.status === "approved" && body.action !== "regenerate") {
+      const current: any = existing[platform] || {};
+      const next = { ...current };
+      for (const key of ["caption", "script", "slides", "imageUrl", "pictureTitle", "pictureText"]) {
+        if (body[key] !== undefined) next[key] = body[key];
+      }
+      const problems = claimProblems(postWords(platform, next));
+      if (problems.length) {
+        if (body.caption === undefined && body.script === undefined && body.slides === undefined) {
+          return NextResponse.json(
+            { success: false, error: `Edit the words before approving. ${problems.join(" ")}` },
+            { status: 400 }
+          );
+        }
+        body.status = "pending";
+      }
     }
 
     if (platform === "instagramCarousel") {
@@ -69,7 +101,7 @@ export async function PATCH(
         const updated = await updateSocialOnlyPost(id, (post) => ({
           ...post,
           instagramCarousel: {
-            caption: rewritten.caption,
+            caption: post.instagramCarousel?.caption || rewritten.caption,
             imagePromptSuggestion: rewritten.imagePromptSuggestion,
             slides: rewritten.slides,
             status: "pending",
@@ -144,6 +176,9 @@ export async function PATCH(
           ...post[p],
           caption: rewritten.caption,
           imagePromptSuggestion: rewritten.imagePromptSuggestion,
+          ...(rewritten.pictureTitle ? { pictureTitle: rewritten.pictureTitle, pictureText: rewritten.pictureText } : {}),
+          // The picture still carries the old words until it is made again.
+          pictureStale: !!post[p]?.imageUrl,
           status: "pending",
         },
       }));
@@ -155,7 +190,12 @@ export async function PATCH(
       next[p] = {
         ...post[p],
         caption: body.caption !== undefined ? body.caption : post[p]?.caption || "",
+        ...(body.pictureTitle !== undefined ? { pictureTitle: body.pictureTitle, pictureText: body.pictureText || "" } : {}),
         imageUrl: body.imageUrl !== undefined ? body.imageUrl : post[p]?.imageUrl,
+        pictureStale:
+          body.imageUrl !== undefined
+            ? false
+            : post[p]?.pictureStale || (body.caption !== undefined && body.caption !== post[p]?.caption && !!post[p]?.imageUrl),
         status: body.status !== undefined ? body.status : post[p]?.status || "pending",
       };
       return next;

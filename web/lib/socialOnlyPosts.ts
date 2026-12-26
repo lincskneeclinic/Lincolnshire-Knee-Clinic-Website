@@ -11,6 +11,10 @@ export interface SocialOnlyPlatformPost {
   imageUrl?: string;
   status: "pending" | "approved";
   script?: string;
+  pictureTitle?: string;
+  pictureText?: string;
+  /** The text was changed after the picture was made. */
+  pictureStale?: boolean;
 }
 
 export interface SocialOnlyPost {
@@ -23,7 +27,7 @@ export interface SocialOnlyPost {
   instagramCarousel?: {
     caption: string;
     imagePromptSuggestion: string;
-    slides: Array<{ slideNumber: number; text: string; imagePromptSuggestion: string; imageUrl?: string }>;
+    slides: Array<{ slideNumber: number; text: string; body?: string; imagePromptSuggestion: string; imageUrl?: string }>;
     status: "pending" | "approved";
   };
   instagramReel?: {
@@ -45,6 +49,10 @@ export interface SocialOnlyPost {
    * — set by createSocialOnlyPost, filled in by syncLinkedSocialOnlyPosts
    * once the article clears clinical review and goes live.
    */
+  /** What has been sent to Buffer, keyed "format:channel". */
+  buffer?: Record<string, { postId: string; dueAt: string }>;
+  /** The plain photo behind each clinic picture, so the design can be redone. */
+  pictureSources?: Record<string, string>;
   linkedArticle?: {
     pipelineRunId: string;
     status: "pending_review" | "published";
@@ -74,9 +82,9 @@ export async function getSocialOnlyPost(id: string): Promise<SocialOnlyPost | nu
 export async function createSocialOnlyPost(
   topic: string,
   captions: {
-    instagram: { caption: string; imagePromptSuggestion?: string };
-    facebook: { caption: string; imagePromptSuggestion?: string };
-    linkedin: { caption: string; imagePromptSuggestion?: string };
+    instagram: { caption: string; imagePromptSuggestion?: string; pictureTitle?: string; pictureText?: string };
+    facebook: { caption: string; imagePromptSuggestion?: string; pictureTitle?: string; pictureText?: string };
+    linkedin: { caption: string; imagePromptSuggestion?: string; pictureTitle?: string; pictureText?: string };
     instagramStory?: { caption: string; imagePromptSuggestion?: string };
     instagramCarousel?: { caption: string; imagePromptSuggestion: string; slides?: any[] };
     instagramReel?: { caption: string; imagePromptSuggestion: string; script?: string };
