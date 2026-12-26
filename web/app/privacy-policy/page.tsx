@@ -71,7 +71,16 @@ export default function PrivacyPolicy() {
           <p>
             If you ask us to call you back, we collect your name, telephone number, preferred clinic and how you
             expect to pay. We use these details only to call you and help arrange an appointment. They are sent to
-            our clinic inbox by our email provider, Brevo, and are not saved in the website&apos;s database.
+            our clinic inbox by our email provider, Brevo.
+          </p>
+
+          <h3 className="font-bold text-text-primary mb-1 mt-4">Our List of Enquiries</h3>
+          <p>
+            So that no request is missed, when you use the call-back, contact or scan enquiry form we also save your
+            name, telephone number, email address if you gave one, preferred clinic and, for a call-back, how you
+            expect to pay, in a list in the website&apos;s database that only our staff can see. Your message and the
+            scan you asked about are not saved in it. Each entry is deleted after 90 days, and you can ask us to
+            delete it sooner.
           </p>
 
           <h3 className="font-bold text-text-primary mb-1 mt-4">Medico-Legal Enquiries</h3>

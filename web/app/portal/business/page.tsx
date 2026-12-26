@@ -13,6 +13,8 @@ import { PortalThemeProvider, usePortalTheme } from "@/components/portal/PortalT
 import { PortalSidebar } from "@/components/portal/PortalSidebar";
 import { CommunityReportsTab, CommunityReport } from "@/components/portal/community/CommunityReportsTab";
 import { OverviewTab, NeedsAttentionItem } from "@/components/portal/overview/OverviewTab";
+import { EnquiriesTab } from "@/components/portal/enquiries/EnquiriesTab";
+import { isOverdue, type Enquiry } from "@/lib/enquiryTypes";
 import { NewsBannerTab } from "@/components/portal/news/NewsBannerTab";
 import { MedicoLegalContactsTab } from "@/components/portal/medico-legal/MedicoLegalContactsTab";
 import { SubscribersTab } from "@/components/portal/subscribers/SubscribersTab";
@@ -47,7 +49,7 @@ function BusinessDashboardPageInner() {
   const promptAction = usePrompt();
   const { theme, toggleTheme } = usePortalTheme();
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
-  const [activeTab, setActiveTab] = useState<"overview" | "newsletter" | "newsletterCreator" | "pipeline" | "clinicalReview" | "community" | "educationHub" | "socialOnly" | "newsBanner" | "medicoLegalContacts">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "newsletter" | "newsletterCreator" | "pipeline" | "clinicalReview" | "community" | "educationHub" | "socialOnly" | "newsBanner" | "medicoLegalContacts" | "enquiries">("overview");
   const [statsData, setStatsData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [subscriberSearch, setSubscriberSearch] = useState("");
@@ -224,7 +226,7 @@ function BusinessDashboardPageInner() {
     const metaConnect = params.get("metaConnect");
     if (!tab && !metaConnect) return;
 
-    const validTabs = ["overview", "newsletter", "newsletterCreator", "pipeline", "clinicalReview", "community", "educationHub", "socialOnly"] as const;
+    const validTabs = ["overview", "enquiries", "newsletter", "newsletterCreator", "pipeline", "clinicalReview", "community", "educationHub", "socialOnly"] as const;
     if (tab && (validTabs as readonly string[]).includes(tab)) {
       setActiveTab(tab as (typeof validTabs)[number]);
     }
@@ -1614,6 +1616,38 @@ function BusinessDashboardPageInner() {
     }
   }, [activeTab, fetchSocialOnlyPosts, socialOnlyPosts.length]);
 
+  // People waiting to hear from the clinic
+  const [enquiries, setEnquiries] = useState<Enquiry[] | null>(null);
+  const [enquiriesError, setEnquiriesError] = useState(false);
+  const fetchEnquiries = useCallback(async () => {
+    try {
+      const res = await fetch("/api/portal/settings/enquiries");
+      const data = await res.json();
+      if (!data.success) throw new Error();
+      setEnquiries(data.enquiries);
+      setEnquiriesError(false);
+    } catch (err) {
+      console.error("Failed to fetch enquiries:", err);
+      setEnquiriesError(true);
+    }
+  }, []);
+
+  // The to-do list on the overview counts work from every tab, so load it all on opening
+  const [todoLoaded, setTodoLoaded] = useState(false);
+  useEffect(() => {
+    Promise.all([
+      fetchEnquiries(),
+      fetchClinicalReviewPages(),
+      fetchCommunityReports(),
+      fetchNewsletterEditions(),
+      fetchSocialOnlyPosts(),
+    ]).finally(() => setTodoLoaded(true));
+  }, [fetchEnquiries, fetchClinicalReviewPages, fetchCommunityReports, fetchNewsletterEditions, fetchSocialOnlyPosts]);
+
+  useEffect(() => {
+    if (activeTab === "enquiries") fetchEnquiries();
+  }, [activeTab, fetchEnquiries]);
+
   // Generates one topic at a time (looping client-side) rather than sending
   // the whole batch as one request — a single long-lived request generating
   // 5+ topics sequentially runs past Hostinger's reverse-proxy timeout and
@@ -2675,7 +2709,34 @@ function BusinessDashboardPageInner() {
     (p) => !(p.instagram.status === "approved" && p.facebook.status === "approved" && p.linkedin.status === "approved")
   ).length;
   const newsletterDraftCount = newsletterEditions.filter((e) => e.status === "draft").length;
+  const waitingEnquiries = (enquiries ?? []).filter((e) => e.status === "new");
+  const overdueEnquiries = waitingEnquiries.filter((e) => isOverdue(e)).length;
   const needsAttentionItems: NeedsAttentionItem[] = [
+    {
+      label: "Enquiries",
+      description: enquiriesError
+        ? "Could not be loaded. Open to try again."
+        : overdueEnquiries > 0
+          ? `People waiting to hear from you, ${overdueEnquiries} overdue`
+          : "People waiting to hear from you",
+      count: enquiriesError ? 1 : waitingEnquiries.length,
+      tabId: "enquiries",
+      icon: "📞",
+    },
+    {
+      label: "Newsletters",
+      description: "Drafts not yet sent",
+      count: newsletterDraftCount,
+      tabId: "newsletterCreator",
+      icon: "✉️",
+    },
+    {
+      label: "Social Posts",
+      description: "Posts not yet approved",
+      count: socialOnlyNeedsReviewCount,
+      tabId: "socialOnly",
+      icon: "📱",
+    },
     {
       label: "Content Pipeline",
       description: "Runs awaiting draft or social review",
@@ -2701,7 +2762,10 @@ function BusinessDashboardPageInner() {
   const navGroups: { label: string; tabs: { id: string; label: string; icon: string; badge?: number | null }[] }[] = [
     {
       label: "",
-      tabs: [{ id: "overview", label: "Overview", icon: "📊" }],
+      tabs: [
+        { id: "overview", label: "Overview", icon: "📊" },
+        { id: "enquiries", label: "Enquiries", icon: "📞", badge: waitingEnquiries.length || null },
+      ],
     },
     {
       label: "Content",
@@ -3015,6 +3079,7 @@ function BusinessDashboardPageInner() {
               <OverviewTab
                 analyticsConnected={!!statsData?.analyticsConnected}
                 needsAttention={needsAttentionItems}
+                todoLoaded={todoLoaded}
                 trendingTopics={trendingTopics}
                 pollVotes={pollResults.votes || {}}
                 pollVotesTotal={Number(pollVotesTotal) || 0}
@@ -3034,6 +3099,11 @@ function BusinessDashboardPageInner() {
                   setIsTriggerModalOpen(true);
                 }}
               />
+            )}
+
+            {/* TAB: ENQUIRIES */}
+            {activeTab === "enquiries" && (
+              <EnquiriesTab enquiries={enquiries} loadError={enquiriesError} onChange={setEnquiries} />
             )}
 
             {/* TAB: NEWS BANNER */}

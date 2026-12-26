@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { sendCallbackRequestEmail } from "@/lib/graphMail";
+import { saveEnquiry } from "@/lib/enquiries";
 import { callbackClinics, callbackFunding, isValidPhone } from "@/lib/callback";
 
 // Light in-memory throttle (per server instance): 5 requests per IP per 10 minutes.
@@ -43,6 +44,8 @@ export async function POST(request: Request) {
       console.error("Call-back request email failed:", result.error);
       return fail("We couldn't send your request just now. Please call the clinic instead.", 502);
     }
+
+    await saveEnquiry({ kind: "callback", name, phone, clinic, funding });
 
     return NextResponse.json({ success: true });
   } catch (error) {

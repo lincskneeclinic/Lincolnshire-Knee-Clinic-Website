@@ -117,6 +117,8 @@ interface ClickEvents {
 interface OverviewTabProps {
   analyticsConnected: boolean;
   needsAttention: NeedsAttentionItem[];
+  /** False while the counts are still being fetched. */
+  todoLoaded: boolean;
   trendingTopics: TrendingTopic[];
   pollVotes: Record<string, number>;
   pollVotesTotal: number;
@@ -139,6 +141,7 @@ interface OverviewTabProps {
 export function OverviewTab({
   analyticsConnected,
   needsAttention,
+  todoLoaded,
   trendingTopics,
   pollVotes,
   pollVotesTotal,
@@ -160,6 +163,38 @@ export function OverviewTab({
 
   return (
     <div className="space-y-8">
+      <PortalCard className="space-y-4">
+        <div className="flex justify-between items-center border-b border-portal-border/10 pb-3">
+          <h3 className="text-xs font-bold text-portal-text uppercase tracking-wider">To do</h3>
+        </div>
+        {!todoLoaded ? (
+          <PortalEmptyState message="Loading your to-do list..." />
+        ) : pendingItems.length === 0 ? (
+          <PortalEmptyState message="You're all caught up. Nothing is waiting." />
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {pendingItems.map((item) => (
+              <button
+                key={item.tabId}
+                onClick={() => onNavigate(item.tabId)}
+                className="text-left p-4 bg-portal-surface-alt hover:bg-portal-text/5 border border-portal-border/10 hover:border-clinical-teal/40 rounded-xl transition-colors cursor-pointer flex items-start gap-3"
+              >
+                <span className="text-xl shrink-0">{item.icon}</span>
+                <span className="flex-1 min-w-0">
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="text-sm font-bold text-portal-text">{item.label}</span>
+                    <span className="bg-portal-surface text-portal-accent-text border border-clinical-teal/30 text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">
+                      {item.count}
+                    </span>
+                  </span>
+                  <span className="text-[11px] text-portal-text/60 block mt-0.5">{item.description}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+      </PortalCard>
+
       {/* KPI Summary Cards — Overview-only (used to render on every tab) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-portal-surface border border-portal-border/10 rounded-2xl p-5 shadow-lg relative">
@@ -232,35 +267,6 @@ export function OverviewTab({
         </p>
       </PortalCard>
 
-      <PortalCard className="space-y-4">
-        <div className="flex justify-between items-center border-b border-portal-border/10 pb-3">
-          <h3 className="text-xs font-bold text-portal-text uppercase tracking-wider">Needs Attention</h3>
-        </div>
-        {pendingItems.length === 0 ? (
-          <PortalEmptyState message="You're all caught up — nothing pending review right now." />
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {pendingItems.map((item) => (
-              <button
-                key={item.tabId}
-                onClick={() => onNavigate(item.tabId)}
-                className="text-left p-4 bg-portal-surface-alt hover:bg-portal-text/5 border border-portal-border/10 hover:border-clinical-teal/40 rounded-xl transition-colors cursor-pointer flex items-start gap-3"
-              >
-                <span className="text-xl shrink-0">{item.icon}</span>
-                <span className="flex-1 min-w-0">
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-portal-text">{item.label}</span>
-                    <span className="bg-portal-surface text-portal-accent-text border border-clinical-teal/30 text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">
-                      {item.count}
-                    </span>
-                  </span>
-                  <span className="text-[11px] text-portal-text/60 block mt-0.5">{item.description}</span>
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-      </PortalCard>
 
       <OverviewCharts months={monthlyActions} articleViews={articleViews} articleReading={articleReading} contacts={contacts} />
 

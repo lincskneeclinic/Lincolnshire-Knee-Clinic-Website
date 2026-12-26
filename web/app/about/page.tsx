@@ -7,6 +7,7 @@ import { MedicalDisclaimerBlock } from "@/components/MedicalDisclaimerBlock";
 import { Button } from "@/components/Button";
 import { CredentialsGlance } from "@/components/CredentialsGlance";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { PhoneFold } from "@/components/PhoneFold";
 import { CONSULTANT_TITLE } from "@/data/consultant";
 
 export const metadata: Metadata = {
@@ -158,7 +159,7 @@ export default function MeetYourConsultant() {
 
   // Professional Memberships
   const memberships = [
-    { name: "General Medical Council (GMC)", code: "GMC", status: "Full, Specialist Register T&O (Ref: 4145976)" },
+    { name: "General Medical Council (GMC)", code: "GMC", status: "Full, Specialist Register T&O (Ref:\u00a04145976)" },
     { name: "Fellowship of the Royal College of Surgeons", code: "FRCS (Tr & Orth)", status: "RCS England (Ref: 2008)" },
     { name: "Royal College of Surgeons of Edinburgh", code: "MRCS", status: "Member (Ref: 2000)" },
     { name: "British Association for Surgery of the Knee", code: "BASK", status: "Active Member" },
@@ -303,9 +304,10 @@ export default function MeetYourConsultant() {
       </section>
 
       {/* 2b. Professional Biography */}
-      <section className="bg-white py-14 md:py-20 w-full border-t border-border-clinical/30">
+      <section className="bg-white py-1.5 md:py-20 w-full border-t border-border-clinical/30">
         <div className="max-w-4xl mx-auto px-6">
-          <div className="text-center mb-10">
+          <PhoneFold title={'Professional Biography'}>
+          <div data-fold-head className="text-center mb-10">
             <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3 font-sans">
               Biography
             </span>
@@ -328,12 +330,14 @@ export default function MeetYourConsultant() {
               An active leader in the NHS and private sectors, he has served as Clinical Lead for Orthopaedics at St Hugh&apos;s Hospital (2014-2021) and Chairman of the Medical Advisory Committee (MAC) at St Hugh&apos;s (2021-2025). In August 2024, he was appointed Clinical Lead for Elective Orthopaedics for the Humber Health Partnership, leading a team of over 45 consultant surgeons across 5 hospitals.
             </p>
           </div>
+          </PhoneFold>
         </div>
       </section>
 
       {/* 3. Philosophy of Care (Narrative Section) */}
-      <section className="bg-pale-clinical-blue/20 py-14 md:py-20 w-full border-t border-border-clinical/30">
+      <section className="bg-pale-clinical-blue/20 py-1.5 md:py-20 w-full border-t border-border-clinical/30">
         <div className="max-w-4xl mx-auto px-6 text-center">
+          <PhoneFold title={'Philosophy of Care'}>
           <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3 font-sans">
             Core Beliefs
           </span>
@@ -350,13 +354,15 @@ export default function MeetYourConsultant() {
               By adhering strictly to evidence-based practice and utilising clinical treatments supported by robust clinical data, we prioritise joint preservation and non-surgical therapies, ensuring that surgical intervention is recommended only when conservative paths are fully explored.
             </p>
           </div>
+          </PhoneFold>
         </div>
       </section>
 
       {/* 3b. Clinical Leadership */}
-      <section className="bg-white py-14 md:py-20 w-full border-t border-border-clinical/40">
+      <section className="bg-white py-1.5 md:py-20 w-full border-t border-border-clinical/40">
         <div className="max-w-4xl mx-auto px-6">
-          <div className="text-center mb-10">
+          <PhoneFold title={'Clinical Leadership'}>
+          <div data-fold-head className="text-center mb-10">
             <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3 font-sans">
               Clinical Quality &amp; Development
             </span>
@@ -389,13 +395,15 @@ export default function MeetYourConsultant() {
               NHS leadership roles and hospital governance appointments are listed for professional context and do not constitute an endorsement of this private clinic.
             </p>
           </div>
+          </PhoneFold>
         </div>
       </section>
 
       {/* 4. Areas of Expertise (Grid of Icon Cards) */}
-      <section className="bg-pale-clinical-blue/40 py-16 md:py-24 w-full border-t border-b border-border-clinical/40">
+      <section className="bg-pale-clinical-blue/40 py-1.5 md:py-24 w-full border-t border-b border-border-clinical/40">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14 md:mb-18">
+          <PhoneFold title={'Areas of Expertise'}>
+          <div data-fold-head className="text-center max-w-3xl mx-auto mb-14 md:mb-18">
             <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3 font-sans">
               Specialist Capabilities
             </span>
@@ -427,13 +435,15 @@ export default function MeetYourConsultant() {
               </div>
             ))}
           </div>
+          </PhoneFold>
         </div>
       </section>
 
       {/* 5. Training & Qualifications (Professional Timeline) */}
-      <section className="bg-white py-16 md:py-24 w-full">
+      <section className="bg-white py-1.5 md:py-24 w-full">
         <div className="max-w-3xl mx-auto px-6">
-          <div className="text-center mb-14">
+          <PhoneFold title={'Training & Qualifications'}>
+          <div data-fold-head className="text-center mb-14">
             <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3 font-sans">
               Education & Pathways
             </span>
@@ -469,13 +479,15 @@ export default function MeetYourConsultant() {
               </div>
             ))}
           </div>
+          </PhoneFold>
         </div>
       </section>
 
       {/* 6. Professional Memberships (Grid Cards) */}
-      <section className="bg-pale-clinical-blue/40 py-16 md:py-24 w-full border-t border-b border-border-clinical/40">
+      <section className="bg-pale-clinical-blue/40 py-1.5 md:py-24 w-full border-t border-b border-border-clinical/40">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
+          <PhoneFold title={'Professional Memberships'}>
+          <div data-fold-head className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3 font-sans">
               Governance & Registries
             </span>
@@ -501,20 +513,22 @@ export default function MeetYourConsultant() {
                     {member.name}
                   </h3>
                 </div>
-                <div className="pt-4 border-t border-border-clinical/30 mt-4 flex items-center justify-between text-xs">
+                <div className="pt-4 border-t border-border-clinical/30 mt-4 flex flex-col items-start gap-1 text-xs">
                   <span className="font-sans text-text-secondary font-semibold">Details</span>
                   <span className="font-sans text-clinical-teal font-bold">{member.status}</span>
                 </div>
               </div>
             ))}
           </div>
+          </PhoneFold>
         </div>
       </section>
 
       {/* 6b. Sports and Active Patient Experience */}
-      <section className="bg-white py-16 md:py-24 w-full border-t border-border-clinical/30">
+      <section className="bg-white py-1.5 md:py-24 w-full border-t border-border-clinical/30">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
+          <PhoneFold title={'Sports and Active Patient Experience'}>
+          <div data-fold-head className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3 font-sans">
               Active Patient Experience
             </span>
@@ -558,13 +572,15 @@ export default function MeetYourConsultant() {
               Not every patient listed above underwent surgical intervention. Treatment approach is always determined by the individual clinical assessment and shared decision-making.
             </p>
           </div>
+          </PhoneFold>
         </div>
       </section>
 
       {/* 7. NHS & Private Practice (Split Practice Details) */}
-      <section className="bg-white py-16 md:py-24 w-full border-t border-border-clinical/30">
+      <section className="bg-white py-1.5 md:py-24 w-full border-t border-border-clinical/30">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
+          <PhoneFold title={'NHS & Private Practice'}>
+          <div data-fold-head className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3 font-sans">
               Clinical Affiliations
             </span>
@@ -647,13 +663,15 @@ export default function MeetYourConsultant() {
               </div>
             </div>
           </div>
+          </PhoneFold>
         </div>
       </section>
 
       {/* 8. Teaching & Research Summaries */}
-      <section className="bg-pale-clinical-blue/40 py-16 md:py-24 w-full border-t border-b border-border-clinical/40">
+      <section className="bg-pale-clinical-blue/40 py-1.5 md:py-24 w-full border-t border-b border-border-clinical/40">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
+          <PhoneFold title={'Teaching, Research & Publications'}>
+          <div data-fold-head className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3 font-sans">
               Clinical Contributions
             </span>
@@ -698,13 +716,15 @@ export default function MeetYourConsultant() {
               </Link>
             </div>
           </div>
+          </PhoneFold>
         </div>
       </section>
 
       {/* 9. Why Patients Choose Lincolnshire Knee Clinic (Factual Trust Cards) */}
-      <section className="bg-white py-16 md:py-24 w-full">
+      <section className="bg-white py-1.5 md:py-24 w-full">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
+          <PhoneFold title={'Why Patients Choose Lincolnshire Knee Clinic'}>
+          <div data-fold-head className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3 font-sans">
               Factual Quality Metrics
             </span>
@@ -731,13 +751,15 @@ export default function MeetYourConsultant() {
               </div>
             ))}
           </div>
+          </PhoneFold>
         </div>
       </section>
 
       {/* 10. Frequently Asked Questions (Accordion) */}
-      <section className="bg-pale-clinical-blue/40 py-16 md:py-24 w-full border-t border-b border-border-clinical/40">
+      <section className="bg-pale-clinical-blue/40 py-1.5 md:py-24 w-full border-t border-b border-border-clinical/40">
         <div className="max-w-3xl mx-auto px-6">
-          <div className="text-center mb-14">
+          <PhoneFold title={'Frequently Asked Questions'}>
+          <div data-fold-head className="text-center mb-14">
             <span className="text-xs md:text-sm font-bold uppercase tracking-widest text-clinical-teal block mb-3 font-sans">
               Answers at a Glance
             </span>
@@ -750,6 +772,7 @@ export default function MeetYourConsultant() {
           </div>
 
           <FaqAccordion items={faqItems} />
+          </PhoneFold>
         </div>
       </section>
 
