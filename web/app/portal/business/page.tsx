@@ -23,6 +23,7 @@ import { ClinicalReviewTab, ClinicalReviewListItem, SearchReference } from "@/co
 import { ClinicalContentReviewResult, ClinicalContentReviewFinding } from "@/lib/clinicalContentReviewAgent";
 import { SocialPostsTab } from "@/components/portal/social/SocialPostsTab";
 import { NewsletterCreatorTab } from "@/components/portal/newsletter/NewsletterCreatorTab";
+import type { TickedTopic } from "@/lib/newsletterTopicGroups";
 import { PipelineTriggerModal } from "@/components/portal/pipeline/PipelineTriggerModal";
 import { PipelineImportResearchModal } from "@/components/portal/pipeline/PipelineImportResearchModal";
 import { PipelineRevisionModal } from "@/components/portal/pipeline/PipelineRevisionModal";
@@ -1414,8 +1415,7 @@ function BusinessDashboardPageInner() {
     }
   };
 
-  const handleGenerateNewsletter = async () => {
-    if (!newNewsletterTopic.trim()) return;
+  const generateNewsletter = async (request: { topic?: string; ticked?: TickedTopic[] }) => {
     if (!(await saveNewsletterDraft())) return;
     setIsGeneratingNewsletter(true);
     try {
@@ -1423,7 +1423,7 @@ function BusinessDashboardPageInner() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          topic: newNewsletterTopic,
+          ...request,
           includeResearch: newsletterIncludeResearch,
         }),
       });
@@ -1434,7 +1434,8 @@ function BusinessDashboardPageInner() {
         setNewsletterEditSubject(data.edition.subject);
         setNewsletterEditMarkdown(data.edition.bodyMarkdown);
         setNewsletterHtmlPreview(data.edition.bodyHtml);
-        setNewNewsletterTopic("");
+        if (request.topic) setNewNewsletterTopic("");
+        else toast.success("Newsletter draft ready. Open it from the history list to check it.");
       } else {
         toast.error(data.error || "Failed to generate newsletter draft.");
       }
@@ -1444,6 +1445,11 @@ function BusinessDashboardPageInner() {
     } finally {
       setIsGeneratingNewsletter(false);
     }
+  };
+
+  const handleGenerateNewsletter = async () => {
+    if (!newNewsletterTopic.trim()) return;
+    await generateNewsletter({ topic: newNewsletterTopic });
   };
 
   const handleGenerateDigestNewsletter = async () => {
@@ -3103,6 +3109,12 @@ function BusinessDashboardPageInner() {
                 onIncludeResearchChange={setNewsletterIncludeResearch}
                 isGeneratingNewsletter={isGeneratingNewsletter}
                 onGenerateNewsletter={handleGenerateNewsletter}
+                onNewsletterFromTopics={(ticked) => generateNewsletter({ ticked })}
+                onOpenArticles={() => setActiveTab("pipeline")}
+                onOpenSocialPosts={() => {
+                  fetchSocialOnlyPosts();
+                  setActiveTab("socialOnly");
+                }}
                 loading={newsletterLoading}
                 editions={newsletterEditions}
                 selectedNewsletter={selectedNewsletter}

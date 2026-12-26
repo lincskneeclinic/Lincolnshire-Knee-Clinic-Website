@@ -7,6 +7,7 @@ import { DraftKeyCard } from "./DraftKeyCard";
 import { NewsletterTextEditor } from "./NewsletterTextEditor";
 import { SendNewsletterModal } from "./SendNewsletterModal";
 import { TrendingTopicsCard } from "./TrendingTopicsCard";
+import type { TickedTopic } from "@/lib/newsletterTopicGroups";
 
 const SUGGESTED_TOPICS = [
   "PRP Injections vs Cortisone for Knee Osteoarthritis",
@@ -27,6 +28,9 @@ interface NewsletterCreatorTabProps {
   onIncludeResearchChange: (value: boolean) => void;
   isGeneratingNewsletter: boolean;
   onGenerateNewsletter: () => void;
+  onNewsletterFromTopics: (ticked: TickedTopic[]) => Promise<void>;
+  onOpenArticles: () => void;
+  onOpenSocialPosts: () => void;
   loading: boolean;
   editions: any[];
   selectedNewsletter: any | null;
@@ -64,6 +68,9 @@ export function NewsletterCreatorTab({
   onIncludeResearchChange,
   isGeneratingNewsletter,
   onGenerateNewsletter,
+  onNewsletterFromTopics,
+  onOpenArticles,
+  onOpenSocialPosts,
   loading,
   editions,
   selectedNewsletter,
@@ -151,7 +158,6 @@ export function NewsletterCreatorTab({
             <div className="space-y-3">
               <label className="block text-xs font-semibold text-portal-text/80">Newsletter Topic / Clinical Question</label>
               <textarea
-                id="newsletter-topic"
                 rows={3}
                 value={newTopic}
                 onChange={(e) => onNewTopicChange(e.target.value)}
@@ -193,10 +199,10 @@ export function NewsletterCreatorTab({
 
           {/* Topics from today's news, research and patient questions */}
           <TrendingTopicsCard
-            onChoose={(topic) => {
-              onNewTopicChange(topic);
-              document.getElementById("newsletter-topic")?.scrollIntoView({ behavior: "smooth", block: "center" });
-            }}
+            isGeneratingNewsletter={isGeneratingNewsletter}
+            onNewsletter={onNewsletterFromTopics}
+            onOpenArticles={onOpenArticles}
+            onOpenSocialPosts={onOpenSocialPosts}
           />
 
           {/* Suggested Patient Topics */}
