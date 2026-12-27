@@ -318,11 +318,11 @@ export default function PrivacyPolicy() {
             12. Data Retention
           </h2>
           <p>
-            We retain clinical records for the period required by NHS record retention guidelines and
-            applicable regulation. General enquiry records are retained for{" "}
-            <strong>8 years for clinical records (in line with NHS guidelines)</strong>. Marketing consent records are
-            retained until you unsubscribe, at which point they are flagged as unsubscribed and
-            suppressed from future communications.
+            We keep clinical records for as long as NHS record retention guidance and the law require. We delete
+            general enquiries, including the emails about them, within 90 days, unless you become a patient and they
+            form part of your record. Community forum accounts are kept until you ask us to delete them. Marketing
+            consent records are kept until you unsubscribe, when they are marked as unsubscribed and we stop sending
+            you marketing.
           </p>
           <p className="mt-2">
             <strong className="text-text-primary">Backup copies.</strong> To protect against loss, we make a copy of
