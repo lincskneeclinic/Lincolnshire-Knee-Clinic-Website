@@ -360,3 +360,14 @@ body {
   text-align: center;
   line-height: 1.4;
 }
+
+/* Staff area: faint grey words and section labels, brightened in one place. */
+[data-portal-theme] :is(.text-portal-text\/30, .text-portal-text\/40):not(:hover) {
+  color: color-mix(in oklab, var(--color-portal-text) 72%, transparent);
+}
+[data-portal-theme] .text-portal-text\/50:not(:hover) {
+  color: color-mix(in oklab, var(--color-portal-text) 76%, transparent);
+}
+[data-portal-theme] :is(.text-portal-text\/60, .text-portal-text\/70):not(:hover) {
+  color: color-mix(in oklab, var(--color-portal-text) 84%, transparent);
+}
