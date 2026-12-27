@@ -17,6 +17,7 @@ import { CommunityReportsTab, CommunityReport } from "@/components/portal/commun
 import { OverviewTab, NeedsAttentionItem } from "@/components/portal/overview/OverviewTab";
 import { EnquiriesTab } from "@/components/portal/enquiries/EnquiriesTab";
 import { isOverdue, type Enquiry } from "@/lib/enquiryTypes";
+import { WebsiteHealthTab } from "@/components/portal/health/WebsiteHealthTab";
 import { NewsBannerTab } from "@/components/portal/news/NewsBannerTab";
 import { MedicoLegalContactsTab } from "@/components/portal/medico-legal/MedicoLegalContactsTab";
 import { SubscribersTab } from "@/components/portal/subscribers/SubscribersTab";
@@ -52,7 +53,7 @@ function BusinessDashboardPageInner() {
   const promptAction = usePrompt();
   const { theme, toggleTheme } = usePortalTheme();
   const textareaRef = React.useRef<HTMLTextAreaElement>(null);
-  const [activeTab, setActiveTab] = useState<"overview" | "newsletter" | "newsletterCreator" | "pipeline" | "clinicalReview" | "community" | "educationHub" | "socialOnly" | "newsBanner" | "medicoLegalContacts" | "enquiries">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "newsletter" | "newsletterCreator" | "pipeline" | "clinicalReview" | "community" | "educationHub" | "socialOnly" | "newsBanner" | "medicoLegalContacts" | "enquiries" | "websiteHealth">("overview");
   const [statsData, setStatsData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [subscriberSearch, setSubscriberSearch] = useState("");
@@ -172,6 +173,7 @@ function BusinessDashboardPageInner() {
   const [reviewFormLastReviewedDate, setReviewFormLastReviewedDate] = useState("");
   const [reviewFormEvidenceSource, setReviewFormEvidenceSource] = useState("");
   const [clinicalReviewSearch, setClinicalReviewSearch] = useState("");
+  const [reviewAttentionOnly, setReviewAttentionOnly] = useState(false);
   const [bulkReviewSelection, setBulkReviewSelection] = useState<Set<string>>(new Set());
   const [isBulkReviewFormOpen, setIsBulkReviewFormOpen] = useState(false);
   const [bulkReviewerName, setBulkReviewerName] = useState("");
@@ -228,7 +230,7 @@ function BusinessDashboardPageInner() {
     const metaConnect = params.get("metaConnect");
     if (!tab && !metaConnect) return;
 
-    const validTabs = ["overview", "enquiries", "newsletter", "newsletterCreator", "pipeline", "clinicalReview", "community", "educationHub", "socialOnly", "newsBanner", "medicoLegalContacts"] as const;
+    const validTabs = ["overview", "enquiries", "newsletter", "newsletterCreator", "pipeline", "clinicalReview", "community", "educationHub", "socialOnly", "newsBanner", "medicoLegalContacts", "websiteHealth"] as const;
     if (tab && (validTabs as readonly string[]).includes(tab)) {
       setActiveTab(tab as (typeof validTabs)[number]);
     }
@@ -2843,6 +2845,7 @@ function BusinessDashboardPageInner() {
       tabs: [
         { id: "overview", label: "Overview", icon: "📊" },
         { id: "enquiries", label: "Enquiries", icon: "📞", badge: waitingEnquiries.length || null },
+        { id: "websiteHealth", label: "Website health", icon: "🚦" },
       ],
     },
     {
@@ -3094,6 +3097,14 @@ function BusinessDashboardPageInner() {
               <EnquiriesTab enquiries={enquiries} loadError={enquiriesError} onChange={setEnquiries} />
             )}
 
+            {/* TAB: WEBSITE HEALTH */}
+            {activeTab === "websiteHealth" && <WebsiteHealthTab
+              onNavigate={(tabId) => {
+                handleNavTabClick(tabId);
+                if (tabId === "clinicalReview") setReviewAttentionOnly(true);
+              }}
+            />}
+
             {/* TAB: NEWS BANNER */}
             {activeTab === "newsBanner" && <NewsBannerTab />}
 
@@ -3190,6 +3201,8 @@ function BusinessDashboardPageInner() {
                 searchResults={searchResults}
                 onTickSearchResult={handleTickSearchResult}
                 search={clinicalReviewSearch}
+                attentionOnly={reviewAttentionOnly}
+                onAttentionOnlyChange={setReviewAttentionOnly}
                 onSearchChange={setClinicalReviewSearch}
                 bulkReviewSelection={bulkReviewSelection}
                 onBulkReviewSelectionChange={setBulkReviewSelection}

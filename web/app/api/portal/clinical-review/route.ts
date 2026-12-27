@@ -12,10 +12,12 @@ export async function GET() {
   const pages = getAllReviewablePages();
   const registry = await getReviewRegistry();
 
-  const results = pages.map((page) => ({
-    ...page,
-    review: registry[page.pageId] || { reviewed: false },
-  }));
+  const results = pages.map((page) => {
+    const review = registry[page.pageId] || { reviewed: false };
+    // Same rule as the public page: a signed page that has since changed is not signed any more
+    const stale = review.reviewed && page.contentHash !== null && page.contentHash !== review.reviewedContentHash;
+    return { ...page, review: stale ? { ...review, reviewed: false, staleReview: true } : review };
+  });
 
   return NextResponse.json({ success: true, pages: results });
 }
