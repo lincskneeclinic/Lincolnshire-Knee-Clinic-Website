@@ -110,6 +110,11 @@ function topicFor(page: Pick<ReviewablePage, "pageId" | "name">): Topic {
   };
 }
 
+/** What a result has to mention to count as being about this page. */
+export function subjectOf(page: Pick<ReviewablePage, "pageId" | "name">): RegExp {
+  return topicFor(page).mentions;
+}
+
 const onSites = (sites: string[]) => `(${sites.map((site) => `site:${site}`).join(" OR ")})`;
 
 /** One search of UK guidance and patient information, and one of published research. */
@@ -122,16 +127,14 @@ function isTrustedSite(source: string): boolean {
   return [...GUIDANCE_SITES, ...RESEARCH_SITES].some((site) => source === site || source.endsWith(`.${site}`));
 }
 
-/** Drops off-topic and untrusted results, and puts those with the subject in their title first. */
+/** Drops off-topic and untrusted results. */
 export function selectRelevantResults(
   page: Pick<ReviewablePage, "pageId" | "name">,
   results: SerperSearchResult[]
 ): SerperSearchResult[] {
   const { mentions } = topicFor(page);
-  const relevant = results.filter(({ title, summary, source }) => {
+  return results.filter(({ title, summary, source }) => {
     const text = `${title} ${summary}`;
     return isTrustedSite(source) && KNEE_TERMS.test(text) && mentions.test(text);
   });
-  const inTitle = (result: SerperSearchResult) => mentions.test(result.title);
-  return [...relevant.filter(inTitle), ...relevant.filter((result) => !inTitle(result))];
 }
