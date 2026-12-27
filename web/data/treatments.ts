@@ -548,8 +548,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     relatedTreatments: ["knee-arthroscopy", "preparing-for-surgery", "enhanced-recovery", "physiotherapy-after-surgery", "returning-to-driving", "returning-to-work", "returning-to-sport", "recovery-faqs"],
     references: [
       { text: "NICE guidance HTG728 — Single-step scaffold insertion for repairing symptomatic chondral knee defects", url: "https://www.nice.org.uk/guidance/htg728" },
-      { text: "NICE guidance HTG463 — Mosaicplasty for symptomatic articular cartilage defects of the knee", url: "https://www.nice.org.uk/guidance/htg463" },
-      { text: "NICE guidance TA477 — Autologous chondrocyte implantation for treating symptomatic articular cartilage defects of the knee", url: "https://www.nice.org.uk/guidance/ta477" }
+      { text: "NICE guidance HTG463 — Mosaicplasty for symptomatic articular cartilage defects of the knee", url: "https://www.nice.org.uk/guidance/htg463" }
     ],
     metadataTitle: "Cartilage Procedures & Restoration | Lincolnshire Knee Clinic",
     metadataDescription: "Learn about knee cartilage procedures, including collagen scaffold repair, microfracture, plug grafts, suitability, and recovery.",
