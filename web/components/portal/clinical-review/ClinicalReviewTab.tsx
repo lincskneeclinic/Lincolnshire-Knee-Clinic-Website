@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ReviewablePage, ClinicalReviewEntry } from "@/lib/clinicalReview";
 import { PortalCard, PortalEmptyState } from "@/components/portal/ui";
+import { useConfirm } from "@/components/portal/DashboardFeedback";
 import { signedOverAYearAgo } from "@/lib/websiteHealthTypes";
 import { AiContentReviewPanel } from "@/components/portal/clinical-review/AiContentReviewPanel";
 import { EditPageContentPanel } from "@/components/portal/clinical-review/EditPageContentPanel";
@@ -88,6 +89,7 @@ interface ClinicalReviewTabProps {
 
 const CONTENT_TYPES = ["symptoms", "conditions", "treatments", "injections"] as const;
 const LS_KEY = "lkc_dismissed_review_pages";
+const FOLDED_KEY = "lkc_folded_review_sections";
 
 /** A source's score, why it got it, and anything to watch out for. */
 function Rating({ score, reasons, warning }: { score: number; reasons?: string[]; warning?: string }) {
@@ -274,7 +276,13 @@ export function ClinicalReviewTab({
     setDismissedIds(next);
   }, []);
 
-  const dismissPage = (pageId: string) => {
+  const confirmAction = useConfirm();
+  const dismissPage = async (pageId: string, name: string) => {
+    const sure = await confirmAction(
+      `Are you sure you want to hide "${name}" from this list? The page stays on the website, and you can bring it back with "Show hidden".`,
+      { confirmLabel: "Yes, hide it" }
+    );
+    if (!sure) return;
     const next = new Set(dismissedIds);
     next.add(pageId);
     persistDismissed(next);
@@ -290,6 +298,32 @@ export function ClinicalReviewTab({
     persistDismissed(new Set());
     setShowDismissed(false);
   };
+
+  // ── Folded sections, remembered on this device ───────────────────────────
+  const [folded, setFolded] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(FOLDED_KEY);
+      if (raw) setFolded(new Set(JSON.parse(raw)));
+    } catch {
+      // ignore parse errors
+    }
+  }, []);
+  const saveFolded = (next: Set<string>) => {
+    try {
+      localStorage.setItem(FOLDED_KEY, JSON.stringify(Array.from(next)));
+    } catch {
+      // ignore storage errors
+    }
+    setFolded(next);
+  };
+  // A tick on a page that is folded out of sight must not be signed unseen
+  const untick = (types: readonly string[]) =>
+    onBulkReviewSelectionChange((prev) => {
+      const next = new Set(prev);
+      pages.filter((p) => types.includes(p.contentType)).forEach((p) => next.delete(p.pageId));
+      return next;
+    });
 
   // ── Filtering ────────────────────────────────────────────────────────────
   const searchTerm = search.trim().toLowerCase();
@@ -312,7 +346,11 @@ export function ClinicalReviewTab({
 
   const dismissedCount = attentionOnly ? 0 : searchFiltered.filter((p) => dismissedIds.has(p.pageId)).length;
 
-  const visibleIds = visiblePages.map((p) => p.pageId);
+  // A search or "Needs attention" opens every section, so no match is hidden in a fold
+  const forcedOpen = !!searchTerm || attentionOnly;
+  const isOpen = (type: string) => forcedOpen || !folded.has(type);
+  const allFolded = CONTENT_TYPES.every((type) => folded.has(type));
+  const visibleIds = visiblePages.filter((p) => isOpen(p.contentType)).map((p) => p.pageId);
   const allVisibleSelected =
     visibleIds.length > 0 && visibleIds.every((id) => bulkReviewSelection.has(id));
 
@@ -612,7 +650,7 @@ export function ClinicalReviewTab({
                 onChange={toggleSelectAllVisible}
                 className="w-4 h-4 accent-clinical-teal cursor-pointer"
               />
-              Select all visible ({visiblePages.length})
+              Select all shown ({visibleIds.length})
             </label>
 
             <button
@@ -632,7 +670,20 @@ export function ClinicalReviewTab({
               Needs attention ({attentionCount})
             </button>
 
-            {/* Dismissed pages toggle */}
+            {!forcedOpen && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (!allFolded) untick(CONTENT_TYPES);
+                  saveFolded(new Set(allFolded ? [] : CONTENT_TYPES));
+                }}
+                className="text-xs font-semibold px-3 py-1.5 rounded-lg border bg-portal-surface-alt border-portal-border/20 text-portal-text/80 hover:border-clinical-teal/40 cursor-pointer"
+              >
+                {allFolded ? "Open all sections" : "Fold all sections"}
+              </button>
+            )}
+
+            {/* Hidden pages toggle */}
             {dismissedCount > 0 && (
               <button
                 type="button"
@@ -646,7 +697,7 @@ export function ClinicalReviewTab({
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d={showDismissed ? "M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" : "M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"} />
                 </svg>
-                {showDismissed ? "Hide dismissed" : `Show dismissed (${dismissedCount})`}
+                {showDismissed ? "Hide them again" : `Show hidden (${dismissedCount})`}
               </button>
             )}
             {showDismissed && dismissedCount > 0 && (
@@ -730,13 +781,13 @@ export function ClinicalReviewTab({
             />
           ) : visiblePages.length === 0 && dismissedCount > 0 ? (
             <PortalCard className="text-center py-8 space-y-3">
-              <p className="text-portal-text/50 text-sm">All reviewed pages have been dismissed.</p>
+              <p className="text-portal-text/50 text-sm">All reviewed pages are hidden.</p>
               <button
                 type="button"
                 onClick={() => setShowDismissed(true)}
                 className="text-xs text-portal-accent-text hover:underline cursor-pointer"
               >
-                Show {dismissedCount} dismissed page{dismissedCount === 1 ? "" : "s"}
+                Show {dismissedCount} hidden page{dismissedCount === 1 ? "" : "s"}
               </button>
             </PortalCard>
           ) : (
@@ -744,15 +795,46 @@ export function ClinicalReviewTab({
               const pagesOfType = visiblePages.filter((p) => p.contentType === contentType);
               if (pagesOfType.length === 0) return null;
               return (
-                <PortalCard key={contentType} className="space-y-3">
-                  <h3 className="text-sm font-bold text-portal-text uppercase tracking-wider capitalize">{contentType}</h3>
-                  <div className="space-y-2">
+                <PortalCard key={contentType} padding="sm" className={isOpen(contentType) ? "space-y-2" : ""}>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen(contentType)}
+                      disabled={forcedOpen}
+                      onClick={() => {
+                        const next = new Set(folded);
+                        if (next.has(contentType)) next.delete(contentType);
+                        else {
+                          next.add(contentType);
+                          untick([contentType]);
+                        }
+                        saveFolded(next);
+                      }}
+                      className="w-full flex items-center gap-2.5 text-left py-1 cursor-pointer disabled:cursor-default"
+                    >
+                      {!forcedOpen && (
+                        <span aria-hidden="true" className="text-portal-accent-text w-3">
+                          {isOpen(contentType) ? "▾" : "▸"}
+                        </span>
+                      )}
+                      <span className="text-sm font-bold text-portal-text uppercase tracking-wider">
+                        {contentType} ({pagesOfType.length})
+                      </span>
+                      <span className="ml-auto text-xs text-portal-text/70">
+                        {(() => {
+                          const waiting = pagesOfType.filter(needsAttention).length;
+                          return waiting ? `${waiting} to check` : "All signed off";
+                        })()}
+                      </span>
+                    </button>
+                  </h3>
+                  <div className={isOpen(contentType) ? "space-y-1" : "hidden"}>
                     {pagesOfType.map((page) => {
                       const isDismissed = dismissedIds.has(page.pageId);
                       return (
                         <div
                           key={page.pageId}
-                          className={`w-full bg-portal-surface-alt border rounded-xl p-3.5 flex items-center gap-3 transition-colors ${
+                          className={`w-full bg-portal-surface-alt border rounded-lg px-3 py-1 flex items-center gap-3 transition-colors ${
                             isDismissed
                               ? "border-portal-border/5 opacity-50"
                               : "border-portal-border/5 hover:border-clinical-teal/40"
@@ -767,9 +849,9 @@ export function ClinicalReviewTab({
                           />
                           <button
                             onClick={() => onSelectPage(page)}
-                            className="flex-1 text-left flex items-center justify-between gap-4 cursor-pointer min-w-0"
+                            className="flex-1 self-stretch text-left flex flex-col items-start justify-center gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4 cursor-pointer min-w-0 min-h-8"
                           >
-                            <span className="text-xs text-portal-text/90 font-medium truncate">{page.name}</span>
+                            <span className="text-xs text-portal-text/90 font-medium max-w-full sm:truncate">{page.name}</span>
                             {page.review.reviewed ? (
                               <span className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-clinical-teal/10 text-portal-accent-text border border-clinical-teal/30 shrink-0">
                                 Reviewed{page.review.lastReviewedDate ? ` — ${page.review.lastReviewedDate}` : ""}
@@ -785,39 +867,19 @@ export function ClinicalReviewTab({
                             )}
                           </button>
 
-                          {/* Dismiss / Restore button — only on reviewed pages */}
+                          {/* Only reviewed pages can be hidden */}
                           {page.review.reviewed && (
                             <button
                               type="button"
-                              title={isDismissed ? "Restore and open this page" : "Dismiss from list"}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                if (isDismissed) {
-                                  const next = new Set(dismissedIds);
-                                  next.delete(page.pageId);
-                                  persistDismissed(next);
-                                  onSelectPage(page);
-                                } else {
-                                  dismissPage(page.pageId);
-                                }
+                              onClick={() => {
+                                if (!isDismissed) return dismissPage(page.pageId, page.name);
+                                const next = new Set(dismissedIds);
+                                next.delete(page.pageId);
+                                persistDismissed(next);
                               }}
-                              className={`shrink-0 w-6 h-6 flex items-center justify-center rounded-md transition-colors cursor-pointer ${
-                                isDismissed
-                                  ? "text-portal-accent-text/60 hover:text-portal-accent-text hover:bg-clinical-teal/10"
-                                  : "text-portal-text/20 hover:text-portal-text/60 hover:bg-portal-text/5"
-                              }`}
+                              className="shrink-0 text-xs font-semibold text-portal-text/90 border border-portal-border/30 hover:border-clinical-teal rounded-lg px-3 py-1 cursor-pointer"
                             >
-                              {isDismissed ? (
-                                // Eye-slash → restore icon
-                                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                </svg>
-                              ) : (
-                                // ✕ dismiss icon
-                                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                                </svg>
-                              )}
+                              {isDismissed ? "Show again" : "Hide"}
                             </button>
                           )}
                         </div>

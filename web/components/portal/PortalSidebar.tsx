@@ -62,7 +62,7 @@ function NavItem({
         }}
         onMouseLeave={() => setTooltipPos(null)}
         onBlur={() => setTooltipPos(null)}
-        className={`relative w-full flex items-center gap-2.5 rounded-lg border-l-2 pl-2.5 pr-2 py-2 text-[13px] transition-colors cursor-pointer ${
+        className={`relative w-full flex items-center gap-2.5 rounded-lg border-l-2 pl-2.5 pr-2 py-2 text-[14px] transition-colors cursor-pointer ${
           collapsed ? "justify-center" : ""
         } ${
           isActive
@@ -70,7 +70,7 @@ function NavItem({
             : "border-transparent text-portal-text/70 hover:bg-portal-text/5 hover:text-portal-text"
         }`}
       >
-        <span className="text-[15px] leading-none shrink-0">{tab.icon}</span>
+        <span className="text-[14px] leading-none shrink-0">{tab.icon}</span>
         {!collapsed && <span className="flex-1 text-left truncate">{tab.label}</span>}
         {!collapsed && tab.badge ? (
           <span className="bg-clinical-teal text-deep-navy text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0">
