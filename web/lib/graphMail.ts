@@ -102,7 +102,7 @@ export async function sendGraphMail(subject: string, htmlBody: string, recipient
  * Where clinic notifications go. admin@ is always included: a test sent only to
  * the first address on 25 December 2026 was accepted by Brevo but not found in the inbox.
  */
-function clinicInboxes(): string[] {
+export function clinicInboxes(): string[] {
   return [process.env.CLINIC_ADMIN_EMAIL || "info@lincsknee.com", "admin@lincsknee.com"];
 }
 
