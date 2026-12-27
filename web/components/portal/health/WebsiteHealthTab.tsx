@@ -221,10 +221,11 @@ export function WebsiteHealthTab({ onNavigate }: { onNavigate: (tabId: string) =
               The website cannot look these up. Type them once and it will warn you 45 days before.
             </p>
           </div>
-          <form onSubmit={saveDates} className="grid gap-3 sm:grid-cols-2">
+          <form onSubmit={saveDates} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {RENEWAL_DATES.map(({ id, label }) => (
-              <label key={id} className="text-xs text-portal-text/80 space-y-1">
+              <label key={id} className="min-w-0 text-xs text-portal-text/80 space-y-1">
                 <span className="block">{label}</span>
+                {/* appearance-none and min-w-0 stop iPhones drawing the box wider than the card */}
                 <input
                   type="date"
                   value={draft[id] || ""}
@@ -232,7 +233,7 @@ export function WebsiteHealthTab({ onNavigate }: { onNavigate: (tabId: string) =
                     setSaved(false);
                     setDraft({ ...draft, [id]: event.target.value });
                   }}
-                  className="portal-date-field w-full rounded-lg border border-portal-border/10 bg-portal-surface-alt px-3 py-2 text-xs text-portal-text focus:border-clinical-teal focus:outline-none"
+                  className="portal-date-field block appearance-none w-full min-w-0 max-w-60 h-10 [&::-webkit-date-and-time-value]:text-left rounded-lg border border-portal-border/10 bg-portal-surface-alt px-3 py-2 text-xs text-portal-text focus:border-clinical-teal focus:outline-none"
                 />
               </label>
             ))}
