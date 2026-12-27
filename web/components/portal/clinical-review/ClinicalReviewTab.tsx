@@ -52,6 +52,7 @@ interface ClinicalReviewTabProps {
   searchError: string | null;
   searchResults: SearchReference[];
   onTickSearchResult: (result: SearchReference) => void;
+  onApplyRule: (add: SearchReference[], remove: string[]) => void;
   onAddReference: (line: string) => void;
 
   search: string;
@@ -197,6 +198,7 @@ export function ClinicalReviewTab({
   searchError,
   searchResults,
   onTickSearchResult,
+  onApplyRule,
   onAddReference,
   search,
   onSearchChange,
@@ -235,6 +237,18 @@ export function ClinicalReviewTab({
   const suggestedResults = searchResults.filter(
     (result) => !evidenceUrls.has(comparableUrl(result.url))
   );
+
+  // The 75 rule: add strong suggestions, drop saved sources that carry a warning.
+  // It only edits the list, so nothing is public until the reviewer saves.
+  const ruleAdds =
+    selectedPage && !searchLoading
+      ? suggestedResults.filter(
+          (result) => (result.score ?? 0) >= 75 && !result.warning && !builtInUrls.has(comparableUrl(result.url))
+        )
+      : [];
+  const ruleRemoves = selectedPage
+    ? evidenceLines.filter((line) => scoreReference(selectedPage, parseEvidenceEntry(line)).warning)
+    : [];
 
   // ── Dismissed pages ──────────────────────────────────────────────────────
   const [dismissedIds, setDismissedIds] = useState<Set<string>>(new Set());
@@ -383,6 +397,36 @@ export function ClinicalReviewTab({
                 {searchLoading ? "Searching…" : "Refresh Search"}
               </button>
             </div>
+
+            {(ruleAdds.length > 0 || ruleRemoves.length > 0) && (
+              <div className="space-y-2 bg-portal-surface-alt/60 border border-portal-border/10 rounded-xl p-3">
+                <p className="text-[11px] text-portal-text/80">
+                  <span className="font-bold">75 rule:</span> adds {ruleAdds.length} suggestion
+                  {ruleAdds.length === 1 ? "" : "s"} scoring 75 or more and removes {ruleRemoves.length} saved source
+                  {ruleRemoves.length === 1 ? "" : "s"} with a warning.
+                </p>
+                {ruleRemoves.length > 0 && (
+                  <ul className="list-disc pl-4 text-[11px] text-amber-400 space-y-0.5">
+                    {ruleRemoves.map((line, idx) => (
+                      <li key={`${idx}-${line}`} className="break-words">
+                        Removes: {parseEvidenceLine(line).title}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <button
+                  type="button"
+                  onClick={() => onApplyRule(ruleAdds, ruleRemoves)}
+                  className="bg-clinical-teal hover:bg-clinical-teal-hover text-white text-xs px-4 py-2 rounded-xl shadow transition-colors cursor-pointer"
+                >
+                  Apply the 75 rule
+                </button>
+                <p className="text-[11px] text-portal-text/60">
+                  Nothing is saved until you check the list and press &quot;Save sources to page&quot;. Built-in
+                  references are not changed.
+                </p>
+              </div>
+            )}
 
             {(evidenceLines.length > 0 || hasUnsavedEvidence) && (
               <div className="space-y-3 border-b border-portal-border/10 pb-4">
