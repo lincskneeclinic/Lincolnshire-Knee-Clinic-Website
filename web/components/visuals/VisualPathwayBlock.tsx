@@ -12,12 +12,14 @@ interface VisualPathwayBlockProps {
   type: "patient-journey" | "treatment" | "recovery";
   customSteps?: PathwayStep[];
   className?: string;
+  hideInjections?: boolean;
 }
 
 export const VisualPathwayBlock: React.FC<VisualPathwayBlockProps> = ({
   type,
   customSteps,
   className = "",
+  hideInjections = false,
 }) => {
   // Pre-configured clinic pathways
   const getPathwaySteps = (): PathwayStep[] => {
@@ -128,7 +130,7 @@ export const VisualPathwayBlock: React.FC<VisualPathwayBlockProps> = ({
     }
   };
 
-  const steps = getPathwaySteps();
+  const steps = getPathwaySteps().filter((step) => !(hideInjections && step.route === "/injections"));
   const titleMap = {
     "patient-journey": "Standard Patient Journey Pathway",
     treatment: "Clinical Treatment Staged Pathway",
@@ -150,7 +152,7 @@ export const VisualPathwayBlock: React.FC<VisualPathwayBlockProps> = ({
       </div>
 
       {/* Steps List */}
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 relative">
+      <div className={`grid grid-cols-1 ${steps.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-5"} gap-4 relative`}>
         {/* Horizontal Connector Line (Large Screens) */}
         <div className="hidden lg:block absolute top-[28px] left-[10%] right-[10%] h-0.5 bg-border-clinical/60 z-0"></div>
 

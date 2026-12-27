@@ -601,7 +601,7 @@ export const ConditionPage = async ({ slug }: ConditionPageProps) => {
 
             {/* Treatment Pathway Block */}
             <div className="pt-4">
-              <VisualPathwayBlock type="treatment" />
+              <VisualPathwayBlock type="treatment" hideInjections={slug === "patellofemoral-pain"} />
             </div>
 
             {/* 15. Surgery section */}

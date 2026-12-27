@@ -227,7 +227,7 @@ export const visualsInventory: VisualAsset[] = [
     requiredDimensions: { width: 800, height: 600 },
     annotations: [
       { id: "patella", x: 50, y: 20, label: "Patella (Kneecap)", description: "The kneecap protects the front of the joint and slides within the femoral groove." },
-      { id: "cartilage", x: 50, y: 40, label: "Subpatellar Cartilage", description: "Articular cartilage lining the back of the kneecap, which can experience increased stress or wear.", highlightColor: "coral" },
+      { id: "cartilage", x: 50, y: 40, label: "Cartilage behind the Kneecap", description: "Articular cartilage lining the back of the kneecap, which can experience increased stress or wear." },
       { id: "trochlea", x: 50, y: 60, label: "Trochlear Groove", description: "The groove on the thigh bone (femur) that guides the kneecap during bending." }
     ]
   },

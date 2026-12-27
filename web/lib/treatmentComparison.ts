@@ -5,6 +5,4 @@
 export const TREATMENT_COMPARISON_SLUGS = new Set([
   "physiotherapy",
   "knee-arthroscopy",
-  "cartilage-procedures",
-  "revision-knee-replacement",
 ]);

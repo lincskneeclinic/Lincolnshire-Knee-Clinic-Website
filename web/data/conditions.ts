@@ -380,7 +380,7 @@ export const conditionsData: Record<string, ConditionData> = {
     ],
     treatments: [
       "Physiotherapy to optimise joint loading and muscle support",
-      "Hyaluronic acid or PRP joint injections to reduce friction",
+      "PRP or hyaluronic acid injections may be discussed to ease symptoms. They do not repair a cartilage defect, and evidence for them is limited",
       "Activity modification and weight management to reduce impact",
       "Surgical joint preservation procedures for symptomatic focal defects"
     ],
@@ -405,7 +405,7 @@ export const conditionsData: Record<string, ConditionData> = {
       },
       {
         question: "Are joint injections helpful?",
-        answer: "Yes, lubricating or anti-inflammatory injections can manage pain and support rehabilitation."
+        answer: "Injections may ease symptoms for some people, but they do not repair a cartilage defect, and the evidence for using them for focal defects is limited."
       },
       {
         question: "When is surgery considered?",
