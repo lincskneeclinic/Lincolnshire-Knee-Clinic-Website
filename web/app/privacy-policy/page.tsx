@@ -326,6 +326,13 @@ export default function PrivacyPolicy() {
             retained until you unsubscribe, at which point they are flagged as unsubscribed and
             suppressed from future communications.
           </p>
+          <p className="mt-2">
+            <strong className="text-text-primary">Backup copies.</strong> To protect against loss, we make a copy of
+            the website&apos;s database every night. These copies are held in a private store on GitHub, a company
+            based in the United States. Each copy is deleted after 30 days, so information removed from the website,
+            such as an entry in our list of enquiries, can remain in a backup for up to 30 more days. We use the
+            copies only to restore lost or damaged data.
+          </p>
         </div>
 
         {/* 13. Your Rights */}
