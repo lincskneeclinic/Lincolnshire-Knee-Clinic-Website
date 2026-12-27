@@ -7,6 +7,7 @@ import { PortalCard, PortalEmptyState } from "@/components/portal/ui";
 import { signedOverAYearAgo } from "@/lib/websiteHealthTypes";
 import { AiContentReviewPanel } from "@/components/portal/clinical-review/AiContentReviewPanel";
 import { EditPageContentPanel } from "@/components/portal/clinical-review/EditPageContentPanel";
+import { PagePreview } from "@/components/portal/clinical-review/PagePreview";
 import { buildOwnReference, comparableUrl, parseEvidenceEntry, splitEvidenceEntries } from "@/lib/evidenceSources";
 import { ClinicalContentReviewResult, ClinicalContentReviewFinding } from "@/lib/clinicalContentReviewAgent";
 
@@ -295,7 +296,7 @@ export function ClinicalReviewTab({
       ) : selectedPage ? (
         <div className="space-y-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <PortalCard className="space-y-2 shadow-xl">
+          <PortalCard className="space-y-2 flex flex-col shadow-xl">
             <span className="text-[10px] font-bold uppercase tracking-wider text-portal-accent-text">
               {selectedPage.contentType}
             </span>
@@ -303,6 +304,15 @@ export function ClinicalReviewTab({
             <Link href={selectedPage.url} target="_blank" className="text-xs text-portal-accent-text hover:underline">
               View page →
             </Link>
+            {pageContentLoading ? (
+              <div className="text-center text-portal-text/50 text-xs py-10">Loading preview…</div>
+            ) : (
+              <PagePreview
+                key={JSON.stringify([selectedPage.pageId, selectedPage.review, pageContentFields])}
+                url={selectedPage.url}
+                name={selectedPage.name}
+              />
+            )}
           </PortalCard>
 
           <PortalCard className="space-y-4 flex flex-col shadow-xl">
