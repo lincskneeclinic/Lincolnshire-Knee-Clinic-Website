@@ -2155,6 +2155,14 @@ function BusinessDashboardPageInner() {
     setReviewFormEvidenceSource((current) => (current.trim() ? `${current.trimEnd()}\n${line}` : line));
   };
 
+  const handleApplyRule = (add: SearchReference[], remove: string[]) => {
+    setReviewFormEvidenceSource((current) =>
+      [...splitEvidenceEntries(current).filter((entry) => !remove.includes(entry)), ...add.map(buildReferenceLine)].join(
+        "\n"
+      )
+    );
+  };
+
   const handleAddReference = (line: string) => {
     setReviewFormEvidenceSource((current) => (current.trim() ? `${current.trimEnd()}\n${line}` : line));
   };
@@ -3207,6 +3215,7 @@ function BusinessDashboardPageInner() {
                 searchError={searchError}
                 searchResults={searchResults}
                 onTickSearchResult={handleTickSearchResult}
+                onApplyRule={handleApplyRule}
                 onAddReference={handleAddReference}
                 search={clinicalReviewSearch}
                 attentionOnly={reviewAttentionOnly}
