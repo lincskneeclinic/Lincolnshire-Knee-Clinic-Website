@@ -5,6 +5,7 @@ import { listChannels, bufferConfigured } from "./buffer";
 import { getAllReviewablePages } from "./clinicalReview";
 import { readStoreValueStrict, setStoreValue } from "./dataStore";
 import { clinicInboxes } from "./graphMail";
+import { formatLondonDateTime } from "./londonTime";
 import { getNewsletterEditions } from "./newsletterDistribution";
 import { SITE_URL } from "./site";
 import { createAdminClient } from "./supabase/admin";
@@ -75,12 +76,20 @@ async function checkEmail(): Promise<HealthItem[]> {
       for (const inbox of clinicInboxes()) {
         const res = await brevo(`smtp/statistics/events?email=${encodeURIComponent(inbox)}&days=7&limit=500`);
         if (!res.ok) throw new Error(`Brevo events: ${res.status}`);
-        const events: { event: string }[] = (await res.json()).events ?? [];
-        const lost = events.filter((e) => ["hardBounces", "blocked", "invalid", "error"].includes(e.event)).length;
-        const late = events.filter((e) => ["softBounces", "deferred"].includes(e.event)).length;
+        const events: { event: string; date?: string; reason?: string }[] = (await res.json()).events ?? [];
+        const refused = events.filter((e) => ["hardBounces", "blocked", "invalid", "error"].includes(e.event));
+        const slow = events.filter((e) => ["softBounces", "deferred"].includes(e.event));
+        const lost = refused.length;
+        const late = slow.length;
         failed += lost;
         delayed += late;
-        if (lost || late) problems.push(`${inbox}: ${lost} refused, ${late} delayed or bounced back`);
+        if (!lost && !late) continue;
+        problems.push(`${inbox}: ${lost} refused, ${late} delayed or bounced back`);
+        // When and why, as the receiving mail server told the email service
+        for (const e of [...refused, ...slow].slice(0, 4)) {
+          const when = e.date ? formatLondonDateTime(e.date) : "Date not given";
+          problems.push(`${inbox}, ${when}: ${e.reason?.slice(0, 200) || "no reason given"}`);
+        }
       }
       return [
         {
@@ -241,6 +250,7 @@ function notChecked(): HealthItem[] {
   return [
     { id: "test-forms", group: "enquiries", status: "unknown", label: "Forms filled in from start to finish", detail: "Not test-filled, because each test would email the clinic." },
     { id: "backups", group: "security", status: "unknown", label: "Database backups", detail: "The website cannot see whether a copy of the database is being kept.", link: database("database/backups/scheduled", "Look in Supabase") },
+    { id: "packages", group: "security", status: "unknown", label: "Software security updates", detail: "The website cannot scan itself. Hostinger emails you when it finds problems.", link: { href: "https://hpanel.hostinger.com/", label: "Open Hostinger" } },
     { id: "database-advice", group: "security", status: "unknown", label: "Database security warnings", detail: "The website cannot read them.", link: database("advisors/security", "Look in Supabase") },
     { id: "visitors", group: "google", status: "unknown", label: "Visitors from Google", detail: "The website has no access to your Google figures.", link: { href: "https://analytics.google.com/", label: "Open Google Analytics" } },
     { id: "search-console", group: "google", status: "unknown", label: "Problems Google has reported", detail: "The website has no access to Search Console.", link: { href: "https://search.google.com/search-console", label: "Open Search Console" } },
