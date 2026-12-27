@@ -7,6 +7,7 @@ import { PortalCard, PortalEmptyState } from "@/components/portal/ui";
 import { signedOverAYearAgo } from "@/lib/websiteHealthTypes";
 import { AiContentReviewPanel } from "@/components/portal/clinical-review/AiContentReviewPanel";
 import { EditPageContentPanel } from "@/components/portal/clinical-review/EditPageContentPanel";
+import { scoreReference } from "@/lib/evidenceRanking";
 import { PagePreview } from "@/components/portal/clinical-review/PagePreview";
 import { buildOwnReference, comparableUrl, parseEvidenceEntry, splitEvidenceEntries } from "@/lib/evidenceSources";
 import { ClinicalContentReviewResult, ClinicalContentReviewFinding } from "@/lib/clinicalContentReviewAgent";
@@ -80,11 +81,50 @@ interface ClinicalReviewTabProps {
   pageContentAvailable: boolean;
   pageContentFields: Record<string, string | string[]>;
   pageContentFieldTypes: Record<string, "string" | "string[]">;
+  pageReferences: (string | { text: string; url?: string })[];
   onSaveFieldContent: (fieldName: string, value: string | string[]) => Promise<boolean>;
 }
 
 const CONTENT_TYPES = ["symptoms", "conditions", "treatments", "injections"] as const;
 const LS_KEY = "lkc_dismissed_review_pages";
+
+/** A source's score, why it got it, and anything to watch out for. */
+function Rating({ score, reasons, warning }: { score: number; reasons?: string[]; warning?: string }) {
+  // A warned source never reads as Fair or Strong, whatever its points.
+  const [label, colour] = warning
+    ? ["Weak", "text-amber-400"]
+    : score >= 75
+      ? ["Strong", "text-portal-accent-text"]
+      : score >= 40
+        ? ["Fair", "text-portal-text"]
+        : ["Weak", "text-amber-400"];
+  return (
+    <>
+      <span className="text-[11px] text-portal-text/80 block">
+        <span className={`font-bold mr-1.5 ${colour}`}>
+          {label} · {score}/100
+        </span>
+        {reasons?.join(" · ")}
+      </span>
+      {warning && <span className="text-[11px] font-semibold text-amber-400 block">⚠ {warning}</span>}
+    </>
+  );
+}
+
+/** The score of a reference the page already has, with advice when it looks like it should go. */
+function ExistingRating({ page, reference }: { page: ReviewablePage; reference: { text: string; url?: string } }) {
+  const rating = scoreReference(page, reference);
+  return (
+    <>
+      <Rating {...rating} />
+      {(rating.warning || rating.score < 40) && (
+        <span className="text-[11px] font-bold text-amber-400 block">
+          {rating.warning ? "Consider removing." : "Check it still belongs."}
+        </span>
+      )}
+    </>
+  );
+}
 
 /** Splits a "Title (site) — https://…" line for display; typed citations are shown whole. */
 function parseEvidenceLine(line: string): { title: string; source?: string } {
@@ -183,12 +223,15 @@ export function ClinicalReviewTab({
   pageContentAvailable,
   pageContentFields,
   pageContentFieldTypes,
+  pageReferences,
   onSaveFieldContent,
 }: ClinicalReviewTabProps) {
   const selectedPage = selectedPageId ? pages.find((p) => p.pageId === selectedPageId) : null;
 
   const evidenceLines = splitEvidenceEntries(formEvidenceSource);
   const evidenceUrls = new Set(evidenceLines.map((line) => comparableUrl(parseEvidenceEntry(line).url || "")));
+  const builtInReferences = pageReferences.map((ref) => (typeof ref === "string" ? parseEvidenceEntry(ref) : ref));
+  const builtInUrls = new Set(builtInReferences.flatMap((ref) => (ref.url ? [comparableUrl(ref.url)] : [])));
   const suggestedResults = searchResults.filter(
     (result) => !evidenceUrls.has(comparableUrl(result.url))
   );
@@ -346,7 +389,7 @@ export function ClinicalReviewTab({
                 <h4 className="text-[10px] font-bold uppercase tracking-wider text-portal-accent-text">
                   Evidence Sources for this page ({evidenceLines.length})
                 </h4>
-                <ul className="space-y-1.5 max-h-60 overflow-y-auto pr-1">
+                <ul className="space-y-1.5 max-h-[420px] overflow-y-auto pr-1">
                   {evidenceLines.map((line, idx) => {
                     const { title, source } = parseEvidenceLine(line);
                     return (
@@ -361,6 +404,12 @@ export function ClinicalReviewTab({
                             </span>
                           )}
                           <span className="text-xs font-semibold text-portal-text/90 block break-words">{title}</span>
+                          <ExistingRating page={selectedPage} reference={parseEvidenceEntry(line)} />
+                          {builtInUrls.has(comparableUrl(parseEvidenceEntry(line).url || "")) && (
+                            <span className="text-[11px] text-portal-text/60 block">
+                              Same link as a built-in reference, so the page shows it once.
+                            </span>
+                          )}
                         </div>
                         <button
                           type="button"
@@ -391,6 +440,28 @@ export function ClinicalReviewTab({
                     </button>
                   )}
                 </div>
+              </div>
+            )}
+
+            {builtInReferences.length > 0 && (
+              <div className="space-y-2 border-b border-portal-border/10 pb-4">
+                <h4 className="text-[10px] font-bold uppercase tracking-wider text-portal-accent-text">
+                  Built into the page ({builtInReferences.length})
+                </h4>
+                <ul className="space-y-1.5">
+                  {builtInReferences.map((reference) => (
+                    <li
+                      key={reference.url || reference.text}
+                      className="bg-portal-surface-alt/60 border border-portal-border/5 rounded-xl p-2.5"
+                    >
+                      <span className="text-xs font-semibold text-portal-text/90 block break-words">{reference.text}</span>
+                      <ExistingRating page={selectedPage} reference={reference} />
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-[11px] text-portal-text/60">
+                  These are part of the page, so they have no Remove button. Changing them needs a website update.
+                </p>
               </div>
             )}
 
@@ -425,19 +496,7 @@ export function ClinicalReviewTab({
                     />
                     <div className="space-y-1 min-w-0">
                       {result.score !== undefined && (
-                        <span className="text-[11px] text-portal-text/80 block">
-                          <span
-                            className={`font-bold mr-1.5 ${
-                              result.score >= 75 ? "text-portal-accent-text" : result.score >= 50 ? "text-portal-text" : "text-amber-400"
-                            }`}
-                          >
-                            {result.score >= 75 ? "Strong" : result.score >= 50 ? "Fair" : "Weak"} · {result.score}/100
-                          </span>
-                          {result.reasons?.join(" · ")}
-                        </span>
-                      )}
-                      {result.warning && (
-                        <span className="text-[11px] font-semibold text-amber-400 block">⚠ {result.warning}</span>
+                        <Rating score={result.score} reasons={result.reasons} warning={result.warning} />
                       )}
                       {result.source && (
                         <span className="text-[9px] font-bold uppercase tracking-wider text-portal-text/40 block">

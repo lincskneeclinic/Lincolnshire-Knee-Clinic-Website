@@ -123,7 +123,7 @@ export function buildEvidenceQueries(page: Pick<ReviewablePage, "pageId" | "name
   return [`${search} ${onSites(GUIDANCE_SITES)}`, `${search} systematic review ${onSites(RESEARCH_SITES)}`];
 }
 
-function isTrustedSite(source: string): boolean {
+export function isTrustedSite(source: string): boolean {
   return [...GUIDANCE_SITES, ...RESEARCH_SITES].some((site) => source === site || source.endsWith(`.${site}`));
 }
 

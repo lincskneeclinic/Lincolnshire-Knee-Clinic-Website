@@ -39,5 +39,7 @@ export async function GET(request: NextRequest) {
     fields[fieldName] = (data as unknown as Record<string, unknown>)[fieldName] as string | string[];
   }
 
-  return NextResponse.json({ success: true, available: true, fields, fieldTypes: editableFields });
+  // Shown beside the saved sources so the reviewer can check these too.
+  const references = (data as { references?: (string | { text: string; url?: string })[] }).references ?? [];
+  return NextResponse.json({ success: true, available: true, fields, fieldTypes: editableFields, references });
 }

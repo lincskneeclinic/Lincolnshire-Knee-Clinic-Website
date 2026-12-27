@@ -187,6 +187,7 @@ function BusinessDashboardPageInner() {
   const [pageContentAvailable, setPageContentAvailable] = useState(false);
   const [pageContentFields, setPageContentFields] = useState<Record<string, string | string[]>>({});
   const [pageContentFieldTypes, setPageContentFieldTypes] = useState<Record<string, "string" | "string[]">>({});
+  const [pageReferences, setPageReferences] = useState<(string | { text: string; url?: string })[]>([]);
 
   // Education Hub Article Management State
   const [educationArticles, setEducationArticles] = useState<EducationArticleSummary[]>([]);
@@ -2042,6 +2043,7 @@ function BusinessDashboardPageInner() {
     setPageContentLoading(true);
     setPageContentFields({});
     setPageContentFieldTypes({});
+    setPageReferences([]);
     try {
       const res = await fetch(`/api/portal/clinical-review/page-content?pageId=${encodeURIComponent(pageId)}`);
       const data = await res.json();
@@ -2049,6 +2051,7 @@ function BusinessDashboardPageInner() {
         setPageContentAvailable(!!data.available);
         setPageContentFields(data.fields || {});
         setPageContentFieldTypes(data.fieldTypes || {});
+        setPageReferences(data.references || []);
       } else {
         setPageContentAvailable(false);
       }
@@ -3229,6 +3232,7 @@ function BusinessDashboardPageInner() {
                 pageContentLoading={pageContentLoading}
                 pageContentAvailable={pageContentAvailable}
                 pageContentFields={pageContentFields}
+                pageReferences={pageReferences}
                 pageContentFieldTypes={pageContentFieldTypes}
                 onSaveFieldContent={handleSaveFieldContent}
               />
