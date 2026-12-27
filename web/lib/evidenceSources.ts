@@ -61,3 +61,22 @@ export function withoutRepeats(references: EvidenceReference[]): EvidenceReferen
     return true;
   });
 }
+
+/**
+ * A reference the reviewer types in, as the single line that gets saved. The link
+ * may be a web address or a DOI, and may be left out.
+ */
+export function buildOwnReference(title: string, link: string): { line: string } | { error: string } {
+  const text = title.replace(/\s+/g, " ").trim();
+  if (!text) return { error: "Type the title of the reference." };
+
+  const typed = link.trim().replace(/^doi:\s*/i, "");
+  // "; " separates two typed citations, so it cannot stay inside one that has no link
+  if (!typed) return { line: text.replace(/;\s+/g, ", ") };
+
+  const address = /^10\.\d{4,}\//.test(typed) ? `https://doi.org/${typed}` : /^https?:\/\//i.test(typed) ? typed : `https://${typed}`;
+  if (/\s/.test(typed) || !/^https?:\/\/[^/]+\.[a-z]{2,}(\/|$|\?)/i.test(address)) {
+    return { error: "That link does not look like a web address or DOI." };
+  }
+  return { line: `${text} — ${address.replace(/^https?/i, (scheme) => scheme.toLowerCase())}` };
+}
