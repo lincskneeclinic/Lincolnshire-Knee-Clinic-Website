@@ -25,14 +25,18 @@ export async function POST() {
   }
 }
 
-/** Saves the renewal dates typed on the screen. */
+/** Saves the renewal dates typed on the screen. A date is only removed if its box is sent empty. */
 export async function PUT(request: Request) {
   try {
     const body = await request.json();
-    const dates: RenewalDates = {};
+    const dates: RenewalDates = { ...(await readHealth()).dates };
     for (const { id } of RENEWAL_DATES) {
       const value = body?.[id];
-      if (!value) continue;
+      if (value === undefined) continue;
+      if (value === "") {
+        delete dates[id];
+        continue;
+      }
       if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return fail("Please enter the date as day, month and year.", 400);
       dates[id] = value;
     }

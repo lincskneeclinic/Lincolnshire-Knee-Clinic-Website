@@ -83,6 +83,8 @@ export function WebsiteHealthTab({ onNavigate }: { onNavigate: (tabId: string) =
   const [saving, setSaving] = React.useState(false);
   const [error, setError] = React.useState("");
   const [saved, setSaved] = React.useState(false);
+  // Until the saved dates have arrived, empty boxes do not mean "no date", so there is nothing to save.
+  const [datesLoaded, setDatesLoaded] = React.useState(false);
   const [now] = React.useState(() => Date.now());
 
   const runChecks = React.useCallback(async () => {
@@ -112,6 +114,7 @@ export function WebsiteHealthTab({ onNavigate }: { onNavigate: (tabId: string) =
         setReport(data.report);
         setDates(data.dates);
         setDraft(data.dates);
+        setDatesLoaded(true);
         if (!data.report || Date.now() - new Date(data.report.checkedAt).getTime() > STALE_MS) runChecks();
       } catch {
         setError("The last check could not be loaded.");
@@ -213,7 +216,20 @@ export function WebsiteHealthTab({ onNavigate }: { onNavigate: (tabId: string) =
         </>
       )}
 
-      {!loading && (
+      {!loading && !datesLoaded && (
+        <PortalCard className="space-y-3">
+          <h3 className="text-xs font-bold text-portal-text uppercase tracking-wider">Renewal dates</h3>
+          <p className="text-[11px] text-portal-text/60">
+            Your saved dates could not be loaded, so they are not shown here. Nothing has been removed. Reload the page, and
+            sign in again if asked.
+          </p>
+          <PortalButton variant="secondary" onClick={() => window.location.reload()}>
+            Reload the page
+          </PortalButton>
+        </PortalCard>
+      )}
+
+      {datesLoaded && (
         <PortalCard className="space-y-4">
           <div>
             <h3 className="text-xs font-bold text-portal-text uppercase tracking-wider">Renewal dates</h3>

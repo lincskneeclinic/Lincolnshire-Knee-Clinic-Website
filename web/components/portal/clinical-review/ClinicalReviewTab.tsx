@@ -7,7 +7,7 @@ import { PortalCard, PortalEmptyState } from "@/components/portal/ui";
 import { signedOverAYearAgo } from "@/lib/websiteHealthTypes";
 import { AiContentReviewPanel } from "@/components/portal/clinical-review/AiContentReviewPanel";
 import { EditPageContentPanel } from "@/components/portal/clinical-review/EditPageContentPanel";
-import { comparableUrl, parseEvidenceEntry, splitEvidenceEntries } from "@/lib/evidenceSources";
+import { buildOwnReference, comparableUrl, parseEvidenceEntry, splitEvidenceEntries } from "@/lib/evidenceSources";
 import { ClinicalContentReviewResult, ClinicalContentReviewFinding } from "@/lib/clinicalContentReviewAgent";
 
 export type ClinicalReviewListItem = ReviewablePage & { review: ClinicalReviewEntry };
@@ -42,6 +42,7 @@ interface ClinicalReviewTabProps {
   searchError: string | null;
   searchResults: SearchReference[];
   onTickSearchResult: (result: SearchReference) => void;
+  onAddReference: (line: string) => void;
 
   search: string;
   onSearchChange: (value: string) => void;
@@ -82,6 +83,44 @@ function parseEvidenceLine(line: string): { title: string; source?: string } {
   return match ? { title: match[1], source: match[2] } : { title: line };
 }
 
+/** For a reference the reviewer already knows about and the search did not find. */
+function AddReferenceForm({ existing, onAdd }: { existing: string[]; onAdd: (line: string) => void }) {
+  const [title, setTitle] = useState("");
+  const [link, setLink] = useState("");
+  const [error, setError] = useState("");
+
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const result = buildOwnReference(title, link);
+    if ("error" in result) return setError(result.error);
+    const added = parseEvidenceEntry(result.line);
+    const repeated = existing.some((line) => {
+      const other = parseEvidenceEntry(line);
+      return added.url ? !!other.url && comparableUrl(other.url) === comparableUrl(added.url) : other.text === added.text;
+    });
+    if (repeated) return setError("That reference is already on this page.");
+    onAdd(result.line);
+    setTitle("");
+    setLink("");
+    setError("");
+  };
+
+  const field =
+    "w-full bg-portal-surface border border-portal-border/20 text-portal-text text-xs rounded-lg px-3 py-2 focus:border-clinical-teal focus:outline-none";
+
+  return (
+    <form onSubmit={submit} className="space-y-2 border-b border-portal-border/10 pb-4">
+      <h4 className="text-xs font-bold text-portal-text">Add your own reference</h4>
+      <input value={title} onChange={(e) => setTitle(e.target.value)} aria-label="Title of the reference" placeholder="Title of the reference" className={field} />
+      <input value={link} onChange={(e) => setLink(e.target.value)} aria-label="Web link or DOI" placeholder="Web link or DOI (optional)" className={field} />
+      {error && <p className="text-[11px] text-amber-400" role="alert">{error}</p>}
+      <button type="submit" className="bg-clinical-teal hover:bg-clinical-teal-hover text-deep-navy text-xs font-bold px-4 py-2 rounded-xl transition-colors cursor-pointer">
+        Add reference
+      </button>
+    </form>
+  );
+}
+
 export function ClinicalReviewTab({
   loading,
   pages,
@@ -109,6 +148,7 @@ export function ClinicalReviewTab({
   searchError,
   searchResults,
   onTickSearchResult,
+  onAddReference,
   search,
   onSearchChange,
   attentionOnly,
@@ -335,6 +375,8 @@ export function ClinicalReviewTab({
                 </div>
               </div>
             )}
+
+            <AddReferenceForm key={selectedPage.pageId} existing={evidenceLines} onAdd={onAddReference} />
 
             {searchLoading ? (
               <div className="text-center text-portal-text/50 text-xs py-10">Searching…</div>
