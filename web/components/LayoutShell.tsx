@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -15,6 +15,7 @@ import { NoAnalyticsGuard } from "@/components/NoAnalyticsGuard";
 import { ActionClickTracker } from "@/components/ActionClickTracker";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 import { isAnalyticsFreePath } from "@/lib/analyticsRules";
+import { isStaffPreview } from "@/lib/staffPreview";
 
 // Routes that should render fullscreen without the global header/footer/banner
 const FULLSCREEN_ROUTES = ["/portal/clinician-intake", "/portal/business"];
@@ -23,6 +24,8 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const pathname = usePathname();
+  // Always false on the server, so the first render matches what it sent
+  const isPreview = useSyncExternalStore(() => () => {}, isStaffPreview, () => false);
   const isFullscreen = FULLSCREEN_ROUTES.some((route) =>
     pathname.startsWith(route)
   );
@@ -80,7 +83,7 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({
           on phones. Left off the medico-legal page, where solicitors must not
           send case details by WhatsApp. The spacer keeps the bar off the end
           of the footer. */}
-      {!pathname?.startsWith("/medico-legal") && (
+      {!isPreview && !pathname?.startsWith("/medico-legal") && (
         <>
           <div aria-hidden="true" data-action-bar-space className="md:hidden h-[65px] bg-deep-navy" />
           <WhatsAppButton />
@@ -88,14 +91,19 @@ export const LayoutShell: React.FC<{ children: React.ReactNode }> = ({
         </>
       )}
 
-      {/* Proactive "need help?" nudge on specific pages (e.g. booking) */}
-      <ProactivePagePrompt />
+      {/* Pop-ups are left off the staff preview, where they would cover the page */}
+      {!isPreview && (
+        <>
+          {/* Proactive "need help?" nudge on specific pages (e.g. booking) */}
+          <ProactivePagePrompt />
 
-      {/* Quiet, dismissible email-interest capture on specific pages (e.g. treatments) */}
-      <PageInterestCapture />
+          {/* Quiet, dismissible email-interest capture on specific pages (e.g. treatments) */}
+          <PageInterestCapture />
 
-      {/* UK GDPR Cookie Consent Banner */}
-      <CookieConsentBanner />
+          {/* UK GDPR Cookie Consent Banner */}
+          <CookieConsentBanner />
+        </>
+      )}
     </>
   );
 };

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { clinicLocations } from "@/data/clinics";
 import { CLINIC_MOBILE } from "@/lib/siteActions";
 import { trackAction } from "@/lib/trackAction";
+import { isStaffPreview } from "@/lib/staffPreview";
 
 const digits = (phone: string) => phone.replace(/\D/g, "");
 
@@ -33,6 +34,7 @@ function recordLinkClick(event: MouseEvent) {
 /** Counts clicks on every phone, WhatsApp, email, booking and news banner link, wherever it is on the site. */
 export const ActionClickTracker: React.FC = () => {
   useEffect(() => {
+    if (isStaffPreview()) return;
     // Capture, so the click is seen before the page starts to change
     document.addEventListener("click", recordLinkClick, true);
     return () => document.removeEventListener("click", recordLinkClick, true);

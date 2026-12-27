@@ -3,12 +3,13 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { hasPersonalDetails, isAnalyticsFreePath } from "@/lib/analyticsRules";
+import { isStaffPreview } from "@/lib/staffPreview";
 
 export const ClarityAnalytics: React.FC = () => {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (isAnalyticsFreePath(pathname)) return;
+    if (isAnalyticsFreePath(pathname) || isStaffPreview()) return;
 
     const projectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID;
     if (!projectId) return;

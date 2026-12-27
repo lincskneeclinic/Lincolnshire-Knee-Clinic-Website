@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { hasPersonalDetails, isAnalyticsFreePath } from "@/lib/analyticsRules";
+import { isStaffPreview } from "@/lib/staffPreview";
 
 // Mirrors ClarityAnalytics.tsx's pattern exactly (same env-var-gated,
 // cookie-consent-gated, duplicate-injection-guarded approach) — the two are
@@ -13,7 +14,7 @@ export const GoogleAnalytics: React.FC = () => {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (isAnalyticsFreePath(pathname)) return;
+    if (isAnalyticsFreePath(pathname) || isStaffPreview()) return;
 
     const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
     if (!measurementId) return;
