@@ -173,6 +173,7 @@ function BusinessDashboardPageInner() {
   const [reviewFormLastReviewedDate, setReviewFormLastReviewedDate] = useState("");
   const [reviewFormEvidenceSource, setReviewFormEvidenceSource] = useState("");
   const [clinicalReviewSearch, setClinicalReviewSearch] = useState("");
+  const [reviewAttentionOnly, setReviewAttentionOnly] = useState(false);
   const [bulkReviewSelection, setBulkReviewSelection] = useState<Set<string>>(new Set());
   const [isBulkReviewFormOpen, setIsBulkReviewFormOpen] = useState(false);
   const [bulkReviewerName, setBulkReviewerName] = useState("");
@@ -3097,7 +3098,12 @@ function BusinessDashboardPageInner() {
             )}
 
             {/* TAB: WEBSITE HEALTH */}
-            {activeTab === "websiteHealth" && <WebsiteHealthTab onNavigate={handleNavTabClick} />}
+            {activeTab === "websiteHealth" && <WebsiteHealthTab
+              onNavigate={(tabId) => {
+                handleNavTabClick(tabId);
+                if (tabId === "clinicalReview") setReviewAttentionOnly(true);
+              }}
+            />}
 
             {/* TAB: NEWS BANNER */}
             {activeTab === "newsBanner" && <NewsBannerTab />}
@@ -3195,6 +3201,8 @@ function BusinessDashboardPageInner() {
                 searchResults={searchResults}
                 onTickSearchResult={handleTickSearchResult}
                 search={clinicalReviewSearch}
+                attentionOnly={reviewAttentionOnly}
+                onAttentionOnlyChange={setReviewAttentionOnly}
                 onSearchChange={setClinicalReviewSearch}
                 bulkReviewSelection={bulkReviewSelection}
                 onBulkReviewSelectionChange={setBulkReviewSelection}

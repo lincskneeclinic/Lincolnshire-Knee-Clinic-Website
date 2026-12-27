@@ -10,13 +10,11 @@ import { getNewsletterEditions } from "./newsletterDistribution";
 import { SITE_URL } from "./site";
 import { createAdminClient } from "./supabase/admin";
 import { checkPublicSite } from "./websiteHealthSite";
-import { expiryStatus, type HealthGroupId, type HealthItem, type HealthReport, type RenewalDates } from "./websiteHealthTypes";
+import { expiryStatus, signedOverAYearAgo, type HealthGroupId, type HealthItem, type HealthReport, type RenewalDates } from "./websiteHealthTypes";
 
 const REPORT_KEY = "website-health";
 const DATES_KEY = "website-health-dates";
 const TIMEOUT_MS = 10_000;
-/** How long a signed page goes before it is flagged to be looked at again. */
-const REVIEW_AGAIN_DAYS = 365;
 
 export async function readHealth(): Promise<{ report: HealthReport | null; dates: RenewalDates }> {
   const [report, dates] = await Promise.all([
@@ -219,11 +217,7 @@ async function checkMedicalPages(): Promise<HealthItem[]> {
     const row = rows.get(page.pageId);
     if (!row?.reviewed) unsigned.push(page.name);
     else if (page.contentHash !== null && page.contentHash !== row.reviewed_content_hash) changed.push(page.name);
-    else {
-      const signed = new Date(row.last_reviewed_date || row.updated_at).getTime();
-      const at = Number.isNaN(signed) ? new Date(row.updated_at).getTime() : signed;
-      if (Date.now() - at > REVIEW_AGAIN_DAYS * 24 * 60 * 60 * 1000) old.push(page.name);
-    }
+    else if (signedOverAYearAgo(row.last_reviewed_date, row.updated_at, Date.now())) old.push(page.name);
   }
 
   const item = (id: string, label: string, list: string[], status: "warn" | "bad", bad: string, good: string): HealthItem => ({

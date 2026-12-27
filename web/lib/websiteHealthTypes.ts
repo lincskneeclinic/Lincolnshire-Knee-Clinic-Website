@@ -44,6 +44,13 @@ export type RenewalDates = Partial<Record<(typeof RENEWAL_DATES)[number]["id"], 
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+/** A signature this old is due for another look. An unreadable date falls back to when it was saved. */
+export function signedOverAYearAgo(lastReviewedDate: string | undefined, updatedAt: string | undefined, now: number): boolean {
+  const written = new Date(lastReviewedDate || "").getTime();
+  const at = Number.isNaN(written) ? new Date(updatedAt || "").getTime() : written;
+  return now - at > 365 * DAY_MS;
+}
+
 /** Amber inside `warnDays` of the date, red inside `badDays` or once it has passed. */
 export function expiryStatus(date: string, now: number, warnDays: number, badDays: number): { status: HealthStatus; detail: string } {
   const at = new Date(date);

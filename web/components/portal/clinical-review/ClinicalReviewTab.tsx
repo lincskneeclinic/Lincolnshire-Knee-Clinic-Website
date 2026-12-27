@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ReviewablePage, ClinicalReviewEntry } from "@/lib/clinicalReview";
 import { PortalCard, PortalEmptyState } from "@/components/portal/ui";
+import { signedOverAYearAgo } from "@/lib/websiteHealthTypes";
 import { AiContentReviewPanel } from "@/components/portal/clinical-review/AiContentReviewPanel";
 import { EditPageContentPanel } from "@/components/portal/clinical-review/EditPageContentPanel";
 import { comparableUrl, parseEvidenceEntry, splitEvidenceEntries } from "@/lib/evidenceSources";
@@ -44,6 +45,8 @@ interface ClinicalReviewTabProps {
 
   search: string;
   onSearchChange: (value: string) => void;
+  attentionOnly: boolean;
+  onAttentionOnlyChange: (value: boolean) => void;
   bulkReviewSelection: Set<string>;
   onBulkReviewSelectionChange: React.Dispatch<React.SetStateAction<Set<string>>>;
   isBulkReviewFormOpen: boolean;
@@ -108,6 +111,8 @@ export function ClinicalReviewTab({
   onTickSearchResult,
   search,
   onSearchChange,
+  attentionOnly,
+  onAttentionOnlyChange,
   bulkReviewSelection,
   onBulkReviewSelectionChange,
   isBulkReviewFormOpen,
@@ -186,12 +191,20 @@ export function ClinicalReviewTab({
     ? pages.filter((p) => p.name.toLowerCase().includes(searchTerm))
     : pages;
 
-  // Pages shown in the main list (respects dismiss + showDismissed)
-  const visiblePages = showDismissed
-    ? searchFiltered
-    : searchFiltered.filter((p) => !dismissedIds.has(p.pageId));
+  // The same pages the Website health screen lists: unsigned, changed since signing, or signed over a year ago
+  const [now] = useState(() => Date.now());
+  const needsAttention = (p: ClinicalReviewListItem) =>
+    !p.review.reviewed || signedOverAYearAgo(p.review.lastReviewedDate, p.review.updatedAt, now);
+  const attentionCount = pages.filter(needsAttention).length;
 
-  const dismissedCount = searchFiltered.filter((p) => dismissedIds.has(p.pageId)).length;
+  // Pages shown in the main list. "Needs attention" includes dismissed pages, so none is hidden from it.
+  const visiblePages = attentionOnly
+    ? searchFiltered.filter(needsAttention)
+    : showDismissed
+      ? searchFiltered
+      : searchFiltered.filter((p) => !dismissedIds.has(p.pageId));
+
+  const dismissedCount = attentionOnly ? 0 : searchFiltered.filter((p) => dismissedIds.has(p.pageId)).length;
 
   const visibleIds = visiblePages.map((p) => p.pageId);
   const allVisibleSelected =
@@ -418,6 +431,23 @@ export function ClinicalReviewTab({
               Select all visible ({visiblePages.length})
             </label>
 
+            <button
+              type="button"
+              aria-pressed={attentionOnly}
+              onClick={() => {
+                onAttentionOnlyChange(!attentionOnly);
+                // A tick on a page that is about to be hidden must not be signed unseen
+                onBulkReviewSelectionChange(new Set());
+              }}
+              className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition-colors cursor-pointer ${
+                attentionOnly
+                  ? "bg-clinical-teal border-clinical-teal text-deep-navy"
+                  : "bg-portal-surface-alt border-portal-border/20 text-portal-text/80 hover:border-clinical-teal/40"
+              }`}
+            >
+              Needs attention ({attentionCount})
+            </button>
+
             {/* Dismissed pages toggle */}
             {dismissedCount > 0 && (
               <button
@@ -511,7 +541,9 @@ export function ClinicalReviewTab({
           )}
 
           {visiblePages.length === 0 && dismissedCount === 0 ? (
-            <PortalEmptyState message={`No pages match "${search}".`} />
+            <PortalEmptyState
+              message={attentionOnly && !searchTerm ? "No pages need your attention." : `No pages match "${search}".`}
+            />
           ) : visiblePages.length === 0 && dismissedCount > 0 ? (
             <PortalCard className="text-center py-8 space-y-3">
               <p className="text-portal-text/50 text-sm">All reviewed pages have been dismissed.</p>
