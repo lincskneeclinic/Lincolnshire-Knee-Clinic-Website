@@ -54,7 +54,7 @@ function Row({ item, onNavigate }: { item: HealthItem; onNavigate: (tabId: strin
             <summary className="text-[11px] text-portal-accent-text cursor-pointer">Show which</summary>
             <ul className="mt-1 space-y-0.5 text-[11px] text-portal-text/70 break-words">
               {item.list.map((line) => (
-                <li key={line}>{line}</li>
+                <li key={line} className="text-[11px]">{line}</li>
               ))}
             </ul>
           </details>
@@ -224,7 +224,7 @@ export function WebsiteHealthTab({ onNavigate }: { onNavigate: (tabId: string) =
           <form onSubmit={saveDates} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {RENEWAL_DATES.map(({ id, label }) => (
               <label key={id} className="min-w-0 text-xs text-portal-text/80 space-y-1">
-                <span className="block">{label}</span>
+                <span className="block text-xs font-bold text-portal-text">{label}</span>
                 {/* appearance-none and min-w-0 stop iPhones drawing the box wider than the card */}
                 <input
                   type="date"
