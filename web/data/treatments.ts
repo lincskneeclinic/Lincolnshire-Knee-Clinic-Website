@@ -373,7 +373,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     notSuitable: [
       "Asymptomatic meniscus tears found incidentally on MRI scans",
       "Degenerative meniscus tears associated with advanced, widespread osteoarthritis",
-      "Tears in the non-vascularised 'white zone' where repair is not biologically possible (debridement preferred)"
+      "Repair is usually not suitable for tears in the inner 'white zone', which has little blood supply and heals poorly. Trimming the torn part (partial meniscectomy) may be considered instead"
     ],
     alternatives: [
       "Structured physical therapy and load modification",
@@ -384,6 +384,8 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Failure of the meniscal repair to heal, requiring a second operation",
       "Deep vein thrombosis (DVT) or leg blood clots",
       "Joint infection (septic arthritis)",
+      "Nerve or blood vessel injury (uncommon)",
+      "Knee stiffness",
       "Accelerated wear of the joint surfaces (especially if a large amount of meniscus is removed)"
     ],
     recovery: [
@@ -588,7 +590,8 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Recurrent instability or graft failure",
       "Knee stiffness or loss of terminal bending (flexion)",
       "Persistent pain or hardware irritation (screws requiring removal later)",
-      "Infection or deep vein thrombosis (DVT)"
+      "Infection or deep vein thrombosis (DVT)",
+      "Fracture of the kneecap (uncommon)"
     ],
     recovery: [
       "A knee brace locked in extension is often used for 2 to 6 weeks, with crutches",
@@ -656,6 +659,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     risks: [
       "Progression of arthritis in the unreplaced compartments of the knee",
       "Loosening or wear of the implants over time, requiring revision",
+      "A higher chance of needing revision surgery than after a total knee replacement",
       "Deep vein thrombosis (DVT) or pulmonary embolism",
       "Joint infection requiring implant removal or antibiotics",
       "Nerve or blood vessel damage around the incision"
@@ -674,7 +678,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     faqs: [
       {
         question: "What are the advantages of a partial vs. total knee replacement?",
-        answer: "Partial replacements preserve healthy ligaments (like the ACL), leading to a knee that often feels more natural, has better bending, recovers faster, and has lower surgical risks."
+        answer: "Partial replacements preserve healthy ligaments (like the ACL), leading to a knee that often feels more natural, has better bending, recovers faster, and has lower surgical risks. The trade-off is that a partial replacement is more likely than a total replacement to need revision surgery later."
       },
       {
         question: "How long does a partial knee replacement last?",
@@ -870,7 +874,8 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Higher risk of infection or recurrence of infection",
       "Higher risk of implant loosening or failure compared to primary replacement",
       "Loss of bone stock or fracture of the surrounding bones during surgery",
-      "Persistent stiffness, pain, or leg length discrepancies"
+      "Persistent stiffness, pain, or leg length discrepancies",
+      "Blood clots in the leg (DVT) or lung (pulmonary embolism)"
     ],
     recovery: [
       "Most patients can put full weight through the leg immediately, unless there are problems with bone stock or other complications",
@@ -1208,7 +1213,8 @@ export const treatmentsData: Record<string, TreatmentData> = {
     ],
     recovery: [
       "Typical timeline for golf: 6-12 weeks depending on the surgery",
-      "Typical timeline for running: 3-6 months (ligament/cartilage healing)",
+      "Typical timeline for running: about 3-4 months after ACL reconstruction",
+      "After cartilage surgery, running and other impact sport usually take 6 to 12 months",
       "Typical timeline for pivoting sports (ACL): 9 to 12 months"
     ],
     rehabilitation: [
@@ -1239,13 +1245,10 @@ export const treatmentsData: Record<string, TreatmentData> = {
     name: "Recovery FAQs",
     category: "recovery",
     shortDescription: "Answers to frequently asked questions about post-operative care, wound management, and general recovery.",
-    introduction: "Find answers to common questions about postoperative care, wound healing, pain management, and activity restrictions.",
+    introduction: "Find answers to common questions about wound care, swelling after surgery, and the warning signs that need urgent help.",
     whatIs: "Recovery FAQs compile clinical answers to common patient questions regarding the immediate and longer-term recovery phases after knee surgery. These are general guidelines and do not replace specific postoperative instructions from your surgeon.",
     whatItInvolves: [
       "Guidelines on wound care, dressings, and managing swelling",
-      "Advice on using crutches, walking aids, and stairs",
-      "Information on typical pain levels and medication usage",
-      "Timelines for return to work, driving, and travel",
       "Recognising warning signs that require clinical review"
     ],
     suitability: [
@@ -1287,7 +1290,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       { text: "NHS — Knee replacement", url: "https://www.nhs.uk/conditions/knee-replacement/" }
     ],
     metadataTitle: "Knee Surgery Recovery FAQs | Lincolnshire Knee Clinic",
-    metadataDescription: "Access answers to frequently asked questions about knee surgery recovery, wound care, swelling management, and activity rules.",
+    metadataDescription: "Access answers to frequently asked questions about knee surgery recovery, wound care, swelling and warning signs.",
     reviewStatus: "Draft - Awaiting clinical review"
   },
   "weight-management": {

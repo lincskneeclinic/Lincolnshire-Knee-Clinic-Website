@@ -371,6 +371,7 @@ export const injectionsData: InjectionData[] = [
       "Long-term clinical evidence continues to develop, and individual patient responses vary.",
       "Potential for temporary post-injection side effects, including mild-to-moderate pain, stiffness, or joint swelling.",
       "Small risk of joint infection, which is a serious complication for any intra-articular injection.",
+      "The gel stays in the knee and cannot easily be removed.",
       "Not suitable for severe structural instability or advanced deformities that require surgical correction.",
       "Higher initial cost compared to temporary viscosupplementation or steroid injections."
     ],
@@ -438,9 +439,9 @@ export const injectionsData: InjectionData[] = [
     ],
     references: [
       "Arthrosamid® instructions for use, Contura, October 2025.",
-      "Clinical registry and trial data on polyacrylamide hydrogel (Arthrosamid) in knee osteoarthritis.",
-      "European consensus statements and safety monitoring publications.",
-      "Long-term follow-up clinical literature on viscosupplementation vs. permanent hydrogel integration."
+      "Bliddal H, et al. Polyacrylamide gel versus hyaluronic acid for the treatment of knee osteoarthritis: a randomised controlled study. Clin Exp Rheumatol. 2024 — https://research.regionh.dk/en/publications/polyacrylamide-gel-versus-hyaluronic-acid-for-the-treatment-of-kn/",
+      "Bouchard MD, et al. Clinical outcomes and safety of intra-articular 2.5% polyacrylamide hydrogel for knee osteoarthritis: a systematic review and meta-analysis. J Exp Orthop. 2026 — https://pmc.ncbi.nlm.nih.gov/articles/PMC13778780",
+      "A prospective, open-label, clinical investigation of a single intra-articular polyacrylamide hydrogel injection in participants with knee osteoarthritis: a 5-year extension study. J Orthop Surg Res. 2025 — https://link.springer.com/article/10.1186/s13018-025-06526-0"
     ]
   }
 ];

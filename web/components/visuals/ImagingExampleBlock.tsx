@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { getVisualAsset } from "@/data/visualsInventory";
-import { PlaceholderVisual } from "./PlaceholderVisual";
 import { VisualCaption } from "./VisualCaption";
 
 interface ImagingExampleBlockProps {
@@ -20,17 +19,15 @@ export const ImagingExampleBlock: React.FC<ImagingExampleBlockProps> = ({
   const asset = getVisualAsset(pageSlug, section);
   const [activeAnnotation, setActiveAnnotation] = useState<string | null>(null);
 
-  if (!asset) {
+  // Nothing is shown until a real, approved picture exists.
+  if (!asset || asset.status !== "approved" || asset.imagePath.includes("placeholder")) {
     return null;
   }
-
-  const isApproved = asset.status === "approved" && !asset.imagePath.includes("placeholder");
 
   return (
     <figure className={`space-y-4 ${className}`}>
       {/* Radiology View Frame (Dark mode lightbox appearance) */}
       <div className="relative overflow-hidden rounded-xl bg-[#030712] border-2 border-[#1F2937] p-2 shadow-lg">
-        {isApproved ? (
           <div className="relative w-full h-[320px] md:h-[420px] bg-black">
             <Image
               src={asset.imagePath}
@@ -72,52 +69,6 @@ export const ImagingExampleBlock: React.FC<ImagingExampleBlockProps> = ({
               );
             })}
           </div>
-        ) : (
-          /* Placeholder View (Pass 1) */
-          <div className="relative rounded-lg overflow-hidden bg-black/40">
-            <PlaceholderVisual
-              title={asset.title}
-              type={asset.type}
-              placeholderLabel={asset.placeholderLabel}
-              dimensions={asset.requiredDimensions}
-              status={asset.status}
-              clinicalReviewStatus={asset.clinicalReviewStatus}
-              fallbackText={asset.altText}
-            />
-
-            {/* Render annotation markers overlay on placeholder */}
-            {asset.annotations && asset.annotations.length > 0 && (
-              <div className="absolute inset-0 z-10 pointer-events-none">
-                {asset.annotations.map((ann) => {
-                  const isPathology = ann.highlightColor === "coral";
-                  const colorClasses = isPathology
-                    ? "bg-orange-500 border-white text-white shadow-orange-500/50"
-                    : "bg-clinical-teal border-white text-white shadow-cyan-500/50";
-
-                  return (
-                    <div
-                      key={ann.id}
-                      style={{ left: `${ann.x}%`, top: `${ann.y}%` }}
-                      className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-auto"
-                    >
-                      <div className="relative group/pin">
-                        <span className={`w-5 h-5 rounded-full border-2 flex items-center justify-center text-[8px] font-bold shadow-lg animate-pulse ${colorClasses}`}>
-                          {ann.label.charAt(0)}
-                        </span>
-                        {/* Hover Tooltip */}
-                        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-44 bg-deep-navy text-white rounded-md p-2 text-[10px] shadow-lg opacity-0 group-hover/pin:opacity-100 transition-opacity pointer-events-none z-30">
-                          <span className="font-bold block mb-0.5">{ann.label}</span>
-                          {ann.description && <span className="text-text-muted">{ann.description}</span>}
-                          {isPathology && <span className="block mt-1 text-[8px] text-orange-400 font-bold uppercase tracking-wider">Pathology Highlight</span>}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        )}
       </div>
 
       <VisualCaption>

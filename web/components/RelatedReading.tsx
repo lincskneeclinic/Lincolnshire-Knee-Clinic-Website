@@ -24,7 +24,9 @@ function relatedInjections(href: string) {
 /** Links to the matching injection pages and Education Hub articles. */
 export async function RelatedReading({ section, slug }: RelatedReadingProps) {
   const pageId = `${section}/${slug}`;
-  const injections = section === "injections" ? [] : relatedInjections(`/${pageId}`);
+  // Kneecap pain is treated with exercise, so no injection is suggested for it.
+  const injections =
+    section === "injections" || pageId === "conditions/patellofemoral-pain" ? [] : relatedInjections(`/${pageId}`);
 
   const slugs = relatedArticleSlugs[pageId] ?? [];
   const [removed, dynamicArticles, overrides] = slugs.length
