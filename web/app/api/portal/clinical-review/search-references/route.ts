@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAllReviewablePages } from "@/lib/clinicalReview";
 import { buildEvidenceQueries, selectRelevantResults } from "@/lib/evidenceSearch";
+import { publicationYear, rankResults } from "@/lib/evidenceRanking";
 import { fetchEnrichedSummary, getHostname, isSerperKeyConfigured, type SerperSearchResult } from "@/lib/webSourceFetch";
 
 export type SearchReferenceResult = SerperSearchResult;
@@ -8,7 +9,12 @@ export type SearchReferenceResult = SerperSearchResult;
 const RESULTS_PER_SEARCH = 10;
 const MAX_PAGE_CURSOR = 3;
 
-async function searchWeb(query: string, page: number, apiKey: string): Promise<SearchReferenceResult[]> {
+async function searchWeb(
+  query: string,
+  page: number,
+  apiKey: string,
+  years: Map<string, number>
+): Promise<SearchReferenceResult[]> {
   const res = await fetch("https://google.serper.dev/search", {
     method: "POST",
     headers: {
@@ -21,10 +27,15 @@ async function searchWeb(query: string, page: number, apiKey: string): Promise<S
   if (!res.ok) throw new Error(`Search request failed (${res.status})`);
 
   const json = await res.json();
-  const organic: { title?: string; link?: string; snippet?: string }[] = Array.isArray(json.organic) ? json.organic : [];
-  return organic.flatMap(({ title, link, snippet }) =>
-    title && link ? [{ title, url: link, source: getHostname(link), summary: snippet || "" }] : []
-  );
+  const organic: { title?: string; link?: string; snippet?: string; date?: string }[] = Array.isArray(json.organic)
+    ? json.organic
+    : [];
+  return organic.flatMap(({ title, link, snippet, date }) => {
+    if (!title || !link) return [];
+    const year = publicationYear(date, title, snippet || "");
+    if (year) years.set(link, year);
+    return [{ title, url: link, source: getHostname(link), summary: snippet || "" }];
+  });
 }
 
 export async function POST(request: Request) {
@@ -51,7 +62,8 @@ export async function POST(request: Request) {
 
     const pageCursor = typeof page === "number" && page >= 1 && page <= MAX_PAGE_CURSOR ? page : 1;
     const queries = buildEvidenceQueries(reviewablePage);
-    const [guidance, research] = await Promise.all(queries.map((query) => searchWeb(query, pageCursor, apiKey)));
+    const years = new Map<string, number>();
+    const [guidance, research] = await Promise.all(queries.map((query) => searchWeb(query, pageCursor, apiKey, years)));
 
     // Alternate the two lists so neither guidance nor research is pushed out of view.
     const seenUrls = new Set<string>();
@@ -71,7 +83,7 @@ export async function POST(request: Request) {
         summary: await fetchEnrichedSummary(r.url, r.summary),
       }))
     );
-    const results = selectRelevantResults(reviewablePage, enriched);
+    const results = rankResults(reviewablePage, selectRelevantResults(reviewablePage, enriched), years);
 
     return NextResponse.json({ success: true, queries, page: pageCursor, results });
   } catch (error) {

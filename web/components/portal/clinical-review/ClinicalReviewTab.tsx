@@ -12,7 +12,15 @@ import { buildOwnReference, comparableUrl, parseEvidenceEntry, splitEvidenceEntr
 import { ClinicalContentReviewResult, ClinicalContentReviewFinding } from "@/lib/clinicalContentReviewAgent";
 
 export type ClinicalReviewListItem = ReviewablePage & { review: ClinicalReviewEntry };
-export type SearchReference = { title: string; url: string; source: string; summary: string };
+export type SearchReference = {
+  title: string;
+  url: string;
+  source: string;
+  summary: string;
+  score?: number;
+  reasons?: string[];
+  warning?: string;
+};
 
 interface ClinicalReviewTabProps {
   loading: boolean;
@@ -399,6 +407,11 @@ export function ClinicalReviewTab({
                 {searchResults.length > 0 ? "All of these suggestions have been added." : "No relevant results on this search. Try Refresh Search."}
               </div>
             ) : (
+              <>
+              <p className="text-[11px] text-portal-text/60">
+                Best first, scored out of 100 on the kind of source, fit to this page and year. The score doesn&apos;t
+                judge how good the study is, so read a source before you add it.
+              </p>
               <div className="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
                 {suggestedResults.map((result) => (
                   <label
@@ -411,6 +424,21 @@ export function ClinicalReviewTab({
                       className="w-4 h-4 accent-clinical-teal cursor-pointer mt-0.5 shrink-0"
                     />
                     <div className="space-y-1 min-w-0">
+                      {result.score !== undefined && (
+                        <span className="text-[11px] text-portal-text/80 block">
+                          <span
+                            className={`font-bold mr-1.5 ${
+                              result.score >= 75 ? "text-portal-accent-text" : result.score >= 50 ? "text-portal-text" : "text-amber-400"
+                            }`}
+                          >
+                            {result.score >= 75 ? "Strong" : result.score >= 50 ? "Fair" : "Weak"} · {result.score}/100
+                          </span>
+                          {result.reasons?.join(" · ")}
+                        </span>
+                      )}
+                      {result.warning && (
+                        <span className="text-[11px] font-semibold text-amber-400 block">⚠ {result.warning}</span>
+                      )}
                       {result.source && (
                         <span className="text-[9px] font-bold uppercase tracking-wider text-portal-text/40 block">
                           {result.source}
@@ -430,6 +458,7 @@ export function ClinicalReviewTab({
                   </label>
                 ))}
               </div>
+              </>
             )}
           </PortalCard>
         </div>
