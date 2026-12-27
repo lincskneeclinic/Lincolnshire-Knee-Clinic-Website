@@ -246,18 +246,16 @@ export default function PrivacyPolicy() {
           </p>
         </div>
 
-        {/* 8. Future Supabase */}
+        {/* 8. Data Storage */}
         <div>
           <h2 className="font-serif text-xl font-bold text-deep-navy mb-3">
-            8. Future Secure Data Storage — Supabase (Planned Phase 2)
+            8. Where Your Data Is Stored
           </h2>
           <p>
-            In a future phase of our digital platform, we plan to integrate Supabase as a secure cloud
-            database provider. Supabase will store only opted-in marketing contact records (name, email,
-            consent status, consent timestamp, and consent source) using AES-256 encryption and SSL/TLS
-            secure transit. No clinical or health data will be stored in this system.
-            This integration will operate under a signed Data Processing Agreement and comply fully with
-            UK GDPR and DPA 2018.
+            Our website&apos;s database is provided by Supabase and held in London. It holds our newsletter and
+            contact list, our list of enquiries, community forum accounts and posts, staff sign-in accounts, and the
+            website&apos;s content and visit counts. Data is encrypted while stored and while being sent. Our backup
+            copies are described in section 12.
           </p>
         </div>
 
