@@ -430,7 +430,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
       "Using keyhole arthroscopy to clear the damaged ACL remnants",
       "Drilling precise bone tunnels in the tibia and femur at the anatomical ACL attachment sites",
       "Pulling the tendon graft through the tunnels and securing it with specialised screws or buttons",
-      "Closing wounds, applying dressings, and placing a cooling wrap or brace"
+      "Closing wounds, applying dressings, and placing a cooling wrap (a brace is used only if a meniscal repair is done at the same time)"
     ],
     suitability: [
       "Patients experiencing recurrent episodes of the knee giving way or instability",
@@ -456,7 +456,7 @@ export const treatmentsData: Record<string, TreatmentData> = {
     recovery: [
       "Crutches are typically used for 1 to 2 weeks; weight-bearing is allowed as pain tolerates",
       "Return to desk work in 2-3 weeks; driving at about 3 to 4 weeks once you can safely perform an emergency stop",
-      "Full return to pivoting sports requires 9 to 12 months of progressive rehabilitation"
+      "Return to contact or pivoting sports is at 9 months at the earliest, after progressive rehabilitation that can take up to 12 months"
     ],
     rehabilitation: [
       "Early phase (0-6 weeks): restoring full knee extension and control of the quadriceps",
