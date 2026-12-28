@@ -6,7 +6,7 @@ export const medicoLegalFacts = {
   locations: `At hospitals and clinics in ${clinicTownList()}. Elsewhere in England by agreement, with travel time and expenses charged. Mr Pacheco does not travel to Wales, Scotland or Northern Ireland, but claimants from there can be seen at the clinics.`,
   turnaround: "Within 21 working days of the examination, once we have the complete records",
   fees: "By quote before any work starts. The fee schedule is sent with each quote, or on request.",
-  training: "Completed",
+  training: "Bond Solon expert witness training booked, January to May 2027",
   indemnity: "In place, and covers medico-legal work",
   medco: "Not currently registered. Where the rules require a MedCo expert, please instruct through MedCo.",
 };
