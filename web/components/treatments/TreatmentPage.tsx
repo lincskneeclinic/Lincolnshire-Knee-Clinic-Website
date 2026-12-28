@@ -591,6 +591,17 @@ export const TreatmentPage = async ({ slug }: TreatmentPageProps) => {
                     : " Your progress depends on your condition and the advice of your surgeon and physiotherapist.")}
                 </p>
 
+                {slug === "acl-reconstruction" && (
+                  <a
+                    href="/docs/acl-reconstruction-rehabilitation-protocol.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-block bg-clinical-teal hover:bg-clinical-teal-hover text-white text-base font-bold rounded-lg px-5 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-clinical-teal focus-visible:outline-offset-2"
+                  >
+                    Download the ACL rehabilitation protocol (PDF)
+                  </a>
+                )}
+
                 {/* Suitability Pathway and Comparison System */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Recovery Card */}
