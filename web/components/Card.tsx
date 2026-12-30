@@ -8,6 +8,8 @@ interface CardProps {
   href?: string;
   linkText?: string;
   category?: string;
+  /** Small label above the category, such as the post type. */
+  label?: React.ReactNode;
   icon?: React.ReactNode;
   imageUrl?: string;
   /** CSS object-position, for photos whose subject is not central. */
@@ -23,6 +25,7 @@ export const Card: React.FC<CardProps> = ({
   href,
   linkText = "Read more",
   category,
+  label,
   icon,
   imageUrl,
   imagePosition,
@@ -57,6 +60,7 @@ export const Card: React.FC<CardProps> = ({
             </div>
           )}
           <div>
+            {label && <div className="mb-1.5">{label}</div>}
             <h3 className="font-sans text-lg md:text-xl font-bold text-deep-navy leading-snug">
               {title}
             </h3>

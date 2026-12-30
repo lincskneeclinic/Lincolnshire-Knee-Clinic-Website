@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { Card } from "@/components/Card";
 import { Button } from "@/components/Button";
+import { PostTypeLabel } from "@/components/PostTypeLabel";
+import type { PostType } from "@/lib/postTypes";
 
 interface Article {
   title: string;
@@ -11,6 +13,7 @@ interface Article {
   href: string;
   imageUrl?: string;
   datePublished: string;
+  postType: PostType;
 }
 
 interface EducationCategoryTabsProps {
@@ -26,6 +29,7 @@ function ArticleGrid({ items }: { items: Article[] }) {
       {items.map((article, index) => (
         <Card
           key={index}
+          label={<PostTypeLabel type={article.postType} />}
           category={article.readTime}
           title={article.title}
           description={article.description}
@@ -60,6 +64,7 @@ function ArchivedList({ items }: { items: Article[] }) {
                 className="p-4 sm:px-6 hover:bg-warm-off-white/50 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div className="space-y-1">
+                  <PostTypeLabel type={article.postType} />{" "}
                   <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted">
                     {formattedDate} &bull; {article.readTime}
                   </span>

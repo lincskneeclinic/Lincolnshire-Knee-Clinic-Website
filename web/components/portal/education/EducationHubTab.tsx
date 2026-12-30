@@ -3,6 +3,8 @@
 import React from "react";
 import { PortalCard, PortalEmptyState } from "@/components/portal/ui";
 import { formatDateSafe } from "@/lib/formatDate";
+import { POST_TYPES, type PostType } from "@/lib/postTypes";
+import type { ReaderIdea } from "@/lib/readerStore";
 
 export interface EducationArticleSummary {
   slug: string;
@@ -18,6 +20,8 @@ export interface EducationArticleSummary {
   feedbackUp: number;
   feedbackDown: number;
   archived: boolean;
+  postType: PostType;
+  shares: number;
 }
 
 // Self-contained expand/fetch for one article's "what could we improve?"
@@ -78,6 +82,94 @@ function ArticleCommentsToggle({ slug, feedbackDown }: { slug: string; feedbackD
   );
 }
 
+// The label readers see on the article. Saved as soon as it is changed.
+function PostTypeSelect({ slug, initial }: { slug: string; initial: PostType }) {
+  const [type, setType] = React.useState(initial);
+  const [status, setStatus] = React.useState("");
+
+  const change = async (next: PostType) => {
+    const previous = type;
+    setType(next);
+    setStatus("Saving…");
+    const saved = await fetch("/api/portal/education-articles/post-type", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug, type: next }),
+    })
+      .then((res) => res.ok)
+      .catch(() => false);
+    if (!saved) setType(previous);
+    setStatus(saved ? "Saved. The website updates within 5 minutes." : "Not saved. Please try again.");
+  };
+
+  return (
+    <label className="flex flex-wrap items-center gap-2 text-[10px] text-portal-text/60 font-medium">
+      Label
+      <select
+        value={type}
+        onChange={(e) => change(e.target.value as PostType)}
+        className="bg-portal-surface-alt border border-portal-border/20 text-portal-text text-xs rounded-lg px-2 py-1"
+      >
+        {POST_TYPES.map((item) => (
+          <option key={item.value} value={item.value}>
+            {item.label}
+          </option>
+        ))}
+      </select>
+      <span aria-live="polite">{status}</span>
+    </label>
+  );
+}
+
+// What readers typed into "What should we write about next?" under the articles
+function ReaderIdeas({ articles }: { articles: EducationArticleSummary[] }) {
+  const [ideas, setIdeas] = React.useState<ReaderIdea[] | null>(null);
+  const [failed, setFailed] = React.useState(false);
+
+  React.useEffect(() => {
+    fetch("/api/portal/education-articles/reader-ideas")
+      .then((res) => res.json())
+      .then((data) => (data.success ? setIdeas(data.ideas) : setFailed(true)))
+      .catch(() => setFailed(true));
+  }, []);
+
+  const remove = async (id: string) => {
+    const res = await fetch("/api/portal/education-articles/reader-ideas", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id }),
+    }).catch(() => null);
+    if (res?.ok) setIdeas((current) => current?.filter((idea) => idea.id !== id) ?? null);
+  };
+
+  return (
+    <PortalCard className="space-y-3">
+      <h3 className="text-sm font-bold text-portal-text uppercase tracking-wider">Reader suggestions</h3>
+      {failed ? (
+        <p className="text-xs text-status-error">The suggestions could not be loaded.</p>
+      ) : ideas === null ? (
+        <p className="text-xs text-portal-text/60">Loading…</p>
+      ) : ideas.length === 0 ? (
+        <p className="text-xs text-portal-text/60">No suggestions yet.</p>
+      ) : (
+        ideas.map((idea) => (
+          <div key={idea.id} className="flex items-start justify-between gap-3 bg-portal-surface-alt border border-portal-border/10 rounded-lg px-3 py-2">
+            <div>
+              <p className="text-xs text-portal-text whitespace-pre-wrap">{idea.text}</p>
+              <p className="text-[10px] text-portal-text/50 mt-0.5">
+                {formatDateSafe(idea.date)} · under “{articles.find((a) => a.slug === idea.slug)?.title ?? idea.slug}”
+              </p>
+            </div>
+            <button onClick={() => remove(idea.id)} className="text-[11px] text-status-error hover:underline cursor-pointer shrink-0">
+              Delete
+            </button>
+          </div>
+        ))
+      )}
+    </PortalCard>
+  );
+}
+
 interface EducationHubTabProps {
   articles: EducationArticleSummary[];
   loading: boolean;
@@ -119,6 +211,8 @@ export function EducationHubTab({
   const archivedCount = articles.filter(a => a.archived).length;
 
   return (
+    <div className="space-y-4">
+    <ReaderIdeas articles={articles} />
     <PortalCard className="space-y-4">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-portal-border/10 pb-3">
         <div>
@@ -196,7 +290,9 @@ export function EducationHubTab({
                 <span>
                   👍 {article.feedbackUp} · 👎 {article.feedbackDown}
                 </span>
+                <span>{article.shares.toLocaleString()} shares</span>
               </div>
+              <PostTypeSelect slug={article.slug} initial={article.postType} />
               <ArticleCommentsToggle slug={article.slug} feedbackDown={article.feedbackDown} />
               <div className="flex justify-end items-center gap-2 pt-1 flex-wrap">
                 {!article.removed && (
@@ -238,5 +334,6 @@ export function EducationHubTab({
         </div>
       )}
     </PortalCard>
+    </div>
   );
 }

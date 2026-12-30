@@ -126,7 +126,13 @@ export default function PrivacyPolicy() {
           </p>
           <p className="mt-2">
             We also keep monthly totals of how often our forms and our phone, WhatsApp, email, booking and news links are
-            used. These totals use no cookies and do not identify you.
+            used. These totals use no cookies and do not identify you. We count how often each article&apos;s share
+            buttons are used in the same way.
+          </p>
+          <p className="mt-2">
+            If you use the &quot;What should we write about next?&quot; box under an article, we keep what you write,
+            the date and which article you were reading, for up to 12 months, to plan future articles. We do not ask
+            for your name or contact details. Please do not include personal medical details.
           </p>
 
           <h3 className="font-bold text-text-primary mb-1 mt-4">Optional Marketing Consent</h3>

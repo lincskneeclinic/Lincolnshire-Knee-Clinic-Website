@@ -13,6 +13,7 @@ export const SITE_ACTIONS = {
   email_click: "Email address clicks",
   book_appointment: "“Book appointment” clicks",
   banner_click: "News banner clicks",
+  article_share: "Article share button clicks",
 } as const;
 
 export type SiteAction = keyof typeof SITE_ACTIONS;

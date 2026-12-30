@@ -7,6 +7,8 @@ import { Button } from "@/components/Button";
 import { PageHeader } from "@/components/PageHeader";
 import { EducationCategoryTabs } from "@/components/education/EducationCategoryTabs";
 import { SITE_URL } from "@/lib/site";
+import { postTypeFor, type PostType, type PostTypeChoices } from "@/lib/postTypes";
+import { getPostTypeChoices } from "@/lib/postTypeStore";
 
 import { blogArticles } from "@/data/articles";
 import { getRemovedArticleSlugs, getArticleOverrides, ArticleOverride, getDynamicArticles } from "@/lib/educationArticles";
@@ -26,6 +28,7 @@ interface Article {
   imageUrl?: string;
   datePublished: string;
   contentType: "blog" | "article";
+  postType: PostType;
 }
 
 interface CategoryData {
@@ -78,7 +81,8 @@ const categoryMeta: Record<string, { title: string; categoryLabel: string; descr
 function buildCategoriesData(
   removedSlugs: string[],
   overrides: Record<string, ArticleOverride>,
-  dynamicArticles: Record<string, any> = {}
+  dynamicArticles: Record<string, any> = {},
+  postTypes: PostTypeChoices = {}
 ): Record<string, CategoryData> {
   const categoriesData: Record<string, CategoryData> = {};
 
@@ -96,7 +100,8 @@ function buildCategoriesData(
           href: `/education/${a.category}/${a.slug}`,
           imageUrl: override?.featuredImage || a.image,
           datePublished: a.datePublished,
-          contentType: a.contentType || "blog"
+          contentType: a.contentType || "blog",
+          postType: postTypeFor(a, postTypes)
         };
       });
 
@@ -172,12 +177,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function CategoryPage({ params }: PageProps) {
   const { category } = await params;
-  const [removedSlugs, overrides, dynamicArticles] = await Promise.all([
+  const [removedSlugs, overrides, dynamicArticles, postTypes] = await Promise.all([
     getRemovedArticleSlugs(),
     getArticleOverrides(),
     getDynamicArticles(),
+    getPostTypeChoices(),
   ]);
-  const categoriesData = buildCategoriesData(removedSlugs, overrides, dynamicArticles);
+  const categoriesData = buildCategoriesData(removedSlugs, overrides, dynamicArticles, postTypes);
   const data = categoriesData[category];
 
   if (!data) {
