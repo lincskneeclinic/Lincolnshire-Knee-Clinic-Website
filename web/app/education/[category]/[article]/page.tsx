@@ -13,6 +13,11 @@ import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 import { articleSearchTitle } from "@/lib/searchTitles";
 import { getRemovedArticleSlugs, getArticleOverride, getArticleViewCounts, ArticleOverride, getDynamicArticles, cleanClinicalReviewFlags } from "@/lib/educationArticles";
+import { PostTypeLabel } from "@/components/PostTypeLabel";
+import { ShareButtons } from "@/components/education/ShareButtons";
+import { ArticleIdeaBox } from "@/components/education/ArticleIdeaBox";
+import { postTypeFor } from "@/lib/postTypes";
+import { getPostTypeChoices } from "@/lib/postTypeStore";
 import { ArticleViewCounter } from "@/components/ArticleViewCounter";
 import { ArticleReadingTracker } from "@/components/education/ArticleReadingTracker";
 import { ArticleFeedbackWidget } from "@/components/education/ArticleFeedbackWidget";
@@ -137,7 +142,7 @@ export default async function ArticlePage({ params }: PageProps) {
   // description of what's in the image, not just a repeat of the headline.
   const displayImageAlt = override?.imageAlt || data.imageAlt || displayTitle;
 
-  const viewCounts = await getArticleViewCounts();
+  const [viewCounts, postTypes] = await Promise.all([getArticleViewCounts(), getPostTypeChoices()]);
   const initialViews = viewCounts[article] || 0;
 
   // Deterministic same-category internal linking (not AI-chosen, so there's no
@@ -240,15 +245,7 @@ export default async function ArticlePage({ params }: PageProps) {
           <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-clinical-teal/10 text-clinical-teal uppercase tracking-wider">
             {data.categoryLabel}
           </span>
-          <span
-            className={`inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
-              data.contentType === "article"
-                ? "bg-deep-navy/10 text-deep-navy"
-                : "bg-status-success/10 text-status-success"
-            }`}
-          >
-            {data.contentType === "article" ? "Article" : "Blog"}
-          </span>
+          <PostTypeLabel type={postTypeFor(data, postTypes)} />
         </div>
         <h1 className="font-serif text-3xl md:text-5xl font-bold text-deep-navy leading-tight mb-6">
           {displayTitle}
@@ -478,6 +475,8 @@ export default async function ArticlePage({ params }: PageProps) {
           </section>
         )}
 
+        <ShareButtons slug={article} url={pageUrl} title={displayTitle} />
+
         <section className="bg-pale-clinical-blue border border-clinical-teal/20 rounded-xl p-6 md:p-8">
           <NewsletterSignup
             compact
@@ -500,6 +499,7 @@ export default async function ArticlePage({ params }: PageProps) {
               {relatedArticles.map((related) => (
                 <Card
                   key={related.slug}
+                  label={<PostTypeLabel type={postTypeFor(related, postTypes)} />}
                   category={related.readTime}
                   title={related.title}
                   description={related.description}
@@ -515,6 +515,8 @@ export default async function ArticlePage({ params }: PageProps) {
 
         {/* Was this helpful? feedback */}
         <ArticleFeedbackWidget slug={article} />
+
+        <ArticleIdeaBox slug={article} />
 
         {/* Next Steps / CTAs */}
         <section className="bg-soft-blue border border-border-clinical p-6 md:p-8 rounded-xl text-center my-8">

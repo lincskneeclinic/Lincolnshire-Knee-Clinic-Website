@@ -6,6 +6,14 @@ import { MedicalDisclaimerBlock } from "@/components/MedicalDisclaimerBlock";
 import { Button } from "@/components/Button";
 import { PageHeader } from "@/components/PageHeader";
 import { SITE_URL } from "@/lib/site";
+import { AllArticles } from "@/components/education/AllArticles";
+import { blogArticles } from "@/data/articles";
+import { getArticleOverrides, getDynamicArticles, getRemovedArticleSlugs } from "@/lib/educationArticles";
+import { postTypeFor } from "@/lib/postTypes";
+import { getPostTypeChoices } from "@/lib/postTypeStore";
+
+// Picks up newly published or removed articles and changed labels
+export const revalidate = 300;
 
 const PAGE_TITLE = "Education Hub | Lincolnshire Knee Clinic";
 const PAGE_DESCRIPTION =
@@ -40,7 +48,28 @@ export const metadata: Metadata = {
   },
 };
 
-export default function EducationHub() {
+async function listArticles() {
+  const [removed, overrides, dynamicArticles, postTypes] = await Promise.all([
+    getRemovedArticleSlugs(),
+    getArticleOverrides(),
+    getDynamicArticles(),
+    getPostTypeChoices(),
+  ]);
+  return Object.values({ ...blogArticles, ...dynamicArticles })
+    .filter((a) => !removed.includes(a.slug))
+    .sort((a, b) => new Date(b.datePublished).getTime() - new Date(a.datePublished).getTime())
+    .map((a) => ({
+      title: overrides[a.slug]?.title || a.title,
+      description: overrides[a.slug]?.excerpt || a.description,
+      readTime: a.readTime,
+      href: `/education/${a.category}/${a.slug}`,
+      imageUrl: overrides[a.slug]?.featuredImage || a.image,
+      postType: postTypeFor(a, postTypes),
+    }));
+}
+
+export default async function EducationHub() {
+  const articles = await listArticles();
   const categories = [
     {
       title: "Knee Arthritis",
@@ -160,6 +189,8 @@ export default function EducationHub() {
           />
         ))}
       </div>
+
+      <AllArticles articles={articles} />
 
       <MedicalDisclaimerBlock />
     </div>

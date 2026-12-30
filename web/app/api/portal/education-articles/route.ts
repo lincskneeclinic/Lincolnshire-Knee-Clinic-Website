@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 import { blogArticles } from "@/data/articles";
+import { postTypeFor } from "@/lib/postTypes";
+import { getPostTypeChoices } from "@/lib/postTypeStore";
+import { readShareTotals } from "@/lib/readerStore";
 import { getRemovedArticles, getArticleOverrides, getArticleViewCounts, getArticleFeedbackCounts, getDynamicArticles } from "@/lib/educationArticles";
 
 export async function GET() {
   try {
-    const [removedArticles, overrides, viewCounts, feedbackCounts, dynamicArticles] = await Promise.all([
+    const [removedArticles, overrides, viewCounts, feedbackCounts, dynamicArticles, postTypes, shareTotals] = await Promise.all([
       getRemovedArticles(),
       getArticleOverrides(),
       getArticleViewCounts(),
@@ -14,6 +17,8 @@ export async function GET() {
       // here, not in data/articles.ts — omitting these meant every AI-
       // published article was invisible on this tab, views/feedback included.
       getDynamicArticles(),
+      getPostTypeChoices(),
+      readShareTotals(),
     ]);
 
     const allArticles: Record<string, (typeof blogArticles)[keyof typeof blogArticles]> = {
@@ -67,6 +72,8 @@ export async function GET() {
           feedbackUp: feedbackCounts[a.slug]?.up || 0,
           feedbackDown: feedbackCounts[a.slug]?.down || 0,
           archived: isArchived,
+          postType: postTypeFor(a, postTypes),
+          shares: Object.values(shareTotals[a.slug] ?? {}).reduce((sum, n) => sum + n, 0),
         };
       })
       .sort((a, b) => {
