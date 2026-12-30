@@ -222,13 +222,12 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
 
   const textWidth = WIDTH - 72 - 64;
   const labelSpace = input.category && isStory ? STORY_LABEL_SPACE : 0;
-  // The label sits level with the clinic name, on the side the logo is not. On the
-  // first slide of a carousel it stays clear of Instagram's own slide counter.
+  // The label sits level with the clinic name, on the side the logo is not, with
+  // the same margin from that edge as the logo has from its own.
   const labelAtTop = (brandOnRight: boolean) => {
     if (!input.category) return;
-    const inset = input.page?.startsWith("1 of ") ? 150 : 60;
     const top = BRAND_MARGIN + (BRAND_HEIGHT - LABEL_HEIGHT) / 2;
-    drawLabel(ctx, input.category, brandOnRight ? BRAND_MARGIN : WIDTH - inset, top, !brandOnRight);
+    drawLabel(ctx, input.category, brandOnRight ? BRAND_MARGIN : WIDTH - BRAND_MARGIN, top, !brandOnRight);
   };
   const serif = (text: string, size: number, gap: number) => block(ctx, text, 700, size, SERIF, "#ffffff", 1.07, gap, textWidth);
   const sans = (text: string, size: number, color: string, gap: number, weight = 400) =>
