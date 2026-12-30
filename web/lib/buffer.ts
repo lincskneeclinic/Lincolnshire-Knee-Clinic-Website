@@ -1,6 +1,7 @@
 // Server-only. Talks to Buffer (the clinic's scheduling tool) using the
 // BUFFER_API_KEY set on the web host. https://developers.buffer.com
 import type { BufferService } from "./socialRules";
+import type { PostType } from "./postTypes";
 
 const API_URL = "https://api.buffer.com";
 const UPLOAD_URL = "https://uploads.buffer.com/uploads/url";
@@ -9,6 +10,16 @@ const UPLOAD_URL = "https://uploads.buffer.com/uploads/url";
 const CLINIC_ORGANIZATION_ID = "6b2d826fd217bde0f07835a0";
 
 export const SCHEDULED_LIMIT = 10;
+
+/** The category tags in the clinic's Buffer, so results can be compared by category. */
+const CATEGORY_TAGS: Record<PostType, string> = {
+  news: "6b34c261929979eff7af4505",
+  research: "6b34c261131484acae68065e",
+  education: "6b34c26283506ddadd2b2de7",
+  exercise: "6b34c26257756705bfad15f3",
+  "did-you-know": "6b34c26283506ddadd2b2de8",
+  "behind-the-scenes": "6b34c262816c717eb78c52b2",
+};
 
 export function bufferConfigured(): boolean {
   return !!process.env.BUFFER_API_KEY;
@@ -134,6 +145,7 @@ export interface NewBufferPost {
   imageUrls: string[];
   videoUrl?: string;
   altText: string;
+  category?: PostType;
 }
 
 export async function schedulePost(post: NewBufferPost): Promise<string> {
@@ -172,6 +184,7 @@ export async function schedulePost(post: NewBufferPost): Promise<string> {
         dueAt: post.dueAt,
         assets,
         ...(metadata ? { metadata } : {}),
+        ...(post.category ? { tagIds: [CATEGORY_TAGS[post.category]] } : {}),
       },
     }
   );

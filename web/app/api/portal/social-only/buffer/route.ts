@@ -99,6 +99,7 @@ export async function POST(request: Request) {
       imageUrls: imageUrls.map(absolute),
       videoUrl: videoUrl ? absolute(videoUrl) : undefined,
       altText: post.topic,
+      category: post.category,
     });
 
     const updated = await updateSocialOnlyPost(postId, (current) => ({

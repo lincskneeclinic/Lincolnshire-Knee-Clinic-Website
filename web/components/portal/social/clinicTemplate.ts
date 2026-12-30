@@ -7,6 +7,8 @@
 // when staff choose it. A soft dark fade in that corner keeps it readable on any
 // photo. It cannot recognise faces or knees, so every picture still needs a look.
 
+import { POST_TYPES, PostType } from "@/lib/postTypes";
+
 export type TemplateKind = "cover" | "point" | "closing" | "story";
 export type LogoCorner = "auto" | "left" | "right";
 
@@ -22,6 +24,8 @@ export interface TemplateInput {
   focusX?: number;
   focusY?: number;
   logoCorner?: LogoCorner;
+  /** Draws a small coloured category label: top right, or above the headline on stories. */
+  category?: PostType;
 }
 
 const NAVY = "#07304a";
@@ -32,6 +36,9 @@ const SERIF = '"Source Serif 4", Georgia, serif';
 const SANS = "Inter, system-ui, sans-serif";
 const LOGO_URL = "/brand/lkc-logo-k-transparent.png";
 const WIDTH = 1080;
+const LABEL_HEIGHT = 40;
+/** Room the label takes above a story headline, where the bottom is covered by the app. */
+const STORY_LABEL_SPACE = 60;
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -171,6 +178,28 @@ function drawBrand(ctx: CanvasRenderingContext2D, logo: HTMLImageElement, top: n
   ctx.textAlign = "left";
   ctx.fillText(name, x + logoWidth + 20, top + BRAND_HEIGHT / 2);
   ctx.restore();
+  return right;
+}
+
+function drawLabel(ctx: CanvasRenderingContext2D, category: PostType, x: number, top: number, fromRight = false) {
+  const type = POST_TYPES.find((t) => t.value === category);
+  if (!type) return;
+  ctx.save();
+  ctx.font = `600 22px ${SANS}`;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  const width = 18 + 11 + 9 + ctx.measureText(type.label).width + 18;
+  if (fromRight) x -= width;
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.roundRect(x, top, width, LABEL_HEIGHT, LABEL_HEIGHT / 2);
+  ctx.fill();
+  ctx.fillStyle = type.color;
+  ctx.beginPath();
+  ctx.arc(x + 23.5, top + LABEL_HEIGHT / 2, 5.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillText(type.label, x + 38, top + LABEL_HEIGHT / 2 + 1);
+  ctx.restore();
 }
 
 export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCanvasElement> {
@@ -192,6 +221,14 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
   ctx.fillRect(0, 0, WIDTH, height);
 
   const textWidth = WIDTH - 72 - 64;
+  const labelSpace = input.category && isStory ? STORY_LABEL_SPACE : 0;
+  // The label sits level with the clinic name, on the side the logo is not, with
+  // the same margin from that edge as the logo has from its own.
+  const labelAtTop = (brandOnRight: boolean) => {
+    if (!input.category) return;
+    const top = BRAND_MARGIN + (BRAND_HEIGHT - LABEL_HEIGHT) / 2;
+    drawLabel(ctx, input.category, brandOnRight ? BRAND_MARGIN : WIDTH - BRAND_MARGIN, top, !brandOnRight);
+  };
   const serif = (text: string, size: number, gap: number) => block(ctx, text, 700, size, SERIF, "#ffffff", 1.07, gap, textWidth);
   const sans = (text: string, size: number, color: string, gap: number, weight = 400) =>
     block(ctx, text, weight, size, SANS, color, 1.4, gap, textWidth);
@@ -202,10 +239,10 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
     const textBottom = isStory ? 1380 : input.page ? 1190 : 1270;
     const blocks = fit(
       (s) => [serif(input.title, (isStory ? 92 : 100) * s, 0), ...(input.text ? [sans(input.text, 46 * s, SOFT, 26 * s)] : [])],
-      isStory ? 520 : 470
+      (isStory ? 520 : 470) - labelSpace
     );
     const textTop = textBottom - heightOf(blocks);
-    const photoHeight = Math.round(textTop + 50);
+    const photoHeight = Math.round(textTop - labelSpace + 50);
     drawPhoto(ctx, photo!, photoHeight, input.focusX, input.focusY);
     const fade = ctx.createLinearGradient(0, photoHeight * 0.62, 0, photoHeight);
     fade.addColorStop(0, "rgba(7,48,74,0)");
@@ -214,7 +251,9 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
     ctx.fillRect(0, photoHeight * 0.62, WIDTH, photoHeight * 0.38 + 1);
     drawBlocks(ctx, blocks, 72, textTop);
     // Instagram covers the very top of a story with the account name.
-    drawBrand(ctx, logo, isStory ? 270 : BRAND_MARGIN, input.logoCorner);
+    const brandOnRight = drawBrand(ctx, logo, isStory ? 270 : BRAND_MARGIN, input.logoCorner);
+    if (!isStory) labelAtTop(brandOnRight);
+    else if (input.category) drawLabel(ctx, input.category, 72, textTop - STORY_LABEL_SPACE);
   } else if (input.kind === "point") {
     drawPhoto(ctx, photo!, 750, input.focusX, input.focusY);
     ctx.fillStyle = NAVY;
@@ -237,7 +276,7 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
       1220 - 838
     );
     drawBlocks(ctx, blocks, 72, 838);
-    drawBrand(ctx, logo, BRAND_MARGIN, input.logoCorner);
+    labelAtTop(drawBrand(ctx, logo, BRAND_MARGIN, input.logoCorner));
   } else {
     const blocks = fit(
       (s) => [
@@ -249,7 +288,7 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
       1220 - 210
     );
     drawBlocks(ctx, blocks, 72, 210);
-    drawBrand(ctx, logo, BRAND_MARGIN, input.logoCorner);
+    labelAtTop(drawBrand(ctx, logo, BRAND_MARGIN, input.logoCorner));
   }
 
   if (input.page) {

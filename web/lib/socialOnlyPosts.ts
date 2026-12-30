@@ -1,4 +1,5 @@
 import { getStoreValue, setStoreValue } from "./dataStore";
+import type { PostType } from "./postTypes";
 
 // Standalone Instagram/Facebook/LinkedIn post creation — no blog article involved.
 // Stored via the generic app_kv_store KV pattern (same as lib/educationArticles.ts)
@@ -20,6 +21,8 @@ export interface SocialOnlyPlatformPost {
 export interface SocialOnlyPost {
   id: string;
   topic: string;
+  /** News, Research and so on: the label on the pictures and the tag in Buffer. */
+  category?: PostType;
   instagram: SocialOnlyPlatformPost;
   facebook: SocialOnlyPlatformPost;
   linkedin: SocialOnlyPlatformPost;

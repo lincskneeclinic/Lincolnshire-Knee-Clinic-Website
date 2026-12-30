@@ -8,6 +8,7 @@ import {
   SocialOnlyPost,
 } from "@/lib/socialOnlyPosts";
 import { claimProblems, postWords } from "@/lib/socialRules";
+import { isPostType } from "@/lib/postTypes";
 import { rewriteSocialCaption, rewriteCarouselSlides } from "@/lib/socialWriterAgent";
 
 export const maxDuration = 60;
@@ -43,6 +44,17 @@ export async function PATCH(
     if (body.action === "archive" || body.action === "unarchive") {
       const updated =
         body.action === "archive" ? await archiveSocialOnlyPost(id) : await unarchiveSocialOnlyPost(id);
+      if (!updated) {
+        return NextResponse.json({ success: false, error: "Post not found." }, { status: 404 });
+      }
+      return NextResponse.json({ success: true, post: updated });
+    }
+
+    if (body.action === "category") {
+      if (body.category !== "" && !isPostType(body.category)) {
+        return NextResponse.json({ success: false, error: "Choose one of the categories." }, { status: 400 });
+      }
+      const updated = await updateSocialOnlyPost(id, (post) => ({ ...post, category: body.category || undefined }));
       if (!updated) {
         return NextResponse.json({ success: false, error: "Post not found." }, { status: 404 });
       }
