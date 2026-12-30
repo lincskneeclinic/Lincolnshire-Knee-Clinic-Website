@@ -7,6 +7,8 @@
 // when staff choose it. A soft dark fade in that corner keeps it readable on any
 // photo. It cannot recognise faces or knees, so every picture still needs a look.
 
+import { POST_TYPES, PostType } from "@/lib/postTypes";
+
 export type TemplateKind = "cover" | "point" | "closing" | "story";
 export type LogoCorner = "auto" | "left" | "right";
 
@@ -22,6 +24,8 @@ export interface TemplateInput {
   focusX?: number;
   focusY?: number;
   logoCorner?: LogoCorner;
+  /** Draws a small coloured category label above the headline. */
+  category?: PostType;
 }
 
 const NAVY = "#07304a";
@@ -32,6 +36,8 @@ const SERIF = '"Source Serif 4", Georgia, serif';
 const SANS = "Inter, system-ui, sans-serif";
 const LOGO_URL = "/brand/lkc-logo-k-transparent.png";
 const WIDTH = 1080;
+/** Room the category label takes above the headline. */
+const LABEL_SPACE = 74;
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -173,6 +179,26 @@ function drawBrand(ctx: CanvasRenderingContext2D, logo: HTMLImageElement, top: n
   ctx.restore();
 }
 
+function drawLabel(ctx: CanvasRenderingContext2D, category: PostType, x: number, top: number) {
+  const type = POST_TYPES.find((t) => t.value === category);
+  if (!type) return;
+  ctx.save();
+  ctx.font = `600 28px ${SANS}`;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  const width = 24 + 14 + 11 + ctx.measureText(type.label).width + 24;
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.roundRect(x, top, width, 52, 26);
+  ctx.fill();
+  ctx.fillStyle = type.color;
+  ctx.beginPath();
+  ctx.arc(x + 31, top + 26, 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillText(type.label, x + 49, top + 27);
+  ctx.restore();
+}
+
 export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCanvasElement> {
   await Promise.all(
     [`700 88px ${SERIF}`, `400 40px ${SANS}`, `600 30px ${SANS}`, `700 40px ${SANS}`].map((f) => document.fonts.load(f))
@@ -192,6 +218,7 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
   ctx.fillRect(0, 0, WIDTH, height);
 
   const textWidth = WIDTH - 72 - 64;
+  const labelSpace = input.category ? LABEL_SPACE : 0;
   const serif = (text: string, size: number, gap: number) => block(ctx, text, 700, size, SERIF, "#ffffff", 1.07, gap, textWidth);
   const sans = (text: string, size: number, color: string, gap: number, weight = 400) =>
     block(ctx, text, weight, size, SANS, color, 1.4, gap, textWidth);
@@ -202,10 +229,10 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
     const textBottom = isStory ? 1380 : input.page ? 1190 : 1270;
     const blocks = fit(
       (s) => [serif(input.title, (isStory ? 92 : 100) * s, 0), ...(input.text ? [sans(input.text, 46 * s, SOFT, 26 * s)] : [])],
-      isStory ? 520 : 470
+      (isStory ? 520 : 470) - labelSpace
     );
     const textTop = textBottom - heightOf(blocks);
-    const photoHeight = Math.round(textTop + 50);
+    const photoHeight = Math.round(textTop - labelSpace + 50);
     drawPhoto(ctx, photo!, photoHeight, input.focusX, input.focusY);
     const fade = ctx.createLinearGradient(0, photoHeight * 0.62, 0, photoHeight);
     fade.addColorStop(0, "rgba(7,48,74,0)");
@@ -213,6 +240,7 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
     ctx.fillStyle = fade;
     ctx.fillRect(0, photoHeight * 0.62, WIDTH, photoHeight * 0.38 + 1);
     drawBlocks(ctx, blocks, 72, textTop);
+    if (input.category) drawLabel(ctx, input.category, 72, textTop - LABEL_SPACE);
     // Instagram covers the very top of a story with the account name.
     drawBrand(ctx, logo, isStory ? 270 : BRAND_MARGIN, input.logoCorner);
   } else if (input.kind === "point") {
@@ -234,9 +262,10 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
     }
     const blocks = fit(
       (s) => [serif(input.title, 76 * s, 0), ...(input.text ? [sans(input.text, 48 * s, SOFT, 26 * s)] : [])],
-      1220 - 838
+      1220 - 838 - labelSpace
     );
-    drawBlocks(ctx, blocks, 72, 838);
+    if (input.category) drawLabel(ctx, input.category, 72, 822);
+    drawBlocks(ctx, blocks, 72, input.category ? 822 + LABEL_SPACE : 838);
     drawBrand(ctx, logo, BRAND_MARGIN, input.logoCorner);
   } else {
     const blocks = fit(
@@ -246,10 +275,12 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
         sans("www.lincsknee.com/book-appointment", 40 * s, LIGHT_TEAL, 40 * s, 700),
         sans("General information only. It does not replace individual medical advice.", 30 * s, "#bcd7de", 48 * s),
       ],
-      1220 - 210
+      1220 - 210 - labelSpace
     );
-    drawBlocks(ctx, blocks, 72, 210);
+    drawBlocks(ctx, blocks, 72, 210 + labelSpace);
     drawBrand(ctx, logo, BRAND_MARGIN, input.logoCorner);
+    // After the logo, so its soft fade does not dim the label.
+    if (input.category) drawLabel(ctx, input.category, 72, 190);
   }
 
   if (input.page) {

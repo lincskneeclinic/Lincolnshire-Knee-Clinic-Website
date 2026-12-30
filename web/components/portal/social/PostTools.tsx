@@ -8,6 +8,7 @@ import { ClinicPictureModal, PictureDraft } from "./ClinicPictureModal";
 import { firstPhotos, PhotoSuggestions } from "./PhotoSuggestions";
 import { Queue, ScheduleBox } from "./BufferPanel";
 import { renderClinicPicture, uploadCanvas, LogoCorner } from "./clinicTemplate";
+import { POST_TYPES } from "@/lib/postTypes";
 
 type Slide = NonNullable<SocialOnlyPost["instagramCarousel"]>["slides"][number];
 
@@ -37,10 +38,11 @@ export async function attachInClinicDesign(
     title: story ? content?.caption || post.topic : post[platform as "instagram"].pictureTitle || post.topic,
     text: story ? undefined : post[platform as "instagram"].pictureText,
     photoUrl,
+    category: post.category,
   });
   const pictureUrl = await uploadCanvas(canvas, `clinic-${platform}`);
   await save({ platform, imageUrl: pictureUrl });
-  await save({ action: "pictureSources", pictureSources: { [platform]: photoUrl, [`${platform}:made`]: pictureUrl } });
+  await save({ action: "pictureSources", pictureSources: { [platform]: photoUrl, [`${platform}:made`]: pictureUrl, [`${platform}:label`]: post.category || "" } });
 }
 
 /** The clinic picture button and the Buffer controls shown under each post. */
@@ -95,6 +97,7 @@ export function PostTools({
       title: story ? content?.caption || post.topic : content?.pictureTitle || post.topic,
       text: story ? undefined : content?.pictureText,
       photoUrl: photoFor(platform, content?.imageUrl),
+      category: post.category,
     });
   };
 
@@ -110,17 +113,18 @@ export function PostTools({
     // Saved clinic designs are recognised by their file name too, for example after "Download Image" and "Change Image".
     const designed = made || isClinicDesign(pictureUrl);
     let photoUrl = made ? post.pictureSources?.[feed] : undefined;
+    const label = designed ? post.pictureSources?.[`${feed}:label`] || "" : post.category || "";
     setProgress("Adding the picture…");
     try {
       if (!designed) {
         photoUrl = pictureUrl;
-        const canvas = await renderClinicPicture({ kind: "cover", title: content.pictureTitle || post.topic, text: content.pictureText, photoUrl });
+        const canvas = await renderClinicPicture({ kind: "cover", title: content.pictureTitle || post.topic, text: content.pictureText, photoUrl, category: post.category });
         pictureUrl = await uploadCanvas(canvas, `clinic-${feed}`);
       }
       const sources: Record<string, string> = {};
       for (const key of ["instagram", "facebook", "linkedin"] as const) {
         if (post[key]?.imageUrl !== pictureUrl) await save({ platform: key, imageUrl: pictureUrl });
-        if (photoUrl) Object.assign(sources, { [key]: photoUrl, [`${key}:made`]: pictureUrl });
+        if (photoUrl) Object.assign(sources, { [key]: photoUrl, [`${key}:made`]: pictureUrl, [`${key}:label`]: label });
       }
       if (photoUrl) await save({ action: "pictureSources", pictureSources: sources });
       toast.success("Instagram, Facebook and LinkedIn now use this picture.");
@@ -183,11 +187,12 @@ export function PostTools({
         sources[`slide-${i}`] = photoUrl;
         const canvas = await renderClinicPicture(
           i === 0
-            ? { kind: "cover", title: slide.text, text: slide.body || "Swipe to read.", photoUrl, page: `1 of ${total}`, logoCorner: slideCorner }
+            ? { kind: "cover", title: slide.text, text: slide.body || "Swipe to read.", photoUrl, page: `1 of ${total}`, logoCorner: slideCorner, category: post.category }
             : { kind: "point", title: slide.text, text: slide.body, number: i, photoUrl, page: `${i + 1} of ${total}`, logoCorner: slideCorner }
         );
         const imageUrl = await uploadCanvas(canvas, `clinic-slide-${i + 1}`);
         sources[`slide-${i}:made`] = imageUrl;
+        if (i === 0) sources["slide-0:label"] = post.category || "";
         made.push({ ...slide, imageUrl });
       }
       setProgress(`Making slide ${total} of ${total}…`);
@@ -222,8 +227,41 @@ export function PostTools({
   };
 
 
+  // True when a picture made here carries a different label from the one now chosen.
+  const labelOutOfDate = (key: string, current?: string) =>
+    !!current && post.pictureSources?.[`${key}:made`] === current && (post.pictureSources?.[`${key}:label`] || "") !== (post.category || "");
+
   return (
     <div className="mt-2 bg-portal-surface-alt border border-portal-border/10 rounded-xl p-3 space-y-2 text-left">
+      {!post.archived && (
+        <label className="block text-[10px] text-portal-text/60">
+          Category label (for all of this topic&apos;s posts)
+          <select
+            value={post.category || ""}
+            onChange={(e) => save({ action: "category", category: e.target.value }).catch((err) => toast.error(err.message))}
+            disabled={!!progress}
+            className="mt-1 w-full bg-portal-surface border border-portal-border/20 text-portal-text text-[11px] rounded-lg px-2 py-1.5"
+          >
+            <option value="">No label yet</option>
+            {POST_TYPES.map((type) => (
+              <option key={type.value} value={type.value}>
+                {type.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {!post.archived && single && labelOutOfDate(single, post[single]?.imageUrl) && (
+        <p className="text-[11px] text-amber-300">
+          The label on this picture is out of date.{" "}
+          <button onClick={updateWords} disabled={!!progress} className="underline font-semibold cursor-pointer disabled:opacity-50">
+            {progress || "Make the picture again"}
+          </button>
+        </p>
+      )}
+      {!post.archived && isCarousel && labelOutOfDate("slide-0", slides[0]?.imageUrl) && (
+        <p className="text-[11px] text-amber-300">The label on the first slide is out of date. Make all slides again.</p>
+      )}
       {!post.archived && !isReel && !isCarousel && (
         <button onClick={openSingle} className="text-xs font-semibold text-portal-accent-text underline cursor-pointer">
           Make clinic picture
@@ -316,7 +354,10 @@ export function PostTools({
               : {};
             await save({ platform: draft.key, imageUrl: pictureUrl, ...wordsToKeep });
             if (photoUrl) {
-              await save({ action: "pictureSources", pictureSources: { [draft.key]: photoUrl, [`${draft.key}:made`]: pictureUrl } });
+              await save({
+                action: "pictureSources",
+                pictureSources: { [draft.key]: photoUrl, [`${draft.key}:made`]: pictureUrl, [`${draft.key}:label`]: draft.category || "" },
+              });
             }
           }}
         />
