@@ -24,7 +24,7 @@ export interface TemplateInput {
   focusX?: number;
   focusY?: number;
   logoCorner?: LogoCorner;
-  /** Draws a small coloured category label above the headline. */
+  /** Draws a small coloured category label: bottom left, or above the headline on stories. */
   category?: PostType;
 }
 
@@ -36,8 +36,11 @@ const SERIF = '"Source Serif 4", Georgia, serif';
 const SANS = "Inter, system-ui, sans-serif";
 const LOGO_URL = "/brand/lkc-logo-k-transparent.png";
 const WIDTH = 1080;
-/** Room the category label takes above the headline. */
-const LABEL_SPACE = 74;
+const LABEL_HEIGHT = 40;
+/** Room the label takes above a story headline, where the bottom is covered by the app. */
+const STORY_LABEL_SPACE = 60;
+/** Top of the label at the bottom left, level with the slide count. */
+const LABEL_TOP = 1218;
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -183,19 +186,19 @@ function drawLabel(ctx: CanvasRenderingContext2D, category: PostType, x: number,
   const type = POST_TYPES.find((t) => t.value === category);
   if (!type) return;
   ctx.save();
-  ctx.font = `600 28px ${SANS}`;
+  ctx.font = `600 22px ${SANS}`;
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  const width = 24 + 14 + 11 + ctx.measureText(type.label).width + 24;
+  const width = 18 + 11 + 9 + ctx.measureText(type.label).width + 18;
   ctx.fillStyle = "#ffffff";
   ctx.beginPath();
-  ctx.roundRect(x, top, width, 52, 26);
+  ctx.roundRect(x, top, width, LABEL_HEIGHT, LABEL_HEIGHT / 2);
   ctx.fill();
   ctx.fillStyle = type.color;
   ctx.beginPath();
-  ctx.arc(x + 31, top + 26, 7, 0, Math.PI * 2);
+  ctx.arc(x + 23.5, top + LABEL_HEIGHT / 2, 5.5, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillText(type.label, x + 49, top + 27);
+  ctx.fillText(type.label, x + 38, top + LABEL_HEIGHT / 2 + 1);
   ctx.restore();
 }
 
@@ -218,7 +221,9 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
   ctx.fillRect(0, 0, WIDTH, height);
 
   const textWidth = WIDTH - 72 - 64;
-  const labelSpace = input.category ? LABEL_SPACE : 0;
+  const labelSpace = input.category && isStory ? STORY_LABEL_SPACE : 0;
+  // Words must end above the label when it sits at the bottom.
+  const wordsEnd = input.category ? 1190 : 1220;
   const serif = (text: string, size: number, gap: number) => block(ctx, text, 700, size, SERIF, "#ffffff", 1.07, gap, textWidth);
   const sans = (text: string, size: number, color: string, gap: number, weight = 400) =>
     block(ctx, text, weight, size, SANS, color, 1.4, gap, textWidth);
@@ -226,7 +231,7 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
   if (input.kind === "cover" || isStory) {
     // Words sit on the blue below the photo. On stories they stay above the
     // reply bar.
-    const textBottom = isStory ? 1380 : input.page ? 1190 : 1270;
+    const textBottom = isStory ? 1380 : input.page || input.category ? 1190 : 1270;
     const blocks = fit(
       (s) => [serif(input.title, (isStory ? 92 : 100) * s, 0), ...(input.text ? [sans(input.text, 46 * s, SOFT, 26 * s)] : [])],
       (isStory ? 520 : 470) - labelSpace
@@ -240,7 +245,7 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
     ctx.fillStyle = fade;
     ctx.fillRect(0, photoHeight * 0.62, WIDTH, photoHeight * 0.38 + 1);
     drawBlocks(ctx, blocks, 72, textTop);
-    if (input.category) drawLabel(ctx, input.category, 72, textTop - LABEL_SPACE);
+    if (input.category) drawLabel(ctx, input.category, 72, isStory ? textTop - STORY_LABEL_SPACE : LABEL_TOP);
     // Instagram covers the very top of a story with the account name.
     drawBrand(ctx, logo, isStory ? 270 : BRAND_MARGIN, input.logoCorner);
   } else if (input.kind === "point") {
@@ -262,10 +267,10 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
     }
     const blocks = fit(
       (s) => [serif(input.title, 76 * s, 0), ...(input.text ? [sans(input.text, 48 * s, SOFT, 26 * s)] : [])],
-      1220 - 838 - labelSpace
+      wordsEnd - 838
     );
-    if (input.category) drawLabel(ctx, input.category, 72, 822);
-    drawBlocks(ctx, blocks, 72, input.category ? 822 + LABEL_SPACE : 838);
+    drawBlocks(ctx, blocks, 72, 838);
+    if (input.category) drawLabel(ctx, input.category, 72, LABEL_TOP);
     drawBrand(ctx, logo, BRAND_MARGIN, input.logoCorner);
   } else {
     const blocks = fit(
@@ -275,12 +280,11 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
         sans("www.lincsknee.com/book-appointment", 40 * s, LIGHT_TEAL, 40 * s, 700),
         sans("General information only. It does not replace individual medical advice.", 30 * s, "#bcd7de", 48 * s),
       ],
-      1220 - 210 - labelSpace
+      wordsEnd - 210
     );
-    drawBlocks(ctx, blocks, 72, 210 + labelSpace);
+    drawBlocks(ctx, blocks, 72, 210);
     drawBrand(ctx, logo, BRAND_MARGIN, input.logoCorner);
-    // After the logo, so its soft fade does not dim the label.
-    if (input.category) drawLabel(ctx, input.category, 72, 190);
+    if (input.category) drawLabel(ctx, input.category, 72, LABEL_TOP);
   }
 
   if (input.page) {
