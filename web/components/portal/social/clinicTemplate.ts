@@ -24,7 +24,7 @@ export interface TemplateInput {
   focusX?: number;
   focusY?: number;
   logoCorner?: LogoCorner;
-  /** Draws a small coloured category label: bottom left, or above the headline on stories. */
+  /** Draws a small coloured category label: top right, or above the headline on stories. */
   category?: PostType;
 }
 
@@ -39,8 +39,6 @@ const WIDTH = 1080;
 const LABEL_HEIGHT = 40;
 /** Room the label takes above a story headline, where the bottom is covered by the app. */
 const STORY_LABEL_SPACE = 60;
-/** Top of the label at the bottom left, level with the slide count. */
-const LABEL_TOP = 1218;
 
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
@@ -180,9 +178,10 @@ function drawBrand(ctx: CanvasRenderingContext2D, logo: HTMLImageElement, top: n
   ctx.textAlign = "left";
   ctx.fillText(name, x + logoWidth + 20, top + BRAND_HEIGHT / 2);
   ctx.restore();
+  return right;
 }
 
-function drawLabel(ctx: CanvasRenderingContext2D, category: PostType, x: number, top: number) {
+function drawLabel(ctx: CanvasRenderingContext2D, category: PostType, x: number, top: number, fromRight = false) {
   const type = POST_TYPES.find((t) => t.value === category);
   if (!type) return;
   ctx.save();
@@ -190,6 +189,7 @@ function drawLabel(ctx: CanvasRenderingContext2D, category: PostType, x: number,
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
   const width = 18 + 11 + 9 + ctx.measureText(type.label).width + 18;
+  if (fromRight) x -= width;
   ctx.fillStyle = "#ffffff";
   ctx.beginPath();
   ctx.roundRect(x, top, width, LABEL_HEIGHT, LABEL_HEIGHT / 2);
@@ -222,8 +222,14 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
 
   const textWidth = WIDTH - 72 - 64;
   const labelSpace = input.category && isStory ? STORY_LABEL_SPACE : 0;
-  // Words must end above the label when it sits at the bottom.
-  const wordsEnd = input.category ? 1190 : 1220;
+  // The label sits level with the clinic name, on the side the logo is not. On the
+  // first slide of a carousel it stays clear of Instagram's own slide counter.
+  const labelAtTop = (brandOnRight: boolean) => {
+    if (!input.category) return;
+    const inset = input.page?.startsWith("1 of ") ? 150 : 60;
+    const top = BRAND_MARGIN + (BRAND_HEIGHT - LABEL_HEIGHT) / 2;
+    drawLabel(ctx, input.category, brandOnRight ? BRAND_MARGIN : WIDTH - inset, top, !brandOnRight);
+  };
   const serif = (text: string, size: number, gap: number) => block(ctx, text, 700, size, SERIF, "#ffffff", 1.07, gap, textWidth);
   const sans = (text: string, size: number, color: string, gap: number, weight = 400) =>
     block(ctx, text, weight, size, SANS, color, 1.4, gap, textWidth);
@@ -231,7 +237,7 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
   if (input.kind === "cover" || isStory) {
     // Words sit on the blue below the photo. On stories they stay above the
     // reply bar.
-    const textBottom = isStory ? 1380 : input.page || input.category ? 1190 : 1270;
+    const textBottom = isStory ? 1380 : input.page ? 1190 : 1270;
     const blocks = fit(
       (s) => [serif(input.title, (isStory ? 92 : 100) * s, 0), ...(input.text ? [sans(input.text, 46 * s, SOFT, 26 * s)] : [])],
       (isStory ? 520 : 470) - labelSpace
@@ -245,9 +251,10 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
     ctx.fillStyle = fade;
     ctx.fillRect(0, photoHeight * 0.62, WIDTH, photoHeight * 0.38 + 1);
     drawBlocks(ctx, blocks, 72, textTop);
-    if (input.category) drawLabel(ctx, input.category, 72, isStory ? textTop - STORY_LABEL_SPACE : LABEL_TOP);
     // Instagram covers the very top of a story with the account name.
-    drawBrand(ctx, logo, isStory ? 270 : BRAND_MARGIN, input.logoCorner);
+    const brandOnRight = drawBrand(ctx, logo, isStory ? 270 : BRAND_MARGIN, input.logoCorner);
+    if (!isStory) labelAtTop(brandOnRight);
+    else if (input.category) drawLabel(ctx, input.category, 72, textTop - STORY_LABEL_SPACE);
   } else if (input.kind === "point") {
     drawPhoto(ctx, photo!, 750, input.focusX, input.focusY);
     ctx.fillStyle = NAVY;
@@ -267,11 +274,10 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
     }
     const blocks = fit(
       (s) => [serif(input.title, 76 * s, 0), ...(input.text ? [sans(input.text, 48 * s, SOFT, 26 * s)] : [])],
-      wordsEnd - 838
+      1220 - 838
     );
     drawBlocks(ctx, blocks, 72, 838);
-    if (input.category) drawLabel(ctx, input.category, 72, LABEL_TOP);
-    drawBrand(ctx, logo, BRAND_MARGIN, input.logoCorner);
+    labelAtTop(drawBrand(ctx, logo, BRAND_MARGIN, input.logoCorner));
   } else {
     const blocks = fit(
       (s) => [
@@ -280,11 +286,10 @@ export async function renderClinicPicture(input: TemplateInput): Promise<HTMLCan
         sans("www.lincsknee.com/book-appointment", 40 * s, LIGHT_TEAL, 40 * s, 700),
         sans("General information only. It does not replace individual medical advice.", 30 * s, "#bcd7de", 48 * s),
       ],
-      wordsEnd - 210
+      1220 - 210
     );
     drawBlocks(ctx, blocks, 72, 210);
-    drawBrand(ctx, logo, BRAND_MARGIN, input.logoCorner);
-    if (input.category) drawLabel(ctx, input.category, 72, LABEL_TOP);
+    labelAtTop(drawBrand(ctx, logo, BRAND_MARGIN, input.logoCorner));
   }
 
   if (input.page) {
